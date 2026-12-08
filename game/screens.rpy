@@ -1,0 +1,1732 @@
+## ============================================================================
+## 《汐见风铃与盛夏微光》 — 旗舰版全套手工主题界面 (1920×1080)
+## 包含：双语实时拆分、硬防超框安全区、无框渐变角色名、创意错落风铃短册主界面、
+##       2×2 玻璃手账设置页与实时双语打字机预览
+## 严守 Ren'Py 8.5.3 规范：零无效属性、零 screen 内 def、零 pad_thumb
+## ============================================================================
+
+init offset = -1
+
+## ---------------------------------------------------------------------------
+## 基础通用样式
+## ---------------------------------------------------------------------------
+
+style default:
+    properties gui.text_properties()
+    language gui.language
+
+style input:
+    properties gui.text_properties("input", accent=True)
+    adjust_spacing False
+
+style hyperlink_text:
+    properties gui.text_properties("hyperlink", accent=True)
+    hover_underline True
+
+style gui_text:
+    properties gui.text_properties("interface")
+
+style button:
+    properties gui.button_properties("button")
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_click
+
+style button_text is gui_text:
+    properties gui.text_properties("button")
+    yalign 0.5
+
+style label_text is gui_text:
+    properties gui.text_properties("label", accent=True)
+
+style prompt_text is gui_text:
+    properties gui.text_properties("prompt")
+
+style bar:
+    ysize gui.bar_size
+    left_bar Frame("gui/slider/horizontal_idle_bar.png", gui.bar_borders, tile=gui.bar_tile)
+    right_bar Frame("gui/slider/horizontal_idle_bar.png", gui.bar_borders, tile=gui.bar_tile)
+
+style vbar:
+    xsize gui.bar_size
+    top_bar Frame("gui/slider/vertical_idle_bar.png", gui.vbar_borders, tile=gui.bar_tile)
+    bottom_bar Frame("gui/slider/vertical_idle_bar.png", gui.vbar_borders, tile=gui.bar_tile)
+
+style scrollbar:
+    ysize gui.scrollbar_size
+    base_bar Frame("gui/scrollbar/horizontal_idle_bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/scrollbar/horizontal_idle_thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    hover_thumb Frame("gui/scrollbar/horizontal_hover_thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+
+style vscrollbar:
+    xsize gui.scrollbar_size
+    base_bar Frame("gui/scrollbar/vertical_idle_bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/scrollbar/vertical_idle_thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    hover_thumb Frame("gui/scrollbar/vertical_hover_thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+
+style slider:
+    ysize gui.slider_size
+    base_bar Frame("gui/slider/horizontal_idle_bar.png", gui.slider_borders, tile=gui.slider_tile)
+    hover_base_bar Frame("gui/slider/horizontal_hover_bar.png", gui.slider_borders, tile=gui.slider_tile)
+    thumb "gui/slider/horizontal_idle_thumb.png"
+    hover_thumb "gui/slider/horizontal_hover_thumb.png"
+
+style vslider:
+    xsize gui.slider_size
+    base_bar Frame("gui/slider/vertical_idle_bar.png", gui.vslider_borders, tile=gui.slider_tile)
+    hover_base_bar Frame("gui/slider/vertical_hover_bar.png", gui.vslider_borders, tile=gui.slider_tile)
+    thumb "gui/slider/vertical_idle_thumb.png"
+    hover_thumb "gui/slider/vertical_hover_thumb.png"
+
+style frame:
+    padding gui.frame_borders.padding
+    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+
+## ---------------------------------------------------------------------------
+## 1. 核心双语对话框界面 (say) — 严格防超框硬边界 + 无框渐变名签 + 浮嵌快捷栏
+## ---------------------------------------------------------------------------
+
+screen say(who, what):
+    style_prefix "say"
+
+    ## 左上角无硬框日系电影日历排版（仅衬边缘渐隐水彩雾带 + 细金折线）
+    if show_hud_ribbon:
+        fixed at location_ribbon_anim:
+            xpos 28
+            ypos 22
+            xsize 520
+            ysize 96
+            add "gui/hud_location_mist.png"
+            hbox:
+                xpos 34
+                ypos 12
+                spacing 12
+                text "[current_date_num]":
+                    font gui.title_text_font
+                    size 38
+                    color "#FCEABC"
+                    outlines [(2, "#0C1830CC", 0, 2)]
+                text "/":
+                    font gui.interface_text_font
+                    size 34
+                    color "#E9C88BCC"
+                    yoffset 4
+                add "gui/hud_sun_wave.png":
+                    yoffset 10
+                vbox:
+                    yoffset 6
+                    spacing 2
+                    text "[current_location]" size 22 color "#FFF8EE" font gui.bold_text_font outlines [(2, "#0C1830CC", 0, 2)] xmaximum 340
+                    text "[current_date]" size 13 color "#FCEABCCC" kerning 1 outlines [(1, "#0C1830BB", 0, 1)] xmaximum 340
+
+    ## 底部核心对话框容器（1780×286 旧玻璃花房彩窗 × 夏日手账夹层）
+    window:
+        id "window"
+        xalign 0.5
+        yalign 1.0
+        yoffset -20
+        xsize 1780
+        ysize 286
+        background "gui/textbox/textbox_base.png"
+
+        ## 角落动态呼吸棱镜星芒装饰
+        add Transform("gui/textbox/prism_sparkle.png", zoom=0.64) at prism_twinkle:
+            xpos 1716
+            ypos 244
+        add Transform("gui/textbox/prism_sparkle.png", zoom=0.56) at prism_twinkle_slow:
+            xpos 872
+            ypos 28
+
+        ## 无边框渐变角色名签 + 边缘四向羽化磨砂光带 + 悬浮角色无框微标
+        if who is not None:
+            $ _name_img = get_speaker_name_image(who, persistent.text_mode)
+            $ _name_txt = get_speaker_display_name(who, persistent.text_mode)
+            window:
+                id "namebox"
+                style "namebox"
+                xpos 86
+                ypos -36
+                xsize 540
+                ysize 88
+                background "gui/textbox/name_frost_ribbon.png"
+
+                add get_speaker_badge(who):
+                    xpos 48
+                    ypos 18
+
+                if _name_img:
+                    add _name_img:
+                        xpos 98
+                        ypos 10
+                else:
+                    text _name_txt id "who":
+                        xpos 104
+                        yalign 0.44
+                        xmaximum 410
+                        outlines [(3, "#0E1C38F0", 0, 0), (2, "#0A1428CC", 0, 3)]
+
+        ## 严格防超框对话安全文字区（严锁在左侧电车票与右侧风铃/邮戳之间！）
+        $ _ja_line, _zh_line = split_bilingual(what)
+        fixed:
+            xpos 186
+            ypos 62
+            xsize 1300
+            ysize 196
+
+            if persistent.text_mode == "bilingual" and _ja_line != _zh_line:
+                vbox:
+                    xsize 1300
+                    ymaximum 196
+                    spacing 8
+                    text _ja_line id "what":
+                        font gui.text_font
+                        size 26
+                        color "#FFFDF8"
+                        xmaximum 1300
+                        line_spacing 6
+                        outlines [(2, "#0B162CD8", 0, 2)]
+                    text _zh_line:
+                        font gui.text_font
+                        size 21
+                        color "#CCE4FC"
+                        xmaximum 1300
+                        line_spacing 5
+                        outlines [(2, "#0B162CCC", 0, 2)]
+            elif persistent.text_mode == "ja":
+                text _ja_line id "what":
+                    font gui.text_font
+                    size 28
+                    color "#FFFDF8"
+                    xmaximum 1300
+                    ymaximum 196
+                    line_spacing 10
+                    outlines [(2, "#0B162CD8", 0, 2)]
+            else:
+                text _zh_line id "what":
+                    font gui.text_font
+                    size 28
+                    color "#FFF8EE"
+                    xmaximum 1300
+                    ymaximum 196
+                    line_spacing 10
+                    outlines [(2, "#0B162CD8", 0, 2)]
+
+        ## 右上檐无硬框浮嵌水晶快捷工具列
+        use quick_menu
+
+        ## 悬垂于对话框右上金环的升级版立体琉璃风铃挂件（ATL 自然海风轻摆）
+        add "gui/textbox/windchime_pendant.png" at windchime_sway:
+            xpos 1696
+            ypos 26
+
+    if not renpy.variant("small"):
+        add SideImage() xalign 0.0 yalign 1.0
+
+init python:
+    config.character_id_prefixes.append('namebox')
+
+style window is default
+style say_label is default
+style say_dialogue is default
+style say_thought is say_dialogue
+style namebox is default
+style namebox_label is say_label
+
+style window:
+    xalign 0.5
+    xfill False
+    yalign gui.textbox_yalign
+    ysize gui.textbox_height
+    background None
+
+style namebox:
+    xsize gui.namebox_width
+    ysize gui.namebox_height
+    background None
+    padding (0, 0, 0, 0)
+
+style say_label:
+    properties gui.text_properties("name", accent=True)
+    font gui.name_text_font
+    size gui.name_text_size
+    xalign gui.name_xalign
+    yalign 0.5
+
+style say_dialogue:
+    properties gui.text_properties("dialogue")
+    font gui.text_font
+    size 28
+    color gui.text_color
+    adjust_spacing False
+
+## ---------------------------------------------------------------------------
+## 2. 快捷功能栏 (quick_menu) — 无硬框浮嵌水晶按键列（Android 触屏友好扩大热区）
+## ---------------------------------------------------------------------------
+
+screen quick_menu():
+    zorder 100
+
+    if quick_menu:
+        frame:
+            xpos 928
+            ypos -40
+            xsize 708
+            ysize 64
+            background "gui/quick_mist_band.png"
+            padding (36, 4, 36, 6)
+
+            hbox:
+                xalign 0.5
+                yalign 0.5
+                spacing 10
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/icons/quick_history_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_history_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    selected_foreground Transform("gui/icons/quick_history_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action ShowMenu('history')
+                    text _("历史") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/icons/quick_skip_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_skip_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    selected_foreground Transform("gui/icons/quick_skip_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action Skip() alternate Skip(fast=True, confirm=True)
+                    text _("快进") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/icons/quick_auto_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_auto_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    selected_foreground Transform("gui/icons/quick_auto_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action Preference("auto-forward", "toggle")
+                    text _("自动") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    activate_sound gui.sfx_save
+                    idle_foreground Transform("gui/icons/quick_qsave_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_qsave_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action QuickSave()
+                    text _("快存") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    activate_sound gui.sfx_load
+                    idle_foreground Transform("gui/icons/quick_qload_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_qload_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action QuickLoad()
+                    text _("快读") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/icons/quick_save_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_save_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action ShowMenu('save')
+                    text _("存档") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    activate_sound gui.sfx_cancel
+                    idle_foreground Transform("gui/icons/quick_hide_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_hide_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action HideInterface()
+                    text _("隐藏") style "quick_icon_label"
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/icons/quick_prefs_idle.png", zoom=0.41, xalign=0.5, ypos=3)
+                    hover_foreground Transform("gui/icons/quick_prefs_hover.png", zoom=0.41, xalign=0.5, ypos=3)
+                    action ShowMenu('preferences')
+                    text _("设置") style "quick_icon_label"
+
+default quick_menu = True
+
+style quick_icon_button is button:
+    xsize 70
+    ysize 54
+    background None
+    hover_background Solid("#E9C88B22")
+    selected_background Solid("#F29AB830")
+    padding (4, 2, 4, 4)
+
+style quick_icon_label:
+    font gui.interface_text_font
+    size 14
+    xalign 0.5
+    yalign 1.0
+    yoffset -2
+    color "#D2E8FF"
+    hover_color "#FCEABC"
+    selected_color "#FFF8EE"
+    outlines [(1, "#0C1830CC", 0, 1)]
+
+## ---------------------------------------------------------------------------
+## 3. 好感度「夏日风铃短册霞光缎带」提示 (affection_toast, 580×124 舒展无硬框)
+## ---------------------------------------------------------------------------
+
+screen affection_toast():
+    zorder 150
+    modal False
+
+    timer 3.55 action Hide("affection_toast")
+
+    frame at affection_toast_anim:
+        xalign 1.0
+        xoffset -36
+        ypos 26
+        xsize 580
+        ysize 124
+        background "gui/affection_toast.png"
+        padding (124, 22, 48, 22)
+
+        vbox:
+            yalign 0.5
+            spacing 10
+            text "[_toast_title]" size 25 font gui.name_text_font color "#FFF8EE" kerning 1 xmaximum 410 outlines [(2, "#0E1C38D8", 0, 2)]
+            text "[_toast_sub]" size 17 font gui.interface_text_font color "#FCEABC" xmaximum 410 outlines [(1, "#0E1C38CC", 0, 1)]
+
+## ---------------------------------------------------------------------------
+## 4. 双语选项界面 (choice) — 980×88 羽化璃光丝带票签（严格防超框）
+## ---------------------------------------------------------------------------
+
+screen choice(items):
+    style_prefix "choice"
+
+    vbox:
+        xalign 0.5
+        yalign 0.44
+        spacing 20
+
+        for i in items:
+            $ _cja, _czh = split_bilingual(i.caption)
+            button at choice_ticket_hover:
+                style "choice_button"
+                action i.action
+
+                if persistent.text_mode == "bilingual" and _cja != _czh:
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        spacing 3
+                        text _cja:
+                            font gui.bold_text_font
+                            size 23
+                            xalign 0.5
+                            xmaximum 780
+                            color "#FFFDF8"
+                            outlines [(2, "#0E1C38D8", 0, 2)]
+                        text _czh:
+                            font gui.interface_text_font
+                            size 17
+                            xalign 0.5
+                            xmaximum 780
+                            color "#FCEABC"
+                            outlines [(1, "#0E1C38CC", 0, 1)]
+                else:
+                    $ _clbl = _cja if persistent.text_mode == "ja" else _czh
+                    text _clbl:
+                        style "choice_button_text"
+                        xmaximum 780
+
+style choice_vbox is vbox
+style choice_button is button
+style choice_button_text is button_text
+
+style choice_button:
+    xsize 980
+    ysize 88
+    idle_background "gui/choice_idle.png"
+    hover_background "gui/choice_hover.png"
+    hover_sound gui.sfx_choice_hover
+    activate_sound gui.sfx_choice_pick
+    padding (86, 10, 86, 10)
+
+style choice_button_text:
+    font gui.choice_button_text_font
+    size 26
+    xalign 0.5
+    yalign 0.5
+    idle_color "#DCEEFF"
+    hover_color "#FFF8EE"
+    outlines [(2, "#10203ACC", 0, 2)]
+
+## ---------------------------------------------------------------------------
+## 5. v4 商业剧场版海报级「多材质夏日记忆拼贴风」非对称主界面 (main_menu)
+##    严格避让右侧玻璃花房穹顶 (x>980) 与左下薄荷临海电车 (x:470..750, y:710..990)
+## ---------------------------------------------------------------------------
+
+screen main_menu():
+    tag menu
+
+    on "show" action Function(ota_maybe_auto_check)
+    timer 0.45 repeat True action Function(ota_poll_ui_tick)
+
+    ## 电影级 Ken Burns 24 秒微呼吸推拉镜头
+    add "bg title_seabreeze" at main_menu_ken_burns
+
+    if persistent.fx_particles:
+        add "shinkai_bokeh_field"
+        add "summer_petals_drift"
+
+    ## 左上黄金晴空区：剧场版错落大片名 + 立体小风铃 + 「夏・汐見」红印章
+    add "gui/title_logo.png" at title_logo_enter:
+        xpos 54
+        ypos 40
+
+    ## 视觉主角 START：棱镜彩虹光带通透玻璃风铃主按钮（悬停呼吸发光）
+    imagebutton at collage_start_anim:
+        xpos 291
+        ypos 435
+        idle "gui/menu_collage/btn_start_idle.png"
+        hover "gui/menu_collage/btn_start_hover.png"
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_confirm
+        action Start()
+
+    ## 2号实物 CONTINUE：微倾 -3.2° 的复古薄荷白「汐见临海电车」单程纸质车票（悬停回正 0°！）
+    imagebutton at collage_item_anim(tilt=-3.2, delay=0.22):
+        xpos 232
+        ypos 560
+        idle "gui/menu_collage/btn_continue_idle.png"
+        hover "gui/menu_collage/btn_continue_hover.png"
+        insensitive Transform("gui/menu_collage/btn_continue_idle.png", alpha=0.52)
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_load
+        action Continue()
+
+    ## 3号实物 LOAD：微倾 +2.8° 错落叠放的和纸胶带拍立得夏日明信片小卡（完全位于电车左侧）
+    imagebutton at collage_item_anim(tilt=2.8, delay=0.30):
+        xpos 282
+        ypos 700
+        idle "gui/menu_collage/btn_load_idle.png"
+        hover "gui/menu_collage/btn_load_hover.png"
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_click
+        action ShowMenu("load")
+
+    ## 4号实物 GALLERY：微倾 -2.4° 白桃粉透明押花书签
+    imagebutton at collage_item_anim(tilt=-2.4, delay=0.38):
+        xpos 159
+        ypos 848
+        idle "gui/menu_collage/btn_gallery_idle.png"
+        hover "gui/menu_collage/btn_gallery_hover.png"
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_click
+        action ShowMenu("gallery")
+
+    ## 5号实物 MUSIC：微倾 +2.2° 水蓝琉璃乐谱小签
+    imagebutton at collage_item_anim(tilt=2.2, delay=0.44):
+        xpos 346
+        ypos 886
+        idle "gui/menu_collage/btn_music_idle.png"
+        hover "gui/menu_collage/btn_music_hover.png"
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_click
+        action ShowMenu("music_room")
+
+    ## 右下花草暗角克制功能区（完全位于玻璃花房下方，绝不遮挡花房与左侧电车）：
+    ## 1) 追更剧场 · 检查更新（免重装 GitHub OTA 连续剧入口，有新更新显示柔光微芒红点）
+    $ _ota_badge = ota_update_badge_count()
+    button at epilogue_card_anim:
+        xalign 1.0
+        xoffset -462
+        yalign 1.0
+        yoffset -102
+        xsize 400
+        ysize 88
+        idle_background Frame("gui/history_card.png", 28, 22, 28, 22)
+        hover_background Frame("gui/pref_tab_selected.png", 28, 22, 28, 22)
+        padding (22, 12, 22, 12)
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_confirm
+        action ShowMenu("ota_theater")
+
+        fixed:
+            xfill True
+            yfill True
+            hbox:
+                yalign 0.5
+                spacing 14
+                add Transform("gui/textbox/windchime_charm_small.png", zoom=0.68) yalign 0.5
+                vbox:
+                    yalign 0.5
+                    spacing 4
+                    text "追更剧场 · 检查更新" font gui.name_text_font size 20 color "#FCEABC" outlines [(1, "#0C1830CC", 0, 1)]
+                    text (_("发现 [_ota_badge] 项新内容 · 点击追更") if _ota_badge > 0 else _("在线拉取第二季连载剧集")) font gui.interface_text_font size 14 color ("#FFC6DA" if _ota_badge > 0 else "#C4DDF6")
+
+            if _ota_badge > 0:
+                hbox:
+                    xalign 1.0
+                    yalign 0.0
+                    xoffset 4
+                    yoffset -2
+                    spacing 4
+                    add Transform("gui/textbox/prism_sparkle.png", zoom=0.38) at prism_twinkle
+                    text "NEW" font gui.bold_text_font size 12 color "#FF92B6" outlines [(1, "#0C1830E0", 0, 1)]
+
+    ## 2) True Epilogue 全通解锁星辰书签
+    $ _ep_unlocked = all_routes_cleared()
+    button at epilogue_card_anim:
+        xalign 1.0
+        xoffset -42
+        yalign 1.0
+        yoffset -102
+        xsize 400
+        ysize 88
+        idle_background ("gui/menu_collage/true_epilogue_idle.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_locked.png")
+        hover_background ("gui/menu_collage/true_epilogue_hover.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_idle.png")
+        padding (86, 14, 24, 14)
+        hover_sound gui.sfx_hover
+        activate_sound (gui.sfx_confirm if _ep_unlocked else gui.sfx_click)
+        action ([Function(play_ui_sfx, "magic"), Start("enter_true_epilogue")] if _ep_unlocked else Notify(_("全通日向阳菜、白露栞、浅羽穗花、星野凛音四线后解锁真结局「盛夏微光」")))
+        vbox:
+            yalign 0.5
+            spacing 4
+            text "TRUE EPILOGUE · 盛夏微光" font gui.name_text_font size 20 color ("#FCEABC" if _ep_unlocked else "#C4DDF6") outlines [(1, "#0C1830CC", 0, 1)]
+            text (_("点击进入终章真结局") if _ep_unlocked else _("全通四位女主后点亮解锁")) font gui.interface_text_font size 14 color ("#FFC6DA" if _ep_unlocked else "#9CBAD8")
+
+    ## 2) 无框羽化雾光星芒短签：系统设置 / 关于汐见 / 告别盛夏（触屏加大点击热区）
+    frame:
+        xalign 1.0
+        xoffset -26
+        yalign 1.0
+        yoffset -22
+        xsize 500
+        ysize 60
+        background "gui/menu_collage/footer_mist.png"
+        padding (28, 4, 24, 4)
+        hbox:
+            xalign 0.5
+            yalign 0.5
+            spacing 20
+            textbutton _("◆ 系统设置"):
+                style "footer_star_btn"
+                action ShowMenu("preferences")
+            textbutton _("◆ 关于汐见"):
+                style "footer_star_btn"
+                action ShowMenu("about")
+            textbutton _("◆ 告别盛夏"):
+                style "footer_star_btn"
+                activate_sound gui.sfx_cancel
+                action Quit(confirm=not main_menu)
+
+style footer_star_btn is button:
+    background None
+    padding (12, 10, 12, 10)
+
+style footer_star_btn_text:
+    font gui.bold_text_font
+    size 18
+    idle_color "#E4F2FF"
+    hover_color "#FCEABC"
+    outlines [(2, "#0C1830CC", 0, 2)]
+
+## ---------------------------------------------------------------------------
+## 6. 游戏内菜单共用外框与左侧导航 (game_menu / navigation)
+## ---------------------------------------------------------------------------
+
+screen navigation():
+    vbox:
+        style_prefix "navigation"
+        xpos gui.navigation_xpos
+        yalign 0.52
+        spacing gui.navigation_spacing
+
+        if main_menu:
+            textbutton _("开始盛夏之旅") action Start()
+        else:
+            textbutton _("阅读手账 · 历史") action ShowMenu("history")
+            textbutton _("寄出明信片 · 存档") action ShowMenu("save")
+
+        textbutton _("取出明信片 · 读档") action ShowMenu("load")
+        textbutton _("夏日画册 · CG鉴赏") action ShowMenu("gallery")
+        textbutton _("风铃音乐盒 · BGM") action ShowMenu("music_room")
+        textbutton _("追更剧场 · 更新") action ShowMenu("ota_theater")
+        textbutton _("系统设置") action ShowMenu("preferences")
+
+        if _in_replay:
+            textbutton _("结束回放") action EndReplay(confirm=True)
+        elif not main_menu:
+            textbutton _("返回主菜单") action MainMenu()
+
+        textbutton _("关于本作") action ShowMenu("about")
+        textbutton _("操作帮助") action ShowMenu("help")
+
+        if renpy.variant("pc"):
+            textbutton _("退出游戏") action Quit(confirm=not main_menu)
+
+style navigation_button is gui_button
+style navigation_button_text is gui_button_text
+
+style navigation_button:
+    xsize 310
+    ysize 54
+    idle_background Frame("gui/menu_btn_idle.png", 26, 12, 32, 12)
+    hover_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
+    selected_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_tab
+    padding (26, 8, 28, 8)
+
+style navigation_button_text:
+    font gui.bold_text_font
+    size 22
+    idle_color "#C8E0F8"
+    hover_color "#FFF8EE"
+    selected_color "#FCE8BA"
+    yalign 0.5
+
+screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+    style_prefix "game_menu"
+
+    add gui.game_menu_background
+    add "gui/overlay/game_menu.png"
+    if persistent.fx_particles:
+        add "glass_shimmer_dust"
+
+    frame:
+        style "game_menu_outer_frame"
+
+        hbox:
+            frame:
+                style "game_menu_navigation_frame"
+
+            frame:
+                style "game_menu_content_frame"
+
+                if scroll == "viewport":
+                    viewport:
+                        yinitial yinitial
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        side_yfill True
+
+                        vbox:
+                            spacing spacing
+                            transclude
+
+                elif scroll == "vpgrid":
+                    vpgrid:
+                        cols 1
+                        yinitial yinitial
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        side_yfill True
+                        spacing spacing
+                        transclude
+
+                else:
+                    transclude
+
+    use navigation
+
+    textbutton _("返回"):
+        style "return_button"
+        action Return()
+
+    hbox:
+        xpos 448
+        ypos 48
+        spacing 14
+        add Transform("gui/textbox/prism_sparkle.png", zoom=0.58) yalign 0.5
+        label title yalign 0.5
+
+    if main_menu:
+        key "game_menu" action ShowMenu("main_menu")
+
+style game_menu_outer_frame is empty
+style game_menu_navigation_frame is empty
+style game_menu_content_frame is empty
+style game_menu_viewport is gui_viewport
+style game_menu_side is gui_side
+style game_menu_scrollbar is gui_vscrollbar
+style game_menu_label is gui_label
+style game_menu_label_text is gui_label_text
+style return_button is navigation_button
+style return_button_text is navigation_button_text
+
+style game_menu_outer_frame:
+    bottom_padding 36
+    top_padding 120
+    background None
+
+style game_menu_navigation_frame:
+    xsize 416
+    yfill True
+
+style game_menu_content_frame:
+    left_margin 24
+    right_margin 48
+    top_margin 8
+    xfill True
+    yfill True
+
+style game_menu_viewport:
+    xsize 1390
+
+style game_menu_vscrollbar:
+    unscrollable gui.unscrollable
+
+style game_menu_side:
+    spacing 16
+
+style game_menu_label_text:
+    font gui.title_text_font
+    size 42
+    color "#FFF8EE"
+    outlines [(2, "#142442D0", 0, 2)]
+
+style return_button:
+    xpos gui.navigation_xpos
+    yalign 1.0
+    yoffset -44
+    activate_sound gui.sfx_cancel
+
+## ---------------------------------------------------------------------------
+## 7. 拍立得明信片存读档界面 (save / load / file_slots)
+## ---------------------------------------------------------------------------
+
+screen save():
+    tag menu
+    use file_slots(_("寄出夏日明信片 · 保存进度"), is_save=True)
+
+screen load():
+    tag menu
+    use file_slots(_("取出夏日明信片 · 读取进度"), is_save=False)
+
+screen file_slots(title, is_save=False):
+    default page_name_value = FilePageNameInputValue(pattern=_("第 {} 页"), auto=_("自动存档"), quick=_("快速存档"))
+
+    use game_menu(title):
+        vbox:
+            spacing 20
+            xfill True
+
+            hbox:
+                xalign 0.5
+                spacing 14
+                textbutton _("<") action FilePagePrevious() style "page_button"
+                textbutton _("自动") action FilePage("auto") style "page_button"
+                textbutton _("快速") action FilePage("quick") style "page_button"
+                for page in range(1, 7):
+                    textbutton "[page]" action FilePage(page) style "page_button"
+                textbutton _(">") action FilePageNext() style "page_button"
+
+            grid gui.file_slot_cols gui.file_slot_rows:
+                style_prefix "slot"
+                xalign 0.5
+                spacing gui.slot_spacing
+
+                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                    $ slot = i + 1
+                    button:
+                        activate_sound (gui.sfx_save if is_save else gui.sfx_load)
+                        action FileAction(slot)
+                        vbox:
+                            xalign 0.5
+                            spacing 6
+                            add FileScreenshot(slot) xalign 0.5 ypos 14
+                            text FileTime(slot, format=_("{#file_time}%Y/%m/%d  %H:%M"), empty=_("空白夏日明信片")) style "slot_time_text" ypos 18
+                            text FileSaveName(slot) style "slot_name_text" ypos 14
+                        key "save_delete" action FileDelete(slot)
+
+style page_button is gui_button
+style page_button_text is gui_button_text
+
+style page_button:
+    idle_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
+    hover_background Frame("gui/pref_tab_hover.png", 16, 10, 16, 10)
+    selected_background Frame("gui/pref_tab_selected.png", 16, 10, 16, 10)
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_page
+    ysize 48
+    padding (20, 8, 20, 8)
+
+style page_button_text:
+    font gui.bold_text_font
+    size 20
+    idle_color "#C8E0F8"
+    hover_color "#FFF8EE"
+    selected_color "#FCE8BA"
+
+style slot_button is gui_button
+style slot_button_text is gui_button_text
+style slot_time_text is slot_button_text
+style slot_name_text is slot_button_text
+
+style slot_button:
+    xsize gui.slot_button_width
+    ysize gui.slot_button_height
+    idle_background "gui/slot_idle.png"
+    hover_background "gui/slot_hover.png"
+    padding (20, 20, 20, 14)
+
+style slot_time_text:
+    font gui.bold_text_font
+    size 20
+    xalign 0.5
+    color "#EEF6FF"
+    hover_color "#FCE8BA"
+
+style slot_name_text:
+    font gui.interface_text_font
+    size 17
+    xalign 0.5
+    color "#B6D4F2"
+
+## ---------------------------------------------------------------------------
+## 8. 精细 2×2 夏色玻璃手账设置页 (preferences) — 双语三档切换 + 实时预览 + 4 音频滑块
+## ---------------------------------------------------------------------------
+
+screen preferences():
+    tag menu
+
+    timer 0.08 repeat True action Function(update_preview_pos)
+
+    use game_menu(_("系统设置  ·  PREFERENCES")):
+        grid 2 2:
+            spacing 26
+
+            ## [卡片 1 · 左上] 语言与双语字幕 + 文字速度
+            frame:
+                style "prefs_card_frame"
+                vbox:
+                    spacing 14
+                    text _("语言与双语字幕  ·  LANGUAGE & TEXT") style "prefs_card_title"
+                    null height 4
+
+                    hbox:
+                        spacing 12
+                        textbutton _("日文+中文双语"):
+                            style "prefs_flat_tab"
+                            xsize 192
+                            action [SetField(persistent, "text_mode", "bilingual"), Function(reset_preview_pos)]
+                            selected (persistent.text_mode == "bilingual")
+                        textbutton _("纯简体中文"):
+                            style "prefs_flat_tab"
+                            xsize 192
+                            action [SetField(persistent, "text_mode", "zh"), Function(reset_preview_pos)]
+                            selected (persistent.text_mode == "zh")
+                        textbutton _("纯日文"):
+                            style "prefs_flat_tab"
+                            xsize 192
+                            action [SetField(persistent, "text_mode", "ja"), Function(reset_preview_pos)]
+                            selected (persistent.text_mode == "ja")
+
+                    vbox:
+                        spacing 6
+                        text _("文字流速（左慢 / 右快）") style "prefs_item_label"
+                        bar value Preference("text speed") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    vbox:
+                        spacing 6
+                        text _("自动阅读推进等待") style "prefs_item_label"
+                        bar value Preference("auto-forward time") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    text _("配音语言锁定：纯原创日语配音（无机械中文合成）") size 16 color "#FFC6DA"
+
+            ## [卡片 2 · 右上] 声音与纯日语配音 4 通道混音
+            frame:
+                style "prefs_card_frame"
+                vbox:
+                    spacing 11
+                    text _("声音与纯日语配音  ·  AUDIO & JP VOICE") style "prefs_card_title"
+                    null height 2
+
+                    vbox:
+                        spacing 4
+                        text _("主音量") style "prefs_item_label"
+                        bar value Preference("main volume") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    vbox:
+                        spacing 4
+                        text _("背景音乐 BGM（默认 72%）") style "prefs_item_label"
+                        bar value Preference("music volume") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    vbox:
+                        spacing 4
+                        text _("环境与风铃 UI 音效") style "prefs_item_label"
+                        bar value Preference("sound volume") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    vbox:
+                        spacing 4
+                        text _("角色日语配音（发声时自动柔压 BGM）") style "prefs_item_label"
+                        bar value Preference("voice volume") xsize 580 released Function(play_ui_sfx, "slider")
+
+                    hbox:
+                        spacing 16
+                        textbutton _("全部静音") style "prefs_flat_tab" xsize 180 action Preference("all mute", "toggle")
+                        textbutton _("♪ 轮换试听风铃音效") style "prefs_flat_tab" xsize 236 activate_sound None action Function(audition_ui_or_voice)
+
+            ## [卡片 3 · 左下] 实时双语打字机预览（严格限定内框边界，绝不超框）
+            frame:
+                style "prefs_card_frame"
+                vbox:
+                    spacing 12
+                    hbox:
+                        xfill True
+                        text _("双语打字机实时预览  ·  LIVE PREVIEW") style "prefs_card_title"
+                        textbutton _("重播") style "prefs_flat_tab" xsize 96 ysize 34 action Function(reset_preview_pos) xalign 1.0
+
+                    $ _pja, _pzh = split_bilingual(store.preview_sample_raw)
+                    frame:
+                        background Solid("#0A162CB8")
+                        xsize 596
+                        ysize 226
+                        padding (22, 16, 22, 16)
+                        vbox:
+                            spacing 10
+                            xmaximum 552
+                            ymaximum 194
+                            text get_speaker_display_name("浅羽 穗花", persistent.text_mode) font gui.name_text_font size 21 color "#FFB3C6"
+                            if persistent.text_mode == "bilingual":
+                                text "[_pja[:store.preview_pos]]" size 21 color "#FFFDF8" xmaximum 552 line_spacing 5
+                                text "[_pzh[:store.preview_pos]]" size 17 color "#CCE4FC" xmaximum 552 line_spacing 4
+                            elif persistent.text_mode == "ja":
+                                text "[_pja[:store.preview_pos]]" size 23 color "#FFFDF8" xmaximum 552 line_spacing 6
+                            else:
+                                text "[_pzh[:store.preview_pos]]" size 23 color "#FFF8EE" xmaximum 552 line_spacing 6
+
+                    text _("切换上方语言模式时此处即时刷新，并严格限制在安全边界内。") size 15 color "#FCEABCCC"
+
+            ## [卡片 4 · 右下] 画面显示、光斑粒子与快进演出控制
+            frame:
+                style "prefs_card_frame"
+                vbox:
+                    spacing 10
+                    text _("画面与光影演出  ·  DISPLAY & VFX") style "prefs_card_title"
+                    null height 2
+
+                    if renpy.variant("pc") or renpy.variant("web"):
+                        hbox:
+                            spacing 14
+                            text _("显示模式") style "prefs_item_label" xsize 184 yalign 0.5
+                            textbutton _("窗口模式") style "prefs_flat_tab" xsize 186 action Preference("display", "window")
+                            textbutton _("全屏剧场") style "prefs_flat_tab" xsize 186 action Preference("display", "fullscreen")
+
+                    hbox:
+                        spacing 14
+                        text _("光斑与花瓣粒子") style "prefs_item_label" xsize 184 yalign 0.5
+                        textbutton _("开启特效") style "prefs_flat_tab" xsize 186 action SetField(persistent, "fx_particles", True) selected persistent.fx_particles
+                        textbutton _("节能关闭") style "prefs_flat_tab" xsize 186 action SetField(persistent, "fx_particles", False) selected (not persistent.fx_particles)
+
+                    hbox:
+                        spacing 14
+                        text _("左上电影日历") style "prefs_item_label" xsize 184 yalign 0.5
+                        textbutton _("显示水签") style "prefs_flat_tab" xsize 186 action SetVariable("show_hud_ribbon", True) selected show_hud_ribbon
+                        textbutton _("隐藏水签") style "prefs_flat_tab" xsize 186 action SetVariable("show_hud_ribbon", False) selected (not show_hud_ribbon)
+
+                    hbox:
+                        spacing 14
+                        text _("快进与转场") style "prefs_item_label" xsize 184 yalign 0.5
+                        textbutton _("跳过未读") style "prefs_flat_tab" xsize 186 action Preference("skip", "toggle")
+                        textbutton _("跳过转场") style "prefs_flat_tab" xsize 186 action InvertSelected(Preference("transitions", "toggle"))
+
+                    hbox:
+                        spacing 14
+                        text _("在线追更剧场") style "prefs_item_label" xsize 184 yalign 0.5
+                        textbutton _("检查剧集更新") style "prefs_flat_tab" xsize 186 action ShowMenu("ota_theater")
+                        textbutton _("考研陪伴日签") style "prefs_flat_tab" xsize 186 action ToggleField(persistent, "show_kaoyan_note") selected persistent.show_kaoyan_note
+
+style prefs_card_frame:
+    xsize 664
+    ysize 392
+    background Frame("gui/prefs_card.png", 36, 56, 36, 36)
+    padding (34, 18, 34, 22)
+
+style prefs_card_title:
+    font gui.name_text_font
+    size 23
+    color "#FCEABC"
+    xoffset 16
+
+style prefs_item_label:
+    font gui.bold_text_font
+    size 18
+    color "#EEF6FF"
+
+style prefs_flat_tab is button:
+    ysize 48
+    idle_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
+    hover_background Frame("gui/pref_tab_hover.png", 16, 10, 16, 10)
+    selected_background Frame("gui/pref_tab_selected.png", 16, 10, 16, 10)
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_tab
+    padding (12, 6, 12, 6)
+
+style prefs_flat_tab_text:
+    font gui.bold_text_font
+    size 17
+    xalign 0.5
+    yalign 0.5
+    idle_color "#C8E0F8"
+    hover_color "#FFF8EE"
+    selected_color "#FFFFFF"
+
+## ---------------------------------------------------------------------------
+## 9. 双语历史记录手账界面 (history) — 便签信笺卡片风格
+## ---------------------------------------------------------------------------
+
+screen history():
+    tag menu
+    predict False
+
+    use game_menu(_("夏日对话手账 · 历史记录"), scroll="vpgrid", yinitial=1.0, spacing=14):
+        style_prefix "history"
+
+        for h in _history_list:
+            $ _hja, _hzh = split_bilingual(renpy.filter_text_tags(h.what, allow=gui.history_allow_tags))
+            frame:
+                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                padding (34, 18, 34, 18)
+                xsize 1340
+
+                hbox:
+                    spacing 22
+                    if h.who:
+                        hbox:
+                            xsize 256
+                            spacing 10
+                            yalign 0.0
+                            add Transform(get_speaker_badge(h.who), zoom=0.62) yalign 0.5
+                            text get_speaker_display_name(h.who, persistent.text_mode):
+                                font gui.name_text_font
+                                size 21
+                                yalign 0.5
+                                xmaximum 210
+                                substitute False
+                                if "color" in h.who_args:
+                                    color h.who_args["color"]
+                    else:
+                        null width 256
+
+                    vbox:
+                        xsize 980
+                        spacing 4
+                        if persistent.text_mode == "bilingual" and _hja != _hzh:
+                            text _hja font gui.text_font size 23 color "#FFFDF8" xmaximum 980 substitute False
+                            text _hzh font gui.text_font size 19 color "#C8E0F8" xmaximum 980 substitute False
+                        elif persistent.text_mode == "ja":
+                            text _hja font gui.text_font size 24 color "#FFFDF8" xmaximum 980 substitute False
+                        else:
+                            text _hzh font gui.text_font size 24 color "#FFF8EE" xmaximum 980 substitute False
+
+        if not _history_list:
+            frame:
+                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                padding (40, 32, 40, 32)
+                xsize 1340
+                text _("夏日的风才刚刚吹起，手账里还没有记录任何对话。") size 24 color "#C6DCF4"
+
+define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
+
+## ---------------------------------------------------------------------------
+## 10. 夏日 CG 鉴赏室 (gallery · 13 张 CG 3列滚动) & 风铃音乐盒 (music_room · 20 首 2列滚动)
+## ---------------------------------------------------------------------------
+
+screen gallery():
+    tag menu
+
+    $ _cg_count = len([cid for cid, _, _ in GALLERY_SLOTS if persistent.unlocked_cgs and cid in persistent.unlocked_cgs])
+
+    use game_menu(_("夏日画册 · CG 鉴赏室"), scroll="viewport"):
+        vbox:
+            spacing 20
+            hbox:
+                spacing 18
+                text _("在汐见町收集到的盛夏光影瞬间（全 13 张核心事件 CG，支持手指/滚轮滑动）") size 20 color "#C8E4FF"
+                text "已收集 [_cg_count] / 13" size 20 color "#FCEABC" font gui.bold_text_font
+
+            vpgrid:
+                cols 3
+                spacing 24
+
+                for cg_id, cg_title, cg_img in GALLERY_SLOTS:
+                    $ unlocked = (persistent.unlocked_cgs is not None and cg_id in persistent.unlocked_cgs)
+                    $ show_src = cg_img if renpy.loadable(cg_img) else "gui/main_menu_bg.png"
+
+                    button:
+                        xsize 420
+                        ysize 276
+                        idle_background "gui/slot_idle.png"
+                        hover_background "gui/slot_hover.png"
+                        activate_sound (gui.sfx_page if unlocked else gui.sfx_cancel)
+                        padding (22, 24, 22, 16)
+                        action (Show("gallery_preview", img_src=show_src) if unlocked else Notify(_("尚未解锁该盛夏回忆")))
+
+                        vbox:
+                            xalign 0.5
+                            spacing 10
+                            if unlocked:
+                                add Transform(show_src, xsize=364, ysize=178) xalign 0.5
+                                text "[cg_title]" size 19 color "#FFF8EE" xalign 0.5 font gui.bold_text_font xmaximum 360
+                            else:
+                                frame:
+                                    xsize 364
+                                    ysize 178
+                                    background Solid("#11203ACC")
+                                    vbox:
+                                        xalign 0.5
+                                        yalign 0.5
+                                        spacing 6
+                                        add Transform("gui/textbox/windchime_charm_small.png", zoom=0.65, alpha=0.55) xalign 0.5
+                                        text _("未解锁回忆") size 18 color "#88A8CC" xalign 0.5
+                                text "？？？" size 19 color "#8BA6C8" xalign 0.5
+
+screen gallery_preview(img_src):
+    modal True
+    zorder 190
+    button:
+        xfill True
+        yfill True
+        background Solid("#091426E8")
+        activate_sound gui.sfx_cancel
+        action Hide("gallery_preview")
+        fixed:
+            xfill True
+            yfill True
+            add Transform(img_src, fit="contain") xalign 0.5 yalign 0.5
+            text _("点击任意处返回画册") xalign 0.5 yalign 0.96 size 22 color "#FCE8BA"
+
+screen music_room():
+    tag menu
+
+    use game_menu(_("琉璃风铃音乐盒 · 20 首原创 BGM"), scroll="viewport"):
+        vbox:
+            spacing 16
+            xsize 1356
+
+            ## 顶部正在播放状态琉璃乐谱条 + 停止按钮
+            frame:
+                background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+                padding (30, 16, 30, 16)
+                xsize 1352
+                hbox:
+                    xfill True
+                    yalign 0.5
+                    hbox:
+                        spacing 14
+                        yalign 0.5
+                        add Transform("gui/icons/quick_auto_hover.png", zoom=0.54) yalign 0.5
+                        vbox:
+                            spacing 2
+                            text _("NOW PLAYING · 当前播放") size 14 color "#FCEABC" kerning 2
+                            text get_now_playing_bgm_title() size 21 font gui.bold_text_font color "#FFF8EE" xmaximum 940
+                    textbutton _("停止播放"):
+                        style "page_button"
+                        activate_sound gui.sfx_cancel
+                        xalign 1.0
+                        yalign 0.5
+                        action Stop("music", fadeout=0.6)
+
+            ## 可滚动 2 列玻璃乐谱卡片网格（20 首全覆盖，支持移动端手指滑动，严控不超框）
+            vpgrid:
+                cols 2
+                spacing 16
+
+                for idx, (track_id, track_name, track_desc, track_file) in enumerate(MUSIC_ROOM_TRACKS):
+                    $ _num = f"{idx + 1:02d}"
+                    $ _ready = bool(track_file and renpy.loadable(track_file))
+                    $ _cur_play = renpy.music.get_playing(channel="music")
+                    $ _is_playing = bool(_ready and _cur_play and (_cur_play == track_file or _cur_play.endswith(track_file)))
+
+                    button:
+                        xsize 666
+                        ysize 98
+                        idle_background Frame("gui/pref_tab_selected.png" if _is_playing else "gui/history_card.png", 26, 18, 26, 18)
+                        hover_background Frame("gui/pref_tab_hover.png", 26, 18, 26, 18)
+                        padding (26, 14, 24, 14)
+                        activate_sound (gui.sfx_confirm if _ready else gui.sfx_cancel)
+                        action (Play("music", track_file, fadein=0.4) if _ready else Notify(_("该首原声正在合成入库中")))
+
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            hbox:
+                                spacing 14
+                                yalign 0.5
+                                text "[_num]" font gui.title_text_font size 26 color ("#FCEABC" if _is_playing else "#92D4FF") xsize 44 yalign 0.5
+                                vbox:
+                                    spacing 3
+                                    xmaximum 450
+                                    text "[track_name]" size 21 font gui.bold_text_font color ("#FFFDF8" if _is_playing else "#EEF6FF") xmaximum 450
+                                    text "[track_desc]" size 15 color ("#FCEABC" if _is_playing else "#B6D4F2") xmaximum 450
+
+                            text (_("♪ 播放中") if _is_playing else (_("▶ 播放") if _ready else _("待入库"))):
+                                xalign 1.0
+                                yalign 0.5
+                                size 16
+                                font gui.bold_text_font
+                                color ("#FFC6DA" if _is_playing else ("#FCEABC" if _ready else "#8AA8C8AA"))
+
+## ---------------------------------------------------------------------------
+## 10.5 追更剧场 · 免重装 GitHub OTA 连续剧与考研陪伴日签 (ota_theater)
+## ---------------------------------------------------------------------------
+
+screen ota_theater():
+    tag menu
+
+    on "show" action Function(ota_maybe_auto_check)
+    timer 0.25 repeat True action Function(ota_poll_ui_tick)
+
+    $ _snap = ota_snapshot()
+    $ _catalog = ota_get_catalog()
+    $ _busy = ota_is_busy()
+    $ _ky = get_kaoyan_daily_note()
+
+    use game_menu(_("追更剧场  ·  连续剧与在线热更新")):
+        vbox:
+            spacing 16
+            xsize 1356
+
+            ## 顶部云端同步状态栏
+            $ _snap_status = _snap.get("status", "")
+            $ _snap_error = _snap.get("error", "")
+            $ _apk_ver = _snap.get("latest_apk_version", "")
+            $ _apk_notes = _snap.get("latest_apk_notes", "")
+            frame:
+                background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+                padding (30, 16, 28, 16)
+                xsize 1352
+                vbox:
+                    spacing 10
+                    hbox:
+                        xfill True
+                        yalign 0.5
+                        vbox:
+                            spacing 4
+                            xmaximum 820
+                            hbox:
+                                spacing 14
+                                text "本体版本 v[config.version]" font gui.bold_text_font size 20 color "#FCEABC"
+                                if persistent.ota_last_check:
+                                    text "上次同步：[persistent.ota_last_check]" size 15 color "#9EC4E8" yalign 0.5
+                            text "[_snap_status]" size 17 color "#EEF6FF" xmaximum 810
+                            if _snap_error:
+                                text "[_snap_error]" size 14 color "#FFB6C8" xmaximum 810
+
+                        hbox:
+                            xalign 1.0
+                            yalign 0.5
+                            spacing 12
+                            textbutton (_("正在检查…") if _snap.get("checking") else _("↻ 检查新剧集")):
+                                style "prefs_flat_tab"
+                                xsize 196
+                                sensitive (not _busy)
+                                activate_sound gui.sfx_confirm
+                                action Function(ota_check_updates_async, False)
+                            textbutton (_("考研日签：开") if persistent.show_kaoyan_note else _("考研日签：关")):
+                                style "prefs_flat_tab"
+                                xsize 176
+                                action ToggleField(persistent, "show_kaoyan_note")
+                                selected persistent.show_kaoyan_note
+
+                    if _snap.get("apk_update_available"):
+                        frame:
+                            background Solid("#2A1D3AC8")
+                            padding (18, 10, 18, 10)
+                            xfill True
+                            hbox:
+                                xfill True
+                                yalign 0.5
+                                text _("★ 检测到新版安装包 v[_apk_ver]：[_apk_notes]") size 16 color "#FFD4E5" xmaximum 1040 yalign 0.5
+                                textbutton _("前往下载页"):
+                                    style "page_button"
+                                    ysize 38
+                                    xalign 1.0
+                                    action OpenURL(_snap.get("latest_apk_url") or OTA_RELEASES_WEB_URL)
+
+            ## 中部剧集卡片滚动列表
+            viewport:
+                xsize 1352
+                ysize (480 if persistent.show_kaoyan_note else 668)
+                scrollbars "vertical"
+                mousewheel True
+                draggable True
+                pagekeys True
+
+                vbox:
+                    spacing 14
+                    xsize 1326
+
+                    if not _catalog:
+                        frame:
+                            background Frame("gui/history_card.png", 28, 22, 28, 22)
+                            padding (38, 36, 38, 36)
+                            xsize 1320
+                            vbox:
+                                spacing 10
+                                text _("汐见书阁连载剧集准备就绪") font gui.bold_text_font size 24 color "#FCEABC"
+                                text _("点击右上角「检查新剧集」，即可免重装 APK 直接拉取《第二季：汐见书签与秋樱微光》最新连载并离线观看。") size 18 color "#C8E0F8"
+                    else:
+                        for ep in _catalog:
+                            $ _eid = ep.get("id", "")
+                            $ _ecode = ep.get("code", _eid)
+                            $ _etitle = ep.get("title", _eid)
+                            $ _esyn = ep.get("synopsis", "")
+                            $ _ever = ep.get("version", "1.0.0")
+                            $ _edate = ep.get("release_date", "连载中")
+                            $ _is_dl = bool(_snap.get("downloading") and _snap.get("downloading_ep_id") == _eid)
+                            $ _inst = bool(ep.get("is_installed"))
+                            $ _has_upd = bool(ep.get("has_update"))
+                            $ _watched = bool(ep.get("is_watched"))
+                            $ _dl_pct = float(_snap.get("progress", 0.0)) if _is_dl else 0.0
+                            $ _dl_pct_int = int(_dl_pct * 100)
+                            $ _size_str = ota_format_size(ep.get("size_bytes", 0))
+                            $ _dl_done_str = ota_format_size(_snap.get("downloaded_bytes", 0))
+                            $ _dl_total_str = ota_format_size(_snap.get("total_bytes", 0))
+
+                            frame:
+                                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                padding (30, 18, 28, 18)
+                                xsize 1320
+
+                                hbox:
+                                    xfill True
+                                    yalign 0.5
+                                    spacing 20
+
+                                    vbox:
+                                        spacing 6
+                                        xmaximum 860
+
+                                        hbox:
+                                            spacing 12
+                                            yalign 0.5
+                                            frame:
+                                                background Solid("#1B3866E0")
+                                                padding (12, 4, 12, 4)
+                                                text "[_ecode]" font gui.bold_text_font size 15 color "#9BD4FF"
+                                            text "[_etitle]" font gui.bold_text_font size 23 color "#FFF8EE" xmaximum 580
+                                            if _has_upd:
+                                                text "★ 有更新" font gui.bold_text_font size 15 color "#FF9EC0" yalign 0.5
+                                            elif _inst and _watched:
+                                                text "✓ 已观看" font gui.bold_text_font size 15 color "#98E6C4" yalign 0.5
+                                            elif _inst:
+                                                text "● 已下载" font gui.bold_text_font size 15 color "#FCEABC" yalign 0.5
+                                            else:
+                                                text "☁ 云端待下载" font gui.interface_text_font size 15 color "#A8C6E8" yalign 0.5
+
+                                        if _esyn:
+                                            text "[_esyn]" size 17 color "#CFE4FA" xmaximum 840 line_spacing 4
+
+                                        text "版本 v[_ever]   ·   包体 [_size_str]   ·   发布 [_edate]" size 14 color "#9EC4E8"
+
+                                        if _is_dl:
+                                            null height 2
+                                            hbox:
+                                                spacing 12
+                                                yalign 0.5
+                                                bar value StaticValue(_dl_pct, 1.0) xsize 540 ysize 18
+                                                text "[_dl_pct_int]%  ([_dl_done_str] / [_dl_total_str])" size 14 color "#FCEABC"
+
+                                    vbox:
+                                        xalign 1.0
+                                        yalign 0.5
+                                        spacing 8
+
+                                        if _inst:
+                                            textbutton _("▶ 立即观看"):
+                                                style "ota_play_btn"
+                                                xsize 196
+                                                ysize 48
+                                                sensitive (not _is_dl)
+                                                activate_sound gui.sfx_confirm
+                                                action (
+                                                    [SetField(store, "ota_active_ep_id", _eid), Start("play_ota_episode")]
+                                                    if main_menu
+                                                    else Confirm(
+                                                        _("将离开当前本篇进度进入追更剧场播放本集，未保存的本篇进度不会自动保存，是否继续？"),
+                                                        [SetField(store, "ota_active_ep_id", _eid), Start("play_ota_episode")],
+                                                    )
+                                                )
+
+                                            textbutton (_("↻ 更新剧集") if _has_upd else _("重新下载")):
+                                                style "prefs_flat_tab"
+                                                xsize 196
+                                                ysize 40
+                                                sensitive (not _busy)
+                                                action Function(ota_download_episode_async, ep)
+                                        else:
+                                            textbutton (_("下载中…") if _is_dl else _("↓ 下载更新")):
+                                                style "ota_play_btn"
+                                                xsize 196
+                                                ysize 50
+                                                sensitive (not _busy)
+                                                activate_sound gui.sfx_confirm
+                                                action Function(ota_download_episode_async, ep)
+
+            ## 底部温柔克制的「汐见书阁 · 考研陪伴日签」（支持一键切换与关闭）
+            if persistent.show_kaoyan_note:
+                $ _ky_cd = _ky["countdown"]
+                $ _ky_quote = _ky["quote"]
+                $ _ky_name = _ky["name"]
+                frame:
+                    background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+                    padding (28, 14, 24, 14)
+                    xsize 1352
+                    hbox:
+                        xfill True
+                        yalign 0.5
+                        spacing 16
+                        add Transform(_ky["badge"], zoom=0.82) yalign 0.5
+                        vbox:
+                            spacing 5
+                            xmaximum 960
+                            hbox:
+                                spacing 14
+                                text _("汐见书阁 · 考研陪伴日签") font gui.name_text_font size 19 color "#FCEABC"
+                                text "[_ky_cd]" font gui.bold_text_font size 15 color "#A8D8FF" yalign 0.5
+                            text "「[_ky_quote]」  —— [_ky_name]" size 17 color "#FFF8EE" xmaximum 950
+
+                        hbox:
+                            xalign 1.0
+                            yalign 0.5
+                            spacing 8
+                            textbutton _("换一句"):
+                                style "prefs_flat_tab"
+                                xsize 104
+                                ysize 40
+                                action Function(cycle_kaoyan_daily_note)
+                            textbutton _("关闭"):
+                                style "prefs_flat_tab"
+                                xsize 88
+                                ysize 40
+                                activate_sound gui.sfx_cancel
+                                action SetField(persistent, "show_kaoyan_note", False)
+
+style ota_play_btn is button:
+    idle_background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
+    hover_background Frame("gui/pref_tab_hover.png", 18, 10, 18, 10)
+    insensitive_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_confirm
+    padding (14, 6, 14, 6)
+
+style ota_play_btn_text:
+    font gui.bold_text_font
+    size 18
+    xalign 0.5
+    yalign 0.5
+    idle_color "#FFF8EE"
+    hover_color "#FCEABC"
+    insensitive_color "#88A4C488"
+
+## ---------------------------------------------------------------------------
+## 11. 关于 / 帮助 / 确认弹窗 / 通知 / 快进提示 / NVL
+## ---------------------------------------------------------------------------
+
+screen about():
+    tag menu
+    use game_menu(_("关于《汐见风铃与盛夏微光》"), scroll="viewport"):
+        frame:
+            background Frame("gui/frame.png", 42, 42, 42, 42)
+            padding (48, 38, 48, 38)
+            xsize 1280
+            vbox:
+                spacing 14
+                text "[config.name!t]" font gui.title_text_font size 38 color "#FCE8BA"
+                text _("版本 [config.version!t]") size 22 color "#9BD4FF"
+                if gui.about:
+                    text "[gui.about!t]" size 23 color "#FFF8EE" line_spacing 8
+                text _("由 Ren'Py [renpy.version_only] 强力驱动。") size 19 color "#B4D2EE"
+
+screen help():
+    tag menu
+    use game_menu(_("操作指南"), scroll="viewport"):
+        frame:
+            background Frame("gui/frame.png", 42, 42, 42, 42)
+            padding (48, 38, 48, 38)
+            xsize 1280
+            vbox:
+                spacing 16
+                label _("键盘与鼠标快捷操作")
+                hbox:
+                    spacing 40
+                    text _("左键 / 回车 / 空格") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("推进剧情与确认选择") color "#FFF8EE"
+                hbox:
+                    spacing 40
+                    text _("右键 / Esc") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("打开或关闭系统菜单") color "#FFF8EE"
+                hbox:
+                    spacing 40
+                    text _("滚轮向上 / PageUp") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("回退上一句对话") color "#FFF8EE"
+                hbox:
+                    spacing 40
+                    text _("H 键") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("隐藏对话框，纯粹欣赏盛夏光影画面") color "#FFF8EE"
+                hbox:
+                    spacing 40
+                    text _("Ctrl / Tab") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("按住或切换快进已读对话") color "#FFF8EE"
+                hbox:
+                    spacing 40
+                    text _("S 键") xsize 300 color "#FCE8BA" font gui.bold_text_font
+                    text _("保存高清游戏截图") color "#FFF8EE"
+
+screen confirm(message, yes_action, no_action):
+    modal True
+    zorder 200
+    style_prefix "confirm"
+
+    add "gui/overlay/confirm.png"
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 760
+        background Frame("gui/frame.png", 46, 46, 46, 46)
+        padding (56, 48, 56, 46)
+
+        vbox:
+            xalign 0.5
+            spacing 38
+            label _(message) style "confirm_prompt" xalign 0.5
+            hbox:
+                xalign 0.5
+                spacing 64
+                textbutton _("确定") action yes_action style "confirm_btn" activate_sound gui.sfx_confirm
+                textbutton _("取消") action no_action style "confirm_btn" activate_sound gui.sfx_cancel
+
+    key "game_menu" action no_action
+
+style confirm_prompt_text:
+    font gui.bold_text_font
+    size 28
+    color "#FFF8EE"
+    text_align 0.5
+    layout "subtitle"
+
+style confirm_btn:
+    xsize 200
+    ysize 54
+    idle_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
+    hover_background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
+    padding (18, 10, 18, 10)
+
+style confirm_btn_text:
+    font gui.bold_text_font
+    size 23
+    xalign 0.5
+    yalign 0.5
+    idle_color "#DCEEFF"
+    hover_color "#FFF8EE"
+
+screen skip_indicator():
+    zorder 100
+    style_prefix "skip"
+
+    frame:
+        xpos 48
+        ypos 124
+        background Frame("gui/notify.png", 44, 10, 56, 10)
+        padding (46, 10, 56, 10)
+        hbox:
+            spacing 8
+            text _("正在快进") size 22 color "#FCE8BA" font gui.bold_text_font
+            text "▸" at delayed_blink(0.0, 1.0) size 22 color "#FFF8EE"
+            text "▸" at delayed_blink(0.2, 1.0) size 22 color "#9BD4FF"
+            text "▸" at delayed_blink(0.4, 1.0) size 22 color "#F29AB8"
+
+transform delayed_blink(delay, cycle):
+    alpha .5
+    pause delay
+    block:
+        linear .2 alpha 1.0
+        pause .2
+        linear .2 alpha 0.5
+        pause (cycle - .4)
+        repeat
+
+screen notify(message):
+    zorder 100
+    style_prefix "notify"
+
+    frame at notify_appear:
+        xpos 48
+        ypos 126
+        background Frame("gui/notify.png", 44, 10, 56, 10)
+        padding (48, 12, 64, 12)
+        text "[message!tq]" size 22 color "#FFF8EE" font gui.bold_text_font
+
+    timer 3.25 action Hide('notify')
+
+transform notify_appear:
+    on show:
+        alpha 0.0 xoffset -24
+        easeout_cubic 0.28 alpha 1.0 xoffset 0
+    on hide:
+        easein 0.35 alpha 0.0
+
+screen nvl(dialogue, items=None):
+    window:
+        style "nvl_window"
+        has vbox:
+            spacing gui.nvl_spacing
+        use nvl_dialogue(dialogue)
+        for i in items:
+            textbutton i.caption action i.action style "nvl_button"
+    add SideImage() xalign 0.0 yalign 1.0
+
+screen nvl_dialogue(dialogue):
+    for d in dialogue:
+        window:
+            id d.window_id
+            fixed:
+                yfit gui.nvl_height is None
+                if d.who is not None:
+                    text d.who id d.who_id
+                text d.what id d.what_id
+
+define config.nvl_list_length = gui.nvl_list_length
+
+style nvl_window is default:
+    xfill True
+    yfill True
+    background Solid("#0F1E3AD8")
+    padding gui.nvl_borders.padding
+
+style nvl_entry is default:
+    xfill True
+    ysize gui.nvl_height
+
+style nvl_label is say_label:
+    xpos gui.nvl_name_xpos
+    xanchor gui.nvl_name_xalign
+    ypos gui.nvl_name_ypos
+    yanchor 0.0
+    xsize gui.nvl_name_width
+    min_width gui.nvl_name_width
+    text_align gui.nvl_name_xalign
+
+style nvl_dialogue is say_dialogue:
+    xpos gui.nvl_text_xpos
+    xanchor gui.nvl_text_xalign
+    ypos gui.nvl_text_ypos
+    xsize gui.nvl_text_width
+    min_width gui.nvl_text_width
+    text_align gui.nvl_text_xalign
+    layout ("subtitle" if gui.nvl_text_xalign else "tex")
+
+style nvl_thought is nvl_dialogue:
+    xpos gui.nvl_thought_xpos
+    xanchor gui.nvl_thought_xalign
+    ypos gui.nvl_thought_ypos
+    xsize gui.nvl_thought_width
+    min_width gui.nvl_thought_width
+    text_align gui.nvl_thought_xalign
+    layout ("subtitle" if gui.nvl_thought_xalign else "tex")
+
+style nvl_button is choice_button:
+    xpos gui.nvl_button_xpos
+    xanchor gui.nvl_button_xalign
+
+style nvl_button_text is choice_button_text

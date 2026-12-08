@@ -1,0 +1,3829 @@
+{
+  "summary": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "warn_assets": 55,
+    "counts": {
+      "bg": 20,
+      "sprites": 24,
+      "cg": 13
+    },
+    "note": "gate2d.gate_background internally reads visual.sprite_spec; verified BG/CG with 1920x1080 spec and Sprites with 1024x1536 RGBA spec from STYLE_BIBLE.json without modifying project bible or tool source."
+  },
+  "results": {
+    "bg": [
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_beach_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 3%，饱和 31%）",
+            "detail": {
+              "mean_color": "#8EBBCD",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 2.9,
+              "sat_drift_pct": 31.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 60.7,
+        "bytes": 2215085,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_beach_night.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 1%，饱和 30%）",
+            "detail": {
+              "mean_color": "#56697E",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 1.1,
+              "sat_drift_pct": 29.9,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 57.59,
+        "bytes": 2489860,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_cafe_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 40%）",
+            "detail": {
+              "mean_color": "#98B9C3",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.0,
+              "sat_drift_pct": 40.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 60.41,
+        "bytes": 2491224,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_cafe_dusk.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 47%，饱和 18%）",
+            "detail": {
+              "mean_color": "#AE7862",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 47.3,
+              "sat_drift_pct": 18.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 69.88,
+        "bytes": 2355147,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_classroom_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 1%，饱和 37%）",
+            "detail": {
+              "mean_color": "#7E98A8",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 1.3,
+              "sat_drift_pct": 36.9,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 69.27,
+        "bytes": 2486928,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 9%，饱和 45%）",
+            "detail": {
+              "mean_color": "#7F9A98",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 8.9,
+              "sat_drift_pct": 44.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.17,
+        "bytes": 3309847,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_dusk.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 7%，饱和 60%）",
+            "detail": {
+              "mean_color": "#6C6C6E",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 7.4,
+              "sat_drift_pct": 60.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 65.96,
+        "bytes": 2895569,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_night.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "palette_ok",
+            "message": "主色与锁定色板一致",
+            "detail": {
+              "mean_color": "#4D729C",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 1.2,
+              "sat_drift_pct": 11.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 69.24,
+        "bytes": 3384519,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_corridor_dusk.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 46%，饱和 35%）",
+            "detail": {
+              "mean_color": "#9A7870",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 45.7,
+              "sat_drift_pct": 34.9,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 65.64,
+        "bytes": 2546421,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_festival_night.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 19%，饱和 49%）",
+            "detail": {
+              "mean_color": "#605866",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 18.7,
+              "sat_drift_pct": 49.0,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 67.15,
+        "bytes": 2706583,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_flower_terrace_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 17%，饱和 52%）",
+            "detail": {
+              "mean_color": "#9BADA3",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 17.3,
+              "sat_drift_pct": 51.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 61.98,
+        "bytes": 3179768,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_lighthouse_dusk.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 15%，饱和 41%）",
+            "detail": {
+              "mean_color": "#8B7FA1",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 14.8,
+              "sat_drift_pct": 40.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 61.05,
+        "bytes": 1801635,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_rooftop_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 1%，饱和 26%）",
+            "detail": {
+              "mean_color": "#769DB7",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 1.0,
+              "sat_drift_pct": 26.3,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.48,
+        "bytes": 2848252,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_shopping_street_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 6%，饱和 52%）",
+            "detail": {
+              "mean_color": "#7C898B",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 6.0,
+              "sat_drift_pct": 51.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 68.9,
+        "bytes": 2934824,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_slope_day.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 32%）",
+            "detail": {
+              "mean_color": "#7298A3",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.1,
+              "sat_drift_pct": 31.8,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 66.84,
+        "bytes": 3041969,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_slope_dusk.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 45%，饱和 32%）",
+            "detail": {
+              "mean_color": "#916B65",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 44.9,
+              "sat_drift_pct": 31.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 67.21,
+        "bytes": 2713388,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_station_rain.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 47%）",
+            "detail": {
+              "mean_color": "#7A8B8F",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.3,
+              "sat_drift_pct": 47.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.67,
+        "bytes": 2835144,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_title_seabreeze.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 27%）",
+            "detail": {
+              "mean_color": "#74A5B3",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.0,
+              "sat_drift_pct": 26.8,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 62.62,
+        "bytes": 3013910,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_tram_interior.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 46%，饱和 47%）",
+            "detail": {
+              "mean_color": "#857F71",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 46.2,
+              "sat_drift_pct": 47.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.83,
+        "bytes": 2556312,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_workshop_night.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 1%，饱和 44%）",
+            "detail": {
+              "mean_color": "#626C78",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 1.0,
+              "sat_drift_pct": 43.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.81,
+        "bytes": 2577967,
+        "extra_issues": []
+      }
+    ],
+    "sprites": [
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_blush.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12484,
+              "suspect_px": 308,
+              "suspect_ratio": 0.0247,
+              "hard_white_px": 225,
+              "hard_white_ratio": 0.018,
+              "semi_transparent_in_band": 10982,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 40%，饱和 58%）",
+            "detail": {
+              "mean_color": "#AFA8A9",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 40.0,
+              "sat_drift_pct": 57.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 99.26,
+        "bytes": 748648,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_happy.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13980,
+              "suspect_px": 721,
+              "suspect_ratio": 0.0516,
+              "hard_white_px": 574,
+              "hard_white_ratio": 0.0411,
+              "semi_transparent_in_band": 12067,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 37%，饱和 59%）",
+            "detail": {
+              "mean_color": "#AEA9AB",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 36.8,
+              "sat_drift_pct": 59.0,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 99.76,
+        "bytes": 782812,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_neutral.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13856,
+              "suspect_px": 976,
+              "suspect_ratio": 0.0704,
+              "hard_white_px": 739,
+              "hard_white_ratio": 0.0533,
+              "semi_transparent_in_band": 11757,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 38%，饱和 58%）",
+            "detail": {
+              "mean_color": "#ADA6A8",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 38.0,
+              "sat_drift_pct": 58.4,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 98.68,
+        "bytes": 739216,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_sad.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13198,
+              "suspect_px": 1010,
+              "suspect_ratio": 0.0765,
+              "hard_white_px": 702,
+              "hard_white_ratio": 0.0532,
+              "semi_transparent_in_band": 11102,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 41%，饱和 59%）",
+            "detail": {
+              "mean_color": "#AFA9A9",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 41.4,
+              "sat_drift_pct": 58.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 98.93,
+        "bytes": 755261,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_smile.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12528,
+              "suspect_px": 327,
+              "suspect_ratio": 0.0261,
+              "hard_white_px": 229,
+              "hard_white_ratio": 0.0183,
+              "semi_transparent_in_band": 10911,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 41%，饱和 57%）",
+            "detail": {
+              "mean_color": "#AEA6A6",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 40.6,
+              "sat_drift_pct": 57.4,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 98.28,
+        "bytes": 747192,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_surprised.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13594,
+              "suspect_px": 901,
+              "suspect_ratio": 0.0663,
+              "hard_white_px": 680,
+              "hard_white_ratio": 0.05,
+              "semi_transparent_in_band": 11879,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 30%，饱和 59%）",
+            "detail": {
+              "mean_color": "#A7A2A6",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 30.4,
+              "sat_drift_pct": 58.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 97.5,
+        "bytes": 763223,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_blush.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12466,
+              "suspect_px": 610,
+              "suspect_ratio": 0.0489,
+              "hard_white_px": 414,
+              "hard_white_ratio": 0.0332,
+              "semi_transparent_in_band": 10749,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 21%，饱和 56%）",
+            "detail": {
+              "mean_color": "#C5BDC9",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 20.9,
+              "sat_drift_pct": 56.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 104.49,
+        "bytes": 772002,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_happy.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 10743,
+              "suspect_px": 814,
+              "suspect_ratio": 0.0758,
+              "hard_white_px": 646,
+              "hard_white_ratio": 0.0601,
+              "semi_transparent_in_band": 9026,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 28%，饱和 57%）",
+            "detail": {
+              "mean_color": "#CBC0C9",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 28.3,
+              "sat_drift_pct": 56.5,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 104.61,
+        "bytes": 778137,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_neutral.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 11025,
+              "suspect_px": 1017,
+              "suspect_ratio": 0.0922,
+              "hard_white_px": 795,
+              "hard_white_ratio": 0.0721,
+              "semi_transparent_in_band": 9195,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 26%，饱和 58%）",
+            "detail": {
+              "mean_color": "#CEC4CE",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 25.9,
+              "sat_drift_pct": 57.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 105.68,
+        "bytes": 732846,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_sad.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 11070,
+              "suspect_px": 818,
+              "suspect_ratio": 0.0739,
+              "hard_white_px": 646,
+              "hard_white_ratio": 0.0584,
+              "semi_transparent_in_band": 9347,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 25%，饱和 57%）",
+            "detail": {
+              "mean_color": "#C9BFCA",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 24.6,
+              "sat_drift_pct": 56.8,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 104.35,
+        "bytes": 751773,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_smile.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12808,
+              "suspect_px": 1455,
+              "suspect_ratio": 0.1136,
+              "hard_white_px": 960,
+              "hard_white_ratio": 0.075,
+              "semi_transparent_in_band": 10556,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 20%，饱和 56%）",
+            "detail": {
+              "mean_color": "#C8C0CC",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 19.5,
+              "sat_drift_pct": 56.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 105.47,
+        "bytes": 811897,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_surprised.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12526,
+              "suspect_px": 671,
+              "suspect_ratio": 0.0536,
+              "hard_white_px": 500,
+              "hard_white_ratio": 0.0399,
+              "semi_transparent_in_band": 10723,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 20%，饱和 55%）",
+            "detail": {
+              "mean_color": "#C1B9C6",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 20.0,
+              "sat_drift_pct": 55.4,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 103.75,
+        "bytes": 757507,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_blush.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 12862,
+              "suspect_px": 501,
+              "suspect_ratio": 0.039,
+              "hard_white_px": 347,
+              "hard_white_ratio": 0.027,
+              "semi_transparent_in_band": 11348,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 12%，饱和 51%）",
+            "detail": {
+              "mean_color": "#918FA0",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 11.6,
+              "sat_drift_pct": 51.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 95.75,
+        "bytes": 801301,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_happy.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 18007,
+              "suspect_px": 1459,
+              "suspect_ratio": 0.081,
+              "hard_white_px": 1073,
+              "hard_white_ratio": 0.0596,
+              "semi_transparent_in_band": 15533,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 12%，饱和 51%）",
+            "detail": {
+              "mean_color": "#898697",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 11.6,
+              "sat_drift_pct": 50.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 93.53,
+        "bytes": 782863,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_neutral.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 17182,
+              "suspect_px": 1011,
+              "suspect_ratio": 0.0588,
+              "hard_white_px": 452,
+              "hard_white_ratio": 0.0263,
+              "semi_transparent_in_band": 15125,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 11%，饱和 50%）",
+            "detail": {
+              "mean_color": "#868497",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 10.8,
+              "sat_drift_pct": 50.0,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 91.98,
+        "bytes": 819141,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_sad.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13329,
+              "suspect_px": 426,
+              "suspect_ratio": 0.032,
+              "hard_white_px": 289,
+              "hard_white_ratio": 0.0217,
+              "semi_transparent_in_band": 11880,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 11%，饱和 51%）",
+            "detail": {
+              "mean_color": "#908EA0",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 11.1,
+              "sat_drift_pct": 50.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 95.72,
+        "bytes": 811889,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_smile.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 13742,
+              "suspect_px": 442,
+              "suspect_ratio": 0.0322,
+              "hard_white_px": 299,
+              "hard_white_ratio": 0.0218,
+              "semi_transparent_in_band": 11926,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 12%，饱和 51%）",
+            "detail": {
+              "mean_color": "#8C899B",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 11.7,
+              "sat_drift_pct": 50.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 93.96,
+        "bytes": 800164,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_surprised.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 18024,
+              "suspect_px": 736,
+              "suspect_ratio": 0.0408,
+              "hard_white_px": 430,
+              "hard_white_ratio": 0.0239,
+              "semi_transparent_in_band": 16357,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 10%，饱和 49%）",
+            "detail": {
+              "mean_color": "#828195",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 10.2,
+              "sat_drift_pct": 48.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 90.23,
+        "bytes": 822235,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_blush.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 2,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "white_fringe_suspect",
+            "message": "疑似假白边（占比 16.4%）",
+            "detail": {
+              "band_px": 13881,
+              "suspect_px": 3517,
+              "suspect_ratio": 0.2534,
+              "hard_white_px": 2281,
+              "hard_white_ratio": 0.1643,
+              "semi_transparent_in_band": 10426,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 54%）",
+            "detail": {
+              "mean_color": "#CBD1DE",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.0,
+              "sat_drift_pct": 53.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 109.86,
+        "bytes": 949364,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_happy.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 15159,
+              "suspect_px": 2076,
+              "suspect_ratio": 0.1369,
+              "hard_white_px": 1218,
+              "hard_white_ratio": 0.0803,
+              "semi_transparent_in_band": 12555,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 3%，饱和 53%）",
+            "detail": {
+              "mean_color": "#C9CFDC",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 3.5,
+              "sat_drift_pct": 53.3,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 109.81,
+        "bytes": 998681,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_neutral.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 15667,
+              "suspect_px": 2067,
+              "suspect_ratio": 0.1319,
+              "hard_white_px": 1160,
+              "hard_white_ratio": 0.074,
+              "semi_transparent_in_band": 13193,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 3%，饱和 53%）",
+            "detail": {
+              "mean_color": "#C7CEDB",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 3.0,
+              "sat_drift_pct": 52.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 108.45,
+        "bytes": 919652,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_sad.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 2,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "white_fringe_suspect",
+            "message": "疑似假白边（占比 17.7%）",
+            "detail": {
+              "band_px": 12833,
+              "suspect_px": 3528,
+              "suspect_ratio": 0.2749,
+              "hard_white_px": 2269,
+              "hard_white_ratio": 0.1768,
+              "semi_transparent_in_band": 9489,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 4%，饱和 54%）",
+            "detail": {
+              "mean_color": "#CCD1DD",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 3.9,
+              "sat_drift_pct": 54.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 109.57,
+        "bytes": 978921,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_smile.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 16210,
+              "suspect_px": 2093,
+              "suspect_ratio": 0.1291,
+              "hard_white_px": 1208,
+              "hard_white_ratio": 0.0745,
+              "semi_transparent_in_band": 13595,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 3%，饱和 53%）",
+            "detail": {
+              "mean_color": "#C8CFDC",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 3.4,
+              "sat_drift_pct": 52.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 108.72,
+        "bytes": 970834,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_surprised.png",
+        "kind": "sprite",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1024x1536",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "fringe_ok",
+            "message": "未检出明显假白边",
+            "detail": {
+              "band_px": 14351,
+              "suspect_px": 1818,
+              "suspect_ratio": 0.1267,
+              "hard_white_px": 1090,
+              "hard_white_ratio": 0.076,
+              "semi_transparent_in_band": 11711,
+              "max_fringe_px": 2
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "crop_ok",
+            "message": "主体未贴边裁切",
+            "detail": {
+              "edge_occupancy": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "max_crop_ratio": 0.01
+            }
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 3%，饱和 53%）",
+            "detail": {
+              "mean_color": "#C9D1DD",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 2.7,
+              "sat_drift_pct": 53.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "rgb_std": 109.35,
+        "bytes": 1000961,
+        "extra_issues": []
+      }
+    ],
+    "cg": [
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_festival.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 32%，饱和 48%）",
+            "detail": {
+              "mean_color": "#887480",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 32.0,
+              "sat_drift_pct": 47.8,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 67.55,
+        "bytes": 3060724,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_opening.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 45%，饱和 57%）",
+            "detail": {
+              "mean_color": "#9C9A94",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 45.1,
+              "sat_drift_pct": 56.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 56.42,
+        "bytes": 2851551,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_rain.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 35%，饱和 57%）",
+            "detail": {
+              "mean_color": "#6C6769",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 35.3,
+              "sat_drift_pct": 57.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 70.02,
+        "bytes": 2933489,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_tram.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 1%，饱和 55%）",
+            "detail": {
+              "mean_color": "#9AA1A7",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 0.6,
+              "sat_drift_pct": 54.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 66.59,
+        "bytes": 2768305,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_hina_confession.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 49%，饱和 29%）",
+            "detail": {
+              "mean_color": "#B08C75",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 48.8,
+              "sat_drift_pct": 28.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 67.21,
+        "bytes": 2418195,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_hina_sunflower.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 5%，饱和 41%）",
+            "detail": {
+              "mean_color": "#93B4BB",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.6,
+              "sat_drift_pct": 40.7,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 65.42,
+        "bytes": 2432195,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_honoka_dessert.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 5%，饱和 54%）",
+            "detail": {
+              "mean_color": "#B7BBC6",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 4.9,
+              "sat_drift_pct": 54.4,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 50.59,
+        "bytes": 2261505,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_honoka_flowers.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 46%，饱和 40%）",
+            "detail": {
+              "mean_color": "#C5A499",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 46.5,
+              "sat_drift_pct": 39.6,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 59.57,
+        "bytes": 2425864,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_rion_flute.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 40%，饱和 41%）",
+            "detail": {
+              "mean_color": "#A58287",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 39.8,
+              "sat_drift_pct": 40.9,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 66.82,
+        "bytes": 2442741,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_rion_starlight.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 6%，饱和 34%）",
+            "detail": {
+              "mean_color": "#666E8E",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 5.6,
+              "sat_drift_pct": 34.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 64.89,
+        "bytes": 2396834,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_shiori_repair.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 50%，饱和 42%）",
+            "detail": {
+              "mean_color": "#9E8D7F",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 50.0,
+              "sat_drift_pct": 42.5,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 63.92,
+        "bytes": 2746637,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_shiori_resonance.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "palette_ok",
+            "message": "主色与锁定色板一致",
+            "detail": {
+              "mean_color": "#6C90B4",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 0.6,
+              "sat_drift_pct": 22.1,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 70.51,
+        "bytes": 3181641,
+        "extra_issues": []
+      },
+      {
+        "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_true_epilogue.png",
+        "kind": "background",
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "size_ok",
+            "message": "分辨率 1920x1080",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "alpha_ok",
+            "message": "透明通道正常",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "palette_drift",
+            "message": "主色偏离锁定色板（色相 0%，饱和 38%）",
+            "detail": {
+              "mean_color": "#94ADC2",
+              "locked_primary": "#58A6E8",
+              "hue_drift_pct": 0.0,
+              "sat_drift_pct": 38.2,
+              "allowed_drift_pct": 12.0
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "视觉雷区清单共 5 条，需人工确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "AI 塑料油光与过饱和脏暗阴影",
+                "立绘假白边与抠图毛刺",
+                "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+                "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+                "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+              ]
+            }
+          }
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "rgb_std": 59.52,
+        "bytes": 3136220,
+        "extra_issues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-08 22:19:52",
+  "total_items": 57,
+  "total_elapsed_sec": 2046.7,
+  "items": [
+    {
+      "id": "bg_beach_day",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50170815,
+      "preset": "bg_day",
+      "elapsed_sec": 101.32,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_beach_day.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_cafe_day",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50150815,
+      "preset": "bg_day",
+      "elapsed_sec": 98.94,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_cafe_day.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_classroom_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_classroom_day.png"
+    },
+    {
+      "id": "bg_conservatory_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_day.png"
+    },
+    {
+      "id": "bg_flower_terrace_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_flower_terrace_day.png"
+    },
+    {
+      "id": "bg_rooftop_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_rooftop_day.png"
+    },
+    {
+      "id": "bg_shopping_street_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_shopping_street_day.png"
+    },
+    {
+      "id": "bg_slope_day",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_slope_day.png"
+    },
+    {
+      "id": "bg_title_seabreeze",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_title_seabreeze.png"
+    },
+    {
+      "id": "bg_cafe_dusk",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50160815,
+      "preset": "bg_dusk",
+      "elapsed_sec": 98.98,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_cafe_dusk.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_conservatory_dusk",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_dusk.png"
+    },
+    {
+      "id": "bg_corridor_dusk",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50190815,
+      "preset": "bg_dusk",
+      "elapsed_sec": 102.67,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_corridor_dusk.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_lighthouse_dusk",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_lighthouse_dusk.png"
+    },
+    {
+      "id": "bg_slope_dusk",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_slope_dusk.png"
+    },
+    {
+      "id": "bg_tram_interior",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_tram_interior.png"
+    },
+    {
+      "id": "bg_beach_night",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50180815,
+      "preset": "bg_night",
+      "elapsed_sec": 110.94,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_beach_night.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_conservatory_night",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_conservatory_night.png"
+    },
+    {
+      "id": "bg_festival_night",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_festival_night.png"
+    },
+    {
+      "id": "bg_workshop_night",
+      "mode": "bg",
+      "status": "generated",
+      "seed": 50200815,
+      "preset": "bg_night",
+      "elapsed_sec": 106.15,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_workshop_night.png",
+      "meta": {}
+    },
+    {
+      "id": "bg_station_rain",
+      "mode": "bg",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\bg\\bg_station_rain.png"
+    },
+    {
+      "id": "hina_blush",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_blush.png"
+    },
+    {
+      "id": "hina_happy",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_happy.png"
+    },
+    {
+      "id": "hina_neutral",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_neutral.png"
+    },
+    {
+      "id": "hina_sad",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_sad.png"
+    },
+    {
+      "id": "hina_smile",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_smile.png"
+    },
+    {
+      "id": "hina_surprised",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\hina_surprised.png"
+    },
+    {
+      "id": "honoka_blush",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_blush.png"
+    },
+    {
+      "id": "honoka_happy",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_happy.png"
+    },
+    {
+      "id": "honoka_neutral",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_neutral.png"
+    },
+    {
+      "id": "honoka_sad",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_sad.png"
+    },
+    {
+      "id": "honoka_smile",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_smile.png"
+    },
+    {
+      "id": "honoka_surprised",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\honoka_surprised.png"
+    },
+    {
+      "id": "rion_blush",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_blush.png"
+    },
+    {
+      "id": "rion_happy",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_happy.png"
+    },
+    {
+      "id": "rion_neutral",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_neutral.png"
+    },
+    {
+      "id": "rion_sad",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_sad.png"
+    },
+    {
+      "id": "rion_smile",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_smile.png"
+    },
+    {
+      "id": "rion_surprised",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\rion_surprised.png"
+    },
+    {
+      "id": "shiori_blush",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_blush.png"
+    },
+    {
+      "id": "shiori_happy",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_happy.png"
+    },
+    {
+      "id": "shiori_neutral",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_neutral.png"
+    },
+    {
+      "id": "shiori_sad",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_sad.png"
+    },
+    {
+      "id": "shiori_smile",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_smile.png"
+    },
+    {
+      "id": "shiori_surprised",
+      "mode": "sprite",
+      "status": "skipped",
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\sprites\\shiori_surprised.png"
+    },
+    {
+      "id": "cg_common_tram",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60080815,
+      "preset": "cg_day",
+      "elapsed_sec": 111.16,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_tram.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_hina_sunflower",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60100815,
+      "preset": "cg_day",
+      "elapsed_sec": 106.26,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_hina_sunflower.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_honoka_dessert",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60120815,
+      "preset": "cg_day",
+      "elapsed_sec": 107.38,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_honoka_dessert.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_true_epilogue",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60070815,
+      "preset": "cg_day",
+      "elapsed_sec": 107.37,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_true_epilogue.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_common_opening",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60010815,
+      "preset": "cg_dusk",
+      "elapsed_sec": 100.11,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_opening.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_hina_confession",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60030815,
+      "preset": "cg_dusk",
+      "elapsed_sec": 101.35,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_hina_confession.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_honoka_flowers",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60050815,
+      "preset": "cg_dusk",
+      "elapsed_sec": 98.94,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_honoka_flowers.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_rion_flute",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60130815,
+      "preset": "cg_dusk",
+      "elapsed_sec": 102.52,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_rion_flute.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_shiori_repair",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60110815,
+      "preset": "cg_dusk",
+      "elapsed_sec": 102.55,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_shiori_repair.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_common_festival",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60020815,
+      "preset": "cg_night",
+      "elapsed_sec": 106.26,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_festival.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_common_rain",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60090815,
+      "preset": "cg_night",
+      "elapsed_sec": 102.55,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_common_rain.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_rion_starlight",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60060815,
+      "preset": "cg_night",
+      "elapsed_sec": 101.43,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_rion_starlight.png",
+      "meta": {}
+    },
+    {
+      "id": "cg_shiori_resonance",
+      "mode": "cg",
+      "status": "generated",
+      "seed": 60040815,
+      "preset": "cg_night",
+      "elapsed_sec": 101.42,
+      "path": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\images\\cg\\cg_shiori_resonance.png",
+      "meta": {}
+    }
+  ]
+}

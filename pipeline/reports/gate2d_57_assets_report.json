@@ -1,0 +1,543 @@
+{
+  "bg": [
+    {
+      "file": "bg_beach_day.png",
+      "kb": 2163.2,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_beach_night.png",
+      "kb": 2431.5,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_cafe_day.png",
+      "kb": 2432.8,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_cafe_dusk.png",
+      "kb": 2299.9,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_classroom_day.png",
+      "kb": 2428.6,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_conservatory_day.png",
+      "kb": 3232.3,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_conservatory_dusk.png",
+      "kb": 2827.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_conservatory_night.png",
+      "kb": 3305.2,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_corridor_dusk.png",
+      "kb": 2486.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_festival_night.png",
+      "kb": 2643.1,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_flower_terrace_day.png",
+      "kb": 3105.2,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_lighthouse_dusk.png",
+      "kb": 1759.4,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_rooftop_day.png",
+      "kb": 2781.5,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_shopping_street_day.png",
+      "kb": 2866.0,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_slope_day.png",
+      "kb": 2970.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_slope_dusk.png",
+      "kb": 2649.8,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_station_rain.png",
+      "kb": 2768.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_title_seabreeze.png",
+      "kb": 2943.3,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_tram_interior.png",
+      "kb": 2496.4,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "bg_workshop_night.png",
+      "kb": 2517.5,
+      "verdict": "PASS",
+      "fails": []
+    }
+  ],
+  "sprites": [
+    {
+      "file": "hina_blush.png",
+      "kb": 731.1,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.018,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "hina_happy.png",
+      "kb": 764.5,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0411,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "hina_neutral.png",
+      "kb": 721.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0533,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "hina_sad.png",
+      "kb": 737.6,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0532,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "hina_smile.png",
+      "kb": 729.7,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0183,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "hina_surprised.png",
+      "kb": 745.3,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.05,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_blush.png",
+      "kb": 753.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0332,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_happy.png",
+      "kb": 759.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0601,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_neutral.png",
+      "kb": 715.7,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0721,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_sad.png",
+      "kb": 734.2,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0584,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_smile.png",
+      "kb": 792.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.075,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "honoka_surprised.png",
+      "kb": 739.8,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0399,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_blush.png",
+      "kb": 782.5,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.027,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_happy.png",
+      "kb": 764.5,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0596,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_neutral.png",
+      "kb": 799.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0263,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_sad.png",
+      "kb": 792.9,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0217,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_smile.png",
+      "kb": 781.4,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0218,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "rion_surprised.png",
+      "kb": 803.0,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0239,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_blush.png",
+      "kb": 927.1,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.1643,
+      "fringe_level": "WARN",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_happy.png",
+      "kb": 975.3,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0803,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_neutral.png",
+      "kb": 898.1,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.074,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_sad.png",
+      "kb": 956.0,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.1768,
+      "fringe_level": "WARN",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_smile.png",
+      "kb": 948.1,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.0745,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    },
+    {
+      "file": "shiori_surprised.png",
+      "kb": 977.5,
+      "verdict": "PASS",
+      "hard_white_ratio": 0.076,
+      "fringe_level": "PASS",
+      "edge_occupancy": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "fails": []
+    }
+  ],
+  "cg": [
+    {
+      "file": "cg_common_festival.png",
+      "kb": 2989.0,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_common_opening.png",
+      "kb": 2784.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_common_rain.png",
+      "kb": 2864.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_common_tram.png",
+      "kb": 2703.4,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_hina_confession.png",
+      "kb": 2361.5,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_hina_sunflower.png",
+      "kb": 2375.2,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_honoka_dessert.png",
+      "kb": 2208.5,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_honoka_flowers.png",
+      "kb": 2369.0,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_rion_flute.png",
+      "kb": 2385.5,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_rion_starlight.png",
+      "kb": 2340.7,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_shiori_repair.png",
+      "kb": 2682.3,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_shiori_resonance.png",
+      "kb": 3107.1,
+      "verdict": "PASS",
+      "fails": []
+    },
+    {
+      "file": "cg_true_epilogue.png",
+      "kb": 3062.7,
+      "verdict": "PASS",
+      "fails": []
+    }
+  ],
+  "fails": []
+}

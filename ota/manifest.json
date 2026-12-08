@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "repo": "seven-2077/seabreeze-windchime",
+  "latest_apk_version": "1.0.1",
+  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/latest",
+  "latest_apk_notes": "v1.0.1 修复 Android 启动崩溃，升级 4 幕剧场版开屏动画，新增游戏内追更剧场与考研陪伴日签",
+  "updated_at": "2026-12-08T14:50:57Z",
+  "episodes": [
+    {
+      "id": "s2_ep01",
+      "season": 2,
+      "episode": 1,
+      "code": "S2 · EP.01",
+      "title": "海风旧书阁的押花借书卡",
+      "subtitle": "《汐见书签与秋樱微光》初回特别篇",
+      "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
+      "version": "1.0.0",
+      "release_date": "2026-12-08",
+      "size_bytes": 11792,
+      "sha256": "f9906823d7e745bf070fff8b60e82e89b019a0c7d93bc21a702f0fe97d0712c3",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+      "fallback_urls": [
+        "https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep01.zip",
+        "https://ghfast.top/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep01.zip",
+        "https://cdn.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep01.zip"
+      ]
+    }
+  ]
+}

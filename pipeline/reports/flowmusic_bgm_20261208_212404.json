@@ -1,0 +1,1067 @@
+{
+  "dry_run": false,
+  "headless": true,
+  "auto_gate": true,
+  "output_dir": "game/audio/bgm",
+  "raw_dir": "pipeline/flowmusic_raw",
+  "flowmusic_root": "D:\\Project Software\\flowmusic-auto-album-factory",
+  "mastering_spec": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.5,
+    "true_peak_max_dbtp": -1.0,
+    "master_tp_dbtp": -1.6,
+    "head_silence_max_ms": 200.0,
+    "tail_silence_max_ms": 300.0,
+    "channels": 2,
+    "codec": "libvorbis",
+    "vorbis_quality": 6
+  },
+  "blocked_reason": null,
+  "login_command": null,
+  "worker_errors": [],
+  "summary": {
+    "total": 8,
+    "mastered": 8,
+    "passed": 8,
+    "failed": 0,
+    "all_passed": true
+  },
+  "report_file": "pipeline/reports/flowmusic_bgm_20261208_212404.json",
+  "tracks": [
+    {
+      "id": "bgm_title",
+      "title": "主界面主题曲《汐见风铃与盛夏微光》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_title.wav",
+      "output_file": "game/audio/bgm/bgm_title.ogg",
+      "mastering": {
+        "raw_duration_s": 168.64,
+        "final_duration_s": 119.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2772541
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 119.857,
+          "integrated_lufs": -13.81,
+          "true_peak_dbtp": -1.34,
+          "clipping": {
+            "sample_peak": 0.85431,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 6.1,
+            "tail_ms": 0.0,
+            "duration_ms": 119856.5,
+            "first_sample_amp": 0.0034,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.12221,
+            "peak_freq_hz": 61.5,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.81 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.34 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 12.2%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_summer_daily",
+      "title": "晴海日常《碧海坡道与弹珠汽水》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_summer_daily.wav",
+      "output_file": "game/audio/bgm/bgm_summer_daily.ogg",
+      "mastering": {
+        "raw_duration_s": 157.89,
+        "final_duration_s": 114.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2643343
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 114.885,
+          "integrated_lufs": -13.97,
+          "true_peak_dbtp": -1.35,
+          "clipping": {
+            "sample_peak": 0.85565,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 1.1,
+            "tail_ms": 0.0,
+            "duration_ms": 114885.4,
+            "first_sample_amp": 0.0032,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.16413,
+            "peak_freq_hz": 73.2,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.97 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.35 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 16.4%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_conservatory",
+      "title": "花房主题《玻璃花房的日光折射》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_conservatory.wav",
+      "output_file": "game/audio/bgm/bgm_conservatory.ogg",
+      "mastering": {
+        "raw_duration_s": 169.37,
+        "final_duration_s": 119.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2704387
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 119.887,
+          "integrated_lufs": -13.93,
+          "true_peak_dbtp": -1.4,
+          "clipping": {
+            "sample_peak": 0.85052,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 17.3,
+            "tail_ms": 0.0,
+            "duration_ms": 119887.1,
+            "first_sample_amp": 0.0034,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.05355,
+            "peak_freq_hz": 61.5,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.93 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.40 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 5.4%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_comedy",
+      "title": "轻松搞笑《复兴委员会的吵闹午后》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_comedy.wav",
+      "output_file": "game/audio/bgm/bgm_comedy.ogg",
+      "mastering": {
+        "raw_duration_s": 179.42,
+        "final_duration_s": 105.0,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2517335
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 1,
+        "measured": {
+          "channels": 2,
+          "duration_s": 104.903,
+          "integrated_lufs": -13.95,
+          "true_peak_dbtp": -1.35,
+          "clipping": {
+            "sample_peak": 0.85589,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 2.7,
+            "tail_ms": 0.0,
+            "duration_ms": 104903.2,
+            "first_sample_amp": 0.0035,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.26618,
+            "peak_freq_hz": 64.5,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.95 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.35 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "WARN",
+            "code": "low_hum",
+            "message": "低频嗡鸣能量占比 26.6% 超过 bgm 阈值 20%（峰值 64.5 Hz），需试听确认",
+            "detail": {
+              "ratio": 0.26618,
+              "peak_freq_hz": 64.5,
+              "band_hz": [
+                20,
+                80
+              ],
+              "skipped": false,
+              "threshold": 0.2,
+              "role": "bgm"
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_dusk_tender",
+      "title": "黄昏心动《橘色电车与未寄出的信》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_dusk_tender.wav",
+      "output_file": "game/audio/bgm/bgm_dusk_tender.ogg",
+      "mastering": {
+        "raw_duration_s": 161.35,
+        "final_duration_s": 124.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2607190
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 124.876,
+          "integrated_lufs": -13.91,
+          "true_peak_dbtp": -1.39,
+          "clipping": {
+            "sample_peak": 0.84879,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 0.8,
+            "tail_ms": 0.6,
+            "duration_ms": 124875.5,
+            "first_sample_amp": 0.0033,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.00175,
+            "peak_freq_hz": 73.2,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.91 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.39 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 0.2%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_rain_hope",
+      "title": "骤雨与温柔《雨声、檐下与彩虹》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_rain_hope.wav",
+      "output_file": "game/audio/bgm/bgm_rain_hope.ogg",
+      "mastering": {
+        "raw_duration_s": 177.92,
+        "final_duration_s": 120.0,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2509711
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 119.92,
+          "integrated_lufs": -13.56,
+          "true_peak_dbtp": -1.47,
+          "clipping": {
+            "sample_peak": 0.84352,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 4.2,
+            "tail_ms": 0.0,
+            "duration_ms": 119919.6,
+            "first_sample_amp": 0.0032,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.01213,
+            "peak_freq_hz": 38.1,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.56 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.47 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 1.2%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_festival",
+      "title": "夏祭烟火《汐见花火夜》",
+      "download_status": "downloaded",
+      "raw_file": "pipeline/flowmusic_raw/bgm_festival.wav",
+      "output_file": "game/audio/bgm/bgm_festival.ogg",
+      "mastering": {
+        "raw_duration_s": 176.74,
+        "final_duration_s": 119.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 2697148
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 119.889,
+          "integrated_lufs": -13.82,
+          "true_peak_dbtp": -1.37,
+          "clipping": {
+            "sample_peak": 0.85315,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 3.7,
+            "tail_ms": 0.0,
+            "duration_ms": 119889.4,
+            "first_sample_amp": 0.0032,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.12937,
+            "peak_freq_hz": 70.3,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.82 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.37 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 12.9%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bgm_miracle_epilogue",
+      "title": "终章与奇迹《盛夏微光的约定》",
+      "download_status": "skipped_existing",
+      "raw_file": "pipeline/flowmusic_raw/bgm_miracle_epilogue.wav",
+      "output_file": "game/audio/bgm/bgm_miracle_epilogue.ogg",
+      "mastering": {
+        "raw_duration_s": 158.83,
+        "final_duration_s": 134.9,
+        "two_pass_loudnorm": true,
+        "size_bytes": 3254231
+      },
+      "gate": {
+        "verdict": "PASS",
+        "fail_count": 0,
+        "warn_count": 0,
+        "measured": {
+          "channels": 2,
+          "duration_s": 134.898,
+          "integrated_lufs": -13.84,
+          "true_peak_dbtp": -1.29,
+          "clipping": {
+            "sample_peak": 0.86164,
+            "samples_at_ceiling": 0,
+            "ceiling_ratio": 0.0,
+            "longest_flat_run": 0,
+            "high_amp_threshold": 0.8,
+            "quantized_bit_depth": 16
+          },
+          "edges": {
+            "all_silent": false,
+            "head_ms": 0.8,
+            "tail_ms": 0.1,
+            "duration_ms": 134897.5,
+            "first_sample_amp": 0.0033,
+            "threshold_db": -50.0
+          },
+          "isolated_tones": [],
+          "isolated_tone_diag": {
+            "skipped": false,
+            "effective_band_hz": [
+              4000,
+              12000
+            ],
+            "nyquist_hz": 24000.0
+          },
+          "low_hum": {
+            "ratio": 0.11785,
+            "peak_freq_hz": 73.2,
+            "band_hz": [
+              20,
+              80
+            ],
+            "skipped": false
+          }
+        },
+        "findings": [
+          {
+            "level": "PASS",
+            "code": "sample_rate_ok",
+            "message": "采样率 48000",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "lufs_ok",
+            "message": "bgm 母带 -13.84 LUFS 在目标范围内",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "peak_ok",
+            "message": "真峰值 -1.29 dBTP 留有余量",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "head_ok",
+            "message": "首部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "tail_ok",
+            "message": "尾部正常",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_isolated_tone",
+            "message": "未检出孤立高频纯音",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "no_low_hum",
+            "message": "低频正常（占比 11.8%）",
+            "detail": {}
+          },
+          {
+            "level": "PASS",
+            "code": "effective_gap_ok",
+            "message": "运行时有效响度差 6.87 dB 达标",
+            "detail": {
+              "effective_diff_db": 6.87,
+              "required_db": 6,
+              "formula": "(voice_target_lufs + voice_runtime_gain_db) - (bgm_target_lufs + bgm_runtime_gain_db + bgm_voice_duck_db)",
+              "voice_side_db": -16.92,
+              "bgm_side_db": -23.79
+            }
+          },
+          {
+            "level": "PASS",
+            "code": "forbidden_listed",
+            "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+            "detail": {
+              "forbidden": [
+                "机械感 TTS 与生硬合成断句",
+                "阴间刺耳高频蜂鸣与电流底噪",
+                "削波爆音与人声被 BGM 盖过",
+                "未经授权克隆第三方声优人声"
+              ]
+            }
+          }
+        ]
+      },
+      "status": "passed"
+    }
+  ]
+}

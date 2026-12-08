@@ -1,0 +1,53 @@
+# ============================================================================
+# 《汐见风铃与盛夏微光》 — 安全 .gitignore（严禁提交密钥、缓存与超大二进制产物）
+# ============================================================================
+
+# 1. Android 签名密钥与敏感凭据（绝对禁止提交！）
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+.env
+.env.*
+secrets/
+
+# 2. Ren'Py 运行时编译缓存、存档与日志
+game/cache/
+game/saves/
+*.rpyc
+*.rpyb
+*.rpymc
+*.bak
+*~
+log.txt
+traceback.txt
+errors.txt
+
+# 3. 管线原始音频/图像大缓存与临时 scratch 文件
+pipeline/flowmusic_raw/
+pipeline/raw_cache/
+pipeline/__pycache__/
+pipeline/err_*.png
+pipeline/*.wav
+scratch/
+*.tmp
+
+# 4. 打包输出与大体积本体媒体资产（本体图/音/字体随 Release APK 分发，仓库保持轻量以保障 OTA 秒级同步）
+*.apk
+*.aab
+*.rpa
+game/audio/
+game/fonts/
+game/images/
+game/gui/
+game/presplash.jpg
+android-presplash.jpg
+
+# 5. Python 与系统杂项
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini

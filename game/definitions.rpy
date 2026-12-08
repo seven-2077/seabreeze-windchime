@@ -1,0 +1,395 @@
+## ============================================================================
+## 《汐见风铃与盛夏微光》 — 双语解析、全阵容角色、图像安全注册与契约辅助函数
+## 100% 严格对齐 docs/ENGINE_CONTRACT.md
+## ============================================================================
+
+init -1 python:
+    ## -----------------------------------------------------------------------
+    ## 1. 双语显示核心解析引擎（按 "||" 拆分：前日文、后中文，无分隔符安全回退）
+    ## -----------------------------------------------------------------------
+    def split_bilingual(text):
+        if text is None:
+            return ("", "")
+        s = str(text)
+        if "||" in s:
+            ja, zh = s.split("||", 1)
+            return (ja.strip(), zh.strip())
+        return (s, s)
+
+    def get_text_by_mode(text, mode=None):
+        m = mode or persistent.text_mode or "bilingual"
+        ja, zh = split_bilingual(text)
+        if m == "zh":
+            return zh
+        if m == "ja":
+            return ja
+        return (ja, zh)
+
+    ## -----------------------------------------------------------------------
+    ## 2. 全角色元数据（4 女主 + 男主 + 4 配角，完全对齐 ENGINE_CONTRACT 第 2 节）
+    ## -----------------------------------------------------------------------
+    HEROINE_META = {
+        "hina": {
+            "ja": "日向 陽菜",
+            "zh": "日向 阳菜",
+            "name": "日向 阳菜",
+            "color": "#FF9F45",
+            "badge": "gui/textbox/badge_hina.png",
+        },
+        "shiori": {
+            "ja": "白露 栞",
+            "zh": "白露 栞",
+            "name": "白露 栞",
+            "color": "#5CC8FF",
+            "badge": "gui/textbox/badge_shiori.png",
+        },
+        "honoka": {
+            "ja": "浅羽 穂花",
+            "zh": "浅羽 穗花",
+            "name": "浅羽 穗花",
+            "color": "#FFB3C6",
+            "badge": "gui/textbox/badge_honoka.png",
+        },
+        "rion": {
+            "ja": "星野 凛音",
+            "zh": "星野 凛音",
+            "name": "星野 凛音",
+            "color": "#8E9BFF",
+            "badge": "gui/textbox/badge_rion.png",
+        },
+    }
+
+    SPEAKER_ID_LOOKUP = {
+        "日向 阳菜": "hina", "日向 陽菜": "hina", "日向阳菜": "hina", "日向陽菜": "hina",
+        "白露 栞": "shiori", "白露栞": "shiori",
+        "浅羽 穗花": "honoka", "浅羽 穂花": "honoka", "浅羽穗花": "honoka", "浅羽穂花": "honoka",
+        "星野 凛音": "rion", "星野凛音": "rion",
+        "夏川 晴真": "haruma", "夏川晴真": "haruma",
+        "藤堂 拓海": "takumi",
+        "橘 琴叶": "kotoha", "橘 琴葉": "kotoha",
+        "海原 宗介": "sosuke",
+        "波子（白猫）": "ramune", "ラムネ": "ramune",
+    }
+
+    SPEAKER_BILINGUAL_TEXT = {
+        "hina": ("日向 陽菜", "日向 阳菜"),
+        "shiori": ("白露 栞", "白露 栞"),
+        "honoka": ("浅羽 穂花", "浅羽 穗花"),
+        "rion": ("星野 凛音", "星野 凛音"),
+        "haruma": ("夏川 晴真", "夏川 晴真"),
+        "takumi": ("藤堂 拓海", "藤堂 拓海"),
+        "kotoha": ("橘 琴葉", "橘 琴叶"),
+        "sosuke": ("海原 宗介", "海原 宗介"),
+        "ramune": ("ラムネ", "波子（白猫）"),
+    }
+
+    def _resolve_speaker_id(who):
+        if not who:
+            return None
+        w = str(who).strip()
+        if w in SPEAKER_ID_LOOKUP:
+            return SPEAKER_ID_LOOKUP[w]
+        if "||" in w:
+            ja, zh = split_bilingual(w)
+            return SPEAKER_ID_LOOKUP.get(ja) or SPEAKER_ID_LOOKUP.get(zh)
+        return None
+
+    def get_speaker_badge(who):
+        sid = _resolve_speaker_id(who)
+        if sid in ("hina", "shiori", "honoka", "rion"):
+            return f"gui/textbox/badge_{sid}.png"
+        return "gui/textbox/badge_default.png"
+
+    def get_speaker_name_image(who, mode=None):
+        sid = _resolve_speaker_id(who)
+        if sid not in ("hina", "shiori", "honoka", "rion", "haruma"):
+            return None
+        m = mode or persistent.text_mode or "bilingual"
+        prefix = "bi" if m == "bilingual" else ("ja" if m == "ja" else "zh")
+        path = f"gui/textbox/name_{prefix}_{sid}.png"
+        if renpy.loadable(path):
+            return path
+        return None
+
+    def get_speaker_display_name(who, mode=None):
+        if not who:
+            return ""
+        m = mode or persistent.text_mode or "bilingual"
+        sid = _resolve_speaker_id(who)
+        if sid and sid in SPEAKER_BILINGUAL_TEXT:
+            ja, zh = SPEAKER_BILINGUAL_TEXT[sid]
+            if m == "ja":
+                return ja
+            if m == "zh":
+                return zh
+            return f"{ja} / {zh}" if ja != zh else ja
+        ja, zh = split_bilingual(who)
+        if m == "ja":
+            return ja
+        if m == "zh":
+            return zh
+        return f"{ja} / {zh}" if ja != zh else ja
+
+    ## -----------------------------------------------------------------------
+    ## 3. ENGINE_CONTRACT 第 6 节标准全局辅助函数
+    ## -----------------------------------------------------------------------
+    _WEATHER_MAP = {
+        "晴": ("SUNNY SEA-BREEZE", "晴"),
+        "多云": ("SOFT SUMMER CLOUDS", "多云"),
+        "黄昏": ("TWILIGHT GLOW", "黄昏"),
+        "夕阳": ("SUNSET BREEZE", "夕阳"),
+        "骤雨": ("SUMMER SHOWER", "骤雨"),
+        "雨": ("RAIN ON GLASS", "雨"),
+        "雨后": ("AFTER RAINBOW", "雨后"),
+        "星夜": ("STARLIT SUMMER NIGHT", "星夜"),
+        "夏夜": ("FESTIVAL NIGHT", "夏夜"),
+    }
+
+    def set_scene_meta(date_num, location, weather="晴"):
+        store.current_date_num = str(date_num)
+        store.current_location = str(location)
+        w_en, w_zh = _WEATHER_MAP.get(str(weather), ("SUMMER BREEZE", str(weather)))
+        store.current_weather = w_zh
+        store.current_date = f"{w_en}  ·  {w_zh}"
+        store.show_hud_ribbon = True
+
+    def add_affection(heroine_id, delta=1, title=None, subtitle=None):
+        if heroine_id in store.affection:
+            store.affection[heroine_id] += delta
+        meta = HEROINE_META.get(heroine_id, {})
+        who_zh = meta.get("zh", "心意")
+        sign = "+" if delta >= 0 else ""
+        if title is None:
+            store._toast_title = f"风铃轻响 · {who_zh} {sign}{delta}"
+        else:
+            store._toast_title = str(title)
+        if subtitle is None:
+            store._toast_sub = "「好像听见了盛夏里，只属于两个人的清音。」"
+        else:
+            store._toast_sub = str(subtitle)
+        store._toast_badge = meta.get("badge", "gui/textbox/badge_shiori.png")
+        play_ui_sfx("notify")
+        renpy.show_screen("affection_toast")
+
+    def unlock_cg(cg_id):
+        if persistent.unlocked_cgs is None:
+            persistent.unlocked_cgs = set()
+        persistent.unlocked_cgs.add(cg_id)
+
+    def unlock_bgm(bgm_id):
+        if persistent.unlocked_bgm is None:
+            persistent.unlocked_bgm = set()
+        persistent.unlocked_bgm.add(bgm_id)
+
+    def all_routes_cleared():
+        return bool(
+            persistent.clear_hina
+            and persistent.clear_shiori
+            and persistent.clear_honoka
+            and persistent.clear_rion
+        )
+
+    ## -----------------------------------------------------------------------
+    ## 4. 设置页双语实时打字预览器（置于 init python 块，遵循 galgame 规范）
+    ## -----------------------------------------------------------------------
+    store.preview_pos = 0
+    store.preview_sample_raw = (
+        "「潮風が坂道を吹き抜けるたび、ガラス風鈴が想いを鳴らしてくれるの。」"
+        "||「每当海风吹过汐见坡道，檐下的琉璃风铃就会替心愿轻轻作响哦。」"
+    )
+
+    def update_preview_pos():
+        cps = preferences.text_cps
+        ja, zh = split_bilingual(store.preview_sample_raw)
+        max_len = max(len(ja), len(zh))
+        if cps <= 0:
+            store.preview_pos = max_len
+        else:
+            step = max(1, int(cps * 0.08))
+            store.preview_pos += step
+            if store.preview_pos > max_len + 14:
+                store.preview_pos = 0
+
+    def reset_preview_pos():
+        store.preview_pos = 0
+
+    store._audition_idx = 0
+    _AUDITION_CYCLE = [
+        ("audio/sfx/sfx_windchime_soft.ogg", "轻柔玻璃风铃 · Windchime Soft"),
+        ("audio/sfx/sfx_windchime_magic.ogg", "心响琉璃共鸣 · Windchime Magic"),
+        ("audio/sfx/sfx_ui_notify.ogg", "好感轻响提示 · UI Notify"),
+        ("audio/sfx/sfx_door_chime.ogg", "花房门铃清音 · Door Chime"),
+    ]
+
+    def audition_ui_or_voice():
+        path, label = _AUDITION_CYCLE[store._audition_idx % len(_AUDITION_CYCLE)]
+        store._audition_idx = (store._audition_idx + 1) % len(_AUDITION_CYCLE)
+        if renpy.loadable(path):
+            renpy.sound.play(path)
+            renpy.notify(f"♪ 正在试听：{label}")
+            return
+        renpy.notify("风铃试听音将在音频资产入库后自动生效")
+
+    def get_now_playing_bgm_title():
+        playing = renpy.music.get_playing(channel="music")
+        if not playing:
+            return "当前未播放音乐"
+        for tid, tname, tdesc, tfile in MUSIC_ROOM_TRACKS:
+            if tfile and (playing == tfile or playing.endswith(tfile)):
+                return f"{tname}  ·  {tdesc}"
+        return "盛夏原声播放中"
+
+## ---------------------------------------------------------------------------
+## 5. 全资产优雅自动注册（57 张美术：20 背景 + 24 透明立绘 + 13 CG）
+##    真图落盘即无缝启用，未到位前安全降级占位不崩溃
+## ---------------------------------------------------------------------------
+init 2 python:
+    _BG_CONTRACT = [
+        ("title_seabreeze", "images/bg/bg_title_seabreeze.png", "gui/main_menu_bg.png"),
+        ("slope_day", "images/bg/bg_slope_day.png", "gui/main_menu_bg.png"),
+        ("slope_dusk", "images/bg/bg_slope_dusk.png", "gui/main_menu_bg.png"),
+        ("conservatory_day", "images/bg/bg_conservatory_day.png", "gui/main_menu_bg.png"),
+        ("conservatory_dusk", "images/bg/bg_conservatory_dusk.png", "gui/main_menu_bg.png"),
+        ("conservatory_night", "images/bg/bg_conservatory_night.png", "gui/game_menu_bg.png"),
+        ("classroom_day", "images/bg/bg_classroom_day.png", "gui/main_menu_bg.png"),
+        ("rooftop_day", "images/bg/bg_rooftop_day.png", "gui/main_menu_bg.png"),
+        ("shopping_street_day", "images/bg/bg_shopping_street_day.png", "gui/main_menu_bg.png"),
+        ("flower_terrace_day", "images/bg/bg_flower_terrace_day.png", "gui/main_menu_bg.png"),
+        ("station_rain", "images/bg/bg_station_rain.png", "gui/game_menu_bg.png"),
+        ("festival_night", "images/bg/bg_festival_night.png", "gui/game_menu_bg.png"),
+        ("lighthouse_dusk", "images/bg/bg_lighthouse_dusk.png", "gui/main_menu_bg.png"),
+        ("tram_interior", "images/bg/bg_tram_interior.png", "gui/main_menu_bg.png"),
+        ("cafe_day", "images/bg/bg_cafe_day.png", "gui/main_menu_bg.png"),
+        ("cafe_dusk", "images/bg/bg_cafe_dusk.png", "gui/main_menu_bg.png"),
+        ("beach_day", "images/bg/bg_beach_day.png", "gui/main_menu_bg.png"),
+        ("beach_night", "images/bg/bg_beach_night.png", "gui/game_menu_bg.png"),
+        ("corridor_dusk", "images/bg/bg_corridor_dusk.png", "gui/main_menu_bg.png"),
+        ("workshop_night", "images/bg/bg_workshop_night.png", "gui/game_menu_bg.png"),
+    ]
+    for tag, real_p, fb_p in _BG_CONTRACT:
+        src = real_p if renpy.loadable(real_p) else fb_p
+        renpy.image(("bg", tag), Transform(src, xsize=1920, ysize=1080))
+
+    _CG_CONTRACT = [
+        ("common_opening", "images/cg/cg_common_opening.png"),
+        ("common_tram", "images/cg/cg_common_tram.png"),
+        ("common_rain", "images/cg/cg_common_rain.png"),
+        ("common_festival", "images/cg/cg_common_festival.png"),
+        ("hina_sunflower", "images/cg/cg_hina_sunflower.png"),
+        ("hina_confession", "images/cg/cg_hina_confession.png"),
+        ("shiori_repair", "images/cg/cg_shiori_repair.png"),
+        ("shiori_resonance", "images/cg/cg_shiori_resonance.png"),
+        ("honoka_dessert", "images/cg/cg_honoka_dessert.png"),
+        ("honoka_flowers", "images/cg/cg_honoka_flowers.png"),
+        ("rion_flute", "images/cg/cg_rion_flute.png"),
+        ("rion_starlight", "images/cg/cg_rion_starlight.png"),
+        ("true_epilogue", "images/cg/cg_true_epilogue.png"),
+    ]
+    for tag, real_p in _CG_CONTRACT:
+        src = real_p if renpy.loadable(real_p) else "gui/main_menu_bg.png"
+        renpy.image(("cg", tag), Transform(src, xsize=1920, ysize=1080))
+
+    for cid in ("hina", "shiori", "honoka", "rion"):
+        for expr in ("neutral", "smile", "happy", "blush", "surprised", "sad"):
+            real_p = f"images/sprites/{cid}_{expr}.png"
+            if renpy.loadable(real_p):
+                renpy.image((cid, expr), Transform(real_p, zoom=0.68))
+            else:
+                renpy.image((cid, expr), Null(width=696, height=1044))
+
+## ---------------------------------------------------------------------------
+## 6. 持久化偏好、通关旗标、好感度与场景状态变量
+## ---------------------------------------------------------------------------
+
+default persistent.text_mode = "bilingual"
+default persistent.fx_particles = True
+
+default persistent.clear_hina = False
+default persistent.clear_shiori = False
+default persistent.clear_honoka = False
+default persistent.clear_rion = False
+default persistent.seen_true_epilogue = False
+
+default persistent.unlocked_cgs = set()
+default persistent.unlocked_bgm = set()
+
+## 追更剧场 OTA 状态与考研陪伴日签偏好
+default persistent.installed_episodes = {}
+default persistent.show_kaoyan_note = True
+default persistent.ota_last_check = ""
+default persistent.ota_latest_manifest = None
+
+default affection = {
+    "hina": 0,
+    "shiori": 0,
+    "honoka": 0,
+    "rion": 0,
+}
+
+default active_route = None
+default current_chapter = "序章 · 汐见海风"
+default current_location = "汐见町 · 临海电车坡道"
+default current_date_num = "08.15"
+default current_weather = "晴"
+default current_date = "SUNNY SEA-BREEZE  ·  晴"
+default show_hud_ribbon = True
+
+default _toast_title = "风铃轻响 · 心意微光 +1"
+default _toast_sub = "「好像听见了盛夏里，只属于两个人的清音。」"
+default _toast_badge = "gui/textbox/badge_shiori.png"
+
+## 鉴赏室（完整 13 张核心事件 CG）
+define GALLERY_SLOTS = [
+    ("cg_common_opening", "古风铃无风自鸣", "images/cg/cg_common_opening.png"),
+    ("cg_common_tram", "薄荷电车与碧海晨风", "images/cg/cg_common_tram.png"),
+    ("cg_common_rain", "玻璃花房骤雨同檐", "images/cg/cg_common_rain.png"),
+    ("cg_common_festival", "汐见花火夏祭夜", "images/cg/cg_common_festival.png"),
+    ("cg_hina_sunflower", "向日葵坡道与柠檬汽水", "images/cg/cg_hina_sunflower.png"),
+    ("cg_hina_confession", "碧海坡道向日葵告白", "images/cg/cg_hina_confession.png"),
+    ("cg_shiori_repair", "汐砂琉璃与指尖修复", "images/cg/cg_shiori_repair.png"),
+    ("cg_shiori_resonance", "星夜百枚琉璃风铃齐鸣", "images/cg/cg_shiori_resonance.png"),
+    ("cg_honoka_dessert", "阶梯花圃与白桃甜点午后", "images/cg/cg_honoka_dessert.png"),
+    ("cg_honoka_flowers", "阶梯花圃樱瓣书签告白", "images/cg/cg_honoka_flowers.png"),
+    ("cg_rion_flute", "海风竖笛与傲娇合奏", "images/cg/cg_rion_flute.png"),
+    ("cg_rion_starlight", "白灯塔星空下的相拥", "images/cg/cg_rion_starlight.png"),
+    ("cg_true_epilogue", "盛夏微光 · True Epilogue", "images/cg/cg_true_epilogue.png"),
+]
+
+## 风铃音乐盒（完整 20 首 FlowMusic 原创治愈 BGM）
+define MUSIC_ROOM_TRACKS = [
+    ("bgm_title", "汐见风铃与盛夏微光", "主界面主题曲 · 清澈钢琴与风铃泛音", "audio/bgm/bgm_title.ogg"),
+    ("bgm_summer_daily", "碧海坡道与弹珠汽水", "晴海日常 · 木吉他与轻快钢琴", "audio/bgm/bgm_summer_daily.ogg"),
+    ("bgm_conservatory", "玻璃花房的日光折射", "花房主题 · 八音盒与竖琴", "audio/bgm/bgm_conservatory.ogg"),
+    ("bgm_comedy", "复兴委员会的吵闹午后", "轻松喜剧 · 拨弦与木琴", "audio/bgm/bgm_comedy.ogg"),
+    ("bgm_dusk_tender", "橘色电车与未寄出的信", "黄昏心动 · 独奏钢琴与大提琴", "audio/bgm/bgm_dusk_tender.ogg"),
+    ("bgm_rain_hope", "雨声、檐下与彩虹", "骤雨与温柔 · 电钢琴与弦乐", "audio/bgm/bgm_rain_hope.ogg"),
+    ("bgm_festival", "汐见花火夜", "夏祭烟火 · 和风笛韵与治愈钢琴", "audio/bgm/bgm_festival.ogg"),
+    ("bgm_miracle_epilogue", "盛夏微光的约定", "终章奇迹 · 剧场版钢琴弦乐合奏", "audio/bgm/bgm_miracle_epilogue.ogg"),
+    ("bgm_hina_theme", "向日葵与柠檬气泡", "日向阳菜主题 · 明亮木吉他与轻铃", "audio/bgm/bgm_hina_theme.ogg"),
+    ("bgm_shiori_theme", "潮汐琉璃与透明回响", "白露栞主题 · 水晶风铃与空灵钢琴", "audio/bgm/bgm_shiori_theme.ogg"),
+    ("bgm_honoka_theme", "白桃押花与初恋微风", "浅羽穗花主题 · 暖阳木笛与温柔弦乐", "audio/bgm/bgm_honoka_theme.ogg"),
+    ("bgm_rion_theme", "星海竖笛与傲娇节拍", "星野凛音主题 · 清亮长笛与跃动节拍", "audio/bgm/bgm_rion_theme.ogg"),
+    ("bgm_morning_tram", "薄荷电车与海风清晨", "晨间通勤 · 轻快铁路律动与阳光钢琴", "audio/bgm/bgm_morning_tram.ogg"),
+    ("bgm_classroom_noon", "白纱窗帘与懒洋洋的蝉鸣", "学园午后 · 慵懒电钢与夏日风声", "audio/bgm/bgm_classroom_noon.ogg"),
+    ("bgm_shopping_fun", "刨冰、弹珠汽水与吵闹午后", "商店街日常 · 活泼尤克里里与木琴", "audio/bgm/bgm_shopping_fun.ogg"),
+    ("bgm_flower_terrace", "海风与野花漫坡", "阶梯花圃 · 清新竖琴与柔和风铃", "audio/bgm/bgm_flower_terrace.ogg"),
+    ("bgm_sunset_confession", "橘色海平面上的心跳", "告白时刻 · 渐强抒情钢琴与弦乐", "audio/bgm/bgm_sunset_confession.ogg"),
+    ("bgm_starry_promise", "白灯塔与夏夜星河", "星夜誓言 · 宁静夜曲与星光泛音", "audio/bgm/bgm_starry_promise.ogg"),
+    ("bgm_storm_resolve", "骤雨穹顶与紧握的手", "心结突破 · 紧迫雨声弦乐与坚定主题", "audio/bgm/bgm_storm_resolve.ogg"),
+    ("bgm_warm_memory", "三十年前的汐砂风铃", "往昔追忆 · 温暖怀旧八音盒与大提琴", "audio/bgm/bgm_warm_memory.ogg"),
+]
+
+## ---------------------------------------------------------------------------
+## 7. 全部 9 位角色定义（100% 匹配 ENGINE_CONTRACT.md 第 2 节）
+## ---------------------------------------------------------------------------
+
+define narrator = Character(None, ctc="ctc_chime_anim", ctc_position="nestled")
+define haruma = Character("夏川 晴真", color="#7BA7D9", ctc="ctc_chime_anim", ctc_position="nestled")
+define hina = Character("日向 阳菜", color="#FF9F45", ctc="ctc_chime_anim", ctc_position="nestled")
+define shiori = Character("白露 栞", color="#5CC8FF", ctc="ctc_chime_anim", ctc_position="nestled")
+define honoka = Character("浅羽 穗花", color="#FFB3C6", ctc="ctc_chime_anim", ctc_position="nestled")
+define rion = Character("星野 凛音", color="#8E9BFF", ctc="ctc_chime_anim", ctc_position="nestled")
+define takumi = Character("藤堂 拓海", color="#7CC49E", ctc="ctc_chime_anim", ctc_position="nestled")
+define kotoha = Character("橘 琴叶", color="#F5B971", ctc="ctc_chime_anim", ctc_position="nestled")
+define sosuke = Character("海原 宗介", color="#C8B89E", ctc="ctc_chime_anim", ctc_position="nestled")
+define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_anim", ctc_position="nestled")

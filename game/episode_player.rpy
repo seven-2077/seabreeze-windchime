@@ -1,0 +1,503 @@
+## ============================================================================
+## 《汐见风铃与盛夏微光》 — 原生级「连续剧剧场播放器」(OTA Episode Player)
+## 完全复用本体 v4 琉璃风铃对话框、无框渐变名签、3 档双语切换、站位/动效/转场、
+## 20 背景 / 24 透明立绘 / 13 CG / 20 BGM / 24 SFX，并支持剧集包自带新增音画资产！
+## ============================================================================
+
+default ota_active_ep_id = ""
+
+init python:
+    import builtins as _ep_builtins
+    import json
+    import os
+
+    def _ota_get_character(who_key):
+        if not who_key or who_key in ("narrator", "none", "narration"):
+            return narrator
+        mapping = {
+            "haruma": haruma,
+            "hina": hina,
+            "shiori": shiori,
+            "honoka": honoka,
+            "rion": rion,
+            "takumi": takumi,
+            "kotoha": kotoha,
+            "sosuke": sosuke,
+            "ramune": ramune,
+        }
+        k = str(who_key).strip().lower()
+        if k in mapping:
+            return mapping[k]
+        # 允许新剧集引入临时客串角色（自动继承风铃 CTC）
+        return Character(str(who_key), color="#E4F2FF", ctc="ctc_chime_anim", ctc_position="nestled")
+
+    def _ota_get_transition(name):
+        if not name:
+            return None
+        mapping = {
+            "dissolve": dissolve,
+            "fade": fade,
+            "sunlight_fade": sunlight_fade,
+            "ocean_dissolve": ocean_dissolve,
+            "glass_flash": glass_flash,
+            "tram_wipe": tram_wipe,
+            "petal_dissolve": petal_dissolve,
+            "dream_fade": dream_fade,
+            "sunset_fade": sunset_fade,
+            "night_fade": night_fade,
+            "breeze_wipe": breeze_wipe,
+        }
+        return mapping.get(str(name).strip().lower(), dissolve)
+
+    def _ota_get_pos_transform(pos_name):
+        mapping = {
+            "left": pos_left,
+            "midleft": pos_midleft,
+            "center": pos_center,
+            "midright": pos_midright,
+            "right": pos_right,
+            "sprite_left": sprite_left,
+            "sprite_center": sprite_center,
+            "sprite_right": sprite_right,
+        }
+        return mapping.get(str(pos_name or "center").strip().lower(), pos_center)
+
+    def _ota_get_anim_transform(anim_name):
+        if not anim_name:
+            return None
+        mapping = {
+            "breathe": sprite_breathe,
+            "hop": sprite_hop,
+            "shy": sprite_shy,
+            "shock": sprite_shock,
+            "closer": sprite_closer,
+            "step_back": sprite_step_back,
+        }
+        return mapping.get(str(anim_name).strip().lower())
+
+    def _ota_load_local_image(ep_dir, sub_candidates, scale_to_1080=False, sprite_zoom=None):
+        for rel in sub_candidates:
+            full = os.path.join(ep_dir, rel)
+            if os.path.isfile(full):
+                with open(full, "rb") as f:
+                    raw = f.read()
+                disp = renpy.display.im.Data(raw, os.path.basename(full))
+                if scale_to_1080:
+                    return Transform(disp, xsize=1920, ysize=1080)
+                if sprite_zoom is not None:
+                    return Transform(disp, zoom=sprite_zoom)
+                return disp
+        return None
+
+    def _ota_load_audio_source(ep_dir, kind, ref):
+        if not ref:
+            return None
+        ref_s = str(ref).strip()
+        local_candidates = [
+            ref_s,
+            os.path.join(kind, ref_s),
+            os.path.join(kind, f"{ref_s}.ogg"),
+            os.path.join(kind, f"{ref_s}.mp3"),
+            os.path.join(kind, f"{ref_s}.wav"),
+        ]
+        for rel in local_candidates:
+            full = os.path.join(ep_dir, rel)
+            if os.path.isfile(full):
+                with open(full, "rb") as f:
+                    raw = f.read()
+                return AudioData(raw, os.path.basename(full))
+
+        base_candidates = [
+            ref_s,
+            f"audio/{kind}/{ref_s}",
+            f"audio/{kind}/{ref_s}.ogg",
+        ]
+        for path in base_candidates:
+            if renpy.loadable(path):
+                return path
+        return None
+
+    def _ota_resolve_bg(ep_dir, name):
+        n = str(name or "").strip()
+        local = _ota_load_local_image(
+            ep_dir,
+            [n, os.path.join("bg", n), os.path.join("bg", f"{n}.png"), os.path.join("bg", f"bg_{n}.png")],
+            scale_to_1080=True,
+        )
+        if local is not None:
+            return ("local", local)
+        clean = n[3:] if n.startswith("bg_") else n
+        if renpy.has_image(("bg", clean), exact=True):
+            return ("image", ("bg", clean))
+        if renpy.has_image(("bg", n), exact=True):
+            return ("image", ("bg", n))
+        return ("image", ("bg", "title_seabreeze"))
+
+    def _ota_resolve_cg(ep_dir, name):
+        n = str(name or "").strip()
+        local = _ota_load_local_image(
+            ep_dir,
+            [n, os.path.join("cg", n), os.path.join("cg", f"{n}.png"), os.path.join("cg", f"cg_{n}.png")],
+            scale_to_1080=True,
+        )
+        if local is not None:
+            return ("local", local)
+        clean = n[3:] if n.startswith("cg_") else n
+        if renpy.has_image(("cg", clean), exact=True):
+            return ("image", ("cg", clean))
+        if renpy.has_image(("cg", n), exact=True):
+            return ("image", ("cg", n))
+        return ("image", ("bg", "conservatory_dusk"))
+
+    def _ota_resolve_sprite(ep_dir, who, expr):
+        w = str(who or "").strip().lower()
+        e = str(expr or "neutral").strip().lower()
+        local = _ota_load_local_image(
+            ep_dir,
+            [
+                os.path.join("sprites", f"{w}_{e}.png"),
+                os.path.join("sprites", f"{w}_{e}.webp"),
+            ],
+            sprite_zoom=0.68,
+        )
+        if local is not None:
+            return ("local", local)
+        if renpy.has_image((w, e), exact=True):
+            return ("image", (w, e))
+        if renpy.has_image((w, "neutral"), exact=True):
+            return ("image", (w, "neutral"))
+        return None
+
+    def ota_load_episode_data(ep_id):
+        ep_dir = ota_episode_dir(ep_id)
+        ep_json = os.path.join(ep_dir, "episode.json")
+        if not os.path.isfile(ep_json):
+            return None, None
+        with open(ep_json, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return ep_dir, data
+
+    def ota_validate_episode_runtime(ep_id):
+        """校验已安装剧集的所有指令与资产引用，确保运行时 0 异常（供真机冒烟自检调用）。"""
+        ep_dir, data = ota_load_episode_data(ep_id)
+        if not data or not isinstance(data.get("script"), _ep_builtins.list):
+            raise ValueError(f"剧集 {ep_id} 数据缺失或 script 无效")
+
+        labels = set()
+        for step in data["script"]:
+            if isinstance(step, _ep_builtins.dict) and step.get("op") == "label":
+                labels.add(step.get("name"))
+
+        checked_ops = 0
+
+        def _check_steps(steps):
+            nonlocal checked_ops
+            for step in steps:
+                op = step.get("op")
+                checked_ops += 1
+                if op == "bg":
+                    _ota_resolve_bg(ep_dir, step.get("name"))
+                elif op == "cg":
+                    _ota_resolve_cg(ep_dir, step.get("name"))
+                elif op == "show":
+                    sp = _ota_resolve_sprite(ep_dir, step.get("who"), step.get("expr"))
+                    if sp is None:
+                        raise ValueError(f"立绘未解析：{step.get('who')} {step.get('expr')}")
+                elif op == "bgm":
+                    nm = step.get("name")
+                    if nm and nm != "stop":
+                        if _ota_load_audio_source(ep_dir, "bgm", nm) is None:
+                            raise ValueError(f"BGM 未找到：{nm}")
+                elif op == "sfx":
+                    nm = step.get("name")
+                    if nm and _ota_load_audio_source(ep_dir, "sfx", nm) is None:
+                        raise ValueError(f"SFX 未找到：{nm}")
+                elif op == "say":
+                    _ota_get_character(step.get("who"))
+                elif op == "choice":
+                    for opt in step.get("options") or []:
+                        if opt.get("goto") and opt.get("goto") not in labels:
+                            raise ValueError(f"选项跳转目标未定义：{opt.get('goto')}")
+                        if opt.get("steps"):
+                            _check_steps(opt["steps"])
+                elif op == "goto":
+                    if step.get("target") not in labels:
+                        raise ValueError(f"goto 目标未定义：{step.get('target')}")
+
+        _check_steps(data["script"])
+        return {
+            "id": ep_id,
+            "title": data.get("title", ep_id),
+            "checked_ops": checked_ops,
+        }
+
+    def _ota_apply_particles(mode):
+        if not persistent.fx_particles:
+            return
+        m = str(mode or "").strip().lower()
+        if m in ("bokeh", "both"):
+            renpy.show("shinkai_bokeh_field")
+        if m in ("petals", "both"):
+            renpy.show("summer_petals_drift")
+        if m == "dust":
+            renpy.show("glass_shimmer_dust")
+
+    def _ota_execute_step_list(ep_dir, ep_data, steps, label_index=None):
+        """在 Ren'Py 游戏上下文中按原生演出语义逐条执行 episode.json 指令。"""
+        ep_id = ep_data.get("id") or store.ota_active_ep_id
+        pc = 0
+        endcard_info = None
+
+        while pc < len(steps):
+            step = steps[pc]
+            pc += 1
+            if not isinstance(step, _ep_builtins.dict):
+                continue
+            op = str(step.get("op") or "").strip().lower()
+
+            if op == "meta":
+                set_scene_meta(
+                    step.get("date", "09.02"),
+                    step.get("location", "汐见书阁"),
+                    step.get("weather", "晴"),
+                )
+
+            elif op == "bg":
+                kind, target = _ota_resolve_bg(ep_dir, step.get("name"))
+                renpy.scene()
+                if kind == "local":
+                    renpy.show("ota_bg", what=target)
+                else:
+                    renpy.show(target)
+                _ota_apply_particles(step.get("particles"))
+                trans = _ota_get_transition(step.get("transition"))
+                if trans is not None:
+                    renpy.with_statement(trans)
+
+            elif op == "cg":
+                kind, target = _ota_resolve_cg(ep_dir, step.get("name"))
+                renpy.scene()
+                if kind == "local":
+                    renpy.show("ota_cg", what=target)
+                else:
+                    renpy.show(target)
+                if step.get("unlock"):
+                    unlock_cg(step.get("unlock"))
+                _ota_apply_particles(step.get("particles"))
+                trans = _ota_get_transition(step.get("transition"))
+                if trans is not None:
+                    renpy.with_statement(trans)
+
+            elif op == "show":
+                who = str(step.get("who") or "").strip().lower()
+                expr = str(step.get("expr") or "neutral").strip().lower()
+                resolved = _ota_resolve_sprite(ep_dir, who, expr)
+                if resolved is not None:
+                    kind, target = resolved
+                    at_list = [_ota_get_pos_transform(step.get("pos", "center"))]
+                    anim_tf = _ota_get_anim_transform(step.get("anim"))
+                    if anim_tf is not None:
+                        at_list.append(anim_tf)
+                    if kind == "local":
+                        renpy.show(who, what=target, at_list=at_list)
+                    else:
+                        renpy.show(target, at_list=at_list)
+                    trans = _ota_get_transition(step.get("transition", "dissolve"))
+                    if trans is not None:
+                        renpy.with_statement(trans)
+
+            elif op == "hide":
+                who = str(step.get("who") or "").strip().lower()
+                if who:
+                    renpy.hide(who)
+                    trans = _ota_get_transition(step.get("transition", "dissolve"))
+                    if trans is not None:
+                        renpy.with_statement(trans)
+
+            elif op == "bgm":
+                name = str(step.get("name") or "").strip()
+                fadein = float(step.get("fadein", 1.0))
+                fadeout = float(step.get("fadeout", 0.8))
+                if not name or name == "stop":
+                    renpy.music.stop(channel="music", fadeout=fadeout)
+                else:
+                    src = _ota_load_audio_source(ep_dir, "bgm", name)
+                    if src is not None:
+                        renpy.music.play(src, channel="music", fadein=fadein, fadeout=fadeout, loop=True)
+
+            elif op == "sfx":
+                name = str(step.get("name") or "").strip()
+                src = _ota_load_audio_source(ep_dir, "sfx", name)
+                if src is not None:
+                    renpy.sound.play(src)
+
+            elif op == "voice":
+                vfile = step.get("file")
+                src = _ota_load_audio_source(ep_dir, "voice", vfile)
+                if src is not None:
+                    if isinstance(src, str):
+                        store.voice(src)
+                    else:
+                        renpy.music.play(src, channel="voice", loop=False)
+
+            elif op == "say":
+                if step.get("voice"):
+                    vsrc = _ota_load_audio_source(ep_dir, "voice", step.get("voice"))
+                    if vsrc is not None:
+                        if isinstance(vsrc, str):
+                            store.voice(vsrc)
+                        else:
+                            renpy.music.play(vsrc, channel="voice", loop=False)
+                char_obj = _ota_get_character(step.get("who"))
+                text = str(step.get("text") or "")
+                renpy.say(char_obj, text)
+
+            elif op == "affection":
+                add_affection(
+                    step.get("who", "shiori"),
+                    int(step.get("delta", 1)),
+                    title=step.get("title"),
+                    subtitle=step.get("subtitle"),
+                )
+
+            elif op == "choice":
+                opts = step.get("options") or []
+                if opts:
+                    menu_items = [(str(o.get("label", "继续")), idx) for idx, o in enumerate(opts)]
+                    picked_idx = renpy.display_menu(menu_items)
+                    chosen = opts[picked_idx] if 0 <= picked_idx < len(opts) else opts[0]
+                    aff = chosen.get("affection")
+                    if isinstance(aff, _ep_builtins.list) and len(aff) >= 2:
+                        add_affection(
+                            aff[0],
+                            int(aff[1]),
+                            title=(aff[2] if len(aff) > 2 else None),
+                            subtitle=(aff[3] if len(aff) > 3 else None),
+                        )
+                    elif isinstance(aff, _ep_builtins.dict):
+                        add_affection(
+                            aff.get("who", "shiori"),
+                            int(aff.get("delta", 1)),
+                            title=aff.get("title"),
+                            subtitle=aff.get("subtitle"),
+                        )
+                    if chosen.get("steps"):
+                        sub_end = _ota_execute_step_list(ep_dir, ep_data, chosen["steps"], label_index=label_index)
+                        if sub_end is not None:
+                            endcard_info = sub_end
+                            break
+                    if chosen.get("goto") and label_index and chosen["goto"] in label_index:
+                        pc = label_index[chosen["goto"]]
+
+            elif op == "pause":
+                renpy.pause(float(step.get("sec", 0.5)), hard=False)
+
+            elif op == "label":
+                continue
+
+            elif op == "goto":
+                target = step.get("target")
+                if target and label_index and target in label_index:
+                    pc = label_index[target]
+
+            elif op == "ending":
+                ota_mark_episode_watched(ep_id)
+                endcard_info = {
+                    "code": ep_data.get("code", ep_id.upper()),
+                    "title": step.get("title") or ep_data.get("title", "本集完"),
+                    "subtitle": step.get("subtitle", ""),
+                    "teaser": step.get("teaser", ""),
+                }
+                break
+
+        return endcard_info
+
+## ---------------------------------------------------------------------------
+## 追更剧场专用片尾卡片界面
+## ---------------------------------------------------------------------------
+screen ota_episode_endcard(info):
+    modal True
+    zorder 180
+
+    $ _ec_code = info.get("code", "SEASON 2")
+    $ _ec_title = info.get("title", "本集完")
+    $ _ec_sub = info.get("subtitle", "")
+    $ _ec_teaser = info.get("teaser", "")
+
+    add Solid("#091426D8")
+    if persistent.fx_particles:
+        add "shinkai_bokeh_field"
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 980
+        background Frame("gui/frame.png", 46, 46, 46, 46)
+        padding (64, 52, 64, 48)
+
+        vbox:
+            xalign 0.5
+            spacing 18
+
+            text "[_ec_code]  ·  FIN" font gui.bold_text_font size 20 color "#9BD4FF" kerning 3 xalign 0.5
+            text "[_ec_title]" font gui.title_text_font size 40 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
+
+            if _ec_sub:
+                text "[_ec_sub]" font gui.bold_text_font size 24 color "#FFF8EE" xalign 0.5
+
+            if _ec_teaser:
+                frame:
+                    background Solid("#0D1C36C8")
+                    xsize 840
+                    padding (28, 20, 28, 20)
+                    xalign 0.5
+                    text "[_ec_teaser]" font gui.text_font size 20 color "#D6EAFF" line_spacing 7
+
+            null height 10
+
+            textbutton _("返回主界面 · 期待下集更新"):
+                style "confirm_btn"
+                xsize 360
+                ysize 58
+                xalign 0.5
+                activate_sound gui.sfx_confirm
+                action Return(True)
+
+## ---------------------------------------------------------------------------
+## 连续剧剧场主播放入口 Label
+## ---------------------------------------------------------------------------
+label play_ota_episode:
+    stop music fadeout 0.9
+    $ play_ui_sfx("magic")
+    scene expression Solid("#FFF8EE") with sunlight_fade
+    $ renpy.pause(0.2, hard=False)
+
+    python:
+        _ep_id = store.ota_active_ep_id
+        _ep_dir, _ep_data = ota_load_episode_data(_ep_id)
+        _end_info = None
+        if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
+            store.current_chapter = _ep_data.get("title", _ep_id)
+            _steps = _ep_data["script"]
+            _lbl_idx = {}
+            for _i, _s in enumerate(_steps):
+                if isinstance(_s, _ep_builtins.dict) and _s.get("op") == "label" and _s.get("name"):
+                    _lbl_idx[_s["name"]] = _i
+            _end_info = _ota_execute_step_list(_ep_dir, _ep_data, _steps, label_index=_lbl_idx)
+            if _end_info is None:
+                ota_mark_episode_watched(_ep_id)
+                _end_info = {
+                    "code": _ep_data.get("code", _ep_id.upper()),
+                    "title": _ep_data.get("title", "本集完"),
+                    "subtitle": "感谢观看汐见连续剧剧场",
+                    "teaser": "更多新剧集将通过 GitHub OTA 自动推送，无需重装 APK。",
+                }
+        else:
+            renpy.notify("未找到本地剧集文件，请先在「追更剧场」中下载该集。")
+
+    if _end_info is not None:
+        $ play_ui_sfx("chime")
+        call screen ota_episode_endcard(_end_info)
+
+    stop music fadeout 0.8
+    return

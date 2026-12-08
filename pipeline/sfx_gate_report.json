@@ -1,0 +1,2186 @@
+[
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_windchime_soft.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 1.55,
+      "integrated_lufs": -17.93,
+      "true_peak_dbtp": -9.11,
+      "clipping": {
+        "sample_peak": 0.3501,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 7.8,
+        "tail_ms": 7.5,
+        "duration_ms": 1550.0,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.93 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -9.11 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_windchime_magic.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 2.228,
+      "integrated_lufs": -17.97,
+      "true_peak_dbtp": -5.63,
+      "clipping": {
+        "sample_peak": 0.5212,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 4.6,
+        "tail_ms": 9.1,
+        "duration_ms": 2227.6,
+        "first_sample_amp": 0.0032,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.97 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -5.63 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_hover.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.44,
+      "integrated_lufs": -18.12,
+      "true_peak_dbtp": -7.99,
+      "clipping": {
+        "sample_peak": 0.39707,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.8,
+        "tail_ms": 5.1,
+        "duration_ms": 440.0,
+        "first_sample_amp": 0.0039,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.12 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -7.99 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_click.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.45,
+      "integrated_lufs": -17.99,
+      "true_peak_dbtp": -6.64,
+      "clipping": {
+        "sample_peak": 0.46497,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.7,
+        "tail_ms": 4.6,
+        "duration_ms": 450.0,
+        "first_sample_amp": 0.0036,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.99 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -6.64 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_confirm.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.537,
+      "integrated_lufs": -17.93,
+      "true_peak_dbtp": -10.48,
+      "clipping": {
+        "sample_peak": 0.29883,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.9,
+        "tail_ms": 4.7,
+        "duration_ms": 537.3,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.93 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -10.48 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_page_turn.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.48,
+      "integrated_lufs": -18.29,
+      "true_peak_dbtp": -3.91,
+      "clipping": {
+        "sample_peak": 0.6371,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.8,
+        "tail_ms": 97.1,
+        "duration_ms": 480.0,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.29 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -3.91 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_tram_pass.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 2.949,
+      "integrated_lufs": -18.04,
+      "true_peak_dbtp": -5.63,
+      "clipping": {
+        "sample_peak": 0.52274,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 3.1,
+        "tail_ms": 7.1,
+        "duration_ms": 2949.5,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.04 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -5.63 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ocean_breeze.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 4.6,
+      "integrated_lufs": -18.07,
+      "true_peak_dbtp": -5.08,
+      "clipping": {
+        "sample_peak": 0.55647,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.4,
+        "tail_ms": 9.4,
+        "duration_ms": 4600.0,
+        "first_sample_amp": 0.0032,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.07 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -5.08 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_rain_glass.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 4.177,
+      "integrated_lufs": -18.22,
+      "true_peak_dbtp": -9.05,
+      "clipping": {
+        "sample_peak": 0.35237,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 7.9,
+        "tail_ms": 2.3,
+        "duration_ms": 4176.8,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.22 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -9.05 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_fireworks.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 2.688,
+      "integrated_lufs": -18.1,
+      "true_peak_dbtp": -1.69,
+      "clipping": {
+        "sample_peak": 0.82276,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.9,
+        "tail_ms": 11.6,
+        "duration_ms": 2688.0,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.10 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -1.69 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_cancel.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.432,
+      "integrated_lufs": -17.96,
+      "true_peak_dbtp": -8.55,
+      "clipping": {
+        "sample_peak": 0.37366,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.9,
+        "tail_ms": 3.6,
+        "duration_ms": 432.4,
+        "first_sample_amp": 0.0034,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.96 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -8.55 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_save.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.46,
+      "integrated_lufs": -18.1,
+      "true_peak_dbtp": -7.68,
+      "clipping": {
+        "sample_peak": 0.41239,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.5,
+        "tail_ms": 2.8,
+        "duration_ms": 460.1,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.10 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -7.68 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_load.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.483,
+      "integrated_lufs": -18.05,
+      "true_peak_dbtp": -10.16,
+      "clipping": {
+        "sample_peak": 0.31021,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.0,
+        "tail_ms": 3.0,
+        "duration_ms": 482.9,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.05 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -10.16 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_tab.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.44,
+      "integrated_lufs": -18.07,
+      "true_peak_dbtp": -6.28,
+      "clipping": {
+        "sample_peak": 0.48492,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.0,
+        "tail_ms": 5.5,
+        "duration_ms": 440.0,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.07 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -6.28 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_slider.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.43,
+      "integrated_lufs": -18.03,
+      "true_peak_dbtp": -8.43,
+      "clipping": {
+        "sample_peak": 0.37845,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.2,
+        "tail_ms": 5.4,
+        "duration_ms": 430.0,
+        "first_sample_amp": 0.0034,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.03 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -8.43 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_choice_hover.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.431,
+      "integrated_lufs": -18.26,
+      "true_peak_dbtp": -7.5,
+      "clipping": {
+        "sample_peak": 0.4214,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.9,
+        "tail_ms": 4.2,
+        "duration_ms": 431.4,
+        "first_sample_amp": 0.0035,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.26 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -7.50 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_choice_pick.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.46,
+      "integrated_lufs": -17.98,
+      "true_peak_dbtp": -9.9,
+      "clipping": {
+        "sample_peak": 0.31985,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 2.5,
+        "tail_ms": 3.8,
+        "duration_ms": 460.0,
+        "first_sample_amp": 0.0036,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.98 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -9.90 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_ui_notify.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.858,
+      "integrated_lufs": -17.95,
+      "true_peak_dbtp": -9.82,
+      "clipping": {
+        "sample_peak": 0.32257,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.9,
+        "tail_ms": 3.4,
+        "duration_ms": 858.4,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.95 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -9.82 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_camera_shutter.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.56,
+      "integrated_lufs": -18.14,
+      "true_peak_dbtp": -5.47,
+      "clipping": {
+        "sample_peak": 0.53191,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.2,
+        "tail_ms": 5.7,
+        "duration_ms": 560.0,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.14 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -5.47 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_cicada_summer.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 3.848,
+      "integrated_lufs": -18.33,
+      "true_peak_dbtp": -8.07,
+      "clipping": {
+        "sample_peak": 0.39273,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.7,
+        "tail_ms": 13.8,
+        "duration_ms": 3847.6,
+        "first_sample_amp": 0.0034,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.33 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -8.07 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_glass_clink.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 0.5,
+      "integrated_lufs": -18.01,
+      "true_peak_dbtp": -9.71,
+      "clipping": {
+        "sample_peak": 0.3259,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.6,
+        "tail_ms": 4.0,
+        "duration_ms": 500.0,
+        "first_sample_amp": 0.0032,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -18.01 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -9.71 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_footsteps_wood.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 1.265,
+      "integrated_lufs": -17.97,
+      "true_peak_dbtp": -6.29,
+      "clipping": {
+        "sample_peak": 0.48415,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.5,
+        "tail_ms": 4.9,
+        "duration_ms": 1264.8,
+        "first_sample_amp": 0.0033,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.97 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -6.29 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_door_chime.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 1.459,
+      "integrated_lufs": -17.96,
+      "true_peak_dbtp": -7.83,
+      "clipping": {
+        "sample_peak": 0.40411,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.7,
+        "tail_ms": 6.9,
+        "duration_ms": 1459.5,
+        "first_sample_amp": 0.0032,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.96 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -7.83 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "asset": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说\\game\\audio\\sfx\\sfx_heart_warm.ogg",
+    "role": "sfx",
+    "verdict": "PASS",
+    "fail_count": 0,
+    "warn_count": 0,
+    "skipped_count": 2,
+    "measured": {
+      "channels": 2,
+      "duration_s": 1.017,
+      "integrated_lufs": -17.95,
+      "true_peak_dbtp": -6.73,
+      "clipping": {
+        "sample_peak": 0.46023,
+        "samples_at_ceiling": 0,
+        "ceiling_ratio": 0.0,
+        "longest_flat_run": 0,
+        "high_amp_threshold": 0.8,
+        "quantized_bit_depth": 16
+      },
+      "edges": {
+        "all_silent": false,
+        "head_ms": 1.6,
+        "tail_ms": 4.4,
+        "duration_ms": 1016.9,
+        "first_sample_amp": 0.0032,
+        "threshold_db": -50.0
+      }
+    },
+    "findings": [
+      {
+        "level": "PASS",
+        "code": "sample_rate_ok",
+        "message": "采样率 48000",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "lufs_ok",
+        "message": "sfx 母带 -17.95 LUFS 在目标范围内",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "peak_ok",
+        "message": "真峰值 -6.73 dBTP 留有余量",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "head_ok",
+        "message": "首部正常",
+        "detail": {}
+      },
+      {
+        "level": "PASS",
+        "code": "tail_ok",
+        "message": "尾部正常",
+        "detail": {}
+      },
+      {
+        "level": "SKIPPED",
+        "code": "isolated_tone",
+        "message": "sfx 跳过孤立纯音检测：钟声、铃音类音效本质为窄带泛音，检测必然误报",
+        "detail": {
+          "skip_tone_for_sfx": true
+        }
+      },
+      {
+        "level": "SKIPPED",
+        "code": "low_hum",
+        "message": "sfx 跳过低频嗡鸣检测：音效多为瞬态，低频占比无参考意义",
+        "detail": {
+          "skip_hum_for_sfx": true
+        }
+      },
+      {
+        "level": "PASS",
+        "code": "forbidden_listed",
+        "message": "音频雷区清单共 4 条，需试听确认（脚本无法判定主观项）",
+        "detail": {
+          "forbidden": [
+            "机械感 TTS 与生硬合成断句",
+            "阴间刺耳高频蜂鸣与电流底噪",
+            "削波爆音与人声被 BGM 盖过",
+            "未经授权克隆第三方声优人声"
+          ]
+        }
+      }
+    ]
+  }
+]

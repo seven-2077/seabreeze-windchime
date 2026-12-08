@@ -1,0 +1,147 @@
+{
+  "project_id": "seabreeze-windchime",
+  "project_title": "汐见风铃与盛夏微光",
+  "output_dir": "game/audio/bgm",
+  "tracks": [
+    {
+      "id": "bgm_title",
+      "title": "主界面主题曲《汐见风铃与盛夏微光》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Luminous Japanese anime visual novel main title theme in Makoto Shinkai meets Yuzusoft healing style, D major, 84 BPM. Opens with sparkling Japanese glass wind chime harmonics and crystal-clear grand piano playing a memorable nostalgic main motif, blooming gracefully into warm soaring lyrical strings and gentle concert harp arpeggios. Sunlit seaside glass conservatory overlooking a sparkling blue summer ocean, pure heartfelt longing and bright hope, pristine studio concert mix, no harsh distortion, no vocals."
+    },
+    {
+      "id": "bgm_summer_daily",
+      "title": "晴海日常《碧海坡道与弹珠汽水》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Bright refreshing Japanese visual novel summer slice-of-life BGM in Yuzusoft style, G major, 108 BPM. Crisp fingerstyle acoustic guitar strums, cheerful sparkling upright piano melody, light rhythmic tambourine and gentle shaker groove, warm pizzicato strings and soft acoustic bass. Breezy coastal hill road with a mint-white seaside tram and fizzy ramune soda under towering white summer clouds, joyful cozy everyday charm, uncluttered dialogue-friendly midrange, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_conservatory",
+      "title": "花房主题《玻璃花房的日光折射》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Warm translucent Japanese anime visual novel sanctuary theme, F major, 78 BPM. Delicate antique music box and shimmering glass prism chime intro melting into gentle plucked concert harp arpeggios, intimate warm felt piano melody, and tender legato string pads. Golden summer sunlight refracting through hundreds of handmade glass wind chimes inside an old coastal botanical conservatory, serene, healing, pure dreamy warmth, uncluttered acoustic mix, no vocals."
+    },
+    {
+      "id": "bgm_comedy",
+      "title": "轻松搞笑《复兴委员会的吵闹午后》",
+      "instrumental": true,
+      "duration_hint": 105,
+      "prompt": "Instrumental only, no vocals. Playful witty Japanese visual novel comedy slice-of-life BGM in classic Yuzusoft style, C major, 122 BPM. Bouncy staccato pizzicato strings, cheeky bright marimba and xylophone lead melody, nimble jazzy acoustic piano runs, light swinging brushed snare drum and walking upright bass. Lively lighthearted banter among high school friends on a sunny summer afternoon, charming and energetic without harshness, crisp dialogue-friendly mix, no vocals."
+    },
+    {
+      "id": "bgm_dusk_tender",
+      "title": "黄昏心动《橘色电车与未寄出的信》",
+      "instrumental": true,
+      "duration_hint": 125,
+      "prompt": "Instrumental only, no vocals. Deeply tender romantic Japanese visual novel sunset ballad in Makoto Shinkai style, E-flat major, 72 BPM. Expressive lyrical solo grand piano carrying a bittersweet fluttering melody supported by warm singing solo cello, soft acoustic guitar harmonics, and lush velvet string swells. Tangerine and rose dusk sunlight streaming through a seaside tram window, unspoken first love feelings and quiet heartbeat warmth, intimate acoustic hall mix, no vocals."
+    },
+    {
+      "id": "bgm_rain_hope",
+      "title": "骤雨与温柔《雨声、檐下与彩虹》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Poetic translucent Japanese anime visual novel summer rain shower theme, A major, 76 BPM. Crystalline Rhodes electric piano and soft felt piano droplets evoking gentle summer rain on glass, gradually embraced by warm comforting string ensemble, delicate flute countermelody, and subtle shimmering chime overtones. Sheltering together under a wooden seaside station roof as clouds part to reveal a rainbow over wet rails, gentle reassurance and quiet hope, pristine studio mix, no vocals."
+    },
+    {
+      "id": "bgm_festival",
+      "title": "夏祭烟火《汐见花火夜》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Radiant nostalgic Japanese summer festival anime visual novel soundtrack, D major with warm Japanese pentatonic accents, 96 BPM. Graceful expressive shinobue bamboo flute melody intertwined with sparkling modern healing grand piano, delicate koto plucks, warm sweeping strings, and gentle subtle festive percussion pulse. Glowing orange paper lanterns along a coastal seawall and blossoming fireworks reflecting on calm summer sea, romantic, festive yet deeply touching and refined, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_miracle_epilogue",
+      "title": "终章与奇迹《盛夏微光的约定》",
+      "instrumental": true,
+      "duration_hint": 135,
+      "prompt": "Instrumental only, no vocals. Transcendent heartwarming Makoto Shinkai theatrical anime visual novel true ending finale theme, D major, 90 BPM. Opens with delicate Japanese glass wind chimes and bright soaring grand piano recalling the main melody, swelling majestically into lush sweeping orchestral strings, shimmering concert harp glissandos, warm acoustic guitar, glowing french horns, and uplifting soft orchestral percussion. Reborn glass conservatory bathed in dazzling summer starlight and golden morning sunbeams, joyful tears and pure eternal promise, cinematic studio perfection, no vocals."
+    },
+    {
+      "id": "bgm_hina_theme",
+      "title": "日向阳菜角色主题曲《向日葵与柠檬气泡》",
+      "instrumental": true,
+      "duration_hint": 110,
+      "prompt": "Instrumental only, no vocals. Bright energetic Japanese visual novel heroine character theme in Yuzusoft style, A major, 118 BPM. Sparkly sunny acoustic guitar strumming, joyful bouncing upright piano melody, crisp playful tambourine and light snare groove, warm upbeat bass and cheerful glockenspiel accents. Sunflowers, fizzy lemon soda, and a lively affectionate childhood friend smiling on a dazzling blue summer afternoon, uplifting and refreshing, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_shiori_theme",
+      "title": "白露栞角色主题曲《潮汐琉璃与透明回响》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Ethereal translucent Japanese visual novel heroine theme in Makoto Shinkai style, E major, 76 BPM. Sparkling crystal celesta and glass wind chime harmonics opening into a pure delicate solo grand piano melody, accompanied by soft airy string harmonics and gentle harp arpeggios. Cool sea breeze, translucent azure glass chimes refracting sunlight, serene quiet grace hiding tender warmth, pristine concert hall reverb, no eerie drones, no vocals."
+    },
+    {
+      "id": "bgm_honoka_theme",
+      "title": "浅羽穗花角色主题曲《白桃押花与初恋微风》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Pure sweet first-love Japanese visual novel heroine theme in Yuzusoft style, F major, 88 BPM. Delicate pastel music box intro blossoming into warm lyrical flute melody, tender plucked concert harp, gentle intimate acoustic piano chords, and soft comforting strings. Pressed white peach blossoms, handmade glass bookmark, sincere gentle smile and translucent summer breeze, heartwarming innocent sweetness, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_rion_theme",
+      "title": "星野凛音角色主题曲《星海竖笛与傲娇节拍》",
+      "instrumental": true,
+      "duration_hint": 110,
+      "prompt": "Instrumental only, no vocals. Playful charming Japanese visual novel tsundere heroine theme in Yuzusoft style, D major, 112 BPM. Nimble expressive wooden recorder and flute lead dancing over crisp staccato pizzicato strings and bouncy acoustic piano rhythm, softening gracefully in the bridge into a sweet romantic piano and warm cello phrase showing her hidden affectionate side. Bright seaside school corridor, witty, spirited and endearing, crisp dialogue-friendly mix, no vocals."
+    },
+    {
+      "id": "bgm_morning_tram",
+      "title": "晨间通学《薄荷电车与海风清晨》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Fresh luminous Makoto Shinkai morning commute anime visual novel BGM, G major, 102 BPM. Crisp acoustic guitar fingerpicking, sparkling sunlit piano chords, gentle brushed light percussion, subtle rhythmic shaker evoking a mint-white coastal tram gliding beside a glittering morning sea, accented with delicate glass chime sparkles. Hopeful crisp morning sunlight, airy and inviting, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_classroom_noon",
+      "title": "午后教室《白纱窗帘与懒洋洋的蝉鸣》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Relaxed cozy Japanese visual novel summer afternoon classroom BGM, C major, 82 BPM. Gentle laid-back felt piano playing a lazy nostalgic melody, warm mellow marimba harmonics, soft plucked acoustic guitar and delicate pizzicato touches. White gauze curtains billowing slowly in warm ocean breeze outside a sunlit seaside high school classroom, peaceful drowsy summer warmth, uncluttered behind dialogue, no vocals."
+    },
+    {
+      "id": "bgm_shopping_fun",
+      "title": "潮风商店街《刨冰、弹珠汽水与吵闹午后》",
+      "instrumental": true,
+      "duration_hint": 105,
+      "prompt": "Instrumental only, no vocals. Cheerful retro Japanese seaside shopping street visual novel BGM, B-flat major, 120 BPM. Upbeat breezy summer light jazz featuring sunny ukulele strums, cheeky playful xylophone and marimba melody, swinging acoustic piano comping, light brushed drums and nimble walking acoustic bass. Shaved ice stalls, clinking glass ramune bottles, striped awnings and lively friendly laughter on a bright summer afternoon, crisp warm mix, no vocals."
+    },
+    {
+      "id": "bgm_flower_terrace",
+      "title": "阶梯海滨花圃《海风与野花漫坡》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Graceful pastoral Japanese visual novel waltz in 3/4 time, G major, 92 BPM. Light dancing acoustic piano waltz accompaniment, breezy singing concert flute melody, warm lush string ensemble swells, and gentle acoustic guitar arpeggios. Terraced coastal flower garden filled with pink and white wild blossoms overlooking a sparkling azure bay, airy, radiant, romantic and refreshing, clean studio mix, no vocals."
+    },
+    {
+      "id": "bgm_sunset_confession",
+      "title": "夕阳告白《橘色海平面上的心跳》",
+      "instrumental": true,
+      "duration_hint": 130,
+      "prompt": "Instrumental only, no vocals. Deeply moving Makoto Shinkai theatrical anime visual novel confession soundtrack, E-flat major, 70 BPM. Begins with an intimate tender solo grand piano carrying a heartfelt yearning melody, gradually joined by an expressive singing solo cello and swelling lush romantic orchestral strings building to an emotional luminous golden climax. Glowing tangerine sunset over the summer ocean horizon, racing heartbeat and sincere eternal love, pristine cinematic studio master, no vocals."
+    },
+    {
+      "id": "bgm_starry_promise",
+      "title": "星空约定《白灯塔与夏夜星河》",
+      "instrumental": true,
+      "duration_hint": 125,
+      "prompt": "Instrumental only, no vocals. Serene romantic starry summer night anime visual novel ballad, D-flat major, 72 BPM. Intimate luminous grand piano nocturne intertwined with shimmering concert harp arpeggios, crystalline glass chime harmonics, and whisper-soft velvet string pads. Standing beside a white coastal lighthouse beneath a breathtaking Milky Way summer sky, quiet eternal vow, pure magic and tender tranquility, clean concert reverb, no vocals."
+    },
+    {
+      "id": "bgm_storm_resolve",
+      "title": "暴雨守护《骤雨穹顶与紧握的手》",
+      "instrumental": true,
+      "duration_hint": 115,
+      "prompt": "Instrumental only, no vocals. Emotional determined Japanese anime visual novel dramatic theme in Makoto Shinkai style, A minor rising toward hopeful C major, 124 BPM. Driving rhythmic grand piano ostinato, urgent passionate legato and staccato orchestral strings, steady uplifting timpani and warm orchestral percussion, soaring hopeful violin melody breaking through the rain. Holding hands tightly inside a glass conservatory during a sudden summer squall with unwavering courage and devotion, zero horror or scary dissonance, clean cinematic mix, no vocals."
+    },
+    {
+      "id": "bgm_warm_memory",
+      "title": "温柔回忆《三十年前的汐砂风铃》",
+      "instrumental": true,
+      "duration_hint": 120,
+      "prompt": "Instrumental only, no vocals. Nostalgic bittersweet healing Japanese visual novel reminiscence theme, F major, 78 BPM. Warm expressive European-style accordion melody gently paired with fingerstyle nylon acoustic guitar, delicate antique music box sparkles, and soft tender upright piano chords. Treasured sepia memories of handmade seaside glass wind chimes from thirty summers ago, comforting gentle ache and loving warmth, clean intimate studio mix, no vocals."
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "seabreeze-windchime",
+    "title": "汐见风铃与盛夏微光",
+    "carrier": "renpy",
+    "project_root": "D:\\Work\\09-flagship--大型制作项目\\seabreeze-windchime--视觉小说"
+  },
+  "interview": {
+    "locked": true,
+    "conducted_at": "2026-12-08T20:00:00+08:00",
+    "conducted_by": "antigravity-asset-pipeline-director",
+    "rounds": [
+      {
+        "round": 1,
+        "topic": "gameplay",
+        "question": "游戏载体形态选择",
+        "options_offered": [
+          "Ren'Py 桌面视觉小说",
+          "Ren'Py 进阶演出版（樱花粒子/光斑动效、定制可爱 UI 与精致转场）",
+          "Web 浏览器互动视觉小说"
+        ],
+        "chosen": "Ren'Py 进阶演出版（在标准体验基础上增加樱花粒子/光斑动效、定制可爱 UI 与精致转场）",
+        "rejected": [
+          "Web 浏览器互动视觉小说"
+        ],
+        "rationale": "追求完整商业级 Galgame 演出体验、颗粒度极高的粒子光影与全套定制 UI。"
+      },
+      {
+        "round": 1,
+        "topic": "tone",
+        "question": "世界观与恋爱基调",
+        "options_offered": [
+          "柚子社风·纯爱日常轻奇幻",
+          "纯粹校园青春恋爱",
+          "轻悬疑/时空系恋爱",
+          "华丽异世界/魔法学院恋爱"
+        ],
+        "chosen": "柚子社风·纯爱日常轻奇幻（校园+一点点奇幻/民俗秘密，日常甜宠搞笑，严格 1v1 进线专一纯爱，无胃痛狗血）",
+        "rejected": [
+          "胃痛狗血三角恋与修罗场",
+          "厚重暗黑悬疑基调"
+        ],
+        "rationale": "轻松高甜群像喜剧开篇，轻奇幻作情绪催化剂，进线后严格 1v1 双向治愈纯爱。"
+      },
+      {
+        "round": 2,
+        "topic": "visual",
+        "question": "美术画风与视觉雷区",
+        "options_offered": [
+          "柚子社清透赛璐璐风",
+          "新海诚光影剧场版风（通透蓝天白云、细腻丁达尔光斑与镜头光晕，背景如剧场版动画，人物清丽柔美）",
+          "华丽轻幻想水彩插画风",
+          "现代清爽轻小说封面风"
+        ],
+        "chosen": "新海诚光影剧场版风；全套 UI 精细自设计，加入丰富贴合主题的小元素，尤其文本框重点融入大量主题小元素",
+        "rejected": [
+          "AI 塑料油光与脏暗阴影",
+          "立绘假白边与抠图毛刺",
+          "人物跨场景变脸与换装失真",
+          "粗糙默认灰框 UI"
+        ],
+        "rationale": "将新海诚式极清透光影剧场版背景与清丽柔美二次元角色融合，并通过纯手工精致 UI 道具感强化沉浸氛围。"
+      },
+      {
+        "round": 3,
+        "topic": "character",
+        "question": "女主阵容与年龄段",
+        "options_offered": [
+          "经典 4 女主全阵容（17-18 岁高中阶段）",
+          "精炼 3 女主铁三角",
+          "大学/轻社团 4 女主阵容",
+          "双女主双核心"
+        ],
+        "chosen": "经典 4 女主全阵容（17-18 岁高中阶段：元气阳光青梅 / 背负奇幻秘密的清冷少女 / 温柔反差萌知性学姐 / 嘴硬心软傲娇同级生，各自带标志配饰与专属主题小元素）",
+        "rejected": [
+          "双女主精简架构"
+        ],
+        "rationale": "完整覆盖柚子社黄金 4 女主生态位，每位角色拥有鲜明剪影配饰与专属主题视觉符号。"
+      },
+      {
+        "round": 3,
+        "topic": "audio",
+        "question": "配音语言、配乐方向与音频雷区",
+        "options_offered": [
+          "原创中文配音 + 温暖通透钢琴弦乐 BGM",
+          "原创日系风配音 + 治愈夏日钢琴/木吉他 BGM + 清脆柔和 UI 音效",
+          "纯 BGM 与音效无配音"
+        ],
+        "chosen": "原创日系风配音（贴近经典日系 Galgame 听感）+ 治愈夏日钢琴/木吉他 BGM + 清脆柔和 UI 音效（严禁机械感与尖锐电流声）",
+        "rejected": [
+          "机械感 TTS",
+          "尖锐刺耳电流声与高频蜂鸣"
+        ],
+        "rationale": "贴近经典日系 Galgame 听觉质感，配以清澈夏日声学配乐和玻璃风铃/纸张翻页类物理采样 UI 音效。"
+      },
+      {
+        "round": 4,
+        "topic": "tone",
+        "question": "故事舞台与轻奇幻意象母题",
+        "options_offered": [
+          "临海电车与「琉璃风铃」夏色小镇",
+          "山丘学园与「黄昏钟楼天文台」",
+          "夏夜神社与「心语花灯」温泉镇"
+        ],
+        "chosen": "临海电车与「琉璃风铃」夏色小镇（碧海坡道、旧玻璃花房、会轻响回应心意的玻璃风铃——UI 与对话框融入风铃吊坠、日光棱镜、星屑波纹与手账信笺小元素）",
+        "rejected": [],
+        "rationale": "临海电车、旧玻璃花房与琉璃风铃天然契合新海诚夏日晴空光影，且为全套 UI 小元素提供极佳实体锚点。"
+      },
+      {
+        "round": 4,
+        "topic": "gameplay",
+        "question": "首版目标规模",
+        "options_offered": [
+          "高完成度可玩旗舰 Demo",
+          "完整多路线旗舰长篇（完整共通线 + 4 条独立个人线全章节 + 多张事件 CG + 全系统鉴赏室，按四大拍板节点分阶段滚动推进）"
+        ],
+        "chosen": "完整多路线旗舰长篇（完整共通线 + 4 条独立个人线全章节 + 多张事件 CG + 全系统鉴赏室，按四大拍板节点分阶段滚动推进）",
+        "rejected": [],
+        "rationale": "以商业级完整多路线旗舰结构立项，严格遵循四大拍板点（大纲→立绘→背景→配音）逐批过审再铺量。"
+      },
+      {
+        "round": 5,
+        "topic": "character",
+        "question": "拍板点 1 审阅：3 号女主人设调整",
+        "options_offered": [
+          "保留高三温柔反差学姐（樱庭悠乃）",
+          "替换为初恋透明感清纯甜妹系学妹（浅羽穗花）"
+        ],
+        "chosen": "替换 3 号女主为清纯甜妹系高一学妹「浅羽穗花（honoka）」——与元气活力青梅阳菜形成鲜明区分，以淡淡梨涡、押花玻璃书签与手工草莓奶冻突出初恋透明感与专一勇气",
+        "rejected": [
+          "高三知性大姐姐/学姐模板（樱庭悠乃）"
+        ],
+        "rationale": "用户更偏好纯爱清纯甜妹生态位，使 4 女主覆盖元气青梅、清冷秘密、初恋清纯甜妹、傲娇同级生的极高人气组合。"
+      },
+      {
+        "round": 5,
+        "topic": "gameplay",
+        "question": "拍板点 1 审阅：主线与个人线篇幅结构调整",
+        "options_offered": [
+          "维持 5 章共通线（40%）+ 每线 4 章+终章（60%）",
+          "重主线结构：10 章三大幕主线（~68%）+ 4 条精炼高甜个人线各 3 章+终章（~32%）+ 全通 True Epilogue"
+        ],
+        "chosen": "重主线结构：主线扩充至 10 章三大幕（约 20–22 万字，占单周目 ~68%，8 张主线大事件 CG）；4 条 1v1 个人线精炼为各 3 章+终章（约 3.5–4 万字/线，各 5 张精选 CG），并增设全通 4 线后零后宫冲突的治愈大团圆 True Epilogue《盛夏微光的彼端》",
+        "rejected": [
+          "主线偏短、分支偏长注水结构"
+        ],
+        "rationale": "彻底避免主线仓促切分支，用十章饱满群像铺垫整个盛夏复兴冒险，进线后零注水直入最高浓度纯爱告白与治愈收束。"
+      }
+    ]
+  },
+  "visual": {
+    "style_name": "新海诚光影剧场版 × 柚子社清透纯爱（夏色临海琉璃风铃主题）",
+    "base_model": "待美术管线勘察锁定（优先 ComfyUI 高通透二次元光影管线 / Nano Banana Pro 精细定妆与背景）",
+    "locked_lora": [],
+    "palette": {
+      "primary": "#58A6E8",
+      "secondary": "#FFF8EE",
+      "accent": "#F29AB8",
+      "allowed_drift": 12
+    },
+    "sprite_spec": {
+      "width": 1024,
+      "height": 1536,
+      "require_alpha": true,
+      "max_fringe_px": 2,
+      "alpha_threshold": 8
+    },
+    "ui_spec": {
+      "icon_width": 64,
+      "icon_height": 64,
+      "icon_safe_zone_ratio": 0.1,
+      "icon_max_fringe_px": 1
+    },
+    "forbidden": [
+      "AI 塑料油光与过饱和脏暗阴影",
+      "立绘假白边与抠图毛刺",
+      "人物跨场景变脸、发色瞳色漂移或标志性配饰丢失",
+      "粗糙默认灰框 UI 或廉价硬块界面（全套 UI 必须手工精细设计，融入大量契合琉璃风铃/日光棱镜/海浪星屑/手账信笺主题小元素，尤其是文本框）",
+      "白学、三角恋、修罗场、NTR 或后宫等违背 1v1 纯爱铁律的演出元素"
+    ]
+  },
+  "audio": {
+    "bgm_target_lufs": -14,
+    "voice_target_lufs": -16,
+    "sfx_target_lufs": -18,
+    "sfx_true_peak_max_dbtp": -1.0,
+    "lufs_tolerance": 2.5,
+    "true_peak_max_dbtp": -1.0,
+    "bgm_runtime_gain_db": -2.85,
+    "bgm_voice_duck_db": -6.94,
+    "voice_runtime_gain_db": -0.92,
+    "min_voice_over_bgm_db": 6,
+    "tail_silence_max_ms": 300,
+    "head_click_max_ms": 20,
+    "bgm_head_silence_max_ms": 200,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "voice_requires_annotation": true,
+    "forbidden": [
+      "机械感 TTS 与生硬合成断句",
+      "阴间刺耳高频蜂鸣与电流底噪",
+      "削波爆音与人声被 BGM 盖过",
+      "未经授权克隆第三方声优人声"
+    ],
+    "spectral_warn": {
+      "tone_band_hz": [4000, 12000],
+      "tone_min_q": 30,
+      "tone_min_prominence_db": 20,
+      "hum_band_hz": [20, 80],
+      "hum_max_energy_ratio": 0.05,
+      "bgm_hum_max_energy_ratio": 0.2,
+      "skip_tone_for_sfx": true,
+      "skip_hum_for_sfx": true
+    }
+  },
+  "gameplay": {
+    "genre": "visual_novel",
+    "camera": "none",
+    "high_concept": "临海电车与琉璃风铃夏色小镇的柚子社式 4 女主纯爱轻奇幻视觉小说：在旧玻璃花房与海风坡道之间倾听风铃映出的心愿微光，以高甜日常与 1v1 专一恋爱共赴盛夏之约。",
+    "branching": true,
+    "gltf_checks": {
+      "enabled": false
+    }
+  },
+  "characters": [
+    {
+      "id": "hina",
+      "name": "日向阳菜（Hinata Hina）",
+      "age_band": "teen",
+      "temperament": "高二元气阳光青梅，行动力满分、偶尔天然呆，是气氛制造者与海风波子汽水爱好者；实则内心细腻害怕告别，珍视盛夏当下",
+      "silhouette_marks": [
+        "蜂蜜焦糖色及肩短发配橘色双侧编发发带与迷你向日葵发饰",
+        "帆布挎包垂挂透明柠檬黄玻璃珠挂件"
+      ],
+      "voice": {
+        "profile_id": "jp_hina_genki",
+        "direction": "明亮清脆的元气日系少女音，尾音带笑意与阳光弹性，感性时刻柔和透亮",
+        "pitch_range_hz": [230, 390],
+        "forbidden_traits": ["尖锐幼态刺耳音", "机械播报腔"]
+      }
+    },
+    {
+      "id": "shiori",
+      "name": "白露栞（Shiratsuyu Shiori）",
+      "age_band": "teen",
+      "temperament": "高二清冷透明转学生，旧玻璃花房守铃人后裔，起初保持半步距离偶有呆萌冷吐槽，熟络后流露笨拙温柔与极甜反差",
+      "silhouette_marks": [
+        "银白淡海蓝渐变长直发配左侧水蓝琉璃风铃发簪与单边迷你风铃耳坠",
+        "白色轻薄亚麻披肩与多面切割透明玻璃棱镜挂坠"
+      ],
+      "voice": {
+        "profile_id": "jp_shiori_ethereal",
+        "direction": "轻柔透明带空气感的清冷日系少女音，语速偏缓舒展、吐字如风铃清澈",
+        "pitch_range_hz": [210, 340],
+        "forbidden_traits": ["气若游丝听不清", "毫无感情的机器音"]
+      }
+    },
+    {
+      "id": "honoka",
+      "name": "浅羽穗花（Asaba Honoka）",
+      "age_band": "teen",
+      "temperament": "高一清纯柔光甜妹学妹，初恋透明感十足，笑起来有淡淡梨涡、说话轻软真诚，喜欢在旧玻璃花房采花做押花书签和手工草莓奶冻；虽自幼体弱怕成负担，却对喜欢的人极其专一勇敢",
+      "silhouette_marks": [
+        "浅樱奶茶棕齐肩微卷发配双侧珍珠樱花小发夹",
+        "白色蕾丝蝴蝶结领结与随身透明押花玻璃书签吊坠"
+      ],
+      "voice": {
+        "profile_id": "jp_honoka_pure_sweet",
+        "direction": "清澈柔甜、带初恋透明感与温暖呼吸感的日系清纯少女音，真挚直球时澄澈坚定",
+        "pitch_range_hz": [225, 375],
+        "forbidden_traits": ["刻意装幼态尖叫", "发嗲过腻油腻腔", "机械播报腔"]
+      }
+    },
+    {
+      "id": "rion",
+      "name": "星野凛音（Hoshino Rion）",
+      "age_band": "teen",
+      "temperament": "高二风纪委员兼吹奏乐部竖笛手，嘴硬挑剔的欢喜冤家，实则极其忠诚细心、默默照料他人，傲转娇后甜度极高",
+      "silhouette_marks": [
+        "绀夜蓝黑长发偏侧双马尾与左侧双枚银蓝星形金属发夹",
+        "右手腕蓝白银丝编织海浪幸运手绳"
+      ],
+      "voice": {
+        "profile_id": "jp_rion_tsundere",
+        "direction": "清亮利落、略带傲气但脸红结巴撒娇时反差极甜的日系傲娇少女音",
+        "pitch_range_hz": [220, 370],
+        "forbidden_traits": ["泼辣尖叫破音", "生硬棒读"]
+      }
+    },
+    {
+      "id": "haruma",
+      "name": "夏川晴真（Natsukawa Haruma）",
+      "age_band": "teen",
+      "temperament": "高二男主角，稳重温柔、情商在线且幽默接梗，擅长手工玻璃冷作金缮修复与复古胶片摄影，绝不中央空调、进线后绝对专一",
+      "silhouette_marks": [
+        "暖黑棕清爽微卷短发与温和浅茶眼眸",
+        "常服随身佩戴银黑复古半格胶片相机"
+      ]
+    }
+  ],
+  "notes": "核心执行规范：1) 严格遵守四大拍板节点（故事大纲→女主定妆照→核心背景样张→4女主日系试听样音），未获用户点头前绝不批量铺开全量资产；2) 全套 Ren'Py UI 必须精细手工绘制与编排，尤其对话框要融合玻璃风铃吊坠、日光棱镜边框、海浪星屑纹样、手账邮票与各角色专属徽章等丰富主题小元素；3) 拍板点 1 修订已锁定：3 号女主为清纯甜妹学妹浅羽穗花（honoka），采用 10 章三大幕重主线（~68%）+ 4 线精炼各 3 章+终章（~32%）+ 全通 True Epilogue 结构。"
+}
