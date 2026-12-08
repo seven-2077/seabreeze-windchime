@@ -1,0 +1,135 @@
+# ★ 命门状态层：跨季伏笔与主线总账本（每集必更 · 含 S1~S4 F01~F10 全部伏笔）
+# 规则：check.py 会自动检查 current_ep > payoff_planned 且 status == "open" 的逾期伏笔并报警！
+
+threads:
+  - id: "M01"
+    title: "汐见书阁守护计划与七枚记忆押花书签收集（当前 1/7）"
+    level: "season"
+    owner: "all"
+    planted_ep: 1
+    payoff_planned: 50
+    progress: "1/7"
+    status: "open"
+    summary: "旧校舍二楼汐见书阁面临学期末改建电子终端室危机；需在十月底海风秋日读书祭前寻回七枚记忆押花书签、重聚校园人气以永久保留书阁。"
+    constraint: "严禁一集找出多枚书签赶进度；每卷按 arcs.md 节奏稳步释放（Vol.1 至多找到 2/7）。"
+
+  - id: "M02"
+    title: "借书卡第三人浅蓝钢笔批注与「朝雾澄子」之谜"
+    level: "season"
+    owner: "sosuke"
+    planted_ep: 1
+    payoff_planned: 50
+    progress: "1/4"
+    status: "open"
+    summary: "《海风诗抄》借书卡上除夏川凪与白露澄外，还有第三人用浅蓝钢笔写下的温柔批注；将在 EP.02 由宗介初提初代图书委员「朝雾澄子」之名，并于 Vol.2 读书祭归来重逢。"
+    constraint: "EP.02 宗介只点出『朝雾澄子』姓名与初代图书委员身份，绝不提前剧透她会来参加读书祭或星汐主铃底座尾页。"
+
+  - id: "F01"
+    title: "旧借书卡上的并排双签「夏川凪 & 白露澄」与秘密交换日记"
+    level: "macro"
+    owner: "shiori"
+    planted_ep: 0
+    payoff_planned: 88
+    progress: "2/4"
+    status: "open"
+    summary: "外公工具箱与《海风诗抄》封底的泛黄借书卡显示夏川凪与白露澄当年故意前后脚借同一本书当秘密交换日记；Vol.1 借书卡双签甜回彻底看清细节，Vol.4 随《海风诗集》手抄尾页圆满大回收。"
+    constraint: "Vol.4 E86 前严禁揭露三十年前真相与星汐主铃底座夹层。"
+
+  - id: "F02"
+    title: "失落的第五枚古铃——「秋樱书签铃（コスモス栞鈴）」"
+    level: "macro"
+    owner: "shiori"
+    planted_ep: 0
+    payoff_planned: 50
+    progress: "1/4"
+    status: "open"
+    summary: "S1 宗介提及的扁平琉璃书签古铃，独爱秋风与旧书香；当互相心动的两人在书阁共读同一句心跳文字时会微颤发光。EP.01 1/7 押花书签已苏醒，书签铃本体待 Vol.1 中段（E10）正式唤醒。"
+    constraint: "仅产生感官残响与温柔光尘，严禁写成精准读心术。"
+
+  - id: "F03"
+    title: "白猫波子爱往旧校舍跑 & 老暖气片下的三十年前松香木盒"
+    level: "macro"
+    owner: "ramune"
+    planted_ep: 0
+    payoff_planned: 58
+    progress: "2/4"
+    status: "open"
+    summary: "前半拍（爱往旧校舍东翼跑、常驻汐见书阁）已承接；后半拍将在 Vol.3 初雪日由波子在老暖气片旁扒出松香木盒（含冬日烤苹果食谱与围巾织法手账）。"
+    constraint: "Vol.3 凛冬前严禁提前发现暖气片下的松香木盒。"
+
+  - id: "F04"
+    title: "穗花押花手账末页的焦糖红枫叶（10.14 白色墨水漂流信）"
+    level: "macro"
+    owner: "honoka"
+    planted_ep: 0
+    payoff_planned: 82
+    progress: "1/4"
+    status: "open"
+    summary: "穗花在花圃旧木箱捡到的焦糖红枫叶，逆光下叶背藏有初代园艺社创社者朝雾澄子所写『10.14 愿下一个爱花又爱读书的女孩也在这里遇见温柔的人』；Vol.1 E14 发现淡字悬念，Vol.2 看清落款，Vol.4 穗花封存新樱花书签传给高一新生圆满收束。"
+    constraint: "E14 前穗花只当它是普通完整落叶，绝不能提前发现背面字迹。"
+
+  - id: "F05"
+    title: "晴真暑假胶卷多曝光的「半格旧书架拱窗光影」废片"
+    level: "season"
+    owner: "haruma"
+    planted_ep: 0
+    payoff_planned: 42
+    progress: "1/4"
+    status: "open"
+    summary: "冲印店取回的暑假胶卷末尾多叠印了半格旧书架与拱窗斜阳；将在 Vol.2 晴朗秋日 16:15 与汐见书阁实景光斑严丝合缝重合，按开松动书架背板发现旧合奏竖笛乐谱暗格与 5/7 海雾白铃书签。"
+    constraint: "Vol.2 E41 前不可提前打开书架背板暗格。"
+
+  - id: "F06"
+    title: "凛音中学竖笛乐谱扉页的匿名铅笔鼓励便签"
+    level: "character"
+    owner: "rion"
+    planted_ep: 0
+    payoff_planned: 68
+    progress: "1/4"
+    status: "open"
+    summary: "支撑凛音走出中学孤立低谷的匿名铅笔便签『认真吹笛子的人，连海风都会为你停下来听』，字迹末端小勾竟是两年前送玻璃耗材路过中学的晴真随手留下的！Vol.2 再次一闪而过，Vol.3 凛冬 1v1 专宠回核弹回收。"
+    constraint: "Vol.3 E67 前绝对禁止晴真与凛音任何一方认出或点破作者身份！"
+
+  - id: "F07"
+    title: "阳菜与晴真小学埋在旧校舍窗下的「十年愿望玻璃瓶」"
+    level: "character"
+    owner: "hina"
+    planted_ep: 0
+    payoff_planned: 56
+    progress: "1/4"
+    status: "open"
+    summary: "埋在旧校舍窗下花坛的玻璃瓶，内藏小学阳菜歪扭写下的三条愿望（①高二传纸条 ②书阁偷吃菠萝包 ③文化祭/读书祭牵手逛摊位）。Vol.1 E13 铲子碰响，E17 打开解锁愿望打卡支线，Vol.3 初冬圆满。"
+    constraint: "E17 打开瓶子前，阳菜与晴真均记不清具体三条内容。"
+
+  - id: "F08"
+    title: "花房历史档案册水渍晕开的「秋日书阁再会（秋之约）」"
+    level: "macro"
+    owner: "sosuke"
+    planted_ep: 0
+    payoff_planned: 88
+    progress: "2/4"
+    status: "open"
+    summary: "串联 S1 玻璃花房与 S2 汐见书阁的四季之约——夏守海角听风铃，秋守书阁读旧信；Vol.4 与外公外婆《海风诗集》尾页彻底合拢。"
+    constraint: "按四季自然展开，不在单卷内提前讲完冬春之约。"
+
+  - id: "F09"
+    title: "白帆咖啡屋菜单背面的「四季读书饮品暗号」"
+    level: "season"
+    owner: "kotoha"
+    planted_ep: 0
+    payoff_planned: 16
+    progress: "1/4"
+    status: "open"
+    summary: "白帆菜单背面手绘『秋天带一本书来点热可可半价』暗号；将于 Vol.1 E09 正式由全员打卡激活，成为放学雨天与考前自习的第二固定据点。"
+    constraint: "回收后转为常驻高甜舞台，不强行制造商业危机。"
+
+  - id: "F10"
+    title: "汐见线纪念车票背面「四季印章集卡位」（当前 1/4 夏·琉璃风铃）"
+    level: "macro"
+    owner: "all"
+    planted_ep: 0
+    payoff_planned: 104
+    progress: "1/4"
+    status: "open"
+    summary: "四枚季节印章贯穿全年 104 集：夏·琉璃风铃（已亮）→ 秋·红叶书本（Vol.2 E50）→ 冬·初雪毛线（Vol.3 E74）→ 春/十二月·海风樱花（Vol.4 E104 考研收官全剧终集齐）。"
+    constraint: "严格每卷末仅点亮一枚对应季节印章，绝不跳季。"

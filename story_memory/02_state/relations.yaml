@@ -1,0 +1,238 @@
+# ★ 命门状态层：双向关系矩阵与精确双向称谓映射（每集必更）
+# 说明：check.py 第 2 项检查会读取本文件，若某角色台词中出现其对另一角色的 forbidden_calls 错称则立刻告警！
+
+relations:
+  # === 晴真 <-> 日向阳菜 ===
+  - pair: "haruma_hina"
+    from: "hina"
+    to: "haruma"
+    stage: "青梅默契·心跳初萌"
+    trust: 92
+    affection: 38
+    calls_zh:
+      - "晴真"
+    calls_ja:
+      - "晴真"
+    forbidden_calls_zh:
+      - "夏川同学"
+      - "夏川君"
+      - "晴真前辈"
+    forbidden_calls_ja:
+      - "夏川くん"
+      - "夏川さん"
+      - "晴真先輩"
+    note: "十年邻家青梅，永远直呼「晴真」；绝不生疏称姓氏。"
+
+  - pair: "haruma_hina"
+    from: "haruma"
+    to: "hina"
+    stage: "青梅默契·心跳初萌"
+    trust: 92
+    affection: 38
+    calls_zh:
+      - "阳菜"
+    calls_ja:
+      - "陽菜"
+    forbidden_calls_zh:
+      - "日向同学"
+      - "日向小姐"
+    forbidden_calls_ja:
+      - "日向さん"
+    note: "晴真直呼「阳菜」。"
+
+  # === 晴真 <-> 白露栞 ===
+  - pair: "haruma_shiori"
+    from: "shiori"
+    to: "haruma"
+    stage: "融冰信赖·清冷微甜"
+    trust: 84
+    affection: 34
+    calls_zh:
+      - "夏川同学"
+      - "夏川君"
+    calls_ja:
+      - "夏川さん"
+      - "夏川くん"
+    forbidden_calls_zh:
+      - "晴真前辈"
+      - "喂夏川"
+    forbidden_calls_ja:
+      - "晴真先輩"
+      - "おい夏川"
+    note: "Vol.1–2 保持礼貌敬称「夏川同学/夏川さん」（梦话除外）；到 Vol.3 冬日深甜期才正式解锁「晴真君」。"
+
+  - pair: "haruma_shiori"
+    from: "haruma"
+    to: "shiori"
+    stage: "融冰信赖·清冷微甜"
+    trust: 84
+    affection: 34
+    calls_zh:
+      - "栞"
+    calls_ja:
+      - "栞"
+    forbidden_calls_zh:
+      - "白露小姐"
+    forbidden_calls_ja:
+      - "白露様"
+    note: "S1 盛夏并肩修铃后已自然直呼「栞」。"
+
+  # === 晴真 <-> 浅羽穗花 ===
+  - pair: "haruma_honoka"
+    from: "honoka"
+    to: "haruma"
+    stage: "初恋憧憬·书签之约"
+    trust: 86
+    affection: 37
+    calls_zh:
+      - "前辈"
+      - "晴真前辈"
+    calls_ja:
+      - "先輩"
+      - "晴真先輩"
+    forbidden_calls_zh:
+      - "夏川同学"
+      - "夏川君"
+    forbidden_calls_ja:
+      - "夏川くん"
+      - "夏川さん"
+    note: "高一学妹对晴真永远带敬称「前辈 / 晴真前辈」，绝不直呼大名或喊同级称谓。"
+
+  - pair: "haruma_honoka"
+    from: "haruma"
+    to: "honoka"
+    stage: "初恋憧憬·书签之约"
+    trust: 86
+    affection: 37
+    calls_zh:
+      - "穗花"
+      - "小穗花"
+    calls_ja:
+      - "穂花"
+    forbidden_calls_zh:
+      - "浅羽同学"
+      - "浅羽学妹"
+    forbidden_calls_ja:
+      - "浅羽さん"
+    note: "温柔亲近直呼「穗花 / 小穗花」。"
+
+  # === 晴真 <-> 星野凛音 ===
+  - pair: "haruma_rion"
+    from: "rion"
+    to: "haruma"
+    stage: "欢喜冤家·笔记暗糖"
+    trust: 85
+    affection: 36
+    calls_zh:
+      - "夏川"
+      - "夏川晴真"
+      - "你"
+      - "晴真"
+    calls_ja:
+      - "夏川"
+      - "夏川晴真"
+      - "あんた"
+      - "あなた"
+      - "晴真"
+    forbidden_calls_zh:
+      - "晴真前辈"
+      - "夏川哥哥"
+    forbidden_calls_ja:
+      - "晴真先輩"
+      - "夏川お兄ちゃん"
+    note: "公开或风纪训话喊「夏川 / 夏川晴真」，熟甜或炸毛破防时偶尔喊「晴真 / 笨蛋晴真」。"
+
+  - pair: "haruma_rion"
+    from: "haruma"
+    to: "rion"
+    stage: "欢喜冤家·笔记暗糖"
+    trust: 85
+    affection: 36
+    calls_zh:
+      - "凛音"
+      - "星野"
+    calls_ja:
+      - "凛音"
+      - "星野"
+    forbidden_calls_zh:
+      - "星野小姐"
+    forbidden_calls_ja:
+      - "星野様"
+    note: "S2 起基本称「凛音」（逗她炸毛时偶喊「小凛」需有上下文铺垫）。"
+
+  # === 女主间闺蜜矩阵（杜绝修罗场，强化少女互助） ===
+  - pair: "hina_rion"
+    from: "hina"
+    to: "rion"
+    stage: "挚友闺蜜·一动一静"
+    trust: 90
+    affection: 88
+    calls_zh:
+      - "凛音"
+    calls_ja:
+      - "凛音"
+    forbidden_calls_zh:
+      - "星野小姐"
+    forbidden_calls_ja:
+      - "星野様"
+    note: "亲密挚友，阳菜常被凛音抓包偷吃零食，但彼此最护短。"
+
+  - pair: "shiori_rion"
+    from: "shiori"
+    to: "rion"
+    stage: "天然冷吐槽与认真风纪"
+    trust: 80
+    affection: 78
+    calls_zh:
+      - "星野同学"
+    calls_ja:
+      - "星野さん"
+    forbidden_calls_zh:
+      - "小凛"
+    forbidden_calls_ja:
+      - "りおんちゃん"
+    note: "栞以礼貌「星野同学」一本正经拆穿凛音嘴硬，是全作高光喜剧组合。"
+
+  - pair: "honoka_all_senpai"
+    from: "honoka"
+    to: "hina_shiori_rion"
+    stage: "备受宠爱的可爱学妹"
+    trust: 88
+    affection: 86
+    calls_zh:
+      - "阳菜前辈"
+      - "栞前辈"
+      - "凛音前辈"
+    calls_ja:
+      - "陽菜先輩"
+      - "栞先輩"
+      - "凛音先輩"
+    forbidden_calls_zh:
+      - "日向同学"
+      - "白露同学"
+      - "星野同学"
+    forbidden_calls_ja:
+      - "日向さん"
+      - "白露さん"
+      - "星野さん"
+    note: "穗花对高二三位女主一律亲切称呼「XX 前辈」。"
+
+  # === 配角称谓红线 ===
+  - pair: "haruma_sosuke"
+    from: "haruma"
+    to: "sosuke"
+    stage: "忘年挚友与长辈引路人"
+    trust: 95
+    affection: 90
+    calls_zh:
+      - "宗介爷爷"
+      - "宗介先生"
+    calls_ja:
+      - "宗介じいちゃん"
+      - "宗介さん"
+    forbidden_calls_zh:
+      - "老头"
+      - "海原"
+    forbidden_calls_ja:
+      - "おい海原"
+    note: "尊重亲切的长辈称谓。"

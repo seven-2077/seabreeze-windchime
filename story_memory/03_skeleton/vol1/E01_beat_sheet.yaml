@@ -1,0 +1,66 @@
+# S2 · EP.01 骨架归档（定稿冻结 · 已实发 ota/source/s2_ep01.json）
+episode_id: "s2_ep01"
+volume: 1
+episode_num: 1
+status: "published_frozen"
+pack_type: "pilot_short"
+title_zh: "海风旧书阁的押花借书卡"
+title_ja: "潮風の旧書閣と押し花貸出カード"
+in_story_date: "09.02"
+focus_chars:
+  - "honoka"
+  - "rion"
+  - "hina"
+  - "shiori"
+anchor_object: "外公旧诗集《海风诗抄》与透明秋樱押花书签"
+threads_advanced:
+  - "M01 (+1/7：发现汐见书阁改建危机与 1/7 记忆秋樱押花书签)"
+  - "M02 (+1/4：借书卡上出现第三人浅蓝钢笔批注)"
+  - "F01 (+1/4：借书卡上并排可见夏川凪与白露澄之名)"
+
+beats:
+  - beat: 1
+    segment: "Cold Open"
+    location: "汐见线临海电车"
+    summary: "新学期清晨，盛夏风铃展落幕五天后，晴真怀抱宗介托付的外公旧诗集《海风诗抄》乘电车上学。"
+    sfx_or_pause: "sfx_tram_pass"
+  - beat: 2
+    segment: "A-Part"
+    location: "碧海坡道"
+    summary: "阳菜递上早安热玉米浓汤，听闻晴真放学要去旧图书室『汐见书阁』帮穗花，兴冲冲决定同行。"
+    sfx_or_pause: "none"
+  - beat: 3
+    segment: "A-Part"
+    location: "海风学园 2 年 B 班"
+    summary: "拓海为两周后摸底小测哀嚎；琴叶披露学校拟于期末把汐见书阁改建电子终端室；凛音数落晴真扣子扣歪并决定放学同去查看。"
+    sfx_or_pause: "none"
+  - beat: 4
+    segment: "B-Part"
+    location: "旧校舍东翼二楼 · 汐见书阁"
+    summary: "16:10 斜阳书阁，白猫波子晒太阳；穗花踩木梯整理书架险滑落被晴真接住，害羞赠出初秋秋樱押花书签（在同一页重逢）并触发软分支选项 1。"
+    sfx_or_pause: "sfx_door_chime / sfx_footsteps_wood"
+  - beat: 5
+    segment: "B-Part"
+    location: "汐见书阁"
+    summary: "栞带温牛奶到场，一本正经警告压住第 14 页注释的波子扣小鱼干；阳菜偷渡零食被凛音按校规第七条没收。"
+    sfx_or_pause: "sfx_door_chime"
+  - beat: 6
+    segment: "B-Part"
+    location: "汐见书阁"
+    summary: "凛音别扭推来熬夜整理的星蓝书皮重点笔记（专贴银蓝星形负号便利贴），触发软分支选项 2 并约定做对大题分抹茶糖。"
+    sfx_or_pause: "sfx_page_turn"
+  - beat: 7
+    segment: "B-Part"
+    location: "汐见书阁"
+    summary: "晴真解完题分出右耳塞与阳菜共赏《汐见町摄影集》，约定拍满一卷 36 张秋樱胶片。"
+    sfx_or_pause: "none"
+  - beat: 8
+    segment: "C-Part"
+    location: "汐见书阁 · 靠海原木长桌"
+    summary: "栞翻到《海风诗抄》封底，发现三十年前借书卡（外公×外婆+第三人蓝墨批注）与脆化秋樱书签；穗花贴护膜时三人触碰触发暖金光尘与三十年前翻书声，背面印着『1 / 7』，五人立誓启动书阁守护计划。"
+    sfx_or_pause: "sfx_page_turn / sfx_windchime_magic"
+  - beat: 9
+    segment: "Ending & Teaser"
+    location: "夕阳汐见线电车 → 片尾下集预告"
+    summary: "归途阳菜靠在晴真左肩打盹，栞、穗花、凛音温柔守望；片尾预告 EP.02《斜阳自习室与偷渡的草莓奶冻》。"
+    sfx_or_pause: "sfx_heart_warm / pause 0.6s / sfx_windchime_soft"
