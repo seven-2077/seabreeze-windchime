@@ -51,20 +51,20 @@ define gui.interface_text_font = "fonts/NotoSansSC-Regular.ttf"
 define gui.title_text_font = "fonts/NotoSerifSC-Bold.ttf"
 define gui.bold_text_font = "fonts/NotoSansSC-Bold.ttf"
 
-## 字号体系（1920×1080 Full HD 黄金阅读比例）
-define gui.text_size = 33
-define gui.name_text_size = 32
-define gui.interface_text_size = 26
-define gui.label_text_size = 32
-define gui.notify_text_size = 24
+## 字号体系（1920×1080 手机端护眼放大阅读比例）
+define gui.text_size = 36
+define gui.name_text_size = 36
+define gui.interface_text_size = 30
+define gui.label_text_size = 36
+define gui.notify_text_size = 28
 define gui.title_text_size = 70
 
 ## 主菜单与系统界面背景
 define gui.main_menu_background = "gui/main_menu_bg.png"
 define gui.game_menu_background = "gui/game_menu_bg.png"
 
-## 对话框与无框磨砂名签布局（匹配 1780×286 旧玻璃花房彩窗 textbox_base.png）
-define gui.textbox_height = 286
+## 对话框与无框磨砂名签布局（匹配 1780×326 旧玻璃花房彩窗 textbox_base.png，兼容 1.40x 超大字号）
+define gui.textbox_height = 326
 define gui.textbox_yalign = 1.0
 
 define gui.name_xpos = 148
@@ -100,57 +100,57 @@ define gui.check_button_borders = Borders(24, 6, 12, 6)
 define gui.confirm_button_text_xalign = 0.5
 define gui.page_button_borders = Borders(16, 8, 16, 8)
 define gui.quick_button_borders = Borders(8, 4, 8, 4)
-define gui.quick_button_text_size = 16
+define gui.quick_button_text_size = 24
 define gui.quick_button_text_idle_color = '#C6DCF4'
 define gui.quick_button_text_selected_color = '#FCE8BA'
 
-## 选项条（980×78 羽化璃光丝带票签）
-define gui.choice_button_width = 980
-define gui.choice_button_height = 78
+## 选项条（1120×110 手机大字羽化璃光丝带票签）
+define gui.choice_button_width = 1120
+define gui.choice_button_height = 110
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(84, 14, 84, 14)
+define gui.choice_button_borders = Borders(90, 16, 90, 16)
 define gui.choice_button_text_font = gui.bold_text_font
-define gui.choice_button_text_size = 28
+define gui.choice_button_text_size = 32
 define gui.choice_button_text_xalign = 0.5
 define gui.choice_button_text_idle_color = '#DCEEFF'
 define gui.choice_button_text_hover_color = '#FFF8EE'
 define gui.choice_button_text_insensitive_color = '#7C93B088'
-define gui.choice_spacing = 22
+define gui.choice_spacing = 24
 
-## 存读档明信片卡片网格（3×2，卡片 430×292）
+## 存读档明信片卡片网格（3×2，卡片 440×308）
 define gui.file_slot_cols = 3
 define gui.file_slot_rows = 2
-define gui.slot_button_width = 430
-define gui.slot_button_height = 292
+define gui.slot_button_width = 440
+define gui.slot_button_height = 308
 define gui.slot_button_borders = Borders(18, 22, 18, 16)
-define gui.slot_button_text_size = 20
+define gui.slot_button_text_size = 25
 define gui.slot_button_text_xalign = 0.5
 define gui.slot_button_text_idle_color = '#D2E6FA'
 define gui.slot_button_text_hover_color = '#FCE8BA'
 define gui.slot_spacing = 24
 
-define config.thumbnail_width = 368
-define config.thumbnail_height = 178
+define config.thumbnail_width = 376
+define config.thumbnail_height = 182
 
-## 导航与菜单间距
-define gui.navigation_xpos = 64
+## 导航与菜单间距（左右安全内距 >= 46px，防全面屏挖孔圆角裁切）
+define gui.navigation_xpos = 46
 define gui.skip_ypos = 24
 define gui.notify_ypos = 72
 define gui.navigation_spacing = 12
-define gui.pref_spacing = 14
-define gui.pref_button_spacing = 6
-define gui.page_spacing = 8
+define gui.pref_spacing = 18
+define gui.pref_button_spacing = 10
+define gui.page_spacing = 12
 
-## 通用框架与滚动条/滑块（严格不使用无效属性 pad_thumb）
+## 通用框架与滚动条/滑块（手机粗大易拖滑块，严格不使用无效属性 pad_thumb）
 define gui.frame_borders = Borders(42, 42, 42, 42)
 define gui.confirm_frame_borders = Borders(54, 48, 54, 48)
 define gui.skip_frame_borders = Borders(24, 10, 48, 10)
 define gui.notify_frame_borders = Borders(42, 12, 56, 12)
 define gui.frame_tile = False
 
-define gui.bar_size = 28
-define gui.scrollbar_size = 16
-define gui.slider_size = 28
+define gui.bar_size = 32
+define gui.scrollbar_size = 20
+define gui.slider_size = 40
 define gui.bar_tile = False
 define gui.scrollbar_tile = False
 define gui.slider_tile = False

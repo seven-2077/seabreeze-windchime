@@ -4,18 +4,19 @@
 ## ============================================================================
 
 define config.name = _("汐见风铃与盛夏微光")
+define config.language = "schinese"
 define gui.show_name = True
-define config.version = "1.0.2"
+define config.version = "1.0.3"
 
 define gui.about = _p("""
-《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光 / Shiomi Windchime & Midsummer Shimmer）
+《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光）
 
 在临海电车穿过夏色坡道、旧玻璃花房的琉璃风铃随潮风轻响的小镇——
 倾听风铃映出的心愿微光，以轻松高甜的夏日日常与专一纯爱，共赴只属于两个人的盛夏之约。
 
-文字显示：支持「日文+中文双语 / 纯中文 / 纯日文」三档实时切换
-配音规格：纯原创日语配音（48kHz / -16 LUFS，发声时自动柔压 BGM）
-引擎：Ren'Py 8.5.3（进阶光影演出与手工主题 UI 旗舰版）
+文字显示：支持「日文+中译 / 纯简体中文 / 纯日文」三档切换与四档字体大小实时调节
+配音规格：纯原创日语配音，角色发声时自动柔和压低背景音乐
+自动保存：全程自动记录最新进度检查点，随时无缝续看盛夏故事与追更连载
 """)
 
 define build.name = "ShiomiWindchime"
@@ -80,12 +81,87 @@ define config.intra_transition = Dissolve(0.22)
 define config.after_load_transition = Dissolve(0.38)
 define config.end_game_transition = Fade(0.45, 0.25, 0.55, color="#FFF8EE")
 
-## 窗口图标与存档目录
+## 窗口图标、存档目录与自动检查点配置
 define config.window_icon = "gui/window_icon.png"
 define config.save_directory = "ShiomiWindchime-1768001"
 define config.window = "auto"
 define config.window_show_transition = Dissolve(0.22)
 define config.window_hide_transition = Dissolve(0.22)
+
+## 全面屏深海过渡底色与自动保存检查点参数
+define config.gl_clear_color = "#0C1830"
+define config.has_autosave = True
+define config.autosave_on_choice = True
+define config.autosave_on_quit = True
+define config.autosave_frequency = 15
+
+## 手机端全面屏铺满适配 + 自动检查点（槽位 1-1）+ 全引擎纯中文弹窗覆盖
+init 5 python:
+    import time as _opt_time
+
+    def _shiomi_adjust_view_size(width, height):
+        if width <= 0 or height <= 0:
+            return (width, height)
+        is_mobile = bool(getattr(renpy, "android", False) or renpy.variant("mobile") or renpy.variant("phone"))
+        if is_mobile and getattr(persistent, "mobile_fill_screen", True):
+            return (width, height)
+        aspect = float(config.screen_width) / float(config.screen_height)
+        if width / float(height) > aspect:
+            return (int(round(height * aspect)), height)
+        return (width, int(round(width / aspect)))
+
+    config.adjust_view_size = _shiomi_adjust_view_size
+
+    def apply_mobile_screen_mode(fill_mode):
+        persistent.mobile_fill_screen = bool(fill_mode)
+        try:
+            renpy.save_persistent()
+        except Exception:
+            pass
+        try:
+            if hasattr(renpy.display, "draw") and renpy.display.draw is not None:
+                renpy.display.draw.resize()
+            if hasattr(renpy.display, "interface") and renpy.display.interface is not None:
+                renpy.display.interface.set_mode()
+        except Exception:
+            pass
+        renpy.notify("已切换为「全面屏铺满」显示" if fill_mode else "已切换为「16:9 原比例」显示")
+        renpy.restart_interaction()
+
+    def save_latest_checkpoint(extra_info=None):
+        """静默将最新推进进度写入固定 1-1 检查点槽位（仅在正常游戏流程中生效，绝不在主菜单报错）。"""
+        try:
+            if getattr(store, "main_menu", True):
+                return False
+            if getattr(store, "_in_replay", False):
+                return False
+            ctx = renpy.context()
+            if getattr(ctx, "_main_menu", False):
+                return False
+            if getattr(renpy.game.log, "current", None) is None:
+                return False
+            info = str(extra_info or getattr(store, "current_chapter", "") or getattr(store, "current_location", "") or "自动检查点 · 最新进度")
+            renpy.save("1-1", extra_info=info)
+            persistent.main_checkpoint_time = _opt_time.time()
+            persistent.main_checkpoint_label = info
+            return True
+        except Exception:
+            return False
+
+    ## 100% 纯中文覆盖引擎内置确认提示与升级用户的语言偏好，杜绝英文弹窗蹦出
+    if getattr(_preferences, "language", None) != "schinese":
+        _preferences.language = "schinese"
+
+    layout.ARE_YOU_SURE = "确定要执行此操作吗？"
+    layout.DELETE_SAVE = "确定要删除这张夏日明信片存档吗？"
+    layout.OVERWRITE_SAVE = "确定要覆盖这张夏日明信片存档吗？"
+    layout.LOADING = "读取存档将离开当前未保存的进度，确定要读取吗？"
+    layout.QUIT = "确定要告别盛夏、退出游戏吗？"
+    layout.MAIN_MENU = "确定要返回主菜单吗？未保存的进度将会丢失。"
+    layout.END_REPLAY = "确定要结束本次回忆回放吗？"
+    layout.SLOW_SKIP = "确定要开始快进剧情吗？"
+    layout.FAST_SKIP_SEEN = "确定要快进至下一个选项吗？"
+    layout.FAST_SKIP_UNSEEN = "确定要跳过未读内容至下一个选项吗？"
 
 ## 默认阅读偏好
 default preferences.text_cps = 36

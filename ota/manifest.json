@@ -1,10 +1,15 @@
 {
   "schema_version": 1,
   "repo": "seven-2077/seabreeze-windchime",
-  "latest_apk_version": "1.0.2",
-  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/latest",
-  "latest_apk_notes": "v1.0.2 彻底修复 Android 手机端进主界面 DynamicImage 缺图崩溃，补齐深海琉璃全套按钮主题贴图并通过 phone 变体 21 界面实机渲染压测",
-  "updated_at": "2026-12-08T14:50:57Z",
+  "latest_apk_version": "1.0.3",
+  "latest_apk_size_mb": 240,
+  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk",
+  "latest_apk_mirrors": [
+    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk",
+    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk"
+  ],
+  "latest_apk_notes": "全面屏适配、4档字体可调、纯中文界面、可视化进度更新、自动检查点保护与本体升级支持",
+  "updated_at": "2026-12-08T16:08:27Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -16,13 +21,12 @@
       "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
       "version": "1.0.0",
       "release_date": "2026-12-08",
-      "size_bytes": 11792,
-      "sha256": "f9906823d7e745bf070fff8b60e82e89b019a0c7d93bc21a702f0fe97d0712c3",
+      "size_bytes": 12107,
+      "sha256": "8213562defb06622efbcf762256789edfa7158d16b1b318bb539d6aebd9db9b7",
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
       "fallback_urls": [
-        "https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep01.zip",
-        "https://ghfast.top/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep01.zip",
-        "https://cdn.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep01.zip"
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
       ]
     }
   ]

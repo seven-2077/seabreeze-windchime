@@ -376,7 +376,7 @@ def draw_postmark_stamp(layer, cx, cy, radius, angle_deg=-10.0, alpha_scale=1.0)
     d.line([(ox - ir + 6, oy + 15), (ox + ir - 6, oy + 15)], fill=ink_soft, width=2)
     bb = d.textbbox((0, 0), "08 · 15", font=f_mid)
     d.text((ox - (bb[2] - bb[0]) / 2, oy - (bb[3] - bb[1]) / 2 - 3), "08 · 15", font=f_mid, fill=ink)
-    for label, yy in [("SHIOMI", oy - radius + 12), ("SEA-BREEZE", oy + radius - 28)]:
+    for label, yy in [("汐见町", oy - radius + 12), ("夏风邮戳", oy + radius - 28)]:
         bb1 = d.textbbox((0, 0), label, font=f_tiny)
         d.text((ox - (bb1[2] - bb1[0]) / 2, yy), label, font=f_tiny, fill=ink)
     draw_four_point_star(d, ox - radius + 18, oy, 7, 7, fill=ink)
@@ -409,8 +409,8 @@ def draw_vintage_tram_ticket(layer, cx, cy, angle_deg=-13.0):
     for py in range(oy + 40, oy + th - 24, 10):
         pd.line([(ox + tw - 66, py), (ox + tw - 66, py + 4)], fill=rgba(GOLD_DEEP, 165), width=2)
     pd.text((ox + 22, oy + 42), "汐见临海电车", font=load_font("NotoSerifSC-Bold.ttf", 22), fill=rgba(DEEP_INDIGO, 225))
-    pd.text((ox + 22, oy + 72), "SHIOMI LINE · ONE WAY", font=load_font("NotoSansSC-Bold.ttf", 14), fill=rgba((62, 104, 156), 215))
-    pd.text((ox + 22, oy + 92), "NO. 0815-SUMMER", font=load_font("NotoSansSC-Bold.ttf", 16), fill=rgba((188, 92, 112), 200))
+    pd.text((ox + 22, oy + 72), "汐见临海线 · 单程车票", font=load_font("NotoSansSC-Bold.ttf", 14), fill=rgba((62, 104, 156), 215))
+    pd.text((ox + 22, oy + 92), "夏字第 0815 号", font=load_font("NotoSansSC-Bold.ttf", 15), fill=rgba((188, 92, 112), 200))
     draw_wave_line(pd, ox + tw - 54, ox + tw - 16, oy + 74, 4, 1.4, 0.0, rgba(SKY_BLUE, 200), 2, 18)
     draw_four_point_star(pd, ox + tw - 35, oy + 52, 8, 8, fill=rgba(GOLD_DEEP, 210))
     sub.alpha_composite(apply_mask(paper, m))
@@ -473,8 +473,8 @@ def draw_botanical_rose_vine(layer, x_start, y_start, flip_x=False, alpha=34):
 # 1. TEXTBOX & DIMENSIONAL WINDCHIME SUITE
 # ---------------------------------------------------------------------------
 def build_textbox_base() -> None:
-    """1780x286 flagship conservatory stained-glass & summer keepsake textbox."""
-    W, H, S = 1780, 286, 2
+    """1780x326 flagship conservatory stained-glass & summer keepsake textbox (roomy for up to 1.40x font scale)."""
+    W, H, S = 1780, 326, 2
     cw, ch = W * S, H * S
     canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     x0, y0, x1, y1 = 96, 60, cw - 86, ch - 36
@@ -861,8 +861,8 @@ def build_creative_main_menu_assets() -> None:
     f_big2 = load_font("NotoSerifSC-Bold.ttf", 68 * S)
     f_seal = load_font("NotoSerifSC-Bold.ttf", 19 * S)
 
-    # Top English + Japanese theatrical header
-    render_gradient_text(canvas, (76, 32), "SHIOMI WINDCHIME  &  MIDSUMMER SHIMMER", f_en,
+    # Top refined Chinese + Japanese poetic theatrical header (zero English)
+    render_gradient_text(canvas, (76, 28), "盛夏纯爱视觉小说  ·  潮見風鈴と真夏の微光", f_en,
                          [(0.0, rgba(WHITE, 255)), (1.0, rgba(GOLD_BRIGHT, 255))],
                          stroke_color=(14, 32, 68), stroke_w=3, shadow_blur=4)
 
@@ -957,13 +957,13 @@ def build_creative_main_menu_assets() -> None:
         draw_four_point_star(od, cw - 86, cy, 17 if hover else 13, 17 if hover else 13, 0.22, fill=rgba(WHITE if hover else GOLD_BRIGHT, 250))
         c.alpha_composite(ov)
 
-        # Render crisp serif "开启盛夏" + "START · NEW SUMMER" with clean vertical breathing room
+        # Render crisp serif "开启盛夏" + pure Chinese subtitle "初夏启程 · 新的故事"
         render_gradient_text(
-            c, (166, 26), "开启盛夏", load_font("NotoSerifSC-Bold.ttf", 35 * S),
+            c, (166, 22), "开启盛夏", load_font("NotoSerifSC-Bold.ttf", 36 * S),
             [(0.0, rgba(WHITE, 255)), (1.0, rgba(GOLD_BRIGHT if hover else CREAM, 255))],
             stroke_color=(14, 30, 62), stroke_w=4, shadow_blur=4,
         )
-        ImageDraw.Draw(c).text((168, 128), "START  ·  NEW SUMMER STORY", font=load_font("NotoSansSC-Bold.ttf", 12 * S), fill=rgba(SAKURA_BRIGHT if hover else GOLD_BRIGHT, 245))
+        ImageDraw.Draw(c).text((168, 122), "初夏启程  ·  新的故事", font=load_font("NotoSansSC-Bold.ttf", 15 * S), fill=rgba(SAKURA_BRIGHT if hover else GOLD_BRIGHT, 248))
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_start_hover.png" if hover else "btn_start_idle.png"))
 
     # 3) 2ND ARTIFACT: `CONTINUE · 续写夏风` — Vintage Mint-and-Cream「汐见临海电车」Paper Ticket! (316x106)
@@ -997,11 +997,11 @@ def build_creative_main_menu_assets() -> None:
         c.alpha_composite(apply_mask(paper, m))
         od = ImageDraw.Draw(c)
         od.rounded_rectangle([ox, oy, ox + tw, oy + th], radius=12, outline=rgba(GOLD_BRIGHT if hover else GOLD_DEEP, 245 if hover else 190), width=4 if hover else 2)
-        # Dark coastal indigo crisp typography on warm cream paper (crisp vertical separation!)
-        od.text((ox + 34, oy + 42), "续写夏风", font=load_font("NotoSerifSC-Bold.ttf", 28 * S), fill=rgba((24, 46, 82), 255))
-        od.text((ox + 36, oy + 122), "CONTINUE · SHIOMI LINE", font=load_font("NotoSansSC-Bold.ttf", 11 * S), fill=rgba((62, 108, 146), 235))
-        od.text((ox + tw - 102, oy + 54), "NO.08", font=load_font("NotoSansSC-Bold.ttf", 14 * S), fill=rgba((204, 96, 114), 235))
-        od.text((ox + tw - 102, oy + 86), "15日", font=load_font("NotoSerifSC-Bold.ttf", 16 * S), fill=rgba((34, 72, 112), 235))
+        # Dark coastal indigo crisp pure-Chinese typography on warm cream paper
+        od.text((ox + 34, oy + 40), "续写夏风", font=load_font("NotoSerifSC-Bold.ttf", 29 * S), fill=rgba((24, 46, 82), 255))
+        od.text((ox + 36, oy + 118), "续写前缘 · 临海电车", font=load_font("NotoSansSC-Bold.ttf", 14 * S), fill=rgba((62, 108, 146), 240))
+        od.text((ox + tw - 102, oy + 50), "八月", font=load_font("NotoSerifSC-Bold.ttf", 16 * S), fill=rgba((204, 96, 114), 240))
+        od.text((ox + tw - 104, oy + 86), "15日", font=load_font("NotoSerifSC-Bold.ttf", 16 * S), fill=rgba((34, 72, 112), 240))
         draw_wave_line(od, ox + tw - 104, ox + tw - 26, oy + 132, 4, 1.4, 0.2, rgba(SKY_BLUE, 210), 2, 18)
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_continue_hover.png" if hover else "btn_continue_idle.png"))
 
@@ -1041,8 +1041,8 @@ def build_creative_main_menu_assets() -> None:
         _paste(c, tr, int(cw / 2 - tr.width / 2), 2)
 
         od = ImageDraw.Draw(c)
-        od.text((x0 + 34, y0 + 32), "拾光记忆", font=load_font("NotoSerifSC-Bold.ttf", 27 * S), fill=rgba((24, 46, 84), 255))
-        od.text((x0 + 36, y0 + 116), "LOAD  ·  POSTCARD", font=load_font("NotoSansSC-Bold.ttf", 11 * S), fill=rgba((76, 118, 162), 235))
+        od.text((x0 + 34, y0 + 30), "拾光记忆", font=load_font("NotoSerifSC-Bold.ttf", 28 * S), fill=rgba((24, 46, 84), 255))
+        od.text((x0 + 36, y0 + 112), "明信片读档", font=load_font("NotoSansSC-Bold.ttf", 15 * S), fill=rgba((76, 118, 162), 240))
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_load_hover.png" if hover else "btn_load_idle.png"))
 
     # 5) 4TH ARTIFACT: `GALLERY · 夏日画册` — Translucent White-Peach Pressed-Sakura Bookmark! (186x104)
@@ -1071,8 +1071,8 @@ def build_creative_main_menu_assets() -> None:
         od.line(poly + [poly[0]], fill=rgba(GOLD_BRIGHT if hover else (228, 152, 176), 248), width=4 if hover else 3)
         # Ribbon punch hole on left tip + blush bow tie
         od.ellipse([36, ch // 2 - 9, 54, ch // 2 + 9], fill=rgba((28, 48, 86), 175), outline=rgba(GOLD_BRIGHT, 240), width=2)
-        od.text((70, 44), "夏日画册", font=load_font("NotoSerifSC-Bold.ttf", 25 * S), fill=rgba((78, 34, 58), 255))
-        od.text((72, 108), "GALLERY", font=load_font("NotoSansSC-Bold.ttf", 12 * S), fill=rgba((148, 72, 102), 235))
+        od.text((68, 40), "夏日画册", font=load_font("NotoSerifSC-Bold.ttf", 26 * S), fill=rgba((78, 34, 58), 255))
+        od.text((70, 108), "珍藏画册", font=load_font("NotoSansSC-Bold.ttf", 15 * S), fill=rgba((148, 72, 102), 240))
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_gallery_hover.png" if hover else "btn_gallery_idle.png"))
 
     # 6) 5TH ARTIFACT: `MUSIC · 风铃音盒` — Translucent Sea-Blue Glass Musical Slip! (188x104)
@@ -1099,9 +1099,42 @@ def build_creative_main_menu_assets() -> None:
         c.alpha_composite(apply_mask(bg, m))
         od = ImageDraw.Draw(c)
         od.line(poly + [poly[0]], fill=rgba(GOLD_BRIGHT if hover else SKY_PALE, 248 if hover else 205), width=4 if hover else 3)
-        od.text((40, 44), "风铃音盒", font=load_font("NotoSerifSC-Bold.ttf", 25 * S), fill=rgba(WHITE, 255))
-        od.text((42, 108), "MUSIC ROOM", font=load_font("NotoSansSC-Bold.ttf", 12 * S), fill=rgba(GOLD_BRIGHT, 240))
+        od.text((38, 40), "风铃音盒", font=load_font("NotoSerifSC-Bold.ttf", 26 * S), fill=rgba(WHITE, 255))
+        od.text((40, 108), "夏日曲库", font=load_font("NotoSansSC-Bold.ttf", 15 * S), fill=rgba(GOLD_BRIGHT, 245))
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_music_hover.png" if hover else "btn_music_idle.png"))
+
+    # 6.5) 6TH PROMINENT COLLAGE CARD: `追更更新` — Warm Sakura-Gold Glass Theater Pass! (420x104)
+    W, H = 420, 104
+    cw, ch = W * S, H * S
+    for hover in (False, True):
+        c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        poly = rounded_chamfer_polygon(14, 14, cw - 14, ch - 14, 22)
+        m = Image.new("L", (cw, ch), 0)
+        ImageDraw.Draw(m).polygon(poly, fill=255)
+        sh = m.filter(ImageFilter.GaussianBlur(12))
+        c.alpha_composite(apply_mask(Image.new("RGBA", (cw, ch), rgba(SAKURA_BRIGHT if hover else DEEP_NAVY, 175 if hover else 145)), sh))
+
+        if hover:
+            bg = linear_gradient_h(cw, ch, [(0.0, rgba((58, 96, 164), 244)), (0.55, rgba((96, 78, 148), 240)), (1.0, rgba((162, 92, 134), 236))])
+        else:
+            bg = linear_gradient_h(cw, ch, [(0.0, rgba((28, 62, 118), 234)), (0.60, rgba((44, 58, 114), 232)), (1.0, rgba((96, 62, 108), 226))])
+        composite_glow(bg, 110, ch // 2, 140, GOLD_BRIGHT, 115 if hover else 78, 2.0)
+        composite_glow(bg, cw - 120, ch // 2, 150, SAKURA_BRIGHT, 125 if hover else 82, 2.0)
+        c.alpha_composite(apply_mask(bg, m))
+
+        ov = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        od.line(poly + [poly[0]], fill=rgba(GOLD_BRIGHT if hover else SAKURA_BRIGHT, 250 if hover else 215), width=4 if hover else 3)
+        draw_fading_hline(ov, 44, cw - 44, 22, WHITE, 220 if hover else 155, 2, 0.35)
+        draw_fading_hline(ov, 44, cw - 44, ch - 22, GOLD_BRIGHT, 225 if hover else 160, 2, 0.65)
+        # Left radiant cloud-bell emblem
+        ox, oy = 84, ch // 2
+        composite_glow(ov, ox, oy, 50, GOLD_BRIGHT if hover else SKY_BRIGHT, 130 if hover else 95, 2.0)
+        od.ellipse([ox - 36, oy - 36, ox + 36, oy + 36], fill=rgba((24, 52, 98), 220), outline=rgba(GOLD_BRIGHT, 250), width=3)
+        draw_four_point_star(od, ox, oy - 6, 20, 20, 0.26, fill=rgba(GOLD_BRIGHT, 250), outline=rgba(WHITE, 240), width=1)
+        draw_wave_line(od, ox - 20, ox + 20, oy + 18, 4, 1.4, 0.2, rgba(SKY_PALE, 240), 3, 18)
+        c.alpha_composite(ov)
+        c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / ("btn_ota_hover.png" if hover else "btn_ota_idle.png"))
 
     # 7) Bottom-Right True Epilogue Starlight Bookmark + Footer Feathered Mist Strip
     W, H = 400, 86
@@ -1126,12 +1159,12 @@ def build_creative_main_menu_assets() -> None:
         c.alpha_composite(ov)
         c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / f"true_epilogue_{mode}.png")
 
-    # Subtle bottom-right feathered mist for frameless CONFIG / ABOUT / QUIT star-tags
-    W, H = 480, 54
+    # Subtle bottom-right feathered mist for pure-Chinese footer star-tags (roomier for larger mobile font)
+    W, H = 560, 68
     cw, ch = W * S, H * S
     c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    c.alpha_composite(apply_mask(linear_gradient_h(cw, ch, [(0.0, rgba(DEEP_NAVY, 0)), (0.18, rgba(DEEP_NAVY, 215)), (0.86, rgba(DEEP_NAVY, 225)), (1.0, rgba(DEEP_NAVY, 0))]), feathered_mist_mask(cw, ch, 48, 14, 24, 215)))
-    draw_fading_hline(c, 54, cw - 48, 12, GOLD_BRIGHT, 145, 2, 0.55)
+    c.alpha_composite(apply_mask(linear_gradient_h(cw, ch, [(0.0, rgba(DEEP_NAVY, 0)), (0.14, rgba(DEEP_NAVY, 222)), (0.86, rgba(DEEP_NAVY, 232)), (1.0, rgba(DEEP_NAVY, 0))]), feathered_mist_mask(cw, ch, 48, 14, 24, 222)))
+    draw_fading_hline(c, 54, cw - 48, 12, GOLD_BRIGHT, 165, 2, 0.55)
     c.resize((W, H), Image.Resampling.LANCZOS).save(COLLAGE_DIR / "footer_mist.png")
 
 
@@ -1345,17 +1378,38 @@ def build_hud_ribbons_and_prefs_cards() -> None:
     draw_wave_line(idw, 10, 54, 46, 4, 1.6, 0.2, rgba(SKY_PALE, 245), 3, 20)
     ic.resize((32, 32), Image.Resampling.LANCZOS).save(GUI_DIR / "hud_sun_wave.png")
 
-    # 2) quick_mist_band.png (690x60)
-    W, H = 690, 60
+    # 2) quick_mist_band.png (880x78 — spacious mobile thumb-friendly quick bar mist band!)
+    W, H = 880, 78
     cw, ch = W * S, H * S
     c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    c.alpha_composite(apply_mask(linear_gradient_h(cw, ch, [(0.0, rgba((16, 34, 66), 0)), (0.14, rgba((18, 38, 72), 235)), (0.50, rgba((20, 44, 82), 245)), (0.86, rgba((18, 38, 72), 235)), (1.0, rgba((16, 34, 66), 0))]), feathered_mist_mask(cw, ch, 76, 16, 26, 172)))
-    draw_fading_hline(c, 74, cw - 74, ch - 12, GOLD_BRIGHT, 155, 2)
-    ov = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    for sep_idx in range(1, 8):
-        draw_diamond(ImageDraw.Draw(ov), int(116 + sep_idx * 144 - 72), ch // 2 - 2, 4, 4, fill=rgba(GOLD_BRIGHT, 140))
-    c.alpha_composite(ov)
+    c.alpha_composite(apply_mask(linear_gradient_h(cw, ch, [(0.0, rgba((16, 34, 66), 0)), (0.08, rgba((18, 38, 72), 238)), (0.50, rgba((20, 44, 82), 248)), (0.92, rgba((18, 38, 72), 238)), (1.0, rgba((16, 34, 66), 0))]), feathered_mist_mask(cw, ch, 56, 14, 24, 210)))
+    draw_fading_hline(c, 64, cw - 64, 10, SKY_PALE, 130, 2)
+    draw_fading_hline(c, 64, cw - 64, ch - 10, GOLD_BRIGHT, 185, 2)
     c.resize((W, H), Image.Resampling.LANCZOS).save(GUI_DIR / "quick_mist_band.png")
+
+    # 2.5) Glowing OTA visual progress bar tracks (600x32: ota_progress_fill.png & ota_progress_empty.png)
+    W, H = 600, 32
+    cw, ch = W * S, H * S
+    for filled, fn in [(True, "ota_progress_fill.png"), (False, "ota_progress_empty.png")]:
+        c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        m = Image.new("L", (cw, ch), 0)
+        ImageDraw.Draw(m).rounded_rectangle([6, 6, cw - 6, ch - 6], radius=24, fill=255)
+        if filled:
+            bg = linear_gradient_h(cw, ch, [
+                (0.0, rgba((78, 178, 246), 255)),
+                (0.45, rgba((124, 212, 246), 255)),
+                (0.78, rgba((246, 168, 200), 255)),
+                (1.0, rgba((254, 224, 166), 255)),
+            ])
+            composite_glow(bg, cw - 60, ch // 2, 120, WHITE, 130, 2.0)
+        else:
+            bg = linear_gradient_v(cw, ch, [(0.0, rgba((16, 34, 68), 220)), (1.0, rgba((10, 22, 46), 235))])
+        c.alpha_composite(apply_mask(bg, m))
+        d = ImageDraw.Draw(c)
+        d.rounded_rectangle([6, 6, cw - 6, ch - 6], radius=24, outline=rgba(GOLD_BRIGHT if filled else SKY_PALE, 245 if filled else 135), width=3)
+        if filled:
+            draw_fading_hline(c, 28, cw - 28, 14, WHITE, 200, 3, 0.5)
+        c.resize((W, H), Image.Resampling.LANCZOS).save(GUI_DIR / fn)
 
     # 3) affection_toast.png (580x124) — Spacious Summer Tanzaku Sunset-Glow Silk Ribbon
     W, H = 580, 124
@@ -1396,10 +1450,9 @@ def build_hud_ribbons_and_prefs_cards() -> None:
     c.alpha_composite(apply_mask(bg, m))
     ov = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
-    od.line(poly + [poly[0]], fill=rgba(SKY_PALE, 145), width=3)
-    draw_fading_hline(ov, 44, cw - 44, 18, GOLD_BRIGHT, 220, 3, 0.35)
-    draw_fading_hline(ov, 44, cw - 44, 96, GOLD_BRIGHT, 110, 2, 0.25)
-    draw_diamond(od, 48, 56, 10, 10, fill=rgba(GOLD_BRIGHT, 230), outline=rgba(WHITE, 235), width=2)
+    od.line(poly + [poly[0]], fill=rgba(SKY_PALE, 155), width=3)
+    draw_fading_hline(ov, 44, cw - 44, 18, GOLD_BRIGHT, 225, 3, 0.35)
+    draw_fading_hline(ov, 44, cw - 44, ch - 18, SAKURA_BRIGHT, 145, 2, 0.65)
     c.alpha_composite(ov)
     c.resize((W, H), Image.Resampling.LANCZOS).save(GUI_DIR / "prefs_card.png")
 
@@ -1527,24 +1580,24 @@ def build_menu_nav_slots_sliders_cursor() -> None:
         canvas.alpha_composite(tl)
         canvas.resize((430, 292), Image.Resampling.LANCZOS).save(GUI_DIR / ("slot_hover.png" if hover else "slot_idle.png"))
 
-    # Sliders & scrollbars
+    # Sliders & scrollbars (thicker thumb-friendly sliders for mobile touch!)
     for hover in (False, True):
         st = "hover" if hover else "idle"
-        c = Image.new("RGBA", (960, 56), (0, 0, 0, 0))
+        c = Image.new("RGBA", (960, 80), (0, 0, 0, 0))
         d = ImageDraw.Draw(c)
-        d.rounded_rectangle([8, 18, 952, 38], radius=10, fill=rgba((18, 40, 76), 215), outline=rgba(GOLD_BRIGHT if hover else SKY_PALE, 215 if hover else 155), width=3)
-        d.line([(24, 28), (936, 28)], fill=rgba(SKY_BRIGHT if hover else SKY_BLUE, 150 if hover else 95), width=4)
-        c.resize((480, 28), Image.Resampling.LANCZOS).save(SLIDER_DIR / f"horizontal_{st}_bar.png")
-        c = Image.new("RGBA", (56, 640), (0, 0, 0, 0))
-        ImageDraw.Draw(c).rounded_rectangle([18, 8, 38, 632], radius=10, fill=rgba((18, 40, 76), 215), outline=rgba(GOLD_BRIGHT if hover else SKY_PALE, 215 if hover else 155), width=3)
-        c.resize((28, 320), Image.Resampling.LANCZOS).save(SLIDER_DIR / f"vertical_{st}_bar.png")
-        c = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-        composite_glow(c, 32, 32, 30, GOLD_BRIGHT if hover else SKY_BRIGHT, 155 if hover else 115, 2.0)
+        d.rounded_rectangle([8, 22, 952, 58], radius=18, fill=rgba((18, 40, 76), 225), outline=rgba(GOLD_BRIGHT if hover else SKY_PALE, 225 if hover else 165), width=4)
+        d.line([(28, 40), (932, 40)], fill=rgba(SKY_BRIGHT if hover else SKY_BLUE, 175 if hover else 115), width=6)
+        c.resize((480, 40), Image.Resampling.LANCZOS).save(SLIDER_DIR / f"horizontal_{st}_bar.png")
+        c = Image.new("RGBA", (80, 640), (0, 0, 0, 0))
+        ImageDraw.Draw(c).rounded_rectangle([22, 8, 58, 632], radius=18, fill=rgba((18, 40, 76), 225), outline=rgba(GOLD_BRIGHT if hover else SKY_PALE, 225 if hover else 165), width=4)
+        c.resize((40, 320), Image.Resampling.LANCZOS).save(SLIDER_DIR / f"vertical_{st}_bar.png")
+        c = Image.new("RGBA", (88, 88), (0, 0, 0, 0))
+        composite_glow(c, 44, 44, 40, GOLD_BRIGHT if hover else SKY_BRIGHT, 165 if hover else 125, 2.0)
         d = ImageDraw.Draw(c)
-        d.ellipse([10, 10, 54, 54], fill=rgba(SAKURA_BRIGHT if hover else SKY_BRIGHT, 240), outline=rgba(GOLD_BRIGHT if hover else CREAM, 255), width=4)
-        d.ellipse([18, 16, 30, 26], fill=rgba(WHITE, 235))
-        draw_four_point_star(d, 32, 32, 13, 13, fill=rgba(CREAM, 235))
-        img = c.resize((32, 32), Image.Resampling.LANCZOS)
+        d.ellipse([12, 12, 76, 76], fill=rgba(SAKURA_BRIGHT if hover else SKY_BRIGHT, 245), outline=rgba(GOLD_BRIGHT if hover else CREAM, 255), width=5)
+        d.ellipse([24, 22, 40, 36], fill=rgba(WHITE, 235))
+        draw_four_point_star(d, 44, 44, 17, 17, fill=rgba(CREAM, 240))
+        img = c.resize((44, 44), Image.Resampling.LANCZOS)
         img.save(SLIDER_DIR / f"horizontal_{st}_thumb.png")
         img.save(SLIDER_DIR / f"vertical_{st}_thumb.png")
         for sz_i, sz_o, rect, fn in [
@@ -1816,43 +1869,45 @@ def build_ui_preview_mockup() -> None:
     for px, py, ang in [(360, 290, 18), (1540, 250, -32), (1680, 620, 14), (210, 650, -18)]:
         _paste(canvas, petal.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True), px, py)
 
-    # Top-left frameless cinema calendar HUD
-    _paste(canvas, hud_mist, 28, 22)
-    _paste(canvas, hud_sun, 184, 46)
-    render_gradient_text(canvas, (64, 34), "08.15", load_font("NotoSerifSC-Bold.ttf", 40), [(0.0, rgba(WHITE, 255)), (0.6, rgba(GOLD_BRIGHT, 255)), (1.0, rgba(GOLD, 255))], stroke_w=2, shadow_blur=3)
+    # Top-left frameless cinema calendar HUD (pure Chinese, cutout-safe margin x=44)
+    _paste(canvas, hud_mist, 44, 22)
+    _paste(canvas, hud_sun, 200, 46)
+    render_gradient_text(canvas, (80, 34), "08.15", load_font("NotoSerifSC-Bold.ttf", 40), [(0.0, rgba(WHITE, 255)), (0.6, rgba(GOLD_BRIGHT, 255)), (1.0, rgba(GOLD, 255))], stroke_w=2, shadow_blur=3)
     d = ImageDraw.Draw(canvas)
-    d.line([(174, 80), (186, 42)], fill=rgba(GOLD_BRIGHT, 215), width=2)
-    d.text((224, 41), "汐见町 · 临海电车坡道", font=load_font("NotoSansSC-Bold.ttf", 22), fill=rgba(CREAM, 252))
-    d.text((224, 71), "FRIDAY  ·  SUNNY SEA-BREEZE", font=load_font("NotoSansSC-Regular.ttf", 14), fill=rgba(GOLD_BRIGHT, 225))
+    d.line([(190, 80), (202, 42)], fill=rgba(GOLD_BRIGHT, 215), width=2)
+    d.text((240, 36), "汐见町 · 临海电车坡道", font=load_font("NotoSansSC-Bold.ttf", 25), fill=rgba(CREAM, 252))
+    d.text((240, 68), "晴  ·  海风微暖", font=load_font("NotoSansSC-Bold.ttf", 19), fill=rgba(GOLD_BRIGHT, 238))
 
     # Top-right spacious affection ribbon
-    tx, ty = W - aff_toast.width - 36, 26
+    tx, ty = W - aff_toast.width - 44, 24
     _paste(canvas, aff_toast, tx, ty)
     d = ImageDraw.Draw(canvas)
-    d.text((tx + 128, ty + 27), "风铃轻响 · 浅羽 穗花  +1", font=load_font("NotoSerifSC-Bold.ttf", 26), fill=rgba(DEEP_NAVY, 195))
-    d.text((tx + 126, ty + 25), "风铃轻响 · 浅羽 穗花  +1", font=load_font("NotoSerifSC-Bold.ttf", 26), fill=rgba(CREAM, 255))
-    d.text((tx + 126, ty + 68), "「好像听见了盛夏里，只属于两个人的清音。」", font=load_font("NotoSansSC-Regular.ttf", 17), fill=rgba(GOLD_BRIGHT, 245))
+    d.text((tx + 128, ty + 25), "风铃轻响 · 浅羽 穗花  +1", font=load_font("NotoSerifSC-Bold.ttf", 28), fill=rgba(DEEP_NAVY, 195))
+    d.text((tx + 126, ty + 23), "风铃轻响 · 浅羽 穗花  +1", font=load_font("NotoSerifSC-Bold.ttf", 28), fill=rgba(CREAM, 255))
+    d.text((tx + 126, ty + 66), "「好像听见了盛夏里，只属于两个人的清音。」", font=load_font("NotoSansSC-Regular.ttf", 19), fill=rgba(GOLD_BRIGHT, 248))
 
-    # Center bilingual feathered choice ribbons (both JA + ZH comfortably inside!)
-    cx_ch = (W - choice_idle.width) // 2
-    _paste(canvas, choice_hover, cx_ch, 348)
-    _paste(canvas, choice_idle, cx_ch, 456)
-    f_ch_ja = load_font("NotoSansSC-Bold.ttf", 24)
-    f_ch_zh = load_font("NotoSansSC-Regular.ttf", 18)
+    # Center bilingual feathered choice ribbons (enlarged for mobile!)
+    ch_idle_lg = choice_idle.resize((1120, 110), Image.Resampling.LANCZOS)
+    ch_hov_lg = choice_hover.resize((1120, 110), Image.Resampling.LANCZOS)
+    cx_ch = (W - ch_idle_lg.width) // 2
+    _paste(canvas, ch_hov_lg, cx_ch, 310)
+    _paste(canvas, ch_idle_lg, cx_ch, 444)
+    f_ch_ja = load_font("NotoSansSC-Bold.ttf", 28)
+    f_ch_zh = load_font("NotoSansSC-Regular.ttf", 22)
     d = ImageDraw.Draw(canvas)
     for y_box, ja_c, zh_c, is_h in [
-        (348, "「ガラス温室で一緒に風鈴の音を聴こう、今日の風は優しいから。」", "「一起去旧玻璃花房听风铃吧，今天的风刚好很温柔。」", True),
-        (456, "「海辺の駅でラムネを二本買って、ゆっくり坂道を登ろう。」", "「先在海边电车站买两瓶弹珠汽水，慢慢走上坡道。」", False),
+        (310, "「ガラス温室で一緒に風鈴の音を聴こう、今日の風は優しいから。」", "「一起去旧玻璃花房听风铃吧，今天的风刚好很温柔。」", True),
+        (444, "「海辺の駅でラムネを二本買って、ゆっくり坂道を登ろう。」", "「先在海边电车站买两瓶弹珠汽水，慢慢走上坡道。」", False),
     ]:
         b1 = d.textbbox((0, 0), ja_c, font=f_ch_ja)
         b2 = d.textbbox((0, 0), zh_c, font=f_ch_zh)
-        d.text((W / 2 - (b1[2] - b1[0]) / 2, y_box + 16), ja_c, font=f_ch_ja, fill=rgba(WHITE if is_h else SKY_PALE, 255))
-        d.text((W / 2 - (b2[2] - b2[0]) / 2, y_box + 48), zh_c, font=f_ch_zh, fill=rgba(GOLD_BRIGHT if is_h else CREAM, 232))
+        d.text((W / 2 - (b1[2] - b1[0]) / 2, y_box + 20), ja_c, font=f_ch_ja, fill=rgba(WHITE if is_h else SKY_PALE, 255))
+        d.text((W / 2 - (b2[2] - b2[0]) / 2, y_box + 60), zh_c, font=f_ch_zh, fill=rgba(GOLD_BRIGHT if is_h else CREAM, 238))
 
-    # Main textbox + frameless bilingual gradient name + floating quick bar + windchime
-    tb_x, tb_y = (W - textbox.width) // 2, H - textbox.height - 20
+    # Main textbox (1780x326) + frameless bilingual gradient name + spacious 7-btn touch quick bar + windchime
+    tb_x, tb_y = (W - textbox.width) // 2, H - textbox.height - 18
     _paste(canvas, textbox, tb_x, tb_y)
-    _paste(canvas, sparkle.resize((42, 42), Image.Resampling.LANCZOS), tb_x + 1696, tb_y + 224)
+    _paste(canvas, sparkle.resize((42, 42), Image.Resampling.LANCZOS), tb_x + 1696, tb_y + 258)
     _paste(canvas, sparkle.resize((36, 36), Image.Resampling.LANCZOS), tb_x + 855, tb_y + 10)
 
     nm_x, nm_y = tb_x + 86, tb_y - 36
@@ -1860,51 +1915,51 @@ def build_ui_preview_mockup() -> None:
     _paste(canvas, badge_honoka, nm_x + 48, nm_y + 18)
     _paste(canvas, name_bi, nm_x + 98, nm_y + 10)
 
-    qm_x, qm_y = tb_x + textbox.width - quick_mist.width - 148, tb_y - 34
+    qm_x, qm_y = tb_x + 756, tb_y - 68
     _paste(canvas, quick_mist, qm_x, qm_y)
-    f_ql = load_font("NotoSansSC-Regular.ttf", 14)
+    f_ql = load_font("NotoSansSC-Bold.ttf", 22)
     for idx, (ic_name, label, is_hov) in enumerate([
-        ("quick_history", "历史", False), ("quick_skip", "快进", False), ("quick_auto", "自动", True), ("quick_qsave", "快存", False),
-        ("quick_qload", "快读", False), ("quick_save", "存档", False), ("quick_hide", "隐藏", False), ("quick_prefs", "设置", False),
+        ("quick_history", "历史", False), ("quick_skip", "快进", False), ("quick_auto", "自动", True),
+        ("quick_qsave", "快存", False), ("quick_save", "存档", False), ("quick_hide", "隐藏", False), ("quick_prefs", "设置", False),
     ]):
-        ic_img = Image.open(ICONS_DIR / f"{ic_name}_{'hover' if is_hov else 'idle'}.png").convert("RGBA").resize((24, 24), Image.Resampling.LANCZOS)
-        ix = qm_x + 56 + idx * 72
-        _paste(canvas, ic_img, ix, qm_y + 6)
+        ic_img = Image.open(ICONS_DIR / f"{ic_name}_{'hover' if is_hov else 'idle'}.png").convert("RGBA").resize((30, 30), Image.Resampling.LANCZOS)
+        ix = qm_x + 42 + idx * 116
+        _paste(canvas, ic_img, ix + 34, qm_y + 6)
         d = ImageDraw.Draw(canvas)
         lbb = d.textbbox((0, 0), label, font=f_ql)
-        d.text((ix + 12 - (lbb[2] - lbb[0]) / 2, qm_y + 32), label, font=f_ql, fill=rgba(GOLD_BRIGHT if is_hov else SKY_PALE, 248))
+        d.text((ix + 49 - (lbb[2] - lbb[0]) / 2, qm_y + 39), label, font=f_ql, fill=rgba(GOLD_BRIGHT if is_hov else SKY_PALE, 250))
 
     _paste(canvas, pendant.rotate(5.0, resample=Image.Resampling.BICUBIC, expand=True), tb_x + textbox.width - 166, tb_y + 22)
 
-    # STRICT MAX-LENGTH BILINGUAL STRESS TEST (42-char JA + 38-char ZH inside safe box x=185..1495, y=68..252!)
-    safe_x, safe_w = tb_x + 186, 1300
+    # STRICT MAX-LENGTH BILINGUAL STRESS TEST AT DEFAULT 1.15x MOBILE FONT SCALE (35px JP + 29px CN inside safe box x=186..1506, y=54..302!)
+    safe_x, safe_w = tb_x + 186, 1320
     ja_max = "「晴真くん、見て！この押し花に閉じ込めた桜と汐見の海風、きっと来年の夏までずっと覚えていられるよ。」"
     zh_max = "「晴真君你看！把这瓣压好的樱花和汐见的海风一起封进书签里，明年夏天也一定能清晰回想起来呀。」"
-    f_ja = load_font("NotoSansSC-Regular.ttf", 26)
-    f_zh = load_font("NotoSansSC-Regular.ttf", 21)
+    f_ja = load_font("NotoSansSC-Regular.ttf", 35)
+    f_zh = load_font("NotoSansSC-Regular.ttf", 29)
     d = ImageDraw.Draw(canvas)
-    cur_y = tb_y + 68
+    cur_y = tb_y + 58
     for ln in _wrap_text(ja_max, f_ja, safe_w):
         d.text((safe_x + 2, cur_y + 2), ln, font=f_ja, fill=rgba((8, 16, 32), 215))
         d.text((safe_x, cur_y), ln, font=f_ja, fill=rgba(WHITE, 255))
-        cur_y += 38
+        cur_y += 45
     cur_y += 10
     last_w = 0
     for ln in _wrap_text(zh_max, f_zh, safe_w):
         d.text((safe_x + 2, cur_y + 2), ln, font=f_zh, fill=rgba((8, 16, 32), 205))
-        d.text((safe_x, cur_y), ln, font=f_zh, fill=rgba((204, 228, 252), 238))
+        d.text((safe_x, cur_y), ln, font=f_zh, fill=rgba((204, 228, 252), 242))
         bb_l = d.textbbox((0, 0), ln, font=f_zh)
         last_w = bb_l[2] - bb_l[0]
-        cur_y += 32
-    _paste(canvas, ctc.resize((30, 30), Image.Resampling.LANCZOS), safe_x + min(last_w + 14, safe_w - 32), cur_y - 31)
+        cur_y += 38
+    _paste(canvas, ctc.resize((34, 34), Image.Resampling.LANCZOS), safe_x + min(last_w + 14, safe_w - 36), cur_y - 36)
 
     d = ImageDraw.Draw(canvas)
-    d.text((28, H - 22), "UI v3 双语满字数防超框实测预览  ·  1920×1080  ·  《汐见风铃与盛夏微光》", font=load_font("NotoSansSC-Regular.ttf", 15), fill=rgba(CREAM, 175))
+    d.text((44, H - 24), "手机大字双语满字数防超框实测预览 · 默认 1.15 倍字号 · 《汐见风铃与盛夏微光》", font=load_font("NotoSansSC-Regular.ttf", 16), fill=rgba(CREAM, 185))
     canvas.convert("RGB").save(DOCS_DIR / "ui_preview_mockup.png", optimize=True)
 
 
 def build_main_menu_preview() -> None:
-    """Preview 2: v4 Theatrical Multi-Material Summer Collage Main Menu over REAL ComfyUI bg_title_seabreeze.png!"""
+    """Preview 2: Pure-Chinese Multi-Material Summer Collage Main Menu with prominent 追更更新 card!"""
     W, H = 1920, 1080
     real_bg = GAME_DIR / "images" / "bg" / "bg_title_seabreeze.png"
     if real_bg.exists():
@@ -1912,7 +1967,6 @@ def build_main_menu_preview() -> None:
     else:
         canvas = Image.open(GUI_DIR / "main_menu_bg.png").convert("RGBA")
 
-    # Gentle atmospheric bokeh & sakura petals (keep glass conservatory & mint tram 100% unobstructed!)
     petal = Image.open(TEXTBOX_DIR / "floating_petal.png").convert("RGBA")
     for orb_name, x, y, sc in [("bokeh_orb_gold.png", 68, 40, 1.25), ("bokeh_orb_blue.png", 560, 210, 0.95), ("bokeh_orb_pink.png", 920, 520, 0.85)]:
         o = Image.open(TEXTBOX_DIR / orb_name).convert("RGBA")
@@ -1920,12 +1974,10 @@ def build_main_menu_preview() -> None:
     for px, py, ang in [(490, 320, 22), (830, 180, -28), (1120, 760, 14)]:
         _paste(canvas, petal.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True), px, py)
 
-    # 1) Top-Left Theatrical Poster Title Logo (golden azure sky zone, ZERO overlap on conservatory!)
     logo = Image.open(GUI_DIR / "title_logo.png").convert("RGBA")
     _paste(canvas, logo, 54, 40)
 
-    # 2) Multi-Material Summer Collage Menu Items (strictly LEFT of the mint tram x=470 & ABOVE y=690!)
-    btn_start = Image.open(COLLAGE_DIR / "btn_start_hover.png").convert("RGBA")   # showcase radiant prism hover!
+    btn_start = Image.open(COLLAGE_DIR / "btn_start_hover.png").convert("RGBA")
     btn_cont = Image.open(COLLAGE_DIR / "btn_continue_idle.png").convert("RGBA")
     btn_load = Image.open(COLLAGE_DIR / "btn_load_idle.png").convert("RGBA")
     btn_gal = Image.open(COLLAGE_DIR / "btn_gallery_idle.png").convert("RGBA")
@@ -1937,29 +1989,37 @@ def build_main_menu_preview() -> None:
     _paste(canvas, btn_gal.rotate(2.4, resample=Image.Resampling.BICUBIC, expand=True), 66, 796)
     _paste(canvas, btn_mus.rotate(-2.2, resample=Image.Resampling.BICUBIC, expand=True), 252, 834)
 
-    # 3) Bottom-Right Restraint Cluster (over shadowed flower corner, completely BELOW conservatory!)
-    ep_card = Image.open(COLLAGE_DIR / "true_epilogue_idle.png").convert("RGBA")
-    ex, ey = W - ep_card.width - 42, H - ep_card.height - 96
+    # Prominent 追更更新 collage card + 终章彩蛋 card (100% pure Chinese!)
+    ota_card = Image.open(COLLAGE_DIR / "btn_ota_hover.png").convert("RGBA")
+    ox, oy = W - ota_card.width - 44, H - 308
+    _paste(canvas, ota_card, ox, oy)
+    d = ImageDraw.Draw(canvas)
+    d.text((ox + 106, oy + 18), "追更更新", font=load_font("NotoSerifSC-Bold.ttf", 32), fill=rgba(GOLD_BRIGHT, 255))
+    d.text((ox + 108, oy + 60), "连载剧场 · 发现新集与在线升级", font=load_font("NotoSansSC-Bold.ttf", 19), fill=rgba(SAKURA_BRIGHT, 248))
+    d.rounded_rectangle([ox + 332, oy + 14, ox + 402, oy + 46], radius=12, fill=rgba((220, 74, 120), 235), outline=rgba(GOLD_BRIGHT, 240), width=2)
+    d.text((ox + 347, oy + 18), "新集", font=load_font("NotoSansSC-Bold.ttf", 19), fill=rgba(WHITE, 255))
+
+    ep_card = Image.open(COLLAGE_DIR / "true_epilogue_idle.png").convert("RGBA").resize((420, 92), Image.Resampling.LANCZOS)
+    ex, ey = W - ep_card.width - 44, H - 196
     _paste(canvas, ep_card, ex, ey)
     d = ImageDraw.Draw(canvas)
-    d.text((ex + 86, ey + 17), "TRUE EPILOGUE · 盛夏微光", font=load_font("NotoSerifSC-Bold.ttf", 20), fill=rgba(GOLD_BRIGHT, 252))
-    d.text((ex + 86, ey + 47), "全通四位女主后解锁的真结局篇章", font=load_font("NotoSansSC-Regular.ttf", 14), fill=rgba(SKY_PALE, 235))
+    d.text((ex + 92, ey + 15), "终章彩蛋 · 盛夏微光", font=load_font("NotoSerifSC-Bold.ttf", 25), fill=rgba(GOLD_BRIGHT, 252))
+    d.text((ex + 92, ey + 52), "全通四位女主后点亮解锁", font=load_font("NotoSansSC-Regular.ttf", 18), fill=rgba(SKY_PALE, 240))
 
-    # Frameless feathered mist footer bar for CONFIG / ABOUT / QUIT (vector stars, ZERO missing Unicode glyphs!)
     fmist = Image.open(COLLAGE_DIR / "footer_mist.png").convert("RGBA")
-    fx, fy = W - fmist.width - 30, H - fmist.height - 24
+    fx, fy = W - fmist.width - 40, H - fmist.height - 20
     _paste(canvas, fmist, fx, fy)
     d = ImageDraw.Draw(canvas)
-    f_ft = load_font("NotoSansSC-Bold.ttf", 18)
-    for ox_f, lbl_f, col_f in [(58, "系统设置", CREAM), (196, "关于汐见", SKY_PALE), (334, "告别盛夏", SAKURA_BRIGHT)]:
-        draw_four_point_star(d, fx + ox_f - 14, fy + 27, 7, 7, 0.25, fill=rgba(GOLD_BRIGHT, 245))
-        d.text((fx + ox_f, fy + 16), lbl_f, font=f_ft, fill=rgba(col_f, 248))
+    f_ft = load_font("NotoSansSC-Bold.ttf", 26)
+    for ox_f, lbl_f, col_f in [(64, "系统设置", CREAM), (232, "关于汐见", SKY_PALE), (400, "告别盛夏", SAKURA_BRIGHT)]:
+        draw_four_point_star(d, fx + ox_f - 16, fy + 34, 8, 8, 0.25, fill=rgba(GOLD_BRIGHT, 245))
+        d.text((fx + ox_f, fy + 18), lbl_f, font=f_ft, fill=rgba(col_f, 250))
 
     canvas.convert("RGB").save(DOCS_DIR / "ui_main_menu_preview.png", optimize=True)
 
 
 def build_preferences_preview() -> None:
-    """Preview 3: Refined 2x2 Glass-Journal Preferences Screen (Bilingual Switcher + Live Preview + 4 Voice/Audio Sliders)."""
+    """Preview 3: New Mobile-Friendly 3-Tab Pure-Chinese Preferences Screen (Text & Font Scale + Live Preview)."""
     W, H = 1920, 1080
     canvas = Image.open(GUI_DIR / "game_menu_bg.png").convert("RGBA")
     canvas.alpha_composite(Image.open(OVERLAY_DIR / "game_menu.png").convert("RGBA"))
@@ -1967,109 +2027,87 @@ def build_preferences_preview() -> None:
     card = Image.open(GUI_DIR / "prefs_card.png").convert("RGBA")
     tab_idle = Image.open(GUI_DIR / "pref_tab_idle.png").convert("RGBA")
     tab_sel = Image.open(GUI_DIR / "pref_tab_selected.png").convert("RGBA")
-    nav_idle = Image.open(GUI_DIR / "menu_btn_idle.png").convert("RGBA").resize((310, 54), Image.Resampling.LANCZOS)
-    nav_hov = Image.open(GUI_DIR / "menu_btn_hover.png").convert("RGBA").resize((310, 54), Image.Resampling.LANCZOS)
-    s_bar = Image.open(SLIDER_DIR / "horizontal_idle_bar.png").convert("RGBA").resize((520, 24), Image.Resampling.LANCZOS)
-    s_thumb = Image.open(SLIDER_DIR / "horizontal_hover_thumb.png").convert("RGBA").resize((28, 28), Image.Resampling.LANCZOS)
-    sparkle = Image.open(TEXTBOX_DIR / "prism_sparkle.png").convert("RGBA").resize((36, 36), Image.Resampling.LANCZOS)
+    nav_idle = Image.open(GUI_DIR / "menu_btn_idle.png").convert("RGBA").resize((340, 68), Image.Resampling.LANCZOS)
+    nav_hov = Image.open(GUI_DIR / "menu_btn_hover.png").convert("RGBA").resize((340, 68), Image.Resampling.LANCZOS)
+    s_bar = Image.open(SLIDER_DIR / "horizontal_idle_bar.png").convert("RGBA").resize((600, 40), Image.Resampling.LANCZOS)
+    s_thumb = Image.open(SLIDER_DIR / "horizontal_hover_thumb.png").convert("RGBA").resize((44, 44), Image.Resampling.LANCZOS)
+    sparkle = Image.open(TEXTBOX_DIR / "prism_sparkle.png").convert("RGBA").resize((40, 40), Image.Resampling.LANCZOS)
 
-    f_title = load_font("NotoSerifSC-Bold.ttf", 42)
-    f_sec = load_font("NotoSerifSC-Bold.ttf", 24)
-    f_lbl = load_font("NotoSansSC-Bold.ttf", 19)
-    f_tab = load_font("NotoSansSC-Bold.ttf", 18)
-    f_sub = load_font("NotoSansSC-Regular.ttf", 16)
-    f_ja = load_font("NotoSansSC-Regular.ttf", 21)
-    f_zh = load_font("NotoSansSC-Regular.ttf", 17)
+    f_title = load_font("NotoSerifSC-Bold.ttf", 46)
+    f_nav = load_font("NotoSansSC-Bold.ttf", 30)
+    f_top_tab = load_font("NotoSansSC-Bold.ttf", 32)
+    f_lbl = load_font("NotoSansSC-Bold.ttf", 30)
+    f_btn = load_font("NotoSansSC-Bold.ttf", 28)
+    f_sub = load_font("NotoSansSC-Regular.ttf", 24)
+    f_ja = load_font("NotoSansSC-Regular.ttf", 35)
+    f_zh = load_font("NotoSansSC-Regular.ttf", 29)
 
-    # Left nav rail
-    d = ImageDraw.Draw(canvas)
-    for i, (lbl, active) in enumerate([("阅读手账 · 历史", False), ("明信片存档", False), ("明信片读档", False), ("夏日画册 · CG", False), ("风铃音乐盒", False), ("系统设置", True), ("返回主菜单", False)]):
-        ny = 240 + i * 68
-        _paste(canvas, nav_hov if active else nav_idle, 64, ny)
-        d = ImageDraw.Draw(canvas)
-        d.text((92, ny + 14), lbl, font=f_lbl, fill=rgba(GOLD_BRIGHT if active else SKY_PALE, 250))
-
-    # Top title
-    _paste(canvas, sparkle, 448, 48)
-    d = ImageDraw.Draw(canvas)
-    d.text((496, 44), "系统设置  ·  PREFERENCES", font=f_title, fill=rgba(CREAM, 255))
-
-    # 2x2 Glass-Journal Cards (450..1110, 1140..1800; y=132..522, 550..940)
-    c_w, c_h = 660, 390
-    card_s = card.resize((c_w, c_h), Image.Resampling.LANCZOS)
-    positions = [(450, 132), (1140, 132), (450, 550), (1140, 550)]
-    for cx, cy in positions:
-        _paste(canvas, card_s, cx, cy)
-
-    d = ImageDraw.Draw(canvas)
-    # Card 1 (Top-Left): 语言与字幕设置
-    x1, y1 = positions[0]
-    d.text((x1 + 48, y1 + 16), "语言与双语字幕  ·  LANGUAGE & TEXT", font=f_sec, fill=rgba(GOLD_BRIGHT, 250))
-    for i, (tlbl, sel) in enumerate([("日文+中文双语", True), ("纯简体中文", False), ("纯日文", False)]):
-        tx = x1 + 32 + i * 204
-        _paste(canvas, tab_sel.resize((192, 46)) if sel else tab_idle.resize((192, 46)), tx, y1 + 70)
-        d = ImageDraw.Draw(canvas)
-        bb = d.textbbox((0, 0), tlbl, font=f_tab)
-        d.text((tx + 96 - (bb[2] - bb[0]) / 2, y1 + 81), tlbl, font=f_tab, fill=rgba(WHITE if sel else SKY_PALE, 250))
-    d.text((x1 + 36, y1 + 146), "文字流速（当前：36 字/秒）", font=f_lbl, fill=rgba(CREAM, 240))
-    _paste(canvas, s_bar, x1 + 36, y1 + 182)
-    _paste(canvas, s_thumb, x1 + 36 + 290, y1 + 180)
-    d.text((x1 + 36, y1 + 240), "自动推进等待时间", font=f_lbl, fill=rgba(CREAM, 240))
-    _paste(canvas, s_bar, x1 + 36, y1 + 276)
-    _paste(canvas, s_thumb, x1 + 36 + 220, y1 + 274)
-    d = ImageDraw.Draw(canvas)
-    d.text((x1 + 36, y1 + 330), "配音语言锁定：纯原创日语配音（无机械中文合成）", font=f_sub, fill=rgba(SAKURA_BRIGHT, 230))
-
-    # Card 2 (Top-Right): 声音与日语配音混音
-    x2, y2 = positions[1]
-    d.text((x2 + 48, y2 + 16), "声音与纯日语配音  ·  AUDIO & JP VOICE", font=f_sec, fill=rgba(GOLD_BRIGHT, 250))
-    for i, (albl, frac) in enumerate([("主音量", 0.90), ("背景音乐 BGM（默认 72%）", 0.72), ("环境与风铃 UI 音效", 0.80), ("角色日语配音（发声柔压 BGM）", 0.90)]):
-        ay = y2 + 64 + i * 64
-        d = ImageDraw.Draw(canvas)
-        d.text((x2 + 36, ay), albl, font=f_lbl, fill=rgba(CREAM, 240))
-        _paste(canvas, s_bar, x2 + 36, ay + 28)
-        _paste(canvas, s_thumb, x2 + 36 + int(480 * frac), ay + 26)
-    _paste(canvas, tab_idle.resize((176, 42)), x2 + 36, y2 + 324)
-    _paste(canvas, tab_sel.resize((196, 42)), x2 + 232, y2 + 324)
-    d = ImageDraw.Draw(canvas)
-    d.text((x2 + 80, y2 + 334), "全部静音", font=f_tab, fill=rgba(SKY_PALE, 240))
-    d.text((x2 + 272, y2 + 334), "♪ 试听风铃音效", font=f_tab, fill=rgba(WHITE, 250))
-
-    # Card 3 (Bottom-Left): 实时双语打字机预览（严格防超框展示）
-    x3, y3 = positions[2]
-    d.text((x3 + 48, y3 + 16), "双语打字机实时预览  ·  LIVE PREVIEW", font=f_sec, fill=rgba(GOLD_BRIGHT, 250))
-    # Subtle glass inner preview well
-    d.rectangle([x3 + 32, y3 + 74, x3 + c_w - 32, y3 + 296], fill=rgba((10, 22, 44), 185), outline=rgba(SKY_PALE, 95), width=2)
-    d.text((x3 + 52, y3 + 94), "浅羽 穂花 / 浅羽穗花", font=load_font("NotoSerifSC-Bold.ttf", 22), fill=rgba((255, 179, 198), 250))
-    py = y3 + 134
-    for ln in _wrap_text("「潮風が坂道を吹き抜けるたび、ガラス風鈴が想いを鳴らしてくれるの。」", f_ja, c_w - 108):
-        d.text((x3 + 52, py), ln, font=f_ja, fill=rgba(WHITE, 252))
-        py += 34
-    py += 6
-    for ln in _wrap_text("「每当海风吹过汐见坡道，檐下的琉璃风铃就会替心愿轻轻作响哦。」", f_zh, c_w - 108):
-        d.text((x3 + 52, py), ln, font=f_zh, fill=rgba((204, 228, 252), 238))
-        py += 28
-    d.text((x3 + 36, y3 + 324), "切换上方三档语言模式时，此处即时联动刷新且严格限定边界内。", font=f_sub, fill=rgba(GOLD_BRIGHT, 215))
-
-    # Card 4 (Bottom-Right): 画面与演出特效
-    x4, y4 = positions[3]
-    d.text((x4 + 48, y4 + 16), "画面与光影演出  ·  DISPLAY & VFX", font=f_sec, fill=rgba(GOLD_BRIGHT, 250))
-    rows = [
-        ("显示模式", [("窗口模式", True), ("全屏剧场模式", False)]),
-        ("光斑与花瓣粒子特效", [("开启新海诚光斑", True), ("节能关闭", False)]),
-        ("左上电影日历水签", [("显示水签", True), ("隐藏水签", False)]),
-        ("快进与转场控制", [("跳过未读", False), ("跳过转场", False)]),
+    # Left wide navigation rail (340px wide, 68px tall, 30px pure Chinese!)
+    nav_items = [
+        ("阅读历史", False), ("保存进度", False), ("读取进度", False), ("夏日画册", False),
+        ("风铃音盒", False), ("追更更新", False), ("系统设置", True), ("返回主菜单", False),
     ]
-    for r_idx, (rlbl, btns) in enumerate(rows):
-        ry = y4 + 68 + r_idx * 74
+    for i, (lbl, active) in enumerate(nav_items):
+        ny = 128 + i * 80
+        _paste(canvas, nav_hov if active else nav_idle, 46, ny)
         d = ImageDraw.Draw(canvas)
-        d.text((x4 + 36, ry), rlbl, font=f_lbl, fill=rgba(CREAM, 240))
-        for b_idx, (bt, active) in enumerate(btns):
-            bx = x4 + 240 + b_idx * 196
-            _paste(canvas, (tab_sel if active else tab_idle).resize((184, 42)), bx, ry - 6)
-            d = ImageDraw.Draw(canvas)
-            bb = d.textbbox((0, 0), bt, font=f_tab)
-            d.text((bx + 92 - (bb[2] - bb[0]) / 2, ry + 4), bt, font=f_tab, fill=rgba(WHITE if active else SKY_PALE, 248))
+        d.text((84, ny + 16), lbl, font=f_nav, fill=rgba(GOLD_BRIGHT if active else SKY_PALE, 252))
+    _paste(canvas, nav_idle, 46, 976)
+    ImageDraw.Draw(canvas).text((84, 992), "返回游戏", font=f_nav, fill=rgba(CREAM, 250))
+
+    # Top title (pure Chinese!)
+    _paste(canvas, sparkle, 434, 44)
+    d = ImageDraw.Draw(canvas)
+    d.text((488, 38), "系统设置", font=f_title, fill=rgba(CREAM, 255))
+
+    # 3 Big Top Category Tabs
+    for idx, (tlbl, active) in enumerate([("文字与语言", True), ("声音与配音", False), ("画面与更新", False)]):
+        tx = 434 + idx * 484
+        _paste(canvas, (tab_sel if active else tab_idle).resize((464, 72), Image.Resampling.LANCZOS), tx, 122)
+        d = ImageDraw.Draw(canvas)
+        bb = d.textbbox((0, 0), tlbl, font=f_top_tab)
+        d.text((tx + 232 - (bb[2] - bb[0]) / 2, 138), tlbl, font=f_top_tab, fill=rgba(WHITE if active else SKY_PALE, 255))
+
+    # Spacious Main Glass Panel
+    panel_x, panel_y, panel_w, panel_h = 434, 214, 1432, 830
+    _paste(canvas, card.resize((panel_w, panel_h), Image.Resampling.LANCZOS), panel_x, panel_y)
+    d = ImageDraw.Draw(canvas)
+
+    # Row 1: 双语显示模式
+    d.text((panel_x + 44, panel_y + 30), "文字语言显示", font=f_lbl, fill=rgba(GOLD_BRIGHT, 255))
+    for i, (mlbl, sel) in enumerate([("日文 + 中译", True), ("纯简体中文", False), ("纯日文", False)]):
+        bx = panel_x + 44 + i * 452
+        _paste(canvas, (tab_sel if sel else tab_idle).resize((432, 68), Image.Resampling.LANCZOS), bx, panel_y + 78)
+        d = ImageDraw.Draw(canvas)
+        bb = d.textbbox((0, 0), mlbl, font=f_btn)
+        d.text((bx + 216 - (bb[2] - bb[0]) / 2, panel_y + 94), mlbl, font=f_btn, fill=rgba(WHITE if sel else SKY_PALE, 255))
+
+    # Row 2: 字体大小调节（4 档大按钮）
+    d.text((panel_x + 44, panel_y + 174), "字体大小调节（当前：偏大 · 115%）", font=f_lbl, fill=rgba(GOLD_BRIGHT, 255))
+    for i, (flbl, sel) in enumerate([("偏小", False), ("标准", False), ("偏大", True), ("超大", False)]):
+        bx = panel_x + 44 + i * 340
+        _paste(canvas, (tab_sel if sel else tab_idle).resize((320, 68), Image.Resampling.LANCZOS), bx, panel_y + 222)
+        d = ImageDraw.Draw(canvas)
+        bb = d.textbbox((0, 0), flbl, font=f_btn)
+        d.text((bx + 160 - (bb[2] - bb[0]) / 2, panel_y + 238), flbl, font=f_btn, fill=rgba(WHITE if sel else SKY_PALE, 255))
+
+    # Row 3: 文字速度 & 自动等待大滑块
+    d.text((panel_x + 44, panel_y + 320), "文字显示速度", font=f_lbl, fill=rgba(CREAM, 250))
+    _paste(canvas, s_bar, panel_x + 44, panel_y + 368)
+    _paste(canvas, s_thumb, panel_x + 44 + 340, panel_y + 366)
+    d = ImageDraw.Draw(canvas)
+    d.text((panel_x + 716, panel_y + 320), "自动阅读等待时间", font=f_lbl, fill=rgba(CREAM, 250))
+    _paste(canvas, s_bar, panel_x + 716, panel_y + 368)
+    _paste(canvas, s_thumb, panel_x + 716 + 260, panel_y + 366)
+
+    # Row 4: 实时字号与双语预览框
+    d = ImageDraw.Draw(canvas)
+    d.text((panel_x + 44, panel_y + 444), "实时效果预览（切换语言或字体大小立即生效）", font=f_lbl, fill=rgba(GOLD_BRIGHT, 255))
+    d.rounded_rectangle([panel_x + 44, panel_y + 496, panel_x + panel_w - 44, panel_y + 778], radius=16, fill=rgba((10, 22, 44), 205), outline=rgba(SKY_PALE, 130), width=2)
+    d.text((panel_x + 78, panel_y + 518), "浅羽 穗花", font=load_font("NotoSerifSC-Bold.ttf", 32), fill=rgba((255, 179, 198), 255))
+    d.text((panel_x + 78, panel_y + 572), "「潮風が坂道を吹き抜けるたび、ガラス風鈴が想いを鳴らしてくれるの。」", font=f_ja, fill=rgba(WHITE, 255))
+    d.text((panel_x + 78, panel_y + 634), "「每当海风吹过汐见坡道，檐下的琉璃风铃就会替心愿轻轻作响哦。」", font=f_zh, fill=rgba((204, 228, 252), 245))
+    d.text((panel_x + 78, panel_y + 716), "配音说明：全篇采用纯原创日语配音，发声时自动柔和压低背景音乐。", font=f_sub, fill=rgba(SAKURA_BRIGHT, 240))
 
     canvas.convert("RGB").save(DOCS_DIR / "ui_preferences_preview.png", optimize=True)
 

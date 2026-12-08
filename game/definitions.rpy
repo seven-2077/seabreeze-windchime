@@ -26,6 +26,51 @@ init -1 python:
         return (ja, zh)
 
     ## -----------------------------------------------------------------------
+    ## 1.5 手机端护眼字体缩放引擎（支持 4 档实时调节，严格防超框）
+    ## -----------------------------------------------------------------------
+    FONT_SCALE_PRESETS = [
+        ("偏小", 0.95),
+        ("标准", 1.10),
+        ("偏大", 1.25),
+        ("超大", 1.40),
+    ]
+
+    def scaled_font(base_px, min_px=18, max_px=64):
+        try:
+            sc = float(persistent.font_scale or 1.15)
+        except Exception:
+            sc = 1.15
+        sc = max(0.85, min(1.50, sc))
+        return max(min_px, min(max_px, int(round(base_px * sc))))
+
+    fs = scaled_font
+
+    def get_font_scale_label():
+        try:
+            sc = float(persistent.font_scale or 1.15)
+        except Exception:
+            sc = 1.15
+        pct = int(round(sc * 100))
+        if sc <= 1.00:
+            tier = "偏小"
+        elif sc <= 1.16:
+            tier = "标准"
+        elif sc <= 1.32:
+            tier = "偏大"
+        else:
+            tier = "超大"
+        return f"{tier} · {pct}%"
+
+    def is_font_preset_selected(val):
+        try:
+            sc = float(persistent.font_scale or 1.15)
+        except Exception:
+            sc = 1.15
+        # 默认 1.15 高亮归入「标准」(1.10) 或最接近档位
+        nearest = min(FONT_SCALE_PRESETS, key=lambda item: abs(item[1] - sc))[1]
+        return abs(nearest - float(val)) < 0.01
+
+    ## -----------------------------------------------------------------------
     ## 2. 全角色元数据（4 女主 + 男主 + 4 配角，完全对齐 ENGINE_CONTRACT 第 2 节）
     ## -----------------------------------------------------------------------
     HEROINE_META = {
@@ -131,27 +176,29 @@ init -1 python:
         return f"{ja} / {zh}" if ja != zh else ja
 
     ## -----------------------------------------------------------------------
-    ## 3. ENGINE_CONTRACT 第 6 节标准全局辅助函数
+    ## 3. ENGINE_CONTRACT 第 6 节标准全局辅助函数（100% 纯中文 + 自动检查点）
     ## -----------------------------------------------------------------------
     _WEATHER_MAP = {
-        "晴": ("SUNNY SEA-BREEZE", "晴"),
-        "多云": ("SOFT SUMMER CLOUDS", "多云"),
-        "黄昏": ("TWILIGHT GLOW", "黄昏"),
-        "夕阳": ("SUNSET BREEZE", "夕阳"),
-        "骤雨": ("SUMMER SHOWER", "骤雨"),
-        "雨": ("RAIN ON GLASS", "雨"),
-        "雨后": ("AFTER RAINBOW", "雨后"),
-        "星夜": ("STARLIT SUMMER NIGHT", "星夜"),
-        "夏夜": ("FESTIVAL NIGHT", "夏夜"),
+        "晴": "晴 · 海风微暖",
+        "多云": "多云 · 夏云轻卷",
+        "黄昏": "黄昏 · 橘海微光",
+        "夕阳": "夕阳 · 晚风温柔",
+        "骤雨": "骤雨 · 檐下听雨",
+        "雨": "雨 · 玻璃水珠",
+        "雨后": "雨后 · 晴空虹影",
+        "星夜": "星夜 · 银河微明",
+        "夏夜": "夏夜 · 祭典灯火",
     }
 
     def set_scene_meta(date_num, location, weather="晴"):
         store.current_date_num = str(date_num)
         store.current_location = str(location)
-        w_en, w_zh = _WEATHER_MAP.get(str(weather), ("SUMMER BREEZE", str(weather)))
+        w_zh = str(weather)
         store.current_weather = w_zh
-        store.current_date = f"{w_en}  ·  {w_zh}"
+        store.current_date = _WEATHER_MAP.get(w_zh, f"{w_zh} · 汐见海风")
         store.show_hud_ribbon = True
+        if "save_latest_checkpoint" in globals():
+            save_latest_checkpoint(f"{store.current_date_num} · {store.current_location}")
 
     def add_affection(heroine_id, delta=1, title=None, subtitle=None):
         if heroine_id in store.affection:
@@ -170,6 +217,8 @@ init -1 python:
         store._toast_badge = meta.get("badge", "gui/textbox/badge_shiori.png")
         play_ui_sfx("notify")
         renpy.show_screen("affection_toast")
+        if "save_latest_checkpoint" in globals():
+            save_latest_checkpoint(store._toast_title)
 
     def unlock_cg(cg_id):
         if persistent.unlocked_cgs is None:
@@ -215,10 +264,10 @@ init -1 python:
 
     store._audition_idx = 0
     _AUDITION_CYCLE = [
-        ("audio/sfx/sfx_windchime_soft.ogg", "轻柔玻璃风铃 · Windchime Soft"),
-        ("audio/sfx/sfx_windchime_magic.ogg", "心响琉璃共鸣 · Windchime Magic"),
-        ("audio/sfx/sfx_ui_notify.ogg", "好感轻响提示 · UI Notify"),
-        ("audio/sfx/sfx_door_chime.ogg", "花房门铃清音 · Door Chime"),
+        ("audio/sfx/sfx_windchime_soft.ogg", "轻柔琉璃风铃"),
+        ("audio/sfx/sfx_windchime_magic.ogg", "心响琉璃共鸣"),
+        ("audio/sfx/sfx_ui_notify.ogg", "好感微光轻响"),
+        ("audio/sfx/sfx_door_chime.ogg", "花房玻璃门铃"),
     ]
 
     def audition_ui_or_voice():
@@ -229,6 +278,24 @@ init -1 python:
             renpy.notify(f"♪ 正在试听：{label}")
             return
         renpy.notify("风铃试听音将在音频资产入库后自动生效")
+
+    def get_main_menu_continue_action():
+        """续写夏风：优先直达最新自动检查点（1-1 槽位或更近的追更剧集断点），兜底回退官方 Continue()。"""
+        latest_ota = persistent.ota_latest_checkpoint if isinstance(persistent.ota_latest_checkpoint, dict) else None
+        ota_ts = float(latest_ota.get("ts", 0.0)) if latest_ota else 0.0
+        main_ts = float(persistent.main_checkpoint_time or 0.0)
+        if latest_ota and latest_ota.get("id") and not latest_ota.get("completed"):
+            ep_id = latest_ota["id"]
+            if "ota_get_installed_info" in globals() and ota_get_installed_info(ep_id):
+                if ota_ts >= main_ts or not renpy.can_load("1-1"):
+                    return [
+                        SetField(store, "ota_active_ep_id", ep_id),
+                        SetField(store, "ota_resume_from_checkpoint", True),
+                        Start("play_ota_episode"),
+                    ]
+        if renpy.can_load("1-1"):
+            return FileLoad(1, page="1", confirm=False)
+        return Continue()
 
     def get_now_playing_bgm_title():
         playing = renpy.music.get_playing(channel="music")
@@ -302,6 +369,8 @@ init 2 python:
 ## ---------------------------------------------------------------------------
 
 default persistent.text_mode = "bilingual"
+default persistent.font_scale = 1.15
+default persistent.mobile_fill_screen = True
 default persistent.fx_particles = True
 
 default persistent.clear_hina = False
@@ -313,11 +382,19 @@ default persistent.seen_true_epilogue = False
 default persistent.unlocked_cgs = set()
 default persistent.unlocked_bgm = set()
 
-## 追更剧场 OTA 状态与考研陪伴日签偏好
+## 追更剧场在线更新状态、自动检查点与考研陪伴日签偏好
 default persistent.installed_episodes = {}
+default persistent.ota_progress = {}
+default persistent.ota_checkpoints = {}
+default persistent.ota_latest_checkpoint = None
+default persistent.main_checkpoint_time = 0.0
+default persistent.main_checkpoint_label = ""
 default persistent.show_kaoyan_note = True
 default persistent.ota_last_check = ""
 default persistent.ota_latest_manifest = None
+default persistent.ota_route_mode = "auto"
+
+default ui_pref_tab = "text"
 
 default affection = {
     "hina": 0,
@@ -331,7 +408,7 @@ default current_chapter = "序章 · 汐见海风"
 default current_location = "汐见町 · 临海电车坡道"
 default current_date_num = "08.15"
 default current_weather = "晴"
-default current_date = "SUNNY SEA-BREEZE  ·  晴"
+default current_date = "晴 · 海风微暖"
 default show_hud_ribbon = True
 
 default _toast_title = "风铃轻响 · 心意微光 +1"
@@ -352,7 +429,7 @@ define GALLERY_SLOTS = [
     ("cg_honoka_flowers", "阶梯花圃樱瓣书签告白", "images/cg/cg_honoka_flowers.png"),
     ("cg_rion_flute", "海风竖笛与傲娇合奏", "images/cg/cg_rion_flute.png"),
     ("cg_rion_starlight", "白灯塔星空下的相拥", "images/cg/cg_rion_starlight.png"),
-    ("cg_true_epilogue", "盛夏微光 · True Epilogue", "images/cg/cg_true_epilogue.png"),
+    ("cg_true_epilogue", "盛夏微光 · 终章彩蛋", "images/cg/cg_true_epilogue.png"),
 ]
 
 ## 风铃音乐盒（完整 20 首 FlowMusic 原创治愈 BGM）

@@ -109,6 +109,124 @@ def sync_ascii_stage(stage_proj: Path) -> None:
     print("    Pure-ASCII staging sync complete.")
 
 
+def patch_rapt_fullscreen_cutout() -> None:
+    """Safely inject Android notch/cutout shortEdges + immersive fullscreen + aspect ratio support into RAPT templates."""
+    print("\n==> [2.5/5] Injecting Android fullscreen & display-cutout (shortEdges) config into RAPT")
+    rapt_dir = RENPY_SDK / "rapt"
+
+    # 1. Patch app-AndroidManifest.xml template
+    manifest_tpl = rapt_dir / "templates" / "app-AndroidManifest.xml"
+    m_txt = manifest_tpl.read_text(encoding="utf-8")
+    m_txt = m_txt.replace(
+        'android:theme="@android:style/Theme.NoTitleBar.Fullscreen"',
+        'android:theme="@style/Theme.ShiomiFullscreen"',
+    )
+    if 'android:resizeableActivity="true"' not in m_txt:
+        m_txt = m_txt.replace(
+            'android:exported="true"',
+            'android:resizeableActivity="true"\n        android:maxAspectRatio="2.6"\n        android:exported="true"',
+            1,
+        )
+    if 'android:name="android.max_aspect"' not in m_txt:
+        m_txt = m_txt.replace(
+            "  </application>",
+            '    <meta-data android:name="android.max_aspect" android:value="2.6" />\n  </application>',
+            1,
+        )
+    manifest_tpl.write_text(m_txt, encoding="utf-8")
+
+    # 2. Write Theme.ShiomiFullscreen styles (base + values-v28 shortEdges) into both prototype and project
+    styles_base = """<resources>
+    <style name="AppTheme" parent="android:Theme.Holo.Light.DarkActionBar" />
+    <style name="Theme.ShiomiFullscreen" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>
+"""
+    styles_v28 = """<resources>
+    <style name="Theme.ShiomiFullscreen" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
+"""
+    for root_name in ("prototype", "project"):
+        res_dir = rapt_dir / root_name / "app" / "src" / "main" / "res"
+        if (rapt_dir / root_name).exists():
+            (res_dir / "values").mkdir(parents=True, exist_ok=True)
+            (res_dir / "values-v28").mkdir(parents=True, exist_ok=True)
+            (res_dir / "values" / "styles.xml").write_text(styles_base, encoding="utf-8")
+            (res_dir / "values-v28" / "styles.xml").write_text(styles_v28, encoding="utf-8")
+
+    # 3. Patch PythonSDLActivity.java (prototype + project) for API 28+ cutout shortEdges & API 30+ WindowInsetsController
+    java_helper = """
+    private void applyShiomiImmersiveFullscreen() {
+        try {
+            android.view.Window w = getWindow();
+            if (w == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 28) {
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                w.setAttributes(lp);
+            }
+            if (Build.VERSION.SDK_INT >= 30) {
+                w.setDecorFitsSystemWindows(false);
+                android.view.WindowInsetsController ctrl = w.getInsetsController();
+                if (ctrl != null) {
+                    ctrl.hide(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.navigationBars());
+                    ctrl.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                }
+            } else {
+                View decor = w.getDecorView();
+                if (decor != null) {
+                    decor.setSystemUiVisibility(
+                        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    );
+                }
+            }
+        } catch (Throwable t) {
+            Log.w("PythonSDLActivity", "applyShiomiImmersiveFullscreen: " + t.toString());
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            applyShiomiImmersiveFullscreen();
+        }
+    }
+"""
+    for root_name in ("prototype", "project"):
+        java_path = rapt_dir / root_name / "renpyandroid" / "src" / "main" / "java" / "org" / "renpy" / "android" / "PythonSDLActivity.java"
+        if java_path.exists():
+            j_txt = java_path.read_text(encoding="utf-8")
+            if "applyShiomiImmersiveFullscreen" not in j_txt:
+                j_txt = j_txt.replace(
+                    "super.onCreate(savedInstanceState);",
+                    "super.onCreate(savedInstanceState);\n        applyShiomiImmersiveFullscreen();",
+                    1,
+                )
+                j_txt = j_txt.replace(
+                    "    @Override\n    protected void onCreate(Bundle savedInstanceState)",
+                    java_helper + "\n    @Override\n    protected void onCreate(Bundle savedInstanceState)",
+                    1,
+                )
+                java_path.write_text(j_txt, encoding="utf-8")
+    print("    RAPT fullscreen & display-cutout shortEdges patch applied OK.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build or dry-run Ren'Py 8.5.3 Android APK.")
     ap.add_argument("--dry-run", action="store_true", help="Run full preflight (JDK, compile, lint, icon/config check) without building APK.")
@@ -122,6 +240,7 @@ def main() -> None:
     stage_out = STAGE_BASE / "apk_out"
 
     sync_ascii_stage(stage_proj)
+    patch_rapt_fullscreen_cutout()
 
     renpy_exe = str(RENPY_SDK / "renpy.exe")
     rapt_dir = RENPY_SDK / "rapt"
@@ -163,6 +282,14 @@ def main() -> None:
         env=env,
         label="Verify APK signature (jarsigner -verify)",
     )
+
+    apksigner_bat = RENPY_SDK / "rapt" / "Sdk" / "build-tools" / "35.0.0" / "apksigner.bat"
+    if apksigner_bat.exists():
+        run_step(
+            ["cmd.exe", "/c", str(apksigner_bat), "verify", "--verbose", str(built_apk)],
+            env=env,
+            label="Verify APK signature (apksigner verify)",
+        )
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

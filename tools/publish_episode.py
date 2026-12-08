@@ -53,6 +53,57 @@ def read_apk_version() -> str:
     return "1.0.1"
 
 
+def ensure_stable_step_ids(data: dict) -> bool:
+    """Ensure every say and choice step has a stable unique 'id' for resilient OTA resume."""
+    changed = False
+    say_seq = 0
+    choice_seq = 0
+    used_ids: set[str] = set()
+
+    def _walk(steps: list, prefix: str = "") -> None:
+        nonlocal changed, say_seq, choice_seq
+        local_say = 0
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            op = step.get("op")
+            if op == "say":
+                if not prefix:
+                    say_seq += 1
+                    candidate = f"s{say_seq:03d}"
+                else:
+                    local_say += 1
+                    candidate = f"{prefix}_s{local_say:02d}"
+                cur = str(step.get("id") or "").strip()
+                if not cur or cur in used_ids:
+                    while candidate in used_ids:
+                        candidate += "x"
+                    step["id"] = candidate
+                    used_ids.add(candidate)
+                    changed = True
+                else:
+                    used_ids.add(cur)
+            elif op == "choice":
+                choice_seq += 1
+                candidate = f"c{choice_seq:03d}"
+                cur = str(step.get("id") or "").strip()
+                if not cur or cur in used_ids:
+                    while candidate in used_ids:
+                        candidate += "x"
+                    step["id"] = candidate
+                    used_ids.add(candidate)
+                    changed = True
+                else:
+                    used_ids.add(cur)
+                cid = step["id"]
+                for oidx, opt in enumerate(step.get("options") or [], start=1):
+                    if isinstance(opt, dict) and opt.get("steps"):
+                        _walk(opt["steps"], prefix=f"{cid}_o{oidx}")
+
+    _walk(data.get("script") or [])
+    return changed
+
+
 def validate_episode_json(data: dict, src_path: Path) -> None:
     required = ("id", "season", "episode", "title", "version", "script")
     for k in required:
@@ -145,12 +196,19 @@ def update_manifest(entries_by_id: dict[str, dict]) -> None:
     )
 
     apk_ver = read_apk_version()
+    default_apk_url = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/v{apk_ver}/seabreeze_windchime_v{apk_ver}.apk"
+    default_mirrors = [
+        f"https://ghfast.top/{default_apk_url}",
+        f"https://gh-proxy.com/{default_apk_url}",
+    ]
     new_manifest = {
         "schema_version": 1,
         "repo": f"{REPO_OWNER}/{REPO_NAME}",
         "latest_apk_version": apk_ver,
-        "latest_apk_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/latest",
-        "latest_apk_notes": "v1.0.1 修复 Android 启动崩溃，升级 4 幕剧场版开屏动画，新增游戏内追更剧场与考研陪伴日签",
+        "latest_apk_size_mb": int(manifest.get("latest_apk_size_mb") or 240),
+        "latest_apk_url": manifest.get("latest_apk_url") or default_apk_url,
+        "latest_apk_mirrors": manifest.get("latest_apk_mirrors") or default_mirrors,
+        "latest_apk_notes": manifest.get("latest_apk_notes") or "全面屏适配、4档字体可调、纯中文界面、可视化进度更新、自动检查点保护与本体升级支持",
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "episodes": sorted_eps,
     }
@@ -163,19 +221,21 @@ def publish_one(ep_id: str) -> dict:
         raise FileNotFoundError(f"找不到剧集源文件：{src_json}")
 
     data = json.loads(src_json.read_text(encoding="utf-8"))
+    if ensure_stable_step_ids(data):
+        src_json.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"    Assigned stable step IDs -> {src_json.relative_to(PROJECT_ROOT)}")
     validate_episode_json(data, src_json)
 
     real_id = str(data["id"]).strip()
     out_zip = EPISODES_DIR / f"{real_id}.zip"
     sha256, size_bytes, file_count = write_deterministic_zip(real_id, src_json, out_zip)
 
+    # 剧集包分发主线固定走 GitHub Release Assets，仅配合支持 Release 加速的镜像，不走 jsDelivr
     tag_slug = f"ota-{real_id.replace('_', '-')}"
     primary_url = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/{tag_slug}/{real_id}.zip"
-    raw_repo_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/{REPO_BRANCH}/ota/episodes/{real_id}.zip"
     fallback_urls = [
-        raw_repo_url,
-        f"https://ghfast.top/{raw_repo_url}",
-        f"https://cdn.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@{REPO_BRANCH}/ota/episodes/{real_id}.zip",
+        f"https://ghfast.top/{primary_url}",
+        f"https://gh-proxy.com/{primary_url}",
     ]
 
     entry = {

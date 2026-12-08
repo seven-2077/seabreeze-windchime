@@ -5,11 +5,13 @@
 ## ============================================================================
 
 default ota_active_ep_id = ""
+default ota_resume_from_checkpoint = False
 
 init python:
     import builtins as _ep_builtins
     import json
     import os
+    import time as _ep_time
 
     def _ota_get_character(who_key):
         if not who_key or who_key in ("narrator", "none", "narration"):
@@ -242,10 +244,126 @@ init python:
         if m == "dust":
             renpy.show("glass_shimmer_dust")
 
-    def _ota_execute_step_list(ep_dir, ep_data, steps, label_index=None):
-        """在 Ren'Py 游戏上下文中按原生演出语义逐条执行 episode.json 指令。"""
+    def _ota_save_episode_progress(ep_id, ep_data, step_id, scene_idx, scene_total, preview_text="", completed=False):
+        """将 OTA 剧集进度写入 persistent.ota_progress（不调用 renpy.save，精准基于稳定 step_id 续播）。"""
+        try:
+            prog = dict(persistent.ota_progress or {})
+            _, zh = split_bilingual(preview_text)
+            preview_short = str(zh or preview_text or "").strip()
+            if len(preview_short) > 28:
+                preview_short = preview_short[:28] + "…"
+            rec = {
+                "id": ep_id,
+                "title": ep_data.get("title", ep_id),
+                "step_id": str(step_id or ""),
+                "idx": max(1, int(scene_idx)),
+                "total": max(1, int(scene_total)),
+                "preview": preview_short,
+                "completed": bool(completed),
+                "updated_at": _ep_time.strftime("%Y-%m-%d %H:%M"),
+                "ts": _ep_time.time(),
+            }
+            prog[ep_id] = rec
+            persistent.ota_progress = prog
+            persistent.ota_latest_checkpoint = None if completed else dict(rec)
+            renpy.save_persistent()
+        except Exception:
+            pass
+
+    def _ota_locate_resume_pc(steps, saved_rec):
+        """按稳定 step_id 精确定位续播位置，兼容无 id 的旧剧集按台词序号定位。"""
+        if not isinstance(saved_rec, _ep_builtins.dict):
+            return 0
+        target_id = str(saved_rec.get("step_id") or "").strip()
+        if target_id:
+            for idx, st in enumerate(steps):
+                if isinstance(st, _ep_builtins.dict) and str(st.get("id") or "").strip() == target_id:
+                    return idx
+        target_idx = int(saved_rec.get("idx", 0) or 0)
+        if target_idx > 0:
+            seen = 0
+            for idx, st in enumerate(steps):
+                if isinstance(st, _ep_builtins.dict) and str(st.get("op") or "").strip().lower() in ("say", "choice"):
+                    seen += 1
+                    if seen >= target_idx:
+                        return idx
+        return 0
+
+    def _ota_restore_visual_state_until(ep_dir, steps, target_pc):
+        """续播追更剧集断点时，静默重放 0..target_pc-1 中的状态类指令（bg/cg/show/hide/bgm/meta，跳过 say/choice/pause/sfx）。"""
+        last_meta = None
+        last_bg = None
+        last_cg = None
+        last_bgm = None
+        active_sprites = {}
+
+        for i in range(0, min(target_pc, len(steps))):
+            st = steps[i]
+            if not isinstance(st, _ep_builtins.dict):
+                continue
+            op = str(st.get("op") or "").strip().lower()
+            if op == "meta":
+                last_meta = st
+            elif op == "bg":
+                last_bg = st
+                last_cg = None
+                active_sprites.clear()
+            elif op == "cg":
+                last_cg = st
+                last_bg = None
+                active_sprites.clear()
+            elif op == "show":
+                who = str(st.get("who") or "").strip().lower()
+                if who:
+                    active_sprites[who] = st
+            elif op == "hide":
+                who = str(st.get("who") or "").strip().lower()
+                active_sprites.pop(who, None)
+            elif op == "bgm":
+                last_bgm = st
+
+        if last_meta:
+            store.current_date_num = str(last_meta.get("date", "09.02"))
+            store.current_location = str(last_meta.get("location", "汐见书阁"))
+            w_zh = str(last_meta.get("weather", "晴"))
+            store.current_weather = w_zh
+            store.current_date = _WEATHER_MAP.get(w_zh, f"{w_zh} · 汐见海风")
+            store.show_hud_ribbon = True
+        if last_cg:
+            kind, target = _ota_resolve_cg(ep_dir, last_cg.get("name"))
+            renpy.scene()
+            renpy.show("ota_cg", what=target) if kind == "local" else renpy.show(target)
+            _ota_apply_particles(last_cg.get("particles"))
+        elif last_bg:
+            kind, target = _ota_resolve_bg(ep_dir, last_bg.get("name"))
+            renpy.scene()
+            renpy.show("ota_bg", what=target) if kind == "local" else renpy.show(target)
+            _ota_apply_particles(last_bg.get("particles"))
+        for who, st in active_sprites.items():
+            resolved = _ota_resolve_sprite(ep_dir, who, st.get("expr", "neutral"))
+            if resolved is not None:
+                kind, target = resolved
+                at_list = [_ota_get_pos_transform(st.get("pos", "center"))]
+                if kind == "local":
+                    renpy.show(who, what=target, at_list=at_list)
+                else:
+                    renpy.show(target, at_list=at_list)
+        if last_bgm:
+            name = str(last_bgm.get("name") or "").strip()
+            if name and name != "stop":
+                src = _ota_load_audio_source(ep_dir, "bgm", name)
+                if src is not None:
+                    renpy.music.play(src, channel="music", fadein=0.6, loop=True)
+
+    def _ota_execute_step_list(ep_dir, ep_data, steps, label_index=None, start_pc=0, track_root=True):
+        """在 Ren'Py 游戏上下文中逐条执行 episode.json 指令，基于稳定 step_id 定期写入 persistent.ota_progress。"""
         ep_id = ep_data.get("id") or store.ota_active_ep_id
-        pc = 0
+        total_says = max(1, sum(1 for s in steps if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice")))
+        say_counter = 0
+        pc = max(0, min(int(start_pc or 0), len(steps)))
+        if track_root and pc > 0:
+            say_counter = sum(1 for s in steps[:pc] if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice"))
+            _ota_restore_visual_state_until(ep_dir, steps, pc)
         endcard_info = None
 
         while pc < len(steps):
@@ -254,13 +372,15 @@ init python:
             if not isinstance(step, _ep_builtins.dict):
                 continue
             op = str(step.get("op") or "").strip().lower()
+            step_id = str(step.get("id") or "").strip()
 
             if op == "meta":
-                set_scene_meta(
-                    step.get("date", "09.02"),
-                    step.get("location", "汐见书阁"),
-                    step.get("weather", "晴"),
-                )
+                store.current_date_num = str(step.get("date", "09.02"))
+                store.current_location = str(step.get("location", "汐见书阁"))
+                w_zh = str(step.get("weather", "晴"))
+                store.current_weather = w_zh
+                store.current_date = _WEATHER_MAP.get(w_zh, f"{w_zh} · 汐见海风")
+                store.show_hud_ribbon = True
 
             elif op == "bg":
                 kind, target = _ota_resolve_bg(ep_dir, step.get("name"))
@@ -350,6 +470,10 @@ init python:
                             renpy.music.play(vsrc, channel="voice", loop=False)
                 char_obj = _ota_get_character(step.get("who"))
                 text = str(step.get("text") or "")
+                say_counter += 1
+                # 仅在开场首句与每 10 句处落盘，避免高频 IO，零调用 renpy.save
+                if track_root and (say_counter == 1 or say_counter % 10 == 0):
+                    _ota_save_episode_progress(ep_id, ep_data, step_id, say_counter, total_says, text, completed=False)
                 renpy.say(char_obj, text)
 
             elif op == "affection":
@@ -363,6 +487,10 @@ init python:
             elif op == "choice":
                 opts = step.get("options") or []
                 if opts:
+                    say_counter += 1
+                    # 每个 choice 步骤前强制落盘稳定 step_id
+                    if track_root:
+                        _ota_save_episode_progress(ep_id, ep_data, step_id, say_counter, total_says, "剧情分支选择", completed=False)
                     menu_items = [(str(o.get("label", "继续")), idx) for idx, o in enumerate(opts)]
                     picked_idx = renpy.display_menu(menu_items)
                     chosen = opts[picked_idx] if 0 <= picked_idx < len(opts) else opts[0]
@@ -382,7 +510,7 @@ init python:
                             subtitle=aff.get("subtitle"),
                         )
                     if chosen.get("steps"):
-                        sub_end = _ota_execute_step_list(ep_dir, ep_data, chosen["steps"], label_index=label_index)
+                        sub_end = _ota_execute_step_list(ep_dir, ep_data, chosen["steps"], label_index=label_index, start_pc=0, track_root=False)
                         if sub_end is not None:
                             endcard_info = sub_end
                             break
@@ -402,8 +530,9 @@ init python:
 
             elif op == "ending":
                 ota_mark_episode_watched(ep_id)
+                _ota_save_episode_progress(ep_id, ep_data, "ending", total_says, total_says, "本集完", completed=True)
                 endcard_info = {
-                    "code": ep_data.get("code", ep_id.upper()),
+                    "code": ota_format_episode_badge(ep_data),
                     "title": step.get("title") or ep_data.get("title", "本集完"),
                     "subtitle": step.get("subtitle", ""),
                     "teaser": step.get("teaser", ""),
@@ -413,13 +542,13 @@ init python:
         return endcard_info
 
 ## ---------------------------------------------------------------------------
-## 追更剧场专用片尾卡片界面
+## 追更剧场专用片尾卡片界面（100% 纯中文 + 手机大字）
 ## ---------------------------------------------------------------------------
 screen ota_episode_endcard(info):
     modal True
     zorder 180
 
-    $ _ec_code = info.get("code", "SEASON 2")
+    $ _ec_code = info.get("code", "第二季 · 特别篇")
     $ _ec_title = info.get("title", "本集完")
     $ _ec_sub = info.get("subtitle", "")
     $ _ec_teaser = info.get("teaser", "")
@@ -431,34 +560,34 @@ screen ota_episode_endcard(info):
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 980
+        xsize 1120
         background Frame("gui/frame.png", 46, 46, 46, 46)
-        padding (64, 52, 64, 48)
+        padding (68, 56, 68, 52)
 
         vbox:
             xalign 0.5
-            spacing 18
+            spacing 22
 
-            text "[_ec_code]  ·  FIN" font gui.bold_text_font size 20 color "#9BD4FF" kerning 3 xalign 0.5
-            text "[_ec_title]" font gui.title_text_font size 40 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
+            text "[_ec_code]  ·  本集完" font gui.bold_text_font size 28 color "#9BD4FF" kerning 3 xalign 0.5
+            text "[_ec_title]" font gui.title_text_font size 46 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
 
             if _ec_sub:
-                text "[_ec_sub]" font gui.bold_text_font size 24 color "#FFF8EE" xalign 0.5
+                text "[_ec_sub]" font gui.bold_text_font size 30 color "#FFF8EE" xalign 0.5
 
             if _ec_teaser:
                 frame:
                     background Solid("#0D1C36C8")
-                    xsize 840
-                    padding (28, 20, 28, 20)
+                    xsize 960
+                    padding (32, 24, 32, 24)
                     xalign 0.5
-                    text "[_ec_teaser]" font gui.text_font size 20 color "#D6EAFF" line_spacing 7
+                    text "[_ec_teaser]" font gui.text_font size 26 color "#D6EAFF" line_spacing 8
 
             null height 10
 
             textbutton _("返回主界面 · 期待下集更新"):
                 style "confirm_btn"
-                xsize 360
-                ysize 58
+                xsize 460
+                ysize 76
                 xalign 0.5
                 activate_sound gui.sfx_confirm
                 action Return(True)
@@ -474,6 +603,8 @@ label play_ota_episode:
 
     python:
         _ep_id = store.ota_active_ep_id
+        _resume_flag = bool(getattr(store, "ota_resume_from_checkpoint", False))
+        store.ota_resume_from_checkpoint = False
         _ep_dir, _ep_data = ota_load_episode_data(_ep_id)
         _end_info = None
         if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
@@ -483,17 +614,23 @@ label play_ota_episode:
             for _i, _s in enumerate(_steps):
                 if isinstance(_s, _ep_builtins.dict) and _s.get("op") == "label" and _s.get("name"):
                     _lbl_idx[_s["name"]] = _i
-            _end_info = _ota_execute_step_list(_ep_dir, _ep_data, _steps, label_index=_lbl_idx)
+            _start_pc = 0
+            if _resume_flag:
+                _cp = ota_get_episode_checkpoint(_ep_id)
+                if _cp:
+                    _start_pc = _ota_locate_resume_pc(_steps, _cp)
+            _end_info = _ota_execute_step_list(_ep_dir, _ep_data, _steps, label_index=_lbl_idx, start_pc=_start_pc, track_root=True)
             if _end_info is None:
                 ota_mark_episode_watched(_ep_id)
+                _ota_save_episode_progress(_ep_id, _ep_data, "ending", 1, 1, "本集完", completed=True)
                 _end_info = {
-                    "code": _ep_data.get("code", _ep_id.upper()),
+                    "code": ota_format_episode_badge(_ep_data),
                     "title": _ep_data.get("title", "本集完"),
-                    "subtitle": "感谢观看汐见连续剧剧场",
-                    "teaser": "更多新剧集将通过 GitHub OTA 自动推送，无需重装 APK。",
+                    "subtitle": "感谢观看汐见追更剧场",
+                    "teaser": "更多新剧集将通过在线更新自动推送，无需重新安装软件。",
                 }
         else:
-            renpy.notify("未找到本地剧集文件，请先在「追更剧场」中下载该集。")
+            renpy.notify("未找到本地剧集文件，请先在「追更更新」中下载该集。")
 
     if _end_info is not None:
         $ play_ui_sfx("chime")
