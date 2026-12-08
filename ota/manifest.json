@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repo": "seven-2077/seabreeze-windchime",
-  "latest_apk_version": "1.0.1",
+  "latest_apk_version": "1.0.2",
   "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/latest",
-  "latest_apk_notes": "v1.0.1 修复 Android 启动崩溃，升级 4 幕剧场版开屏动画，新增游戏内追更剧场与考研陪伴日签",
+  "latest_apk_notes": "v1.0.2 彻底修复 Android 手机端进主界面 DynamicImage 缺图崩溃，补齐深海琉璃全套按钮主题贴图并通过 phone 变体 21 界面实机渲染压测",
   "updated_at": "2026-12-08T14:50:57Z",
   "episodes": [
     {

@@ -30,6 +30,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GAME_DIR = PROJECT_ROOT / "game"
 GUI_DIR = GAME_DIR / "gui"
+BUTTON_DIR = GUI_DIR / "button"
+BAR_DIR = GUI_DIR / "bar"
 TEXTBOX_DIR = GUI_DIR / "textbox"
 COLLAGE_DIR = GUI_DIR / "menu_collage"
 ICONS_DIR = GUI_DIR / "icons"
@@ -58,7 +60,7 @@ WHITE = (255, 255, 255)
 
 def ensure_dirs() -> None:
     for d in (
-        GUI_DIR, TEXTBOX_DIR, COLLAGE_DIR, ICONS_DIR, SLIDER_DIR,
+        GUI_DIR, BUTTON_DIR, BAR_DIR, TEXTBOX_DIR, COLLAGE_DIR, ICONS_DIR, SLIDER_DIR,
         SCROLLBAR_DIR, CURSOR_DIR, OVERLAY_DIR, DOCS_DIR
     ):
         d.mkdir(parents=True, exist_ok=True)
@@ -1584,6 +1586,117 @@ def build_menu_nav_slots_sliders_cursor() -> None:
     c.resize((128, 128), Image.Resampling.LANCZOS).save(GUI_DIR / "window_icon.png")
 
 
+def build_gui_button_and_fallback_assets() -> None:
+    """Build complete theme-matched game/gui/button/, game/gui/bar/, skip.png & nvl.png assets
+    so Ren'Py DynamicImage & gui.*_properties resolve 100% cleanly on both desktop and Android phone."""
+    BUTTON_DIR.mkdir(parents=True, exist_ok=True)
+    BAR_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. Generic button backgrounds (260x56, 9-slice friendly for gui.button_borders = Borders(8,6,8,6))
+    btn_specs = {
+        "background.png": (
+            [(0.0, rgba((20, 42, 78), 196)), (1.0, rgba((14, 30, 58), 210))],
+            rgba(SKY_PALE, 130), rgba(GOLD, 90), None
+        ),
+        "idle_background.png": (
+            [(0.0, rgba((22, 46, 84), 205)), (1.0, rgba((15, 32, 62), 215))],
+            rgba(SKY_PALE, 145), rgba(GOLD, 100), None
+        ),
+        "hover_background.png": (
+            [(0.0, rgba((48, 92, 152), 232)), (0.65, rgba((40, 68, 122), 228)), (1.0, rgba((108, 78, 128), 212))],
+            rgba(GOLD_BRIGHT, 235), rgba(SAKURA_BRIGHT, 185), rgba(GOLD_BRIGHT, 235)
+        ),
+        "insensitive_background.png": (
+            [(0.0, rgba((16, 30, 54), 120)), (1.0, rgba((12, 24, 44), 128))],
+            rgba((124, 147, 176), 90), rgba((124, 147, 176), 60), None
+        ),
+        "selected_idle_background.png": (
+            [(0.0, rgba((42, 82, 138), 228)), (1.0, rgba((78, 58, 108), 222))],
+            rgba(GOLD_BRIGHT, 220), rgba(SAKURA_BRIGHT, 165), rgba(GOLD_BRIGHT, 240)
+        ),
+        "selected_hover_background.png": (
+            [(0.0, rgba((58, 106, 168), 240)), (1.0, rgba((126, 84, 138), 232))],
+            rgba(CREAM, 245), rgba(GOLD_BRIGHT, 215), rgba(SAKURA_BRIGHT, 250)
+        ),
+    }
+    for fname, (stops, rim_top, rim_bot, accent_bar) in btn_specs.items():
+        cw, ch = 520, 112
+        canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        mask = Image.new("L", (cw, ch), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([4, 4, cw - 4, ch - 4], radius=10, fill=255)
+        bg = linear_gradient_h(cw, ch, stops)
+        canvas.alpha_composite(apply_mask(bg, mask))
+        ov = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        od.rounded_rectangle([4, 4, cw - 4, ch - 4], radius=10, outline=rim_top, width=3)
+        od.line([(16, ch - 6), (cw - 16, ch - 6)], fill=rim_bot, width=2)
+        if accent_bar is not None:
+            od.line([(12, 18), (12, ch - 18)], fill=accent_bar, width=5)
+        canvas.alpha_composite(ov)
+        canvas.resize((260, 56), Image.Resampling.LANCZOS).save(BUTTON_DIR / fname)
+
+    # 2. Check & Radio foreground indicators (24x56 matching gui.check/radio_button_borders left=24)
+    for selected in (False, True):
+        c = Image.new("RGBA", (48, 112), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        d.rounded_rectangle([8, 38, 40, 74], radius=6, fill=rgba(DEEP_NAVY, 190), outline=rgba(GOLD_BRIGHT if selected else SKY_PALE, 230 if selected else 160), width=3)
+        if selected:
+            draw_four_point_star(d, 24, 56, 11, 11, fill=rgba(GOLD_BRIGHT, 250), outline=rgba(CREAM, 240), width=1)
+        c.resize((24, 56), Image.Resampling.LANCZOS).save(BUTTON_DIR / ("check_selected_foreground.png" if selected else "check_foreground.png"))
+
+        r = Image.new("RGBA", (48, 112), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(r)
+        rd.ellipse([8, 40, 40, 72], fill=rgba(DEEP_NAVY, 190), outline=rgba(GOLD_BRIGHT if selected else SKY_PALE, 230 if selected else 160), width=3)
+        if selected:
+            rd.ellipse([16, 48, 32, 64], fill=rgba(SAKURA_BRIGHT, 250), outline=rgba(CREAM, 230), width=2)
+        r.resize((24, 56), Image.Resampling.LANCZOS).save(BUTTON_DIR / ("radio_selected_foreground.png" if selected else "radio_foreground.png"))
+
+    # 3. Quick button subtle transparent washes (76x54)
+    for hover in (False, True):
+        c = Image.new("RGBA", (152, 108), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        if hover:
+            d.rounded_rectangle([6, 6, 146, 102], radius=12, fill=rgba(GOLD, 52), outline=rgba(GOLD_BRIGHT, 165), width=2)
+        else:
+            d.rounded_rectangle([6, 6, 146, 102], radius=12, fill=rgba(DEEP_INDIGO, 20), outline=rgba(SKY_PALE, 40), width=1)
+        c.resize((76, 54), Image.Resampling.LANCZOS).save(BUTTON_DIR / ("quick_hover_background.png" if hover else "quick_idle_background.png"))
+
+    # 4. Sync choice & slot button backgrounds from existing theme assets
+    for src_name, dst_name in [
+        ("choice_idle.png", "choice_idle_background.png"),
+        ("choice_hover.png", "choice_hover_background.png"),
+        ("slot_idle.png", "slot_idle_background.png"),
+        ("slot_hover.png", "slot_hover_background.png"),
+    ]:
+        src = GUI_DIR / src_name
+        if src.exists():
+            Image.open(src).save(BUTTON_DIR / dst_name)
+
+    # 5. Bar tracks (gui/bar/{left,right,top,bottom}.png)
+    for fname, sz_i, sz_o, rect, filled in [
+        ("left.png", (960, 56), (480, 28), [8, 16, 952, 40], True),
+        ("right.png", (960, 56), (480, 28), [8, 16, 952, 40], False),
+        ("bottom.png", (56, 640), (28, 320), [16, 8, 40, 632], True),
+        ("top.png", (56, 640), (28, 320), [16, 8, 40, 632], False),
+    ]:
+        c = Image.new("RGBA", sz_i, (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        fill_c = rgba(SKY_BRIGHT, 235) if filled else rgba((18, 40, 76), 205)
+        out_c = rgba(GOLD_BRIGHT, 225) if filled else rgba(SKY_PALE, 135)
+        d.rounded_rectangle(rect, radius=10, fill=fill_c, outline=out_c, width=3)
+        c.resize(sz_o, Image.Resampling.LANCZOS).save(BAR_DIR / fname)
+
+    # 6. gui/skip.png & gui/nvl.png fallback assets
+    notify_src = GUI_DIR / "notify.png"
+    if notify_src.exists():
+        Image.open(notify_src).save(GUI_DIR / "skip.png")
+    nvl = linear_gradient_v(256, 256, [(0.0, rgba((15, 30, 58), 216)), (1.0, rgba((10, 20, 42), 226))])
+    nd = ImageDraw.Draw(nvl)
+    nd.line([(0, 1), (255, 1)], fill=rgba(GOLD_BRIGHT, 140), width=2)
+    nd.line([(0, 254), (255, 254)], fill=rgba(SKY_PALE, 110), width=2)
+    nvl.save(GUI_DIR / "nvl.png")
+
+
 # ---------------------------------------------------------------------------
 # 6. MAKOTO SHINKAI PROCEDURAL BACKGROUNDS & OVERLAYS
 # ---------------------------------------------------------------------------
@@ -2005,6 +2118,7 @@ def main() -> None:
     build_choice_ribbons()
     build_hud_ribbons_and_prefs_cards()
     build_menu_nav_slots_sliders_cursor()
+    build_gui_button_and_fallback_assets()
     print("[5/7] Building Makoto Shinkai backgrounds & overlays...")
     build_backgrounds_and_overlays()
     print("[6/7] Rendering 3 high-res composite UI previews (dialogue / main menu / preferences)...")

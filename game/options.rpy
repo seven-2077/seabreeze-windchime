@@ -5,7 +5,7 @@
 
 define config.name = _("汐见风铃与盛夏微光")
 define gui.show_name = True
-define config.version = "1.0.1"
+define config.version = "1.0.2"
 
 define gui.about = _p("""
 《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光 / Shiomi Windchime & Midsummer Shimmer）

@@ -31,6 +31,11 @@ style button:
     hover_sound gui.sfx_hover
     activate_sound gui.sfx_click
 
+style image_button:
+    background None
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_click
+
 style button_text is gui_text:
     properties gui.text_properties("button")
     yalign 0.5
@@ -437,8 +442,10 @@ style choice_button_text is button_text
 style choice_button:
     xsize 980
     ysize 88
+    background "gui/choice_idle.png"
     idle_background "gui/choice_idle.png"
     hover_background "gui/choice_hover.png"
+    selected_background "gui/choice_hover.png"
     hover_sound gui.sfx_choice_hover
     activate_sound gui.sfx_choice_pick
     padding (86, 10, 86, 10)
@@ -536,6 +543,7 @@ screen main_menu():
         yoffset -102
         xsize 400
         ysize 88
+        background Frame("gui/history_card.png", 28, 22, 28, 22)
         idle_background Frame("gui/history_card.png", 28, 22, 28, 22)
         hover_background Frame("gui/pref_tab_selected.png", 28, 22, 28, 22)
         padding (22, 12, 22, 12)
@@ -575,6 +583,7 @@ screen main_menu():
         yoffset -102
         xsize 400
         ysize 88
+        background ("gui/menu_collage/true_epilogue_idle.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_locked.png")
         idle_background ("gui/menu_collage/true_epilogue_idle.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_locked.png")
         hover_background ("gui/menu_collage/true_epilogue_hover.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_idle.png")
         padding (86, 14, 24, 14)
@@ -663,6 +672,7 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     xsize 310
     ysize 54
+    background Frame("gui/menu_btn_idle.png", 26, 12, 32, 12)
     idle_background Frame("gui/menu_btn_idle.png", 26, 12, 32, 12)
     hover_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
     selected_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
@@ -840,6 +850,7 @@ style page_button is gui_button
 style page_button_text is gui_button_text
 
 style page_button:
+    background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
     idle_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
     hover_background Frame("gui/pref_tab_hover.png", 16, 10, 16, 10)
     selected_background Frame("gui/pref_tab_selected.png", 16, 10, 16, 10)
@@ -863,6 +874,7 @@ style slot_name_text is slot_button_text
 style slot_button:
     xsize gui.slot_button_width
     ysize gui.slot_button_height
+    background "gui/slot_idle.png"
     idle_background "gui/slot_idle.png"
     hover_background "gui/slot_hover.png"
     padding (20, 20, 20, 14)
@@ -1053,9 +1065,11 @@ style prefs_item_label:
 
 style prefs_flat_tab is button:
     ysize 48
+    background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
     idle_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
     hover_background Frame("gui/pref_tab_hover.png", 16, 10, 16, 10)
     selected_background Frame("gui/pref_tab_selected.png", 16, 10, 16, 10)
+    insensitive_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
     hover_sound gui.sfx_hover
     activate_sound gui.sfx_tab
     padding (12, 6, 12, 6)
@@ -1154,6 +1168,7 @@ screen gallery():
                     button:
                         xsize 420
                         ysize 276
+                        background "gui/slot_idle.png"
                         idle_background "gui/slot_idle.png"
                         hover_background "gui/slot_hover.png"
                         activate_sound (gui.sfx_page if unlocked else gui.sfx_cancel)
@@ -1239,6 +1254,7 @@ screen music_room():
                     button:
                         xsize 666
                         ysize 98
+                        background Frame("gui/pref_tab_selected.png" if _is_playing else "gui/history_card.png", 26, 18, 26, 18)
                         idle_background Frame("gui/pref_tab_selected.png" if _is_playing else "gui/history_card.png", 26, 18, 26, 18)
                         hover_background Frame("gui/pref_tab_hover.png", 26, 18, 26, 18)
                         padding (26, 14, 24, 14)
@@ -1502,6 +1518,7 @@ screen ota_theater():
                                 action SetField(persistent, "show_kaoyan_note", False)
 
 style ota_play_btn is button:
+    background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
     idle_background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
     hover_background Frame("gui/pref_tab_hover.png", 18, 10, 18, 10)
     insensitive_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
@@ -1605,9 +1622,10 @@ style confirm_prompt_text:
     text_align 0.5
     layout "subtitle"
 
-style confirm_btn:
+style confirm_btn is button:
     xsize 200
     ysize 54
+    background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
     idle_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
     hover_background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
     padding (18, 10, 18, 10)
