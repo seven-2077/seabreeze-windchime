@@ -193,6 +193,7 @@ def _parse_directive(cmd: str, rest: str, lineno: int) -> Dict[str, Any]:
             step["title"] = title
         if desc:
             step["desc"] = desc
+            step["subtitle"] = desc
         return step
 
     if cmd == "label":
@@ -259,12 +260,15 @@ def parse_vns(text: str) -> Dict[str, Any]:
                 cmd = parts[0].lower()
                 rest = parts[1] if len(parts) > 1 else ""
                 if cmd == "affection":
-                    pos, kw = _parse_kv_args(rest)
-                    who = kw.get("who") or (pos[0] if len(pos) >= 1 else "")
-                    delta = int(kw.get("delta") or (pos[1] if len(pos) >= 2 else "1"))
-                    title = kw.get("title") or (pos[2] if len(pos) >= 3 else "")
-                    desc = kw.get("desc") or (pos[3] if len(pos) >= 4 else "")
-                    cur_option["affection"] = [who, delta, title, desc]
+                    if "affection" not in cur_option:
+                        pos, kw = _parse_kv_args(rest)
+                        who = kw.get("who") or (pos[0] if len(pos) >= 1 else "")
+                        delta = int(kw.get("delta") or (pos[1] if len(pos) >= 2 else "1"))
+                        title = kw.get("title") or (pos[2] if len(pos) >= 3 else "")
+                        desc = kw.get("desc") or (pos[3] if len(pos) >= 4 else "")
+                        cur_option["affection"] = [who, delta, title, desc]
+                    else:
+                        cur_option["steps"].append(_parse_directive(cmd, rest, lineno))
                     continue
                 if cmd == "goto":
                     pos, kw = _parse_kv_args(rest)

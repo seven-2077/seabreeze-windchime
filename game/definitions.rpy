@@ -131,6 +131,9 @@ init -1 python:
         "波子（白猫）": "ramune", "ラムネ": "ramune",
         "雾岛朔": "saku", "雾岛 朔": "saku", "霧島朔": "saku", "霧島 朔": "saku",
         "青年": "saku_unknown",
+        "神崎凪纱": "nagisa", "神崎 凪纱": "nagisa", "神崎凪紗": "nagisa", "神崎 凪紗": "nagisa",
+        "邻座男生": "classmate_a", "隣の席の男子": "classmate_a",
+        "隔壁班女生": "classmate_b", "隣クラスの女子": "classmate_b",
     }
 
     SPEAKER_BILINGUAL_TEXT = {
@@ -145,6 +148,9 @@ init -1 python:
         "ramune": ("ラムネ", "波子（白猫）"),
         "saku": ("霧島 朔", "雾岛朔"),
         "saku_unknown": ("青年", "青年"),
+        "nagisa": ("神崎凪紗", "神崎凪纱"),
+        "classmate_a": ("隣の席の男子", "邻座男生"),
+        "classmate_b": ("隣クラスの女子", "隔壁班女生"),
     }
 
     def _resolve_speaker_id(who):
@@ -202,6 +208,7 @@ init -1 python:
         "haruma": "#7ED6DF",  # 海风晴青
         "saku": "#6B8E78",    # 橄榄书卷绿
         "saku_unknown": "#6B8E78",  # 橄榄书卷绿
+        "nagisa": "#5B7399",  # 冷靛蓝
     }
 
     def get_speaker_accent_color(who):
@@ -225,6 +232,8 @@ init -1 python:
             return "#7ED6DF"
         if "saku" in wl or "雾岛" in w or "霧島" in w:
             return "#6B8E78"
+        if "nagisa" in wl or "神崎" in w or "凪纱" in w or "凪紗" in w:
+            return "#5B7399"
         return "#FCEABC"
 
     def _has_leading_quote(s):
@@ -723,6 +732,9 @@ define sosuke = Character("海原 宗介", color="#C8B89E", ctc="ctc_chime_anim"
 define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_anim", ctc_position="nestled")
 define saku = Character("雾岛朔", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
 define saku_unknown = Character("青年", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
+define nagisa = Character("神崎凪纱", color="#5B7399", ctc="ctc_chime_anim", ctc_position="nestled")
+define classmate_a = Character("邻座男生", color="#B8C9DB", ctc="ctc_chime_anim", ctc_position="nestled")
+define classmate_b = Character("隔壁班女生", color="#D8B8C8", ctc="ctc_chime_anim", ctc_position="nestled")
 
 ## ---------------------------------------------------------------------------
 ## 8. 存档 Schema 版本幂等迁移引擎（平滑兼容 v0/v1/v2/v3 老存档，绝不丢进度）

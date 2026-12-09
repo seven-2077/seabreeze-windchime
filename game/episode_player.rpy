@@ -28,6 +28,9 @@ init python:
             "ramune": ramune,
             "saku": saku,
             "saku_unknown": saku_unknown,
+            "nagisa": nagisa,
+            "classmate_a": classmate_a,
+            "classmate_b": classmate_b,
         }
         k = str(who_key).strip().lower()
         if k in mapping:
@@ -294,7 +297,7 @@ init python:
         ("deadpan", "neutral"),
     )
 
-    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "takumi", "kotoha", "sosuke", "ramune"))
+    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "classmate_a", "classmate_b", "takumi", "kotoha", "sosuke", "ramune"))
 
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
@@ -744,7 +747,7 @@ init python:
                         _awho,
                         _adelta,
                         title=step.get("title"),
-                        subtitle=step.get("subtitle"),
+                        subtitle=step.get("subtitle") or step.get("desc"),
                     )
                     aff_state["applied"][_awho] = aff_state["applied"].get(_awho, 0) + _adelta
                     aff_state["ids"].append(aff_key)
