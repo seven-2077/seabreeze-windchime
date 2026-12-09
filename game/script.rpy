@@ -3,73 +3,89 @@
 ## 遵循 ENGINE_CONTRACT.md：自动检测并无缝衔接 `common_ch01` 与 `true_epilogue_start`
 ## ============================================================================
 
-image splash_deep_sea = Solid("#0B1830")
+image splash_deep_sea = Solid("#0B1626")
 image splash_gold_wash = Solid("#FFF4D8")
 image splash_prism_glow = "gui/textbox/bokeh_orb_gold.png"
 image splash_windchime_hero = "gui/textbox/windchime_pendant.png"
 image splash_title_crest = "gui/title_logo.png"
-image splash_poem_ja = Text(
-    "「潮風が運ぶ、ひとつの約束。」",
+image splash_poem_line = Text(
+    "海风拂过琉璃时，盛夏与初秋都会轻轻作响。",
     font="fonts/NotoSerifSC-Bold.ttf",
-    size=40,
-    color="#FFF8EE",
-    outlines=[(2, "#091428D8", 0, 2)],
+    size=36,
+    color="#FFF9F0",
+    outlines=[(2, "#0B1626CC", 0, 2)],
     xalign=0.5,
 )
-image splash_poem_zh = Text(
-    "海风捎来的，盛夏微光之约。",
-    font="fonts/NotoSansSC-Regular.ttf",
-    size=23,
-    color="#FCEABC",
-    outlines=[(1, "#091428CC", 0, 1)],
+image splash_brand_title = Text(
+    "汐见风铃与盛夏微光",
+    font="fonts/NotoSerifSC-Bold.ttf",
+    size=52,
+    color="#FFF6E5",
+    outlines=[(2, "#0B1626D8", 0, 2)],
     xalign=0.5,
 )
 
+transform splash_slow_dawn_drift:
+    xalign 0.5
+    yalign 0.5
+    subpixel True
+    zoom 1.04
+    ease 5.0 zoom 1.0
+
+transform splash_slow_poem_reveal:
+    xalign 0.5
+    yalign 0.52
+    subpixel True
+    alpha 0.0
+    yoffset 16
+    easein 1.0 alpha 1.0 yoffset 0
+    pause 1.15
+    easeout 0.85 alpha 0.0 yoffset -8
+
+transform splash_slow_brand_reveal:
+    xalign 0.5
+    yalign 0.50
+    subpixel True
+    alpha 0.0
+    yoffset 12
+    easein 0.95 alpha 1.0 yoffset 0
+    pause 0.75
+    easeout 0.55 alpha 0.92
+
 ## ---------------------------------------------------------------------------
-## 1. 商业剧场版 4 幕电影开屏动画（总长 ~5.4 秒，轻点任意处即时跳过，零黑屏融进主界面）
+## 1. 电影级慢过渡开机动画（全程约 5.0 秒，轻点任意处即时跳过）
+##    使用全新专属空镜 `bg splash_windchime_dawn`，绝不与主界面壁纸或剧情场景重复
 ## ---------------------------------------------------------------------------
 label splashscreen:
-    ## 第 1 幕（0.0–1.4s · 风铃初响与电影序诗）
+    ## 第 1 拍（0.0–1.4s · 深海柔光黑幕缓缓淡入专属清晨风铃空镜，施加 5.0s 极轻柔呼吸推镜）
     scene splash_deep_sea
-    show splash_prism_glow at splash_prism_sweep
-    show shinkai_bokeh_field with Dissolve(0.45)
+    if renpy.loadable("audio/sfx/sfx_ocean_breeze.ogg"):
+        play sound "audio/sfx/sfx_ocean_breeze.ogg" fadein 0.8
     $ play_ui_sfx("chime")
-    show splash_poem_ja at splash_poem_ja_anim
-    show splash_poem_zh at splash_poem_zh_anim
-    if renpy.pause(1.35, hard=False):
-        jump splashscreen_finish
-
-    ## 第 2 幕（1.4–3.2s · 新海诚实景剧场版双镜蒙太奇）
-    scene bg slope_day at splash_montage_pan_1 with Dissolve(0.48)
+    scene bg splash_windchime_dawn at splash_slow_dawn_drift with Dissolve(1.4)
     if persistent.fx_particles:
-        show shinkai_bokeh_field
-    if renpy.pause(0.85, hard=False):
-        jump splashscreen_finish
+        show shinkai_bokeh_field with Dissolve(0.8)
 
-    $ play_ui_sfx("magic")
-    scene bg conservatory_dusk at splash_montage_pan_2 with glass_flash
-    if persistent.fx_particles:
-        show summer_petals_drift
-    if renpy.pause(0.95, hard=False):
-        jump splashscreen_finish
-
-    ## 第 3 幕（3.2–5.2s · 逆光主视觉 Title Reveal + 提前起音 bgm_title）
+    ## 第 2 拍（1.4–4.1s · 纯中文极简序诗温柔浮现并淡出，提前轻声起音主旋律）
     if renpy.loadable("audio/bgm/bgm_title.ogg"):
-        play music "audio/bgm/bgm_title.ogg" fadein 1.6
-    scene bg title_seabreeze at splash_hero_pullback with sunlight_fade
-    if persistent.fx_particles:
-        show shinkai_bokeh_field
-        show summer_petals_drift
-    show splash_windchime_hero at splash_chime_edge_sway
-    show splash_title_crest at splash_logo_cinema_reveal
-    if renpy.pause(1.85, hard=False):
+        play music "audio/bgm/bgm_title.ogg" fadein 2.0
+    show splash_poem_line at splash_slow_poem_reveal
+    if renpy.pause(2.55, hard=False):
+        jump splashscreen_finish
+    hide splash_poem_line
+
+    ## 第 3 拍（4.1–5.1s · 轻柔浮现中文主标题）
+    show splash_brand_title at splash_slow_brand_reveal
+    if renpy.pause(1.25, hard=False):
         jump splashscreen_finish
 
 label splashscreen_finish:
-    ## 第 4 幕（零黑屏断层无缝融进动态主界面）
+    ## 丝滑长渐变溶入主界面（无跳变、零黑屏）
     if renpy.loadable("audio/bgm/bgm_title.ogg") and not renpy.music.get_playing(channel="music"):
-        play music "audio/bgm/bgm_title.ogg" fadein 1.2
-    scene bg title_seabreeze with Dissolve(0.75)
+        play music "audio/bgm/bgm_title.ogg" fadein 1.4
+    hide splash_poem_line
+    hide splash_brand_title
+    scene bg title_seabreeze with Dissolve(1.4)
     return
 
 ## ---------------------------------------------------------------------------

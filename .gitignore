@@ -27,9 +27,12 @@ errors.txt
 # 3. 管线原始音频/图像大缓存与临时 scratch 文件
 pipeline/flowmusic_raw/
 pipeline/raw_cache/
+pipeline/bg_expansion/
 pipeline/__pycache__/
 pipeline/err_*.png
 pipeline/*.wav
+ota/asset_packs/*.zip
+ota/hotpatches/*.zip
 scratch/
 *.tmp
 

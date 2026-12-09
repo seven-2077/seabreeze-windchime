@@ -405,8 +405,8 @@ init -1 python:
         return None
 
 ## ---------------------------------------------------------------------------
-## 5. 全资产优雅自动注册（57 张美术：20 背景 + 24 透明立绘 + 13 CG）
-##    真图落盘即无缝启用，未到位前安全降级占位不崩溃
+## 5. 全资产优雅自动注册（77 张美术：40 背景 + 24 透明立绘 + 13 CG）
+##    真图落盘即无缝启用，未到位前安全降级至最相近场景不崩溃
 ## ---------------------------------------------------------------------------
 init 2 python:
     def _resolve_image_asset(base_no_ext, fallback=None):
@@ -415,6 +415,12 @@ init 2 python:
             cand = base_no_ext + ext
             if renpy.loadable(cand):
                 return cand
+        if fallback and not fallback.endswith((".webp", ".png", ".jpg", ".jpeg")):
+            for ext in (".webp", ".png"):
+                cand = fallback + ext
+                if renpy.loadable(cand):
+                    return cand
+            return "gui/main_menu_bg.png"
         return fallback
 
     _BG_CONTRACT = [
@@ -438,6 +444,27 @@ init 2 python:
         ("beach_night", "images/bg/bg_beach_night", "gui/game_menu_bg.png"),
         ("corridor_dusk", "images/bg/bg_corridor_dusk", "gui/main_menu_bg.png"),
         ("workshop_night", "images/bg/bg_workshop_night", "gui/game_menu_bg.png"),
+        ## 20 张日系校园扩展场景（含专属开机空镜，未下载扩展包时自动平滑降级至最相近本体场景）
+        ("library_day", "images/bg/bg_library_day", "images/bg/bg_conservatory_day"),
+        ("library_dusk", "images/bg/bg_library_dusk", "images/bg/bg_conservatory_dusk"),
+        ("library_rain", "images/bg/bg_library_rain", "images/bg/bg_conservatory_day"),
+        ("library_night_lamp", "images/bg/bg_library_night_lamp", "images/bg/bg_conservatory_night"),
+        ("classroom_dusk", "images/bg/bg_classroom_dusk", "images/bg/bg_classroom_day"),
+        ("tram_dusk", "images/bg/bg_tram_dusk", "images/bg/bg_tram_interior"),
+        ("old_stairs_dusk", "images/bg/bg_old_stairs_dusk", "images/bg/bg_corridor_dusk"),
+        ("splash_windchime_dawn", "images/bg/bg_splash_windchime_dawn", "images/bg/bg_slope_day"),
+        ("school_gate_morning", "images/bg/bg_school_gate_morning", "images/bg/bg_slope_day"),
+        ("corridor_sea_day", "images/bg/bg_corridor_sea_day", "images/bg/bg_corridor_dusk"),
+        ("courtyard_fountain", "images/bg/bg_courtyard_fountain", "images/bg/bg_flower_terrace_day"),
+        ("music_room_dusk", "images/bg/bg_music_room_dusk", "images/bg/bg_classroom_day"),
+        ("infirmary_afternoon", "images/bg/bg_infirmary_afternoon", "images/bg/bg_classroom_day"),
+        ("track_field_dusk", "images/bg/bg_track_field_dusk", "images/bg/bg_slope_dusk"),
+        ("rooftop_dusk", "images/bg/bg_rooftop_dusk", "images/bg/bg_rooftop_day"),
+        ("cafe_reading_booth", "images/bg/bg_cafe_reading_booth", "images/bg/bg_cafe_dusk"),
+        ("old_bookstore_day", "images/bg/bg_old_bookstore_day", "images/bg/bg_conservatory_day"),
+        ("cosmos_path_dusk", "images/bg/bg_cosmos_path_dusk", "images/bg/bg_slope_dusk"),
+        ("shrine_autumn_dusk", "images/bg/bg_shrine_autumn_dusk", "images/bg/bg_slope_dusk"),
+        ("station_platform_dusk", "images/bg/bg_station_platform_dusk", "images/bg/bg_station_rain"),
     ]
     for tag, base_p, fb_p in _BG_CONTRACT:
         src = _resolve_image_asset(base_p, fb_p)

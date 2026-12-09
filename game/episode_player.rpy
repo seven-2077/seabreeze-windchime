@@ -149,23 +149,67 @@ init python:
         except Exception:
             return None
 
+    ## 手机端未下载扩展场景包（pack_campus_scenes_20）时的优雅降级映射，确保 0 黑屏 0 报错
+    _OTA_BG_GRACEFUL_FALLBACK = {
+        "library_day": "conservatory_day",
+        "library_dusk": "conservatory_dusk",
+        "library_rain": "conservatory_day",
+        "library_night_lamp": "conservatory_night",
+        "classroom_dusk": "classroom_day",
+        "tram_dusk": "tram_interior",
+        "old_stairs_dusk": "corridor_dusk",
+        "splash_windchime_dawn": "slope_day",
+        "school_gate_morning": "slope_day",
+        "corridor_sea_day": "corridor_dusk",
+        "courtyard_fountain": "flower_terrace_day",
+        "music_room_dusk": "classroom_day",
+        "infirmary_afternoon": "classroom_day",
+        "track_field_dusk": "slope_dusk",
+        "rooftop_dusk": "rooftop_day",
+        "cafe_reading_booth": "cafe_dusk",
+        "old_bookstore_day": "conservatory_day",
+        "cosmos_path_dusk": "slope_dusk",
+        "shrine_autumn_dusk": "slope_dusk",
+        "station_platform_dusk": "station_rain",
+    }
+
     def _ota_resolve_bg(ep_dir, name):
         n = str(name or "").strip()
+        clean = n[3:] if n.startswith("bg_") else n
         cands = [
             n,
             os.path.join("bg", n),
             os.path.join("bg", f"{n}.webp"),
-            os.path.join("bg", f"bg_{n}.webp"),
+            os.path.join("bg", f"bg_{clean}.webp"),
             os.path.join("bg", f"{n}.png"),
-            os.path.join("bg", f"bg_{n}.png"),
+            os.path.join("bg", f"bg_{clean}.png"),
         ]
+        ## 1) 本集包内优先
         local = _ota_load_local_image(ep_dir, cands, scale_to_1080=True)
         if local is not None:
             return ("local", local)
+        ## 2) 共享季包 savedir/ota_assets/{pack_id}/bg/
         shared = _ota_load_shared_image(cands, scale_to_1080=True)
         if shared is not None:
             return ("local", shared)
-        clean = n[3:] if n.startswith("bg_") else n
+        ## 3) 本体 game/images/bg/（若实图文件已落盘则直接使用）
+        if any(
+            renpy.loadable(p)
+            for p in (
+                f"images/bg/bg_{clean}.webp",
+                f"images/bg/bg_{clean}.png",
+                f"images/bg/{clean}.webp",
+                f"images/bg/{clean}.png",
+            )
+        ):
+            if renpy.has_image(("bg", clean), exact=True):
+                return ("image", ("bg", clean))
+            if renpy.has_image(("bg", n), exact=True):
+                return ("image", ("bg", n))
+        ## 4) 未下载场景扩展包时平滑降级到最相近本体场景
+        fb_tag = _OTA_BG_GRACEFUL_FALLBACK.get(clean)
+        if fb_tag and renpy.has_image(("bg", fb_tag), exact=True):
+            return ("image", ("bg", fb_tag))
         if renpy.has_image(("bg", clean), exact=True):
             return ("image", ("bg", clean))
         if renpy.has_image(("bg", n), exact=True):

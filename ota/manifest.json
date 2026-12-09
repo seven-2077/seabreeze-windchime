@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T01:59:19Z",
+  "updated_at": "2026-12-09T03:58:28Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -112,6 +112,41 @@
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
       ]
+    },
+    {
+      "id": "s2_ep04",
+      "season": 2,
+      "episode": 4,
+      "code": "S2 · EP.04",
+      "title": "十七岁的秘密茶会与银蓝星发夹",
+      "subtitle": "《汐见书签与秋樱微光》第 4 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月6日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞",
+        "橘琴叶"
+      ],
+      "synopsis": "九月六日周日，星野凛音迎来十七岁生日！在白帆咖啡屋取齐低糖抹茶蛋糕与秋日红茶后，琴叶以新闻部宣传照为由将风纪委员请入汐见书阁，众人用惊喜花筒、温柔礼物与海景走廊的微苦抹茶白桃芭菲茶会为她庆生。暖金黄昏下，全员默契退场留出独处时光——晴真揭晓私藏的书阁斜阳胶片侧脸照，并亲手替耳尖爆红的凛音别上全新的银蓝星形发夹，许下十七岁的书阁约定。",
+      "recap_lines": [
+        "周五放学后，五人在汐见书阁胡桃木卡盒最底层发现了三十年前朝雾澄子手绘的《初代藏书索引》与星号缺本清单。",
+        "晴真留意到星野凛音左刘海的银蓝星形发夹夹扣微松，趁她归还钥匙的空档与众人奔赴白帆咖啡屋筹备秘密庆生。",
+        "众人商定在周日九月六日为凛音举办十七岁秘密读书茶会，并合资挑好全新银蓝琉璃星形发夹礼盒，险些在藏礼时被折返的她抓包。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 22712,
+      "sha256": "29e5ab0c6e831e58852e8340d1a3f5ee8575aa8b6c14a28267b6f20697a759f8",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+      ]
     }
   ],
   "voice_packs": [
@@ -130,6 +165,26 @@
   ],
   "asset_packs": [
     {
+      "id": "pack_campus_scenes_20",
+      "title": "日系校园 20 场景大扩充包（含书阁/音乐室/天台/旧书店）",
+      "description": "包含汐见书阁（日/黄昏/雨/台灯夜）、海景走廊日景、咖啡屋卡座、音乐室、医务室、天台黄昏、操场、旧书店、秋樱归途、秋日神社、黄昏电车与站台等 20 张全新 1920×1080 日系校园场景（共享季包，整季剧集复用）。",
+      "season": "2026-autumn",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 6104047,
+      "sha256": "438f193d068a21646d33c35a950a184fc6a6cf0dc40561fc2bcf03ac13a1c948",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
+      ],
+      "mirrors": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
+      ],
+      "status": "ready"
+    },
+    {
       "id": "pack_autumn_outfits",
       "title": "秋季针织换装与多表情扩展包",
       "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",
@@ -144,5 +199,26 @@
     }
   ],
   "month_indexes": [],
-  "ui_hotpatch": null
+  "ui_hotpatch": {
+    "version": "1.0.4.1",
+    "display_version": "1.0.4-p1",
+    "notes": "全新电影级慢过渡开机动画（专属清晨风铃空镜，不再与主界面壁纸或剧情场景重复）；注册 20 张日系校园新场景定义与未下载扩展包平滑降级映射。",
+    "size_bytes": 139318,
+    "sha256": "8ef63b72fef2930a50328d62b05d36b6fd9c3c596736379047517d3fe62712d8",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip",
+    "mirrors": [
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip"
+    ],
+    "files": [
+      "definitions.rpy",
+      "definitions.rpyc",
+      "script.rpy",
+      "script.rpyc",
+      "episode_player.rpy",
+      "episode_player.rpyc",
+      "images/bg/bg_splash_windchime_dawn.webp"
+    ],
+    "updated_at": "2026-12-09T03:58:28Z"
+  }
 }

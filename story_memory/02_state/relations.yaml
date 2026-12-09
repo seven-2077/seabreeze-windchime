@@ -120,9 +120,9 @@ relations:
   - pair: "haruma_rion"
     from: "rion"
     to: "haruma"
-    stage: "欢喜冤家·笔记暗糖"
-    trust: 87
-    affection: 39
+    stage: "欢喜冤家·十七岁星光之约"
+    trust: 91
+    affection: 44
     calls_zh:
       - "夏川"
       - "夏川晴真"
@@ -140,14 +140,14 @@ relations:
     forbidden_calls_ja:
       - "晴真先輩"
       - "夏川お兄ちゃん"
-    note: "公开或风纪训话喊「夏川 / 夏川晴真」，熟甜或炸毛破防时偶尔喊「晴真 / 笨蛋晴真」。"
+    note: "公开或风纪训话喊「夏川 / 夏川晴真」，熟甜、炸毛破防或十七岁独处许诺时轻柔喊「晴真」。09.06 换戴全新银蓝琉璃星形发夹后信任与心动显著升温。"
 
   - pair: "haruma_rion"
     from: "haruma"
     to: "rion"
-    stage: "欢喜冤家·笔记暗糖"
-    trust: 87
-    affection: 39
+    stage: "欢喜冤家·十七岁星光之约"
+    trust: 91
+    affection: 44
     calls_zh:
       - "凛音"
       - "星野"
@@ -158,7 +158,7 @@ relations:
       - "星野小姐"
     forbidden_calls_ja:
       - "星野様"
-    note: "S2 起基本称「凛音」（逗她炸毛时偶喊「小凛」需有上下文铺垫）。"
+    note: "S2 起基本称「凛音」（逗她炸毛时偶喊「小凛」需有上下文铺垫）；09.06 亲手替她别上新星形发夹并约定共守十七岁四季书阁。"
 
   # === 女主间闺蜜矩阵（杜绝修罗场，强化少女互助） ===
   - pair: "hina_rion"
