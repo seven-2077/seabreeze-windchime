@@ -239,6 +239,57 @@ init python:
             return ("image", ("cg", n))
         return ("image", ("bg", "conservatory_dusk"))
 
+    ## 手机端未下载 32 表情扩展包（pack_expressions_32）时的优雅降级映射，确保 0 报错 0 人物消失
+    _OTA_SPRITE_GRACEFUL_FALLBACK = {
+        "smile_soft": "smile",
+        "happy_wink": "happy",
+        "blush_fluster": "blush",
+        "blush_pout": "blush",
+        "surprised_sparkle": "surprised",
+        "sleepy_yawn": "neutral",
+        "serious_focus": "neutral",
+        "teasing_grin": "happy",
+        "smile_closed": "smile",
+        "happy_gentle": "happy",
+        "blush_whisper": "blush",
+        "blush_avert": "blush",
+        "surprised_blink": "surprised",
+        "sleepy_doze": "neutral",
+        "thinking_read": "neutral",
+        "deadpan_tease": "neutral",
+        "smile_sweet": "smile",
+        "happy_beam": "happy",
+        "blush_shy": "blush",
+        "blush_cover": "blush",
+        "surprised_fluster": "surprised",
+        "sad_teary": "sad",
+        "thinking_note": "neutral",
+        "cheer_encourage": "happy",
+        "smile_dere": "smile",
+        "happy_proud": "happy",
+        "blush_tsun": "blush",
+        "blush_melting": "blush",
+        "surprised_stiff": "surprised",
+        "pout_strict": "blush",
+        "thinking_focus": "neutral",
+        "sleepy_soft": "neutral",
+    }
+
+    _OTA_SPRITE_PREFIX_FALLBACK = (
+        ("smile", "smile"),
+        ("happy", "happy"),
+        ("cheer", "happy"),
+        ("teasing", "happy"),
+        ("blush", "blush"),
+        ("pout", "blush"),
+        ("surprised", "surprised"),
+        ("sad", "sad"),
+        ("sleepy", "neutral"),
+        ("thinking", "neutral"),
+        ("serious", "neutral"),
+        ("deadpan", "neutral"),
+    )
+
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
         e = str(expr or "neutral").strip().lower()
@@ -248,12 +299,33 @@ init python:
             f"{w}_{e}.webp",
             f"{w}_{e}.png",
         ]
+        ## 1) 本集包内优先
         local = _ota_load_local_image(ep_dir, cands, sprite_zoom=0.68)
         if local is not None:
             return ("local", local)
+        ## 2) 共享季包 savedir/ota_assets/{pack_id}/sprites/
         shared = _ota_load_shared_image(cands, sprite_zoom=0.68)
         if shared is not None:
             return ("local", shared)
+        ## 3) 本体 game/images/sprites/（若实图文件已落盘则直接使用）
+        if any(
+            renpy.loadable(p)
+            for p in (
+                f"images/sprites/{w}_{e}.webp",
+                f"images/sprites/{w}_{e}.png",
+            )
+        ):
+            if renpy.has_image((w, e), exact=True):
+                return ("image", (w, e))
+        ## 4) 未下载 32 表情扩展包时按精确名/前缀优雅降级至本体基础表情
+        fb_expr = _OTA_SPRITE_GRACEFUL_FALLBACK.get(e)
+        if not fb_expr:
+            for prefix, base_expr in _OTA_SPRITE_PREFIX_FALLBACK:
+                if e.startswith(prefix):
+                    fb_expr = base_expr
+                    break
+        if fb_expr and renpy.has_image((w, fb_expr), exact=True):
+            return ("image", (w, fb_expr))
         if renpy.has_image((w, e), exact=True):
             return ("image", (w, e))
         if renpy.has_image((w, "neutral"), exact=True):

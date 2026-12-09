@@ -405,7 +405,7 @@ init -1 python:
         return None
 
 ## ---------------------------------------------------------------------------
-## 5. 全资产优雅自动注册（77 张美术：40 背景 + 24 透明立绘 + 13 CG）
+## 5. 全资产优雅自动注册（109 张美术：40 背景 + 56 透明立绘 + 13 CG）
 ##    真图落盘即无缝启用，未到位前安全降级至最相近场景不崩溃
 ## ---------------------------------------------------------------------------
 init 2 python:
@@ -492,6 +492,61 @@ init 2 python:
     for cid in ("hina", "shiori", "honoka", "rion"):
         for expr in ("neutral", "smile", "happy", "blush", "surprised", "sad"):
             real_p = _resolve_image_asset(f"images/sprites/{cid}_{expr}", None)
+            if real_p:
+                renpy.image((cid, expr), Transform(real_p, zoom=0.68))
+            else:
+                renpy.image((cid, expr), Null(width=696, height=1044))
+
+    ## 32 张四女主角色专属多版本微表情透明立绘（未下载扩展包/未落盘时平滑回退到对应基础表情）
+    _SPRITE_EXPANSION_CONTRACT = {
+        "hina": [
+            ("smile_soft", "smile"),
+            ("happy_wink", "happy"),
+            ("blush_fluster", "blush"),
+            ("blush_pout", "blush"),
+            ("surprised_sparkle", "surprised"),
+            ("sleepy_yawn", "neutral"),
+            ("serious_focus", "neutral"),
+            ("teasing_grin", "happy"),
+        ],
+        "shiori": [
+            ("smile_closed", "smile"),
+            ("happy_gentle", "happy"),
+            ("blush_whisper", "blush"),
+            ("blush_avert", "blush"),
+            ("surprised_blink", "surprised"),
+            ("sleepy_doze", "neutral"),
+            ("thinking_read", "neutral"),
+            ("deadpan_tease", "neutral"),
+        ],
+        "honoka": [
+            ("smile_sweet", "smile"),
+            ("happy_beam", "happy"),
+            ("blush_shy", "blush"),
+            ("blush_cover", "blush"),
+            ("surprised_fluster", "surprised"),
+            ("sad_teary", "sad"),
+            ("thinking_note", "neutral"),
+            ("cheer_encourage", "happy"),
+        ],
+        "rion": [
+            ("smile_dere", "smile"),
+            ("happy_proud", "happy"),
+            ("blush_tsun", "blush"),
+            ("blush_melting", "blush"),
+            ("surprised_stiff", "surprised"),
+            ("pout_strict", "blush"),
+            ("thinking_focus", "neutral"),
+            ("sleepy_soft", "neutral"),
+        ],
+    }
+    for cid, expr_pairs in _SPRITE_EXPANSION_CONTRACT.items():
+        for expr, fb_expr in expr_pairs:
+            real_p = _resolve_image_asset(f"images/sprites/{cid}_{expr}", None)
+            if not real_p:
+                real_p = _resolve_image_asset(f"images/sprites/{cid}_{fb_expr}", None)
+            if not real_p:
+                real_p = _resolve_image_asset(f"images/sprites/{cid}_neutral", None)
             if real_p:
                 renpy.image((cid, expr), Transform(real_p, zoom=0.68))
             else:

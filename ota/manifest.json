@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T03:58:28Z",
+  "updated_at": "2026-12-09T05:54:08Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -185,6 +185,26 @@
       "status": "ready"
     },
     {
+      "id": "pack_expressions_32",
+      "title": "四女主 32 款角色专属多版本表情差分包",
+      "description": "为阳菜/栞/穗花/凛音各自定制 8 套专属微表情与姿态（共 32 张透明立绘，全集共享）",
+      "season": "2026-autumn",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 4618836,
+      "sha256": "27f6bbbd16b3f2d9d67065aa6fdf57b06efd37d3aced764aa76a75a7430cf99a",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
+      ],
+      "mirrors": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
+      ],
+      "status": "ready"
+    },
+    {
       "id": "pack_autumn_outfits",
       "title": "秋季针织换装与多表情扩展包",
       "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",
@@ -200,15 +220,15 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.1",
-    "display_version": "1.0.4-p1",
-    "notes": "全新电影级慢过渡开机动画（专属清晨风铃空镜，不再与主界面壁纸或剧情场景重复）；注册 20 张日系校园新场景定义与未下载扩展包平滑降级映射。",
-    "size_bytes": 139318,
-    "sha256": "8ef63b72fef2930a50328d62b05d36b6fd9c3c596736379047517d3fe62712d8",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip",
+    "version": "1.0.4.2",
+    "display_version": "1.0.4-p2",
+    "notes": "全新电影级慢过渡开机动画（专属清晨风铃空镜）；注册 20 张日系校园新场景与四女主 32 款角色专属多版本微表情定义，支持未下载扩展包平滑降级映射。",
+    "size_bytes": 140974,
+    "sha256": "f14fdfc0f04065bf2a1bebbd3d64e70ec9e5aeacabae741f577cf048e76f8a31",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p1/hotpatch_1.0.4_p1.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip"
     ],
     "files": [
       "definitions.rpy",
@@ -219,6 +239,6 @@
       "episode_player.rpyc",
       "images/bg/bg_splash_windchime_dawn.webp"
     ],
-    "updated_at": "2026-12-09T03:58:28Z"
+    "updated_at": "2026-12-09T05:54:08Z"
   }
 }
