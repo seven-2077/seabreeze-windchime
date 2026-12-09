@@ -230,6 +230,7 @@ def patch_rapt_fullscreen_cutout() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build or dry-run Ren'Py 8.5.3 Android APK.")
     ap.add_argument("--dry-run", action="store_true", help="Run full preflight (JDK, compile, lint, icon/config check) without building APK.")
+    ap.add_argument("--out", default=None, help="Exact destination APK file path (overrides --out-dir and --apk-name).")
     ap.add_argument("--out-dir", default=str(DEFAULT_DESKTOP_DIR), help="Destination folder for final release APK.")
     ap.add_argument("--apk-name", default=None, help="Override final APK filename.")
     args = ap.parse_args()
@@ -291,10 +292,14 @@ def main() -> None:
             label="Verify APK signature (apksigner verify)",
         )
 
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    final_name = args.apk_name or f"{cfg['name']}_v{cfg['version']}_release.apk"
-    final_apk = out_dir / final_name
+    if args.out:
+        final_apk = Path(args.out)
+        final_apk.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = Path(args.out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        final_name = args.apk_name or f"{cfg['name']}_v{cfg['version']}_release.apk"
+        final_apk = out_dir / final_name
     shutil.copy2(built_apk, final_apk)
     size_mb = final_apk.stat().st_size / (1024 * 1024)
     print(f"\n[SUCCESS] Release APK ready: {final_apk} ({size_mb:.2f} MB)")

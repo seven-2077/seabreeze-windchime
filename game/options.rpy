@@ -45,8 +45,17 @@ init 5 python:
     if hasattr(store, "voice") and callable(store.voice):
         _orig_store_voice = store.voice
         def _safe_shiomi_voice(filename, tag=None, **kwargs):
-            if filename and renpy.loadable(filename):
-                return _orig_store_voice(filename, tag=tag, **kwargs)
+            if filename:
+                try:
+                    _finder = getattr(store, "ota_find_voice_file", None)
+                    if callable(_finder):
+                        _ext_voice = _finder(filename)
+                        if _ext_voice is not None:
+                            return _orig_store_voice(_ext_voice, tag=tag, **kwargs)
+                except Exception:
+                    pass
+                if renpy.loadable(filename):
+                    return _orig_store_voice(filename, tag=tag, **kwargs)
             return None
         store.voice = _safe_shiomi_voice
 
@@ -88,8 +97,13 @@ define config.window = "auto"
 define config.window_show_transition = Dissolve(0.22)
 define config.window_hide_transition = Dissolve(0.22)
 
-## 全面屏深海过渡底色与自动保存检查点参数
+## 全面屏深海过渡底色、手机单手手势与自动保存检查点参数
 define config.gl_clear_color = "#0C1830"
+define config.gestures = {
+    "w": "rollback",
+    "n": "game_menu",
+    "s": "hide_windows",
+}
 define config.has_autosave = True
 define config.autosave_on_choice = True
 define config.autosave_on_quit = True
@@ -115,6 +129,9 @@ init 5 python:
         config.gl_clear_color = "#050810" if style == "cinema" else "#0C1830"
 
     _shiomi_sync_pillarbox_color()
+
+    if "night_eye_care_overlay" not in config.overlay_screens:
+        config.overlay_screens.append("night_eye_care_overlay")
 
     def apply_mobile_pillarbox_style(style_name):
         """切换全面屏等比沉浸两侧过渡底色（始终保持 16:9 严格等比不拉伸）。返回 None 避免打断菜单交互。"""

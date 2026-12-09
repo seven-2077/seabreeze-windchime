@@ -321,60 +321,151 @@ init -1 python:
                 return f"{tname}  ·  {tdesc}"
         return "盛夏原声播放中"
 
+    def set_night_eye_care(level):
+        """切换睡前柔光护眼遮罩（0=关闭 / 1=暖光护眼 / 2=深夜降亮），返回 None。"""
+        lvl = int(level) if level in (0, 1, 2) else 0
+        persistent.night_eye_care = lvl
+        try:
+            renpy.save_persistent()
+        except Exception:
+            pass
+        labels = {0: "已关闭睡前护眼遮罩", 1: "已开启「暖光护眼」柔和滤镜", 2: "已开启「深夜降亮」低亮度护眼"}
+        renpy.notify(labels.get(lvl, "已更新护眼模式"))
+        renpy.restart_interaction()
+        return None
+
+    def set_music_sleep_timer(minutes):
+        """设置风铃音盒睡眠定时（0=关闭 / 15 / 30 分钟），返回 None。"""
+        mins = int(minutes) if int(minutes or 0) in (0, 15, 30) else 0
+        store.music_sleep_minutes = mins
+        if mins > 0:
+            renpy.notify(f"已设定音乐盒睡眠定时：{mins} 分钟后温柔淡出停止")
+        else:
+            renpy.notify("已关闭音乐盒睡眠定时")
+        renpy.restart_interaction()
+        return None
+
+    def trigger_music_sleep_fadeout():
+        """睡眠定时到点自动淡出音乐并清零定时器，返回 None。"""
+        store.music_sleep_minutes = 0
+        renpy.music.stop(channel="music", fadeout=4.0)
+        renpy.notify("睡眠定时已到，风铃旋律正在温柔淡出，晚安～")
+        renpy.restart_interaction()
+        return None
+
+    def save_favorite_quote(who_name, text_raw):
+        """收藏当前双语/纯中文心动台词至「汐见手账 · 心动摘录」（去重，最多 200 条），返回 None。"""
+        raw = str(text_raw or "").strip()
+        if not raw:
+            renpy.notify("当前暂无可摘录的对白")
+            return None
+        who_s = str(who_name or "").strip() or "旁白"
+        ja_part, zh_part = split_bilingual(raw)
+        items = list(persistent.favorite_quotes or [])
+        for rec in items:
+            if isinstance(rec, dict) and rec.get("raw") == raw and rec.get("who") == who_s:
+                renpy.notify("这句心动台词已在「汐见手账 · 心动摘录」里啦")
+                return None
+        import time as _fq_time
+        items.insert(0, {
+            "who": who_s,
+            "raw": raw,
+            "ja": ja_part,
+            "zh": zh_part,
+            "saved_at": _fq_time.strftime("%Y-%m-%d %H:%M"),
+            "chapter": str(getattr(store, "current_chapter", "") or "汐见时光"),
+        })
+        if len(items) > 200:
+            items = items[:200]
+        persistent.favorite_quotes = items
+        try:
+            renpy.save_persistent()
+        except Exception:
+            pass
+        play_ui_sfx("page")
+        renpy.notify("已收进汐见手账 · 心动摘录")
+        return None
+
+    def delete_favorite_quote(idx):
+        """从「汐见手账 · 心动摘录」删除指定索引的摘录，返回 None。"""
+        items = list(persistent.favorite_quotes or [])
+        try:
+            i = int(idx)
+            if 0 <= i < len(items):
+                items.pop(i)
+                persistent.favorite_quotes = items
+                try:
+                    renpy.save_persistent()
+                except Exception:
+                    pass
+                renpy.notify("已移除该条心动摘录")
+                renpy.restart_interaction()
+        except Exception:
+            pass
+        return None
+
 ## ---------------------------------------------------------------------------
 ## 5. 全资产优雅自动注册（57 张美术：20 背景 + 24 透明立绘 + 13 CG）
 ##    真图落盘即无缝启用，未到位前安全降级占位不崩溃
 ## ---------------------------------------------------------------------------
 init 2 python:
+    def _resolve_image_asset(base_no_ext, fallback=None):
+        """优先加载轻量高画质 .webp，并保留 .png 自动回退以 100% 兼容外部旧包。"""
+        for ext in (".webp", ".png"):
+            cand = base_no_ext + ext
+            if renpy.loadable(cand):
+                return cand
+        return fallback
+
     _BG_CONTRACT = [
-        ("title_seabreeze", "images/bg/bg_title_seabreeze.png", "gui/main_menu_bg.png"),
-        ("slope_day", "images/bg/bg_slope_day.png", "gui/main_menu_bg.png"),
-        ("slope_dusk", "images/bg/bg_slope_dusk.png", "gui/main_menu_bg.png"),
-        ("conservatory_day", "images/bg/bg_conservatory_day.png", "gui/main_menu_bg.png"),
-        ("conservatory_dusk", "images/bg/bg_conservatory_dusk.png", "gui/main_menu_bg.png"),
-        ("conservatory_night", "images/bg/bg_conservatory_night.png", "gui/game_menu_bg.png"),
-        ("classroom_day", "images/bg/bg_classroom_day.png", "gui/main_menu_bg.png"),
-        ("rooftop_day", "images/bg/bg_rooftop_day.png", "gui/main_menu_bg.png"),
-        ("shopping_street_day", "images/bg/bg_shopping_street_day.png", "gui/main_menu_bg.png"),
-        ("flower_terrace_day", "images/bg/bg_flower_terrace_day.png", "gui/main_menu_bg.png"),
-        ("station_rain", "images/bg/bg_station_rain.png", "gui/game_menu_bg.png"),
-        ("festival_night", "images/bg/bg_festival_night.png", "gui/game_menu_bg.png"),
-        ("lighthouse_dusk", "images/bg/bg_lighthouse_dusk.png", "gui/main_menu_bg.png"),
-        ("tram_interior", "images/bg/bg_tram_interior.png", "gui/main_menu_bg.png"),
-        ("cafe_day", "images/bg/bg_cafe_day.png", "gui/main_menu_bg.png"),
-        ("cafe_dusk", "images/bg/bg_cafe_dusk.png", "gui/main_menu_bg.png"),
-        ("beach_day", "images/bg/bg_beach_day.png", "gui/main_menu_bg.png"),
-        ("beach_night", "images/bg/bg_beach_night.png", "gui/game_menu_bg.png"),
-        ("corridor_dusk", "images/bg/bg_corridor_dusk.png", "gui/main_menu_bg.png"),
-        ("workshop_night", "images/bg/bg_workshop_night.png", "gui/game_menu_bg.png"),
+        ("title_seabreeze", "images/bg/bg_title_seabreeze", "gui/main_menu_bg.png"),
+        ("slope_day", "images/bg/bg_slope_day", "gui/main_menu_bg.png"),
+        ("slope_dusk", "images/bg/bg_slope_dusk", "gui/main_menu_bg.png"),
+        ("conservatory_day", "images/bg/bg_conservatory_day", "gui/main_menu_bg.png"),
+        ("conservatory_dusk", "images/bg/bg_conservatory_dusk", "gui/main_menu_bg.png"),
+        ("conservatory_night", "images/bg/bg_conservatory_night", "gui/game_menu_bg.png"),
+        ("classroom_day", "images/bg/bg_classroom_day", "gui/main_menu_bg.png"),
+        ("rooftop_day", "images/bg/bg_rooftop_day", "gui/main_menu_bg.png"),
+        ("shopping_street_day", "images/bg/bg_shopping_street_day", "gui/main_menu_bg.png"),
+        ("flower_terrace_day", "images/bg/bg_flower_terrace_day", "gui/main_menu_bg.png"),
+        ("station_rain", "images/bg/bg_station_rain", "gui/game_menu_bg.png"),
+        ("festival_night", "images/bg/bg_festival_night", "gui/game_menu_bg.png"),
+        ("lighthouse_dusk", "images/bg/bg_lighthouse_dusk", "gui/main_menu_bg.png"),
+        ("tram_interior", "images/bg/bg_tram_interior", "gui/main_menu_bg.png"),
+        ("cafe_day", "images/bg/bg_cafe_day", "gui/main_menu_bg.png"),
+        ("cafe_dusk", "images/bg/bg_cafe_dusk", "gui/main_menu_bg.png"),
+        ("beach_day", "images/bg/bg_beach_day", "gui/main_menu_bg.png"),
+        ("beach_night", "images/bg/bg_beach_night", "gui/game_menu_bg.png"),
+        ("corridor_dusk", "images/bg/bg_corridor_dusk", "gui/main_menu_bg.png"),
+        ("workshop_night", "images/bg/bg_workshop_night", "gui/game_menu_bg.png"),
     ]
-    for tag, real_p, fb_p in _BG_CONTRACT:
-        src = real_p if renpy.loadable(real_p) else fb_p
-        renpy.image(("bg", tag), Transform(src, xsize=1920, ysize=1080))
+    for tag, base_p, fb_p in _BG_CONTRACT:
+        src = _resolve_image_asset(base_p, fb_p)
+        renpy.image(("bg", tag), Transform(src, fit="cover", xsize=1920, ysize=1080, xalign=0.5, yalign=0.5))
 
     _CG_CONTRACT = [
-        ("common_opening", "images/cg/cg_common_opening.png"),
-        ("common_tram", "images/cg/cg_common_tram.png"),
-        ("common_rain", "images/cg/cg_common_rain.png"),
-        ("common_festival", "images/cg/cg_common_festival.png"),
-        ("hina_sunflower", "images/cg/cg_hina_sunflower.png"),
-        ("hina_confession", "images/cg/cg_hina_confession.png"),
-        ("shiori_repair", "images/cg/cg_shiori_repair.png"),
-        ("shiori_resonance", "images/cg/cg_shiori_resonance.png"),
-        ("honoka_dessert", "images/cg/cg_honoka_dessert.png"),
-        ("honoka_flowers", "images/cg/cg_honoka_flowers.png"),
-        ("rion_flute", "images/cg/cg_rion_flute.png"),
-        ("rion_starlight", "images/cg/cg_rion_starlight.png"),
-        ("true_epilogue", "images/cg/cg_true_epilogue.png"),
+        ("common_opening", "images/cg/cg_common_opening"),
+        ("common_tram", "images/cg/cg_common_tram"),
+        ("common_rain", "images/cg/cg_common_rain"),
+        ("common_festival", "images/cg/cg_common_festival"),
+        ("hina_sunflower", "images/cg/cg_hina_sunflower"),
+        ("hina_confession", "images/cg/cg_hina_confession"),
+        ("shiori_repair", "images/cg/cg_shiori_repair"),
+        ("shiori_resonance", "images/cg/cg_shiori_resonance"),
+        ("honoka_dessert", "images/cg/cg_honoka_dessert"),
+        ("honoka_flowers", "images/cg/cg_honoka_flowers"),
+        ("rion_flute", "images/cg/cg_rion_flute"),
+        ("rion_starlight", "images/cg/cg_rion_starlight"),
+        ("true_epilogue", "images/cg/cg_true_epilogue"),
     ]
-    for tag, real_p in _CG_CONTRACT:
-        src = real_p if renpy.loadable(real_p) else "gui/main_menu_bg.png"
-        renpy.image(("cg", tag), Transform(src, xsize=1920, ysize=1080))
+    for tag, base_p in _CG_CONTRACT:
+        src = _resolve_image_asset(base_p, "gui/main_menu_bg.png")
+        renpy.image(("cg", tag), Transform(src, fit="cover", xsize=1920, ysize=1080, xalign=0.5, yalign=0.5))
 
     for cid in ("hina", "shiori", "honoka", "rion"):
         for expr in ("neutral", "smile", "happy", "blush", "surprised", "sad"):
-            real_p = f"images/sprites/{cid}_{expr}.png"
-            if renpy.loadable(real_p):
+            real_p = _resolve_image_asset(f"images/sprites/{cid}_{expr}", None)
+            if real_p:
                 renpy.image((cid, expr), Transform(real_p, zoom=0.68))
             else:
                 renpy.image((cid, expr), Null(width=696, height=1044))
@@ -417,8 +508,18 @@ default persistent.show_kaoyan_note = True
 default persistent.ota_last_check = ""
 default persistent.ota_latest_manifest = None
 default persistent.ota_route_mode = "auto"
+default persistent.installed_voice_packs = {}
+default persistent.installed_asset_packs = {}
+default persistent.night_eye_care = 0
+default persistent.favorite_quotes = []
 
+default music_sleep_minutes = 0
+default _last_say_who = ""
+default _last_say_what = ""
 default ui_pref_tab = "text"
+default ui_journal_tab = "stamps"
+default ui_ota_tab = "episodes"
+default ui_ota_month = "all"
 
 default affection = {
     "hina": 0,
@@ -439,21 +540,21 @@ default _toast_title = "风铃轻响 · 心意微光 +1"
 default _toast_sub = "「好像听见了盛夏里，只属于两个人的清音。」"
 default _toast_badge = "gui/textbox/badge_shiori.png"
 
-## 鉴赏室（完整 13 张核心事件 CG）
+## 鉴赏室（完整 13 张核心事件 CG；优先 WebP 自动回退 PNG）
 define GALLERY_SLOTS = [
-    ("cg_common_opening", "古风铃无风自鸣", "images/cg/cg_common_opening.png"),
-    ("cg_common_tram", "薄荷电车与碧海晨风", "images/cg/cg_common_tram.png"),
-    ("cg_common_rain", "玻璃花房骤雨同檐", "images/cg/cg_common_rain.png"),
-    ("cg_common_festival", "汐见花火夏祭夜", "images/cg/cg_common_festival.png"),
-    ("cg_hina_sunflower", "向日葵坡道与柠檬汽水", "images/cg/cg_hina_sunflower.png"),
-    ("cg_hina_confession", "碧海坡道向日葵告白", "images/cg/cg_hina_confession.png"),
-    ("cg_shiori_repair", "汐砂琉璃与指尖修复", "images/cg/cg_shiori_repair.png"),
-    ("cg_shiori_resonance", "星夜百枚琉璃风铃齐鸣", "images/cg/cg_shiori_resonance.png"),
-    ("cg_honoka_dessert", "阶梯花圃与白桃甜点午后", "images/cg/cg_honoka_dessert.png"),
-    ("cg_honoka_flowers", "阶梯花圃樱瓣书签告白", "images/cg/cg_honoka_flowers.png"),
-    ("cg_rion_flute", "海风竖笛与傲娇合奏", "images/cg/cg_rion_flute.png"),
-    ("cg_rion_starlight", "白灯塔星空下的相拥", "images/cg/cg_rion_starlight.png"),
-    ("cg_true_epilogue", "盛夏微光 · 终章彩蛋", "images/cg/cg_true_epilogue.png"),
+    ("cg_common_opening", "古风铃无风自鸣", "images/cg/cg_common_opening"),
+    ("cg_common_tram", "薄荷电车与碧海晨风", "images/cg/cg_common_tram"),
+    ("cg_common_rain", "玻璃花房骤雨同檐", "images/cg/cg_common_rain"),
+    ("cg_common_festival", "汐见花火夏祭夜", "images/cg/cg_common_festival"),
+    ("cg_hina_sunflower", "向日葵坡道与柠檬汽水", "images/cg/cg_hina_sunflower"),
+    ("cg_hina_confession", "碧海坡道向日葵告白", "images/cg/cg_hina_confession"),
+    ("cg_shiori_repair", "汐砂琉璃与指尖修复", "images/cg/cg_shiori_repair"),
+    ("cg_shiori_resonance", "星夜百枚琉璃风铃齐鸣", "images/cg/cg_shiori_resonance"),
+    ("cg_honoka_dessert", "阶梯花圃与白桃甜点午后", "images/cg/cg_honoka_dessert"),
+    ("cg_honoka_flowers", "阶梯花圃樱瓣书签告白", "images/cg/cg_honoka_flowers"),
+    ("cg_rion_flute", "海风竖笛与傲娇合奏", "images/cg/cg_rion_flute"),
+    ("cg_rion_starlight", "白灯塔星空下的相拥", "images/cg/cg_rion_starlight"),
+    ("cg_true_epilogue", "盛夏微光 · 终章彩蛋", "images/cg/cg_true_epilogue"),
 ]
 
 ## 风铃音乐盒（完整 20 首 FlowMusic 原创治愈 BGM）

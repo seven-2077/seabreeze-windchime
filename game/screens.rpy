@@ -97,6 +97,9 @@ style frame:
 screen say(who, what):
     style_prefix "say"
 
+    $ store._last_say_who = who or ""
+    $ store._last_say_what = what or ""
+
     ## 左上角纯中文电影日历水签（留足挖孔屏安全边距 xpos 44）
     if show_hud_ribbon:
         fixed at location_ribbon_anim:
@@ -279,17 +282,24 @@ screen quick_menu():
 
     if quick_menu:
         frame:
-            xpos 756
+            xpos 688
             ypos -68
-            xsize 880
+            xsize 980
             ysize 78
             background "gui/quick_mist_band.png"
-            padding (32, 4, 32, 4)
+            padding (28, 4, 28, 4)
 
             hbox:
                 xalign 0.5
                 yalign 0.5
-                spacing 10
+                spacing 8
+
+                button:
+                    style "quick_icon_button"
+                    idle_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.52, xalign=0.5, ypos=4)
+                    hover_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.56, xalign=0.5, ypos=3)
+                    action Function(save_favorite_quote, getattr(store, "_last_say_who", ""), getattr(store, "_last_say_what", ""))
+                    text _("摘录") style "quick_icon_label"
 
                 button:
                     style "quick_icon_button"
@@ -542,6 +552,36 @@ screen main_menu():
         activate_sound gui.sfx_click
         action ShowMenu("music_room")
 
+    ## 右下醒目大按钮 0：汐见手账（四季印章 / 押花书签 / 角色与书单 / 汐见日历）
+    $ _j_summary = get_shiomi_journal_data()
+    $ _j_st_cnt = _j_summary["stamps_unlocked"]
+    $ _j_bm_cnt = _j_summary["bookmarks_unlocked"]
+    button at epilogue_card_anim:
+        xalign 1.0
+        xoffset -44
+        yalign 1.0
+        yoffset -316
+        xsize 420
+        ysize 92
+        background Frame("gui/prefs_card.png", 28, 22, 28, 22)
+        idle_background Frame("gui/prefs_card.png", 28, 22, 28, 22)
+        hover_background Frame("gui/pref_tab_hover.png", 24, 14, 24, 14)
+        padding (28, 12, 24, 12)
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_page
+        action ShowMenu("shiomi_journal")
+
+        hbox:
+            xfill True
+            yalign 0.5
+            spacing 16
+            add Transform("gui/textbox/windchime_charm_small.png", zoom=0.72) yalign 0.5
+            vbox:
+                yalign 0.5
+                spacing 4
+                text _("汐见手账") font gui.name_text_font size 30 color "#FCEABC" outlines [(2, "#0C1830CC", 0, 2)]
+                text "印章 [_j_st_cnt]/4  ·  书签 [_j_bm_cnt]/8  ·  陪伴日签" font gui.bold_text_font size 18 color "#C8E4FF"
+
     ## 右下醒目大按钮 1：追更更新（纯中文拼贴卡片，一按直达可视化更新与本体升级！）
     $ _ota_badge = ota_update_badge_count()
     button at epilogue_card_anim:
@@ -643,8 +683,8 @@ screen navigation():
     vbox:
         style_prefix "navigation"
         xpos gui.navigation_xpos
-        ypos 128
-        spacing 12
+        ypos 124
+        spacing 10
 
         if main_menu:
             textbutton _("开启盛夏") action Start()
@@ -655,6 +695,7 @@ screen navigation():
         textbutton _("读取进度") action ShowMenu("load")
         textbutton _("夏日画册") action ShowMenu("gallery")
         textbutton _("风铃音盒") action ShowMenu("music_room")
+        textbutton _("汐见手账") action ShowMenu("shiomi_journal")
         textbutton _("追更更新") action ShowMenu("ota_theater")
         textbutton _("系统设置") action ShowMenu("preferences")
 
@@ -671,14 +712,14 @@ style navigation_button_text is gui_button_text
 
 style navigation_button:
     xsize 340
-    ysize 68
+    ysize 62
     background Frame("gui/menu_btn_idle.png", 26, 12, 32, 12)
     idle_background Frame("gui/menu_btn_idle.png", 26, 12, 32, 12)
     hover_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
     selected_background Frame("gui/menu_btn_hover.png", 26, 12, 32, 12)
     hover_sound gui.sfx_hover
     activate_sound gui.sfx_tab
-    padding (32, 10, 28, 10)
+    padding (32, 8, 28, 8)
 
 style navigation_button_text:
     font gui.bold_text_font
@@ -1105,15 +1146,38 @@ screen preferences():
                             hbox:
                                 spacing 24
                                 text _("显示模式") style "prefs_item_label" xsize 320 yalign 0.5
-                                textbutton _("窗口模式") style "prefs_flat_tab" xsize 340 ysize 60 action Preference("display", "window")
-                                textbutton _("全屏剧场") style "prefs_flat_tab" xsize 340 ysize 60 action Preference("display", "fullscreen")
+                                textbutton _("窗口模式") style "prefs_flat_tab" xsize 280 ysize 60 action Preference("display", "window")
+                                textbutton _("全屏剧场") style "prefs_flat_tab" xsize 280 ysize 60 action Preference("display", "fullscreen")
+                                text _("16:9 严格等比护眼显示（绝不拉伸立绘）") size 21 color "#98E6C4" yalign 0.5
                         else:
                             hbox:
-                                spacing 20
-                                text _("全面屏等比沉浸") style "prefs_item_label" xsize 320 yalign 0.5
-                                textbutton _("深海过渡边栏") style "prefs_flat_tab" xsize 300 ysize 60 action Function(apply_mobile_pillarbox_style, "ocean") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") != "cinema")
-                                textbutton _("纯黑影院边栏") style "prefs_flat_tab" xsize 300 ysize 60 action Function(apply_mobile_pillarbox_style, "cinema") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") == "cinema")
-                                text _("已锁定 16:9 等比 · 绝不拉伸") size 21 color "#98E6C4" yalign 0.5
+                                spacing 18
+                                text _("宽屏护眼边栏") style "prefs_item_label" xsize 320 yalign 0.5
+                                textbutton _("深海过渡边栏") style "prefs_flat_tab" xsize 260 ysize 60 action Function(apply_mobile_pillarbox_style, "ocean") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") != "cinema")
+                                textbutton _("纯黑影院边栏") style "prefs_flat_tab" xsize 260 ysize 60 action Function(apply_mobile_pillarbox_style, "cinema") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") == "cinema")
+                                text _("16:9 严格等比护眼显示（绝不拉伸立绘）") size 20 color "#98E6C4" yalign 0.5
+
+                        hbox:
+                            spacing 18
+                            text _("睡前柔光护眼") style "prefs_item_label" xsize 320 yalign 0.5
+                            textbutton _("关闭"):
+                                style "prefs_flat_tab"
+                                xsize 210
+                                ysize 56
+                                action Function(set_night_eye_care, 0)
+                                selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 0)
+                            textbutton _("暖光护眼"):
+                                style "prefs_flat_tab"
+                                xsize 240
+                                ysize 56
+                                action Function(set_night_eye_care, 1)
+                                selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 1)
+                            textbutton _("深夜降亮"):
+                                style "prefs_flat_tab"
+                                xsize 240
+                                ysize 56
+                                action Function(set_night_eye_care, 2)
+                                selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 2)
 
                         hbox:
                             spacing 24
@@ -1326,7 +1390,7 @@ screen gallery():
 
                 for cg_id, cg_title, cg_img in GALLERY_SLOTS:
                     $ unlocked = (persistent.unlocked_cgs is not None and cg_id in persistent.unlocked_cgs)
-                    $ show_src = cg_img if renpy.loadable(cg_img) else "gui/main_menu_bg.png"
+                    $ show_src = _resolve_image_asset(cg_img, "gui/main_menu_bg.png") if not cg_img.endswith((".webp", ".png")) else (cg_img if renpy.loadable(cg_img) else "gui/main_menu_bg.png")
 
                     button:
                         xsize 442
@@ -1375,33 +1439,60 @@ screen gallery_preview(img_src):
 screen music_room():
     tag menu
 
+    if music_sleep_minutes > 0:
+        timer (music_sleep_minutes * 60.0) action Function(trigger_music_sleep_fadeout)
+
     use game_menu(_("风铃音盒"), scroll="viewport"):
         vbox:
             spacing 18
             xsize 1408
 
-            ## 顶部正在播放状态琉璃乐谱条 + 停止按钮（100% 纯中文）
+            ## 顶部正在播放状态琉璃乐谱条 + 睡眠定时 + 停止按钮（100% 纯中文）
             frame:
                 background Frame("gui/prefs_card.png", 36, 36, 36, 36)
-                padding (34, 20, 34, 20)
+                padding (34, 18, 34, 18)
                 xsize 1400
-                hbox:
-                    xfill True
-                    yalign 0.5
+                vbox:
+                    spacing 14
                     hbox:
-                        spacing 16
+                        xfill True
                         yalign 0.5
-                        add Transform("gui/icons/quick_auto_hover.png", zoom=0.66) yalign 0.5
-                        vbox:
-                            spacing 4
-                            text _("正在播放") size 22 color "#FCEABC" font gui.bold_text_font
-                            text get_now_playing_bgm_title() size 28 font gui.bold_text_font color "#FFF8EE" xmaximum 960
-                    textbutton _("停止播放"):
-                        style "page_button"
-                        activate_sound gui.sfx_cancel
-                        xalign 1.0
+                        hbox:
+                            spacing 16
+                            yalign 0.5
+                            add Transform("gui/icons/quick_auto_hover.png", zoom=0.66) yalign 0.5
+                            vbox:
+                                spacing 4
+                                text _("正在播放") size 22 color "#FCEABC" font gui.bold_text_font
+                                text get_now_playing_bgm_title() size 28 font gui.bold_text_font color "#FFF8EE" xmaximum 960
+                        textbutton _("停止播放"):
+                            style "page_button"
+                            activate_sound gui.sfx_cancel
+                            xalign 1.0
+                            yalign 0.5
+                            action [SetVariable("music_sleep_minutes", 0), Stop("music", fadeout=0.6)]
+
+                    hbox:
+                        spacing 14
                         yalign 0.5
-                        action Stop("music", fadeout=0.6)
+                        text _("睡眠定时：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
+                        textbutton _("关闭"):
+                            style "ota_route_btn"
+                            xsize 140
+                            action Function(set_music_sleep_timer, 0)
+                            selected (music_sleep_minutes == 0)
+                        textbutton _("15 分钟"):
+                            style "ota_route_btn"
+                            xsize 160
+                            action Function(set_music_sleep_timer, 15)
+                            selected (music_sleep_minutes == 15)
+                        textbutton _("30 分钟"):
+                            style "ota_route_btn"
+                            xsize 160
+                            action Function(set_music_sleep_timer, 30)
+                            selected (music_sleep_minutes == 30)
+                        if music_sleep_minutes > 0:
+                            text "将在 [music_sleep_minutes] 分钟后温柔淡出停止" size 21 color "#98E6C4" yalign 0.5
 
             ## 可滚动 2 列玻璃乐谱卡片网格（20 首原声曲库，大字清晰）
             vpgrid:
@@ -1448,6 +1539,439 @@ screen music_room():
 ## 10.5 追更剧场 · 极简强可视化进度在线更新 & 软件本体一键升级 (ota_theater)
 ## ---------------------------------------------------------------------------
 
+## ---------------------------------------------------------------------------
+## 10.45 睡前柔光护眼全局叠加层 (night_eye_care_overlay) 与前情提要卡 (ota_recap_card)
+## ---------------------------------------------------------------------------
+
+screen night_eye_care_overlay():
+    zorder 900
+    $ _nec = int(getattr(persistent, "night_eye_care", 0) or 0)
+    if _nec == 1:
+        add Solid("#FFB85C24")
+    elif _nec == 2:
+        add Solid("#060C1866")
+
+screen ota_recap_card(title="", recap_lines=None):
+    modal True
+    zorder 195
+
+    $ _rlines = list(recap_lines or [])[:3]
+
+    button:
+        xfill True
+        yfill True
+        background Solid("#071122E8")
+        activate_sound gui.sfx_page
+        action Return(True)
+
+        frame:
+            xalign 0.5
+            yalign 0.5
+            xsize 1180
+            background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+            padding (56, 44, 56, 44)
+            vbox:
+                spacing 22
+                xfill True
+                text _("上集前情提要 · 汐见手账速览") font gui.bold_text_font size 24 color "#A8DAFF" xalign 0.5
+                text "[title]" font gui.title_text_font size 42 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
+
+                frame:
+                    background Solid("#0D1E38CC")
+                    padding (36, 26, 36, 26)
+                    xfill True
+                    vbox:
+                        spacing 16
+                        for _idx, _line in enumerate(_rlines):
+                            text "◆  [_line]" font gui.text_font size 28 color "#FFF8EE" xmaximum 990 line_spacing 7
+
+                text _("轻点屏幕任意处，立即进入本集正片") font gui.bold_text_font size 26 color "#FFD6E8" xalign 0.5
+
+## ---------------------------------------------------------------------------
+## 10.5 「汐见手账」陪伴收集页 (shiomi_journal) — 5 大纯中文分页
+## ---------------------------------------------------------------------------
+
+screen shiomi_journal():
+    tag menu
+
+    $ _jd = get_shiomi_journal_data()
+    $ _st_cnt = _jd["stamps_unlocked"]
+    $ _bm_cnt = _jd["bookmarks_unlocked"]
+    $ _fav_quotes = list(persistent.favorite_quotes or [])
+    $ _fq_cnt = len(_fav_quotes)
+
+    use game_menu(_("汐见手账 · 陪伴与收集")):
+        vbox:
+            spacing 18
+            xsize 1424
+
+            ## 顶部 5 个大号纯中文分页按钮
+            hbox:
+                spacing 12
+                textbutton _("四季印章 [_st_cnt]/4"):
+                    style "journal_top_tab"
+                    action SetVariable("ui_journal_tab", "stamps")
+                    selected (ui_journal_tab == "stamps")
+                textbutton _("押花书签 [_bm_cnt]/8"):
+                    style "journal_top_tab"
+                    action SetVariable("ui_journal_tab", "bookmarks")
+                    selected (ui_journal_tab == "bookmarks")
+                textbutton _("角色与书单"):
+                    style "journal_top_tab"
+                    action SetVariable("ui_journal_tab", "heroines")
+                    selected (ui_journal_tab == "heroines")
+                textbutton _("汐见日历"):
+                    style "journal_top_tab"
+                    action SetVariable("ui_journal_tab", "calendar")
+                    selected (ui_journal_tab == "calendar")
+                textbutton _("心动摘录 [_fq_cnt]"):
+                    style "journal_top_tab"
+                    action SetVariable("ui_journal_tab", "quotes")
+                    selected (ui_journal_tab == "quotes")
+
+            ## 主手账深海琉璃面板
+            frame:
+                style "prefs_main_panel"
+                xsize 1424
+                ysize 828
+                padding (36, 26, 36, 26)
+
+                if ui_journal_tab == "stamps":
+                    vbox:
+                        spacing 18
+                        xfill True
+
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            text _("汐见临海电车 · 四季印章格") style "prefs_section_title"
+                            text "已点亮 [_st_cnt] / 4 枚四季印章" font gui.bold_text_font size 24 color "#A8DAFF" xalign 1.0 yalign 0.5
+
+                        text _("跟随故事与追更连载的脚步，依次点亮春夏秋冬四枚临海电车纪念印章。") size 23 color "#CFE4FA"
+
+                        grid 2 2:
+                            spacing 22
+                            xfill True
+
+                            for _st in _jd["stamps"]:
+                                $ _st_on = bool(_st["unlocked"])
+                                $ _st_season = _st["season"]
+                                $ _st_title = _st["title"]
+                                $ _st_station = _st["station"]
+                                $ _st_desc = _st["desc"]
+                                $ _st_hint = _st["unlock_hint"]
+                                $ _st_accent = _st["accent"]
+
+                                frame:
+                                    background (Solid("#132A4EDB") if _st_on else Solid("#0B162AC8"))
+                                    xsize 664
+                                    ysize 312
+                                    padding (28, 22, 28, 22)
+                                    vbox:
+                                        spacing 12
+                                        xfill True
+
+                                        hbox:
+                                            xfill True
+                                            yalign 0.5
+                                            frame:
+                                                background (Solid("#1E467AE8") if _st_on else Solid("#15243ECC"))
+                                                padding (14, 5, 14, 5)
+                                                text "[_st_season]" font gui.bold_text_font size 22 color (_st_accent if _st_on else "#8AA6C8")
+                                            text (_("★ 已点亮") if _st_on else _("◇ 待点亮")) font gui.bold_text_font size 22 color ("#98E6C4" if _st_on else "#8AA6C8") xalign 1.0 yalign 0.5
+
+                                        text "[_st_title]" font gui.name_text_font size 34 color ("#FCEABC" if _st_on else "#9AB4D2")
+                                        text "[_st_station]" font gui.bold_text_font size 22 color (_st_accent if _st_on else "#7E9AB8")
+
+                                        if _st_on:
+                                            text "[_st_desc]" size 23 color "#EEF6FF" xmaximum 600 line_spacing 6
+                                        else:
+                                            text "点亮条件：[_st_hint]" size 22 color "#9CB6D4" xmaximum 600 line_spacing 6
+
+                elif ui_journal_tab == "bookmarks":
+                    vbox:
+                        spacing 16
+                        xfill True
+
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            text _("记忆押花书签 · 收集墙（7 枚常规 + 1 枚特别纪念笺）") style "prefs_section_title"
+                            text "已收藏 [_bm_cnt] / 8 枚" font gui.bold_text_font size 24 color "#FCEABC" xalign 1.0 yalign 0.5
+
+                        viewport:
+                            xsize 1352
+                            ysize 706
+                            scrollbars "vertical"
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+
+                            vpgrid:
+                                cols 2
+                                spacing 18
+                                xsize 1326
+
+                                for _bm in _jd["bookmarks"]:
+                                    $ _bm_on = bool(_bm["unlocked"])
+                                    $ _bm_sp = bool(_bm["special"])
+                                    $ _bm_num = _bm["num"]
+                                    $ _bm_title = _bm["title"]
+                                    $ _bm_poem = _bm["poem"]
+                                    $ _bm_origin = _bm["origin"]
+                                    $ _bm_hint = _bm["hint"]
+
+                                    frame:
+                                        background (Solid("#2A2246E0") if (_bm_on and _bm_sp) else (Solid("#12284AE0") if _bm_on else Solid("#0B162AC2")))
+                                        xsize 648
+                                        yminimum 216
+                                        padding (24, 18, 24, 18)
+
+                                        vbox:
+                                            spacing 8
+                                            xfill True
+
+                                            hbox:
+                                                xfill True
+                                                yalign 0.5
+                                                frame:
+                                                    background (Solid("#6C3B6EE8") if _bm_sp else Solid("#1B3F70E6"))
+                                                    padding (12, 4, 12, 4)
+                                                    text "[_bm_num]" font gui.bold_text_font size 20 color ("#FFD6EB" if _bm_sp else "#A8DAFF")
+                                                text (_("✦ 已收藏") if _bm_on else _("☆ 星光预告")) font gui.bold_text_font size 20 color ("#FCEABC" if _bm_on else "#8AA6C8") xalign 1.0 yalign 0.5
+
+                                            if _bm_on:
+                                                text "[_bm_title]" font gui.bold_text_font size 28 color "#FFF8EE"
+                                                text "[_bm_poem]" size 22 color "#D8ECFF" xmaximum 596 line_spacing 5
+                                                text "出处：[_bm_origin]" size 19 color "#FCEABC"
+                                            else:
+                                                text "？？？ · 未启封的押花书签" font gui.bold_text_font size 26 color "#9AB4D2"
+                                                text "淡淡星光在纸页间闪烁，等待与你在汐见町重逢的那一刻。" size 21 color "#8EA8C8" xmaximum 596 line_spacing 5
+                                                text "收集线索：[_bm_hint]" size 19 color "#A8C6E4" xmaximum 596
+
+                elif ui_journal_tab == "heroines":
+                    vbox:
+                        spacing 16
+                        xfill True
+
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            text _("四位女主角 · 心意羁绊与共读书单") style "prefs_section_title"
+                            text _("实时同步当前存档好感与通关里程碑") font gui.bold_text_font size 22 color "#A8DAFF" xalign 1.0 yalign 0.5
+
+                        grid 2 2:
+                            spacing 20
+                            xfill True
+
+                            for _h in _jd["heroines"]:
+                                $ _h_name = _h["name"]
+                                $ _h_color = _h["color"]
+                                $ _h_aff = _h["affection"]
+                                $ _h_stage = _h["stage"]
+                                $ _h_item = _h["item"]
+                                $ _h_book = _h["book"]
+                                $ _h_ms = _h["milestone"]
+                                $ _h_clr = bool(_h["cleared"])
+
+                                frame:
+                                    background Solid("#112648DC")
+                                    xsize 664
+                                    ysize 336
+                                    padding (26, 20, 26, 20)
+
+                                    vbox:
+                                        spacing 10
+                                        xfill True
+
+                                        hbox:
+                                            xfill True
+                                            yalign 0.5
+                                            spacing 16
+                                            add Transform(_h["badge"], zoom=0.86) yalign 0.5
+                                            vbox:
+                                                spacing 4
+                                                hbox:
+                                                    spacing 14
+                                                    text "[_h_name]" font gui.name_text_font size 32 color _h_color
+                                                    if _h_clr:
+                                                        text _("★ 已通关") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                text "[_h_stage]" font gui.bold_text_font size 22 color "#D8ECFF"
+                                            frame:
+                                                xalign 1.0
+                                                yalign 0.5
+                                                background Solid("#1E4474E6")
+                                                padding (16, 6, 16, 6)
+                                                text "心意 [_h_aff]" font gui.bold_text_font size 23 color "#FCEABC"
+
+                                        text "代表小物：[_h_item]" size 22 color "#EEF6FF" xmaximum 606
+                                        text "共读书单：[_h_book]" size 22 color "#B8E2FF" xmaximum 606
+                                        frame:
+                                            background Solid("#0A172CC4")
+                                            padding (16, 10, 16, 10)
+                                            xfill True
+                                            text "甜蜜里程碑：[_h_ms]" size 21 color ("#FFD6E8" if _h_clr else "#C8E0F8") xmaximum 580
+
+                elif ui_journal_tab == "calendar":
+                    ## ④ 汐见日历：上半区故事内世界时间天气 + 下半区温柔不内卷现实考研陪伴日签
+                    $ _w_month = _jd["world_month_lbl"]
+                    $ _w_date = _jd["world_date"]
+                    $ _w_weather = _jd["world_weather"]
+                    $ _w_place = _jd["world_place"]
+                    $ _ky_cd = _jd["kaoyan"]["countdown"]
+
+                    vbox:
+                        spacing 18
+                        xfill True
+
+                        ## 上半区：故事内汐见町世界日历
+                        frame:
+                            background Solid("#122B50E2")
+                            padding (28, 20, 28, 20)
+                            xfill True
+                            vbox:
+                                spacing 10
+                                hbox:
+                                    xfill True
+                                    yalign 0.5
+                                    text _("汐见町 · 故事内世界日历") font gui.name_text_font size 30 color "#FCEABC"
+                                    text "[_w_date]" font gui.bold_text_font size 24 color "#98E6C4" xalign 1.0 yalign 0.5
+                                hbox:
+                                    spacing 36
+                                    text "当前时节：[_w_month]" font gui.bold_text_font size 26 color "#FFF8EE"
+                                    text "季节天气：[_w_weather]" size 24 color "#CBE6FF" yalign 0.5
+                                text "所在场景：[_w_place]" size 22 color "#A8D0F4"
+
+                        ## 下半区：现实考研陪伴日签（4 位女主每日一句暖心鼓励）
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            vbox:
+                                spacing 4
+                                text _("现实考研陪伴日签 · 温柔同行不内卷") font gui.name_text_font size 28 color "#FFD6E8"
+                                text "[_ky_cd]" font gui.bold_text_font size 22 color "#A8DAFF"
+                            textbutton _("换一组暖心鼓励"):
+                                style "prefs_flat_tab"
+                                xsize 250
+                                ysize 56
+                                xalign 1.0
+                                action Function(cycle_kaoyan_daily_note)
+
+                        grid 2 2:
+                            spacing 16
+                            xfill True
+
+                            for _hn in _jd["heroine_notes"]:
+                                $ _hn_name = _hn["name"]
+                                $ _hn_color = _hn["color"]
+                                $ _hn_quote = _hn["quote"]
+
+                                frame:
+                                    background Solid("#0D1F3AD6")
+                                    xsize 664
+                                    ysize 212
+                                    padding (22, 16, 22, 16)
+                                    hbox:
+                                        spacing 16
+                                        yalign 0.5
+                                        add Transform(_hn["badge"], zoom=0.82) yalign 0.5
+                                        vbox:
+                                            spacing 8
+                                            xmaximum 536
+                                            text "[_hn_name]" font gui.bold_text_font size 25 color _hn_color
+                                            text "「[_hn_quote]」" size 21 color "#EEF6FF" xmaximum 532 line_spacing 5
+
+                else:
+                    ## ⑤ 心动摘录：收藏的双语/纯中文心动台词手账（支持随时翻阅与删除）
+                    vbox:
+                        spacing 16
+                        xfill True
+
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            text _("心动金句摘录本 · 珍藏每一句温柔回响") style "prefs_section_title"
+                            text "已摘录 [_fq_cnt] / 200 句" font gui.bold_text_font size 23 color "#FCEABC" xalign 1.0 yalign 0.5
+
+                        viewport:
+                            xsize 1352
+                            ysize 706
+                            scrollbars "vertical"
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+
+                            vbox:
+                                spacing 14
+                                xsize 1326
+
+                                if not _fav_quotes:
+                                    frame:
+                                        background Solid("#0D1F3AD6")
+                                        padding (36, 32, 36, 32)
+                                        xsize 1322
+                                        vbox:
+                                            spacing 10
+                                            text _("心动摘录本目前还是空白的哦") font gui.bold_text_font size 28 color "#FCEABC"
+                                            text _("阅读剧情或追更连载时，点击对话框右上快捷栏的「摘录」按钮，即可把打动你的双语台词收进这里。") size 23 color "#CFE4FA" xmaximum 1240
+                                else:
+                                    for _qi, _qrec in enumerate(_fav_quotes):
+                                        $ _q_who = _qrec.get("who", "旁白")
+                                        $ _q_ja = _qrec.get("ja", "")
+                                        $ _q_zh = _qrec.get("zh", _qrec.get("raw", ""))
+                                        $ _q_time = _qrec.get("saved_at", "")
+                                        $ _q_ch = _qrec.get("chapter", "")
+
+                                        frame:
+                                            background Solid("#112648DC")
+                                            padding (26, 18, 24, 18)
+                                            xsize 1322
+                                            hbox:
+                                                xfill True
+                                                yalign 0.5
+                                                spacing 18
+                                                vbox:
+                                                    spacing 6
+                                                    xmaximum 1080
+                                                    hbox:
+                                                        spacing 14
+                                                        text "[_q_who]" font gui.name_text_font size 26 color "#FCEABC"
+                                                        text "[_q_ch]  ·  [_q_time]" size 19 color "#9AC2E8" yalign 0.5
+                                                    if _q_ja and _q_ja != _q_zh:
+                                                        text "[_q_ja]" size 22 color "#FFFDF8" xmaximum 1070 line_spacing 4
+                                                    text "[_q_zh]" size 23 color "#D4E8FF" xmaximum 1070 line_spacing 4
+                                                textbutton _("删除"):
+                                                    style "ota_route_btn"
+                                                    xsize 120
+                                                    ysize 50
+                                                    xalign 1.0
+                                                    yalign 0.5
+                                                    action Function(delete_favorite_quote, _qi)
+
+style journal_top_tab is button:
+    xsize 274
+    ysize 68
+    background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
+    idle_background Frame("gui/pref_tab_idle.png", 16, 10, 16, 10)
+    hover_background Frame("gui/pref_tab_hover.png", 16, 10, 16, 10)
+    selected_background Frame("gui/pref_tab_selected.png", 16, 10, 16, 10)
+    hover_sound gui.sfx_hover
+    activate_sound gui.sfx_tab
+    padding (10, 8, 10, 8)
+
+style journal_top_tab_text:
+    font gui.bold_text_font
+    size 26
+    xalign 0.5
+    yalign 0.5
+    idle_color "#C8E0F8"
+    hover_color "#FFF8EE"
+    selected_color "#FFFFFF"
+
+## ---------------------------------------------------------------------------
+## 10.6 追更剧场与在线升级界面 (ota_theater) — 3 页签 + 按月筛选 + 可选语音包
+## ---------------------------------------------------------------------------
+
 screen ota_theater():
     tag menu
 
@@ -1455,9 +1979,12 @@ screen ota_theater():
     timer 0.15 repeat True action Function(ota_poll_ui_tick)
 
     $ _snap = ota_snapshot()
-    $ _catalog = ota_get_catalog()
+    $ _months = ota_get_months()
+    $ _valid_mkeys = [m["key"] for m in _months]
+    $ _active_month = ui_ota_month if ui_ota_month in _valid_mkeys else "all"
+    $ _catalog = ota_get_filtered_catalog(_active_month)
+    $ _voice_packs = ota_get_voice_packs()
     $ _busy = ota_is_busy()
-    $ _ky = get_kaoyan_daily_note()
     $ _apk_info = ota_get_apk_info()
     $ _hp_info = ota_get_hotpatch_info()
     $ _storage = ota_get_storage_summary()
@@ -1472,13 +1999,14 @@ screen ota_theater():
     $ _active_mirror = _snap.get("active_mirror", "") or _snap.get("source_mirror", "")
     $ _dl_done_str = ota_format_size(_snap.get("downloaded_bytes", 0))
     $ _dl_total_str = ota_format_size(_snap.get("total_bytes", 0))
+    $ _vp_inst_cnt = sum(1 for vp in _voice_packs if vp.get("is_installed"))
 
     use game_menu(_("追更剧场 · 在线更新")):
         vbox:
             spacing 14
             xsize 1424
 
-            ## 安全证书缺失警示横幅（仅在极少数缺少系统 CA 证书的设备上触发）
+            ## 安全证书缺失警示横幅
             if _tls_warn:
                 frame:
                     background Solid("#B83B28EE")
@@ -1489,374 +2017,484 @@ screen ota_theater():
                         size 24
                         color "#FFF8EE"
 
-            ## 顶部卡片 1：软件本体版本卡片 + 一键检查更新 + 下载线路选择 + 空间管理
+            ## 顶部 3 大纯中文切换页签：追更剧集 / 可选语音包 / 本体与热补丁
+            hbox:
+                spacing 18
+                textbutton _("追更剧集"):
+                    style "prefs_top_tab"
+                    xsize 462
+                    action SetVariable("ui_ota_tab", "episodes")
+                    selected (ui_ota_tab == "episodes")
+                textbutton _("可选语音包（已装 [_vp_inst_cnt]）"):
+                    style "prefs_top_tab"
+                    xsize 462
+                    action SetVariable("ui_ota_tab", "voice")
+                    selected (ui_ota_tab == "voice")
+                textbutton (_("本体与热补丁 ★") if (_apk_info["has_update"] or _hp_info["has_update"] or _hp_info["ready_restart"]) else _("本体与热补丁")):
+                    style "prefs_top_tab"
+                    xsize 462
+                    action SetVariable("ui_ota_tab", "system")
+                    selected (ui_ota_tab == "system")
+
+            ## 公用紧凑进度状态栏 + 一键检查更新按钮
             frame:
-                background Frame("gui/prefs_card.png", 36, 36, 36, 36)
-                padding (30, 16, 30, 16)
-                xsize 1418
+                background Solid("#0A162CC8")
+                padding (24, 12, 24, 12)
+                xsize 1420
                 vbox:
-                    spacing 12
-
-                    if _apk_info["has_update"]:
-                        $ _new_ver = _apk_info["version"]
-                        $ _new_mb = _apk_info["size_mb"]
-                        $ _new_notes = _apk_info["notes"]
-                        frame:
-                            background Solid("#442048D8")
-                            padding (22, 12, 22, 12)
-                            xfill True
-                            vbox:
-                                spacing 8
-                                hbox:
-                                    xfill True
-                                    text _("★ 发现新版本软件本体（版本 [_new_ver] · 约 [_new_mb] 兆）") font gui.name_text_font size 27 color "#FFD6E8"
-                                    text "当前版本 [config.version]" font gui.bold_text_font size 22 color "#C6DCF4" xalign 1.0 yalign 0.5
-                                text "[_new_notes]" size 22 color "#FFF8EE" xmaximum 1300
-                                hbox:
-                                    spacing 16
-                                    textbutton _("国内加速下载新版安装包"):
-                                        style "ota_play_btn"
-                                        xsize 420
-                                        ysize 60
-                                        action OpenURL(ota_get_apk_download_url(prefer_mirror=True))
-                                    textbutton _("直连线路下载"):
-                                        style "prefs_flat_tab"
-                                        xsize 250
-                                        ysize 60
-                                        action OpenURL(ota_get_apk_download_url(prefer_mirror=False))
-                                    textbutton (_("正在检查…") if _snap.get("checking") else _("一键检查更新")):
-                                        style "prefs_flat_tab"
-                                        xsize 250
-                                        ysize 60
-                                        sensitive (not _busy)
-                                        action Function(ota_check_updates_async, False)
-                    else:
-                        hbox:
-                            xfill True
-                            yalign 0.5
-                            vbox:
-                                spacing 4
-                                hbox:
-                                    spacing 18
-                                    text _("软件本体已是最新（版本 [config.version]）") font gui.name_text_font size 28 color "#FCEABC"
-                                    if persistent.ota_last_check:
-                                        text "上次同步：[persistent.ota_last_check]" size 21 color "#A8D0F4" yalign 0.5
-                                text _("新剧集支持一键下载免重装直看，未来大版本亦可在此直接覆盖升级且保留全部存档。") size 21 color "#CFE4FA"
-
-                            textbutton (_("正在检查…") if _snap.get("checking") else _("一键检查更新")):
-                                style "ota_play_btn"
-                                xsize 290
-                                ysize 68
-                                xalign 1.0
-                                yalign 0.5
-                                sensitive (not _busy)
-                                activate_sound gui.sfx_confirm
-                                action Function(ota_check_updates_async, False)
-
-                    ## 线路选择与已下载剧集空间管理行（4 档纯中文线路切换 + 一键清理）
-                    if _hp_info["ready_restart"] or _hp_info["has_update"]:
-                        $ _hp_ver = _hp_info["version"]
-                        $ _hp_notes = _hp_info["notes"]
-                        frame:
-                            background Solid("#1B385CE0")
-                            padding (20, 10, 20, 10)
-                            xfill True
-                            hbox:
-                                xfill True
-                                yalign 0.5
-                                spacing 16
-                                vbox:
-                                    spacing 2
-                                    xmaximum 940
-                                    if _hp_info["ready_restart"]:
-                                        text _("★ 界面热补丁 [_hp_ver] 已下载就绪（重启生效 · 异常自动回滚原版）") font gui.bold_text_font size 23 color "#98E6C4"
-                                    else:
-                                        text _("★ 发现轻量界面热补丁 [_hp_ver]：[_hp_notes]") font gui.bold_text_font size 23 color "#FCEABC" xmaximum 930
-                                if _hp_info["ready_restart"]:
-                                    textbutton _("一键重启生效"):
-                                        style "ota_play_btn"
-                                        xsize 260
-                                        ysize 54
-                                        xalign 1.0
-                                        action Function(ota_restart_for_hotpatch)
-                                else:
-                                    textbutton _("下载界面热补丁"):
-                                        style "ota_play_btn"
-                                        xsize 260
-                                        ysize 54
-                                        xalign 1.0
-                                        sensitive (not _busy)
-                                        action Function(ota_download_hotpatch_async)
-
+                    spacing 8
                     hbox:
                         xfill True
                         yalign 0.5
-                        spacing 12
-                        text _("下载线路：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
-                        for _rk, _rlbl in OTA_ROUTE_OPTIONS:
-                            textbutton _rlbl:
-                                style "ota_route_btn"
-                                action Function(ota_set_route_mode, _rk)
-                                selected (str(persistent.ota_route_mode or "auto") == _rk)
+                        spacing 14
+                        text _("① 连接云端") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 1 else ("#FCEABC" if _step == 1 else "#82A2C6"))
+                        text "→" size 22 color "#6E8EB4"
+                        text _("② 读取清单") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 2 else ("#FCEABC" if _step == 2 else "#82A2C6"))
+                        text "→" size 22 color "#6E8EB4"
+                        text _("③ 下载校验") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 3 else ("#FF9EC0" if _step == 3 else "#82A2C6"))
+                        text "→" size 22 color "#6E8EB4"
+                        text _("④ 准备就绪") font gui.bold_text_font size 22 color ("#8CE8C8" if _step >= 4 else "#82A2C6")
 
                         hbox:
                             xalign 1.0
                             yalign 0.5
-                            spacing 12
-                            text "已下载：[_storage_str]（[_storage_cnt] 集）" font gui.bold_text_font size 21 color "#A8DAFF" yalign 0.5
-                            textbutton _("清理已看完剧集"):
-                                style "ota_route_btn"
-                                action Function(ota_clean_completed_episodes)
+                            spacing 14
+                            if _active_mirror:
+                                text "线路：[_active_mirror]" font gui.bold_text_font size 20 color "#9ED6FF" yalign 0.5
+                            textbutton (_("正在检查…") if _snap.get("checking") else _("一键检查更新")):
+                                style "ota_play_btn"
+                                xsize 236
+                                ysize 50
+                                sensitive (not _busy)
+                                activate_sound gui.sfx_confirm
+                                action Function(ota_check_updates_async, False)
 
-                    ## 强可视化 4 步进度指示灯 + 宽大渐变进度条 + 实时进度大字
-                    frame:
-                        background Solid("#0A162CC2")
-                        padding (22, 12, 22, 12)
-                        xfill True
-                        vbox:
-                            spacing 8
+                    bar value StaticValue(_vis_pct, 1.0):
+                        xsize 1368
+                        ysize 22
+                        left_bar Frame("gui/ota_progress_fill.png", 16, 8, 16, 8)
+                        right_bar Frame("gui/ota_progress_empty.png", 16, 8, 16, 8)
 
-                            hbox:
-                                xfill True
-                                spacing 16
-                                text _("① 连接云端"):
-                                    font gui.bold_text_font
-                                    size 23
-                                    color ("#8CE8C8" if _step > 1 else ("#FCEABC" if _step == 1 else "#82A2C6"))
-                                text "→" size 23 color "#6E8EB4"
-                                text _("② 读取剧集清单"):
-                                    font gui.bold_text_font
-                                    size 23
-                                    color ("#8CE8C8" if _step > 2 else ("#FCEABC" if _step == 2 else "#82A2C6"))
-                                text "→" size 23 color "#6E8EB4"
-                                text _("③ 下载并校验"):
-                                    font gui.bold_text_font
-                                    size 23
-                                    color ("#8CE8C8" if _step > 3 else ("#FF9EC0" if _step == 3 else "#82A2C6"))
-                                text "→" size 23 color "#6E8EB4"
-                                text _("④ 准备就绪"):
-                                    font gui.bold_text_font
-                                    size 23
-                                    color ("#8CE8C8" if _step >= 4 else "#82A2C6")
-
-                                if _active_mirror:
-                                    text "线路：[_active_mirror]" font gui.bold_text_font size 21 color "#9ED6FF" xalign 1.0 yalign 0.5
-
-                            bar value StaticValue(_vis_pct, 1.0):
-                                xsize 1300
-                                ysize 26
-                                left_bar Frame("gui/ota_progress_fill.png", 16, 8, 16, 8)
-                                right_bar Frame("gui/ota_progress_empty.png", 16, 8, 16, 8)
-
-                            if _snap.get("downloading"):
-                                text "正在下载：[_vis_pct_int]%  ·  [_dl_done_str] / [_dl_total_str]  ·  线路：[_active_mirror]" font gui.bold_text_font size 24 color "#FCEABC"
-                            else:
-                                text "[_snap_status]" font gui.bold_text_font size 23 color "#EEF6FF" xmaximum 1290
-                            if _snap_error:
-                                text "[_snap_error]" size 21 color "#FFB2C6" xmaximum 1290
-
-            ## 中部大号剧集卡片滚动列表（极简直觉操作：立即下载 -> 继续观看 / 从头观看）
-            viewport:
-                xsize 1418
-                ysize (300 if persistent.show_kaoyan_note else 474)
-                scrollbars "vertical"
-                mousewheel True
-                draggable True
-                pagekeys True
-
-                vbox:
-                    spacing 14
-                    xsize 1388
-
-                    if not _catalog:
-                        frame:
-                            background Frame("gui/history_card.png", 28, 22, 28, 22)
-                            padding (40, 32, 40, 32)
-                            xsize 1384
-                            vbox:
-                                spacing 12
-                                text _("汐见书阁连载剧集准备就绪") font gui.bold_text_font size 32 color "#FCEABC"
-                                text _("点击上方「一键检查更新」，即可免重新安装直接拉取《第二季：汐见书签与秋樱微光》最新连载并离线观看。") size 25 color "#D2E8FF"
+                    if _snap.get("downloading"):
+                        text "正在下载：[_vis_pct_int]%  ·  [_dl_done_str] / [_dl_total_str]  ·  线路：[_active_mirror]" font gui.bold_text_font size 22 color "#FCEABC"
                     else:
-                        for ep in _catalog:
-                            $ _eid = ep.get("id", "")
-                            $ _ebadge = ota_format_episode_badge(ep)
-                            $ _etitle = ep.get("title", _eid)
-                            $ _esyn = ep.get("synopsis", "")
-                            $ _ever = ep.get("version", "1.0.0")
-                            $ _edate = ep.get("release_date", "连载中")
-                            $ _is_dl = bool(_snap.get("downloading") and _snap.get("downloading_ep_id") == _eid)
-                            $ _inst = bool(ep.get("is_installed"))
-                            $ _has_upd = bool(ep.get("has_update"))
-                            $ _watched = bool(ep.get("is_watched"))
-                            $ _size_str = ota_format_size(ep.get("size_bytes", 0))
-                            $ _cp = ota_get_episode_checkpoint(_eid) if _inst else None
+                        text "[_snap_status]" font gui.bold_text_font size 22 color "#EEF6FF" xmaximum 1360
+                    if _snap_error:
+                        text "[_snap_error]" size 20 color "#FFB2C6" xmaximum 1360
 
+            ## 页签 1：追更剧集（清爽大按钮月份筛选条 + 含故事内日期的剧集卡片）
+            if ui_ota_tab == "episodes":
+                ## 月份筛选条（支持未来 104 集按月归类不杂乱）
+                frame:
+                    background Solid("#0F2342C8")
+                    padding (20, 10, 20, 10)
+                    xsize 1420
+                    hbox:
+                        spacing 12
+                        yalign 0.5
+                        text _("按月筛选：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
+                        viewport:
+                            xsize 1240
+                            ysize 54
+                            draggable True
+                            mousewheel "horizontal"
+                            hbox:
+                                spacing 12
+                                yalign 0.5
+                                for _m in _months:
+                                    $ _mk = _m["key"]
+                                    $ _ml = _m["label"]
+                                    $ _mc = _m["count"]
+                                    textbutton "[_ml]（[_mc]）":
+                                        style "ota_route_btn"
+                                        ysize 50
+                                        action SetVariable("ui_ota_month", _mk)
+                                        selected (_active_month == _mk)
+
+                viewport:
+                    xsize 1420
+                    ysize 586
+                    scrollbars "vertical"
+                    mousewheel True
+                    draggable True
+                    pagekeys True
+
+                    vbox:
+                        spacing 14
+                        xsize 1388
+
+                        if not _catalog:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                padding (34, 20, 32, 20)
+                                padding (40, 32, 40, 32)
                                 xsize 1384
+                                vbox:
+                                    spacing 12
+                                    text _("汐见书阁连载剧集准备就绪") font gui.bold_text_font size 32 color "#FCEABC"
+                                    text _("点击上方「一键检查更新」，即可免重新安装直接拉取《第二季：汐见书签与秋樱微光》最新连载并离线观看。") size 25 color "#D2E8FF"
+                        else:
+                            for ep in _catalog:
+                                $ _eid = ep.get("id", "")
+                                $ _ebadge = ota_format_episode_badge(ep)
+                                $ _estory_date = ota_format_story_date(ep)
+                                $ _etitle = ep.get("title", _eid)
+                                $ _esyn = ep.get("synopsis", "")
+                                $ _ever = ep.get("version", "1.0.0")
+                                $ _edate = ep.get("release_date", "连载中")
+                                $ _is_dl = bool(_snap.get("downloading") and _snap.get("downloading_ep_id") == _eid)
+                                $ _inst = bool(ep.get("is_installed"))
+                                $ _has_upd = bool(ep.get("has_update"))
+                                $ _watched = bool(ep.get("is_watched"))
+                                $ _size_str = ota_format_size(ep.get("size_bytes", 0))
+                                $ _cp = ota_get_episode_checkpoint(_eid) if _inst else None
 
-                                hbox:
-                                    xfill True
-                                    yalign 0.5
-                                    spacing 22
+                                frame:
+                                    background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                    padding (34, 20, 32, 20)
+                                    xsize 1384
 
-                                    vbox:
-                                        spacing 8
-                                        xmaximum 920
-
-                                        hbox:
-                                            spacing 14
-                                            yalign 0.5
-                                            frame:
-                                                background Solid("#1B3C72E6")
-                                                padding (14, 5, 14, 5)
-                                                text "[_ebadge]" font gui.bold_text_font size 22 color "#9ED6FF"
-                                            text "[_etitle]" font gui.bold_text_font size 32 color "#FFF8EE" xmaximum 560
-                                            if _has_upd:
-                                                text _("★ 有新版本") font gui.bold_text_font size 22 color "#FF9EC0" yalign 0.5
-                                            elif _cp is not None:
-                                                text _("● 观看中") font gui.bold_text_font size 22 color "#FCEABC" yalign 0.5
-                                            elif _inst and _watched:
-                                                text _("✓ 已看完") font gui.bold_text_font size 22 color "#98E6C4" yalign 0.5
-                                            elif _inst:
-                                                text _("● 已就绪") font gui.bold_text_font size 22 color "#FCEABC" yalign 0.5
-                                            else:
-                                                text _("☁ 待下载") font gui.bold_text_font size 22 color "#A8C8EC" yalign 0.5
-
-                                        if _esyn:
-                                            text "[_esyn]" size 23 color "#D4E8FF" xmaximum 910 line_spacing 5
-
-                                        text "版本 [_ever]   ·   大小 [_size_str]   ·   发布 [_edate]" size 20 color "#A4C8EC"
-
-                                    vbox:
-                                        xalign 1.0
+                                    hbox:
+                                        xfill True
                                         yalign 0.5
-                                        spacing 10
+                                        spacing 22
 
-                                        if _inst:
-                                            if _cp is not None:
-                                                $ _cp_cur = int(_cp.get("idx", _cp.get("scene_idx", 1)))
-                                                $ _cp_tot = int(_cp.get("total", _cp.get("scene_total", 1)))
-                                                textbutton _("▶ 继续观看（[_cp_cur]/[_cp_tot]）"):
-                                                    style "ota_watch_btn"
-                                                    xsize 320
-                                                    ysize 68
-                                                    sensitive (not _is_dl)
-                                                    activate_sound gui.sfx_confirm
-                                                    action (
-                                                        [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")]
-                                                        if main_menu
-                                                        else Confirm(
-                                                            _("将离开当前本篇进度进入追更剧场续看本集，本篇最新进度已自动保存，是否继续？"),
-                                                            [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")],
-                                                        )
-                                                    )
-                                            else:
-                                                textbutton _("▶ 立即观看"):
-                                                    style "ota_watch_btn"
-                                                    xsize 320
-                                                    ysize 68
-                                                    sensitive (not _is_dl)
-                                                    activate_sound gui.sfx_confirm
-                                                    action (
-                                                        [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
-                                                        if main_menu
-                                                        else Confirm(
-                                                            _("将离开当前本篇进度进入追更剧场播放本集，本篇最新进度已自动保存，是否继续？"),
-                                                            [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
-                                                        )
-                                                    )
+                                        vbox:
+                                            spacing 8
+                                            xmaximum 920
 
                                             hbox:
-                                                spacing 8
-                                                textbutton _("从头观看"):
-                                                    style "ota_route_btn"
-                                                    xsize 104
-                                                    ysize 48
-                                                    sensitive (not _is_dl)
-                                                    action (
-                                                        [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
-                                                        if main_menu
-                                                        else Confirm(
-                                                            _("确定从头开始观看本集吗？"),
-                                                            [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
-                                                        )
-                                                    )
+                                                spacing 12
+                                                yalign 0.5
+                                                frame:
+                                                    background Solid("#1B3C72E6")
+                                                    padding (12, 4, 12, 4)
+                                                    text "[_ebadge]" font gui.bold_text_font size 21 color "#9ED6FF"
+                                                frame:
+                                                    background Solid("#2A3B5CE6")
+                                                    padding (12, 4, 12, 4)
+                                                    text "[_estory_date]" font gui.bold_text_font size 20 color "#FCEABC"
+                                                text "[_etitle]" font gui.bold_text_font size 30 color "#FFF8EE" xmaximum 440
                                                 if _has_upd:
-                                                    textbutton _("更新本集"):
+                                                    text _("★ 有新版本") font gui.bold_text_font size 21 color "#FF9EC0" yalign 0.5
+                                                elif _cp is not None:
+                                                    text _("● 观看中") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                elif _inst and _watched:
+                                                    text _("✓ 已看完") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                elif _inst:
+                                                    text _("● 已就绪") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                else:
+                                                    text _("☁ 待下载") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
+
+                                            if _esyn:
+                                                text "[_esyn]" size 23 color "#D4E8FF" xmaximum 910 line_spacing 5
+
+                                            text "占用体积：[_size_str]   ·   版本 [_ever]   ·   发布 [_edate]" size 20 color "#A4C8EC"
+
+                                        vbox:
+                                            xalign 1.0
+                                            yalign 0.5
+                                            spacing 10
+
+                                            if _inst:
+                                                if _cp is not None:
+                                                    $ _cp_cur = int(_cp.get("idx", _cp.get("scene_idx", 1)))
+                                                    $ _cp_tot = int(_cp.get("total", _cp.get("scene_total", 1)))
+                                                    textbutton _("▶ 继续观看（[_cp_cur]/[_cp_tot]）"):
+                                                        style "ota_watch_btn"
+                                                        xsize 320
+                                                        ysize 66
+                                                        sensitive (not _is_dl)
+                                                        activate_sound gui.sfx_confirm
+                                                        action (
+                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")]
+                                                            if main_menu
+                                                            else Confirm(
+                                                                _("将离开当前本篇进度进入追更剧场续看本集，本篇最新进度已自动保存，是否继续？"),
+                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")],
+                                                            )
+                                                        )
+                                                else:
+                                                    textbutton _("▶ 立即观看"):
+                                                        style "ota_watch_btn"
+                                                        xsize 320
+                                                        ysize 66
+                                                        sensitive (not _is_dl)
+                                                        activate_sound gui.sfx_confirm
+                                                        action (
+                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
+                                                            if main_menu
+                                                            else Confirm(
+                                                                _("将离开当前本篇进度进入追更剧场播放本集，本篇最新进度已自动保存，是否继续？"),
+                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
+                                                            )
+                                                        )
+
+                                                hbox:
+                                                    spacing 8
+                                                    textbutton _("从头观看"):
                                                         style "ota_route_btn"
                                                         xsize 104
                                                         ysize 48
-                                                        sensitive (not _busy)
-                                                        action Function(ota_download_episode_async, ep)
-                                                else:
-                                                    textbutton _("重新下载"):
+                                                        sensitive (not _is_dl)
+                                                        action (
+                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
+                                                            if main_menu
+                                                            else Confirm(
+                                                                _("确定从头开始观看本集吗？"),
+                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
+                                                            )
+                                                        )
+                                                    if _has_upd:
+                                                        textbutton _("更新本集"):
+                                                            style "ota_route_btn"
+                                                            xsize 104
+                                                            ysize 48
+                                                            sensitive (not _busy)
+                                                            action Function(ota_download_episode_async, ep)
+                                                    else:
+                                                        textbutton _("重新下载"):
+                                                            style "ota_route_btn"
+                                                            xsize 104
+                                                            ysize 48
+                                                            sensitive (not _busy)
+                                                            action Confirm(
+                                                                _("将重新下载并校验本集完整资源（观看记录与进度保留），确定吗？"),
+                                                                Function(ota_download_episode_async, ep),
+                                                            )
+                                                    textbutton _("释放空间"):
                                                         style "ota_route_btn"
                                                         xsize 104
                                                         ysize 48
                                                         sensitive (not _busy)
                                                         action Confirm(
-                                                            _("将重新下载并校验本集完整资源（观看记录与进度保留），确定吗？"),
-                                                            Function(ota_download_episode_async, ep),
+                                                            _("将删除本集本地缓存以释放手机空间，已看完记录与进度完整保留，随时可重新下载，确定吗？"),
+                                                            Function(ota_delete_episode_files, _eid),
                                                         )
-                                                textbutton _("释放空间"):
-                                                    style "ota_route_btn"
-                                                    xsize 104
-                                                    ysize 48
+                                            else:
+                                                textbutton (_("下载中…") if _is_dl else _("↓ 立即下载")):
+                                                    style "ota_play_btn"
+                                                    xsize 320
+                                                    ysize 74
+                                                    sensitive (not _busy)
+                                                    activate_sound gui.sfx_confirm
+                                                    action Function(ota_download_episode_async, ep)
+
+            ## 页签 2：可选语音包（明确声明默认不下载，随时按需下载或删除释放空间）
+            elif ui_ota_tab == "voice":
+                frame:
+                    background Solid("#142C52DE")
+                    padding (28, 18, 28, 18)
+                    xsize 1420
+                    vbox:
+                        spacing 8
+                        text _("外挂日语语音扩展包说明") font gui.name_text_font size 28 color "#FCEABC"
+                        text _("日语语音包为可选扩展，默认不下载，需要时可随时按需下载或删除释放空间。") font gui.bold_text_font size 24 color "#FFF8EE"
+                        text _("未下载语音包时，本篇与追更剧场均可完整畅玩且自动静音无报错；下载后角色发声时会自动柔和压低背景音乐。") size 21 color "#CFE4FA"
+
+                viewport:
+                    xsize 1420
+                    ysize 492
+                    scrollbars "vertical"
+                    mousewheel True
+                    draggable True
+                    pagekeys True
+
+                    vbox:
+                        spacing 14
+                        xsize 1388
+
+                        if not _voice_packs:
+                            frame:
+                                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                padding (36, 30, 36, 30)
+                                xsize 1384
+                                vbox:
+                                    spacing 12
+                                    text _("当前暂未发布新的可选日语语音扩展包") font gui.bold_text_font size 30 color "#FCEABC"
+                                    text _("外挂语音扩展引擎已全面就绪！未来各季或角色专属日语语音包上线后，点击上方「一键检查更新」即可在此按需勾选下载，绝不占用默认安装包体积。") size 24 color "#D2E8FF" xmaximum 1300 line_spacing 6
+                        else:
+                            for _vp in _voice_packs:
+                                $ _vpid = _vp["id"]
+                                $ _vptitle = _vp["title"]
+                                $ _vpdesc = _vp["description"]
+                                $ _vpinst = bool(_vp["is_installed"])
+                                $ _vp_dl = bool(_snap.get("downloading") and _snap.get("downloading_voice_id") == _vpid)
+                                $ _vp_rsz = _vp["remote_size_str"]
+                                $ _vp_lsz = _vp["local_size_str"]
+                                $ _vp_cnt = _vp["file_count"]
+
+                                frame:
+                                    background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                    padding (32, 20, 32, 20)
+                                    xsize 1384
+                                    hbox:
+                                        xfill True
+                                        yalign 0.5
+                                        spacing 20
+                                        vbox:
+                                            spacing 8
+                                            xmaximum 940
+                                            hbox:
+                                                spacing 14
+                                                text "[_vptitle]" font gui.bold_text_font size 30 color "#FFF8EE"
+                                                if _vpinst:
+                                                    text _("✓ 已安装生效") font gui.bold_text_font size 22 color "#98E6C4" yalign 0.5
+                                                else:
+                                                    text _("☁ 未下载（可选）") font gui.bold_text_font size 22 color "#A8C8EC" yalign 0.5
+                                            text "[_vpdesc]" size 22 color "#D4E8FF" xmaximum 920 line_spacing 5
+                                            if _vpinst:
+                                                text "本地占用：[_vp_lsz]（共 [_vp_cnt] 条语音）" size 20 color "#FCEABC"
+                                            else:
+                                                text "扩展包体积：[_vp_rsz]  ·  默认不自动下载" size 20 color "#A4C8EC"
+
+                                        vbox:
+                                            xalign 1.0
+                                            yalign 0.5
+                                            spacing 10
+                                            if _vpinst:
+                                                textbutton _("删除释放空间"):
+                                                    style "prefs_flat_tab"
+                                                    xsize 280
+                                                    ysize 66
                                                     sensitive (not _busy)
                                                     action Confirm(
-                                                        _("将删除本集本地缓存以释放手机空间，已看完记录与进度完整保留，随时可重新下载，确定吗？"),
-                                                        Function(ota_delete_episode_files, _eid),
+                                                        _("确定删除该可选日语语音包以释放手机空间吗？删除后随时可重新按需下载。"),
+                                                        Function(ota_delete_voice_pack, _vpid),
                                                     )
-                                        else:
-                                            textbutton (_("下载中…") if _is_dl else _("↓ 立即下载")):
-                                                style "ota_play_btn"
-                                                xsize 320
-                                                ysize 76
-                                                sensitive (not _busy)
-                                                activate_sound gui.sfx_confirm
-                                                action Function(ota_download_episode_async, ep)
+                                            else:
+                                                textbutton (_("下载中…") if _vp_dl else _("↓ 按需下载语音包")):
+                                                    style "ota_play_btn"
+                                                    xsize 280
+                                                    ysize 66
+                                                    sensitive (not _busy and _vp["has_download_url"])
+                                                    action Function(ota_download_voice_pack_async, _vpid)
 
-            ## 底部大字可关闭的「汐见书阁 · 考研陪伴日签」
-            if persistent.show_kaoyan_note:
-                $ _ky_cd = _ky["countdown"]
-                $ _ky_quote = _ky["quote"]
-                $ _ky_name = _ky["name"]
+            ## 页签 3：本体与热补丁（软件本体版本 + 轻量热补丁 + 下载线路 + 空间清理）
+            else:
                 frame:
                     background Frame("gui/prefs_card.png", 36, 36, 36, 36)
-                    padding (30, 16, 26, 16)
-                    xsize 1418
-                    hbox:
+                    padding (32, 22, 32, 22)
+                    xsize 1420
+                    ysize 644
+                    vbox:
+                        spacing 20
                         xfill True
-                        yalign 0.5
-                        spacing 18
-                        add Transform(_ky["badge"], zoom=0.92) yalign 0.5
-                        vbox:
-                            spacing 6
-                            xmaximum 960
-                            hbox:
-                                spacing 16
-                                text _("汐见书阁 · 考研陪伴日签") font gui.name_text_font size 25 color "#FCEABC"
-                                text "[_ky_cd]" font gui.bold_text_font size 21 color "#A8D8FF" yalign 0.5
-                            text "「[_ky_quote]」 —— [_ky_name]" size 22 color "#FFF8EE" xmaximum 950
 
-                        hbox:
-                            xalign 1.0
-                            yalign 0.5
+                        ## 1) 软件本体版本卡片
+                        if _apk_info["has_update"]:
+                            $ _new_ver = _apk_info["version"]
+                            $ _new_mb = _apk_info["size_mb"]
+                            $ _new_notes = _apk_info["notes"]
+                            frame:
+                                background Solid("#442048D8")
+                                padding (24, 16, 24, 16)
+                                xfill True
+                                vbox:
+                                    spacing 10
+                                    hbox:
+                                        xfill True
+                                        text _("★ 发现新版本软件本体（版本 [_new_ver] · 约 [_new_mb] 兆）") font gui.name_text_font size 28 color "#FFD6E8"
+                                        text "当前版本 [config.version]" font gui.bold_text_font size 22 color "#C6DCF4" xalign 1.0 yalign 0.5
+                                    text "[_new_notes]" size 22 color "#FFF8EE" xmaximum 1300
+                                    hbox:
+                                        spacing 16
+                                        textbutton _("国内加速下载新版安装包"):
+                                            style "ota_play_btn"
+                                            xsize 420
+                                            ysize 62
+                                            action OpenURL(ota_get_apk_download_url(prefer_mirror=True))
+                                        textbutton _("直连线路下载"):
+                                            style "prefs_flat_tab"
+                                            xsize 260
+                                            ysize 62
+                                            action OpenURL(ota_get_apk_download_url(prefer_mirror=False))
+                        else:
+                            frame:
+                                background Solid("#122A4CD8")
+                                padding (24, 18, 24, 18)
+                                xfill True
+                                vbox:
+                                    spacing 8
+                                    hbox:
+                                        spacing 18
+                                        text _("软件本体已是最新（版本 [config.version]）") font gui.name_text_font size 30 color "#FCEABC"
+                                        if persistent.ota_last_check:
+                                            text "上次同步：[persistent.ota_last_check]" size 21 color "#A8D0F4" yalign 0.5
+                                    text _("新剧集支持一键下载免重装直看；未来大版本亦可在此直接覆盖安装并完整保留全部存档与收集进度。") size 22 color "#CFE4FA"
+
+                        ## 2) 轻量界面热补丁卡片
+                        if _hp_info["ready_restart"] or _hp_info["has_update"]:
+                            $ _hp_ver = _hp_info["version"]
+                            $ _hp_notes = _hp_info["notes"]
+                            frame:
+                                background Solid("#1B385CE0")
+                                padding (24, 16, 24, 16)
+                                xfill True
+                                hbox:
+                                    xfill True
+                                    yalign 0.5
+                                    spacing 16
+                                    vbox:
+                                        spacing 4
+                                        xmaximum 940
+                                        if _hp_info["ready_restart"]:
+                                            text _("★ 界面热补丁 [_hp_ver] 已下载就绪（重启生效 · 异常自动回滚原版）") font gui.bold_text_font size 24 color "#98E6C4"
+                                        else:
+                                            text _("★ 发现轻量界面热补丁 [_hp_ver]：[_hp_notes]") font gui.bold_text_font size 24 color "#FCEABC" xmaximum 930
+                                    if _hp_info["ready_restart"]:
+                                        textbutton _("一键重启生效"):
+                                            style "ota_play_btn"
+                                            xsize 260
+                                            ysize 58
+                                            xalign 1.0
+                                            action Function(ota_restart_for_hotpatch)
+                                    else:
+                                        textbutton _("下载界面热补丁"):
+                                            style "ota_play_btn"
+                                            xsize 260
+                                            ysize 58
+                                            xalign 1.0
+                                            sensitive (not _busy)
+                                            action Function(ota_download_hotpatch_async)
+                        else:
+                            frame:
+                                background Solid("#0E203AC8")
+                                padding (24, 14, 24, 14)
+                                xfill True
+                                text _("界面热补丁状态：当前已是最新（内置启动自检与异常自动回滚保险）") font gui.bold_text_font size 23 color "#98E6C4"
+
+                        ## 3) 4 档纯中文下载线路切换
+                        vbox:
                             spacing 10
-                            textbutton _("换一句"):
-                                style "prefs_flat_tab"
-                                xsize 132
-                                ysize 56
-                                action Function(cycle_kaoyan_daily_note)
-                            textbutton _("关闭"):
-                                style "prefs_flat_tab"
-                                xsize 110
-                                ysize 56
-                                activate_sound gui.sfx_cancel
-                                action SetField(persistent, "show_kaoyan_note", False)
+                            text _("下载加速线路切换") style "prefs_section_title"
+                            hbox:
+                                spacing 14
+                                for _rk, _rlbl in OTA_ROUTE_OPTIONS:
+                                    textbutton _rlbl:
+                                        style "prefs_flat_tab"
+                                        xsize 316
+                                        ysize 60
+                                        action Function(ota_set_route_mode, _rk)
+                                        selected (str(persistent.ota_route_mode or "auto") == _rk)
+
+                        ## 4) 本地空间管理
+                        frame:
+                            background Solid("#0D1E38C8")
+                            padding (24, 16, 24, 16)
+                            xfill True
+                            hbox:
+                                xfill True
+                                yalign 0.5
+                                vbox:
+                                    spacing 4
+                                    text _("本地追更缓存空间管理") font gui.bold_text_font size 26 color "#FCEABC"
+                                    text "已下载剧集占用：[_storage_str]（共 [_storage_cnt] 集）  ·  清理缓存不会丢失已看完记录与书签收集" size 21 color "#CFE4FA"
+                                textbutton _("清理已看完剧集"):
+                                    style "prefs_flat_tab"
+                                    xsize 280
+                                    ysize 58
+                                    xalign 1.0
+                                    action Function(ota_clean_completed_episodes)
 
 style ota_play_btn is button:
     background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)

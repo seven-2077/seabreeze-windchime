@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "repo": "seven-2077/seabreeze-windchime",
-  "latest_apk_version": "1.0.3",
-  "latest_apk_size_mb": 240,
-  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk",
+  "latest_apk_version": "1.0.4",
+  "latest_apk_size_mb": 150.43,
+  "latest_apk_sha256": "8c306eb23fb7a901c45ef82875bf13889ec4eb7c9406505cf2a482654c3a7337",
+  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk",
   "latest_apk_mirrors": [
-    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk",
-    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.3/seabreeze_windchime_v1.0.3.apk"
+    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk",
+    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
-  "latest_apk_notes": "全面屏适配、4档字体可调、纯中文界面、可视化进度更新、自动检查点保护与本体升级支持",
-  "updated_at": "2026-12-09T00:22:55Z",
+  "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
+  "updated_at": "2026-12-09T01:05:00Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -18,7 +19,22 @@
       "code": "S2 · EP.01",
       "title": "海风旧书阁的押花借书卡",
       "subtitle": "《汐见书签与秋樱微光》初回特别篇",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月2日",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "日向阳菜",
+        "白露栞"
+      ],
       "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
+      "recap_lines": [
+        "盛夏琉璃风铃展圆满落幕，四枚失声古风铃与星汐主铃全部修复，旧玻璃花房获批永久保留。",
+        "九月入秋后风铃安静休眠，宗介在泛黄档案册中留下「秋日书阁再会」的温柔引子。",
+        "高二第二学期开学在即，晴真带着外公旧诗集《海风诗抄》，搭上了初秋第一班汐见线电车。"
+      ],
       "version": "1.0.0",
       "release_date": "2026-12-08",
       "size_bytes": 12107,
@@ -36,7 +52,22 @@
       "code": "S2 · EP.02",
       "title": "斜阳自习室与偷渡的草莓奶冻",
       "subtitle": "《汐见书签与秋樱微光》第 2 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月3日",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "白露栞",
+        "海原宗介"
+      ],
       "synopsis": "次日放学后的汐见书阁迎来首次大扫除与斜阳自习！白猫波子竟从西窗白纱帘后扒出穗花偷藏的秋季限定草莓白桃奶冻，风纪委员星野凛音「只尝一口检查违禁品」却被白露栞精准冷吐槽拆穿；暮色中到访的老站长宗介，也首次揭晓了旧借书卡上浅蓝钢笔字的主人——三十年前初代图书委员「朝雾澄子」之名。",
+      "recap_lines": [
+        "开学首日，琴叶带来旧校舍二楼「汐见书阁」面临学期末改建为电子终端室的危机消息。",
+        "众人在书阁重聚：穗花赠予秋樱押花书签，凛音借出贴满星形便利贴的复习笔记。",
+        "栞在《海风诗抄》封底发现三十年前借书卡与 1/7 记忆押花书签，五人立下秋日读书祭守护之约。"
+      ],
       "version": "1.0.0",
       "release_date": "2026-12-09",
       "size_bytes": 22763,
@@ -48,5 +79,36 @@
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
       ]
     }
-  ]
+  ],
+  "voice_packs": [
+    {
+      "id": "voice_s1_jp",
+      "title": "第一部 · 盛夏本体日语语音包（可选）",
+      "description": "包含日向阳菜、白露栞、浅羽穗花、星野凛音四位女主全路线日语配音（默认不下载，后续上线后可按需一键开启）。",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 0,
+      "sha256": "",
+      "url": "",
+      "mirrors": [],
+      "status": "coming_soon"
+    }
+  ],
+  "asset_packs": [
+    {
+      "id": "pack_autumn_outfits",
+      "title": "秋季针织换装与多表情扩展包",
+      "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",
+      "season": "2026-autumn",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 0,
+      "sha256": "",
+      "url": "",
+      "mirrors": [],
+      "status": "coming_soon"
+    }
+  ],
+  "month_indexes": [],
+  "ui_hotpatch": null
 }

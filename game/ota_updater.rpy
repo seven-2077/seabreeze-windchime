@@ -81,6 +81,7 @@ init -1 python:
         "checking": False,
         "downloading": False,
         "downloading_ep_id": None,
+        "downloading_voice_id": None,
         "progress": 0.0,
         "downloaded_bytes": 0,
         "total_bytes": 0,
@@ -529,7 +530,60 @@ init -1 python:
         )
         return dest_dir
 
+    def _ota_merge_month_indexes(manifest):
+        """兼容可选 month_indexes 数组：按月子清单自动合并剧集（内联 episodes 100% 兼容）。"""
+        if not isinstance(manifest, _py_builtins.dict):
+            return manifest
+        m_indexes = manifest.get("month_indexes")
+        if not isinstance(m_indexes, _py_builtins.list) or not m_indexes:
+            return manifest
+        merged = dict(manifest)
+        base_eps = [dict(e) for e in (manifest.get("episodes") or []) if isinstance(e, _py_builtins.dict)]
+        seen_ids = set(e.get("id") for e in base_eps if e.get("id"))
+
+        for entry in m_indexes:
+            if not isinstance(entry, _py_builtins.dict):
+                continue
+            sub_eps = entry.get("episodes")
+            if not isinstance(sub_eps, _py_builtins.list):
+                url = str(entry.get("url") or "").strip()
+                if url:
+                    cands = _ota_build_url_candidates(url, entry.get("fallback_urls") or [])
+                    for u in cands:
+                        try:
+                            resp, _ = _ota_urlopen(u, timeout=10)
+                            try:
+                                raw = resp.read().decode("utf-8", errors="replace")
+                            finally:
+                                resp.close()
+                            parsed = json.loads(raw)
+                            if isinstance(parsed, _py_builtins.dict) and isinstance(parsed.get("episodes"), _py_builtins.list):
+                                sub_eps = parsed["episodes"]
+                                break
+                            elif isinstance(parsed, _py_builtins.list):
+                                sub_eps = parsed
+                                break
+                        except Exception:
+                            continue
+            if isinstance(sub_eps, _py_builtins.list):
+                for ep in sub_eps:
+                    if not isinstance(ep, _py_builtins.dict):
+                        continue
+                    eid = ep.get("id")
+                    if not eid or eid in seen_ids:
+                        continue
+                    item = dict(ep)
+                    if not item.get("month") and entry.get("month"):
+                        item["month"] = entry["month"]
+                    if not item.get("month_label") and entry.get("month_label"):
+                        item["month_label"] = entry["month_label"]
+                    base_eps.append(item)
+                    seen_ids.add(eid)
+        merged["episodes"] = base_eps
+        return merged
+
     def _ota_apply_manifest(manifest, mirror_label):
+        manifest = _ota_merge_month_indexes(manifest)
         latest_apk = str(manifest.get("latest_apk_version") or "").strip()
         apk_newer = bool(latest_apk and ota_version_gt(latest_apk, config.version))
         apk_size_mb = int(manifest.get("latest_apk_size_mb") or 240)
@@ -1384,6 +1438,786 @@ init -1 python:
         except Exception as exc:
             renpy.notify(f"导入存档恢复失败：{exc}")
         return None
+
+    ## -----------------------------------------------------------------------
+    ## 追更剧场按月份归组与筛选（未来 104 集井井有条）
+    ## -----------------------------------------------------------------------
+    _OTA_MONTH_LABELS = {
+        "2026-08": "2026年8月 · 盛夏风铃",
+        "2026-09": "2026年9月 · 初秋书阁",
+        "2026-10": "2026年10月 · 红叶微光",
+        "2026-11": "2026年11月 · 晚秋斜阳",
+        "2026-12": "2026年12月 · 初雪暖灯",
+        "2027-01": "2027年1月 · 新年参拜",
+        "2027-02": "2027年2月 · 冬末茶香",
+        "2027-03": "2027年3月 · 早春电车",
+        "2027-04": "2027年4月 · 樱道花笺",
+    }
+
+    def ota_get_episode_month(ep):
+        """解析单集的 (month_key, month_label)，优先读取云端字段，缺失时智能按季/发布日期归组。"""
+        m_key = str(ep.get("month") or "").strip()
+        m_lbl = str(ep.get("month_label") or "").strip()
+        if not m_key:
+            season = int(ep.get("season", 2) or 2)
+            ep_num = int(ep.get("episode", 1) or 1)
+            if season == 2 and ep_num <= 8:
+                m_key = "2026-09"
+            else:
+                rdate = str(ep.get("release_date") or "").strip()
+                if len(rdate) >= 7 and rdate[4] == "-":
+                    m_key = rdate[:7]
+                else:
+                    m_key = "2026-09"
+        if not m_lbl:
+            if m_key in _OTA_MONTH_LABELS:
+                m_lbl = _OTA_MONTH_LABELS[m_key]
+            elif len(m_key) == 7 and m_key[4] == "-":
+                try:
+                    yr = int(m_key[:4])
+                    mo = int(m_key[5:7])
+                    m_lbl = f"{yr}年{mo}月 · 汐见连载"
+                except Exception:
+                    m_lbl = f"{m_key} · 汐见连载"
+            else:
+                m_lbl = "汐见连载"
+        return (m_key, m_lbl)
+
+    def ota_format_story_date(ep):
+        """返回每张剧集卡片的故事内日期标签（如「故事内 9月3日」）。"""
+        sd = str(ep.get("story_date") or "").strip()
+        if sd:
+            return sd if sd.startswith("故事内") else f"故事内 {sd}"
+        eid = str(ep.get("id") or "")
+        preset = {
+            "s2_ep01": "故事内 9月2日",
+            "s2_ep02": "故事内 9月3日",
+        }
+        if eid in preset:
+            return preset[eid]
+        ep_num = int(ep.get("episode", 1) or 1)
+        m_key, _ = ota_get_episode_month(ep)
+        try:
+            mo = int(m_key[5:7]) if len(m_key) >= 7 else 9
+            day = min(28, max(1, ep_num + 1))
+            return f"故事内 {mo}月{day}日"
+        except Exception:
+            return "故事内 汐见日常"
+
+    def ota_get_months():
+        """按剧集 month / month_label 自动归组，返回 [{"key": "all", "label": "全部月份", "count": N}, ...]。"""
+        catalog = ota_get_catalog()
+        counts = {}
+        labels = {}
+        order = []
+        for ep in catalog:
+            mk, ml = ota_get_episode_month(ep)
+            if mk not in counts:
+                counts[mk] = 0
+                labels[mk] = ml
+                order.append(mk)
+            counts[mk] += 1
+        result = [{"key": "all", "label": "全部月份", "count": len(catalog)}]
+        for mk in order:
+            result.append({"key": mk, "label": labels[mk], "count": counts[mk]})
+        return result
+
+    def ota_get_filtered_catalog(month_key="all"):
+        """根据选中月份过滤剧集列表；若该月无匹配则安全回退全部。"""
+        catalog = ota_get_catalog()
+        mk = str(month_key or "all")
+        if mk == "all":
+            return catalog
+        filtered = [ep for ep in catalog if ota_get_episode_month(ep)[0] == mk]
+        return filtered if filtered else catalog
+
+    ## -----------------------------------------------------------------------
+    ## 可选外挂日语语音包（默认绝不自动下载！按需下载与删除释放空间）
+    ## -----------------------------------------------------------------------
+    def ota_voice_root():
+        root = os.path.join(config.savedir, "ota_voice")
+        try:
+            os.makedirs(root, exist_ok=True)
+        except Exception:
+            pass
+        return root
+
+    def ota_voice_pack_dir(pack_id):
+        safe_id = "".join(c for c in str(pack_id) if c.isalnum() or c in ("_", "-"))
+        return os.path.join(ota_voice_root(), safe_id)
+
+    def _ota_count_audio_files(folder):
+        cnt = 0
+        if not os.path.isdir(folder):
+            return 0
+        for root, _, files in os.walk(folder):
+            for fn in files:
+                if fn.lower().endswith((".ogg", ".mp3", ".wav", ".opus")):
+                    cnt += 1
+        return cnt
+
+    def ota_get_voice_packs():
+        """合并云端可选语音包清单与本地已下载语音包。语音包为纯可选扩展，默认绝不自动下载。"""
+        snap = ota_snapshot()
+        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
+        installed_map = dict(persistent.installed_voice_packs or {})
+        by_id = {}
+        order = []
+
+        for vp in manifest.get("voice_packs") or []:
+            if not isinstance(vp, _py_builtins.dict):
+                continue
+            pid = str(vp.get("id") or "").strip()
+            if not pid:
+                continue
+            by_id[pid] = dict(vp)
+            order.append(pid)
+
+        for pid, rec in installed_map.items():
+            if pid not in by_id:
+                pdir = ota_voice_pack_dir(pid)
+                if os.path.isdir(pdir):
+                    by_id[pid] = dict(rec)
+                    order.append(pid)
+
+        items = []
+        for pid in order:
+            vp = dict(by_id[pid])
+            pdir = ota_voice_pack_dir(pid)
+            f_cnt = _ota_count_audio_files(pdir)
+            d_bytes = _ota_dir_size_bytes(pdir) if os.path.isdir(pdir) else 0
+            is_inst = (pid in installed_map and os.path.isdir(pdir) and (f_cnt > 0 or d_bytes > 0))
+            vp["id"] = pid
+            vp["title"] = vp.get("title") or f"日语语音扩展包（{pid}）"
+            vp["description"] = vp.get("description") or "纯原创日语角色语音扩展包，安装后自动生效，随时可删除释放空间。"
+            vp["is_installed"] = is_inst
+            vp["file_count"] = f_cnt
+            vp["local_size_bytes"] = d_bytes
+            vp["local_size_str"] = ota_format_size(d_bytes) if d_bytes > 0 else "0 字节"
+            vp["remote_size_str"] = ota_format_size(vp.get("size_bytes", 0))
+            vp["has_download_url"] = bool(vp.get("url"))
+            items.append(vp)
+        return items
+
+    def _ota_extract_voice_zip_safely(zip_path, pack_id, expected_sha256=""):
+        h = hashlib.sha256()
+        with open(zip_path, "rb") as f:
+            while True:
+                chunk = f.read(65536)
+                if not chunk:
+                    break
+                h.update(chunk)
+        actual_sha = h.hexdigest().lower()
+        if expected_sha256 and actual_sha != str(expected_sha256).strip().lower():
+            raise ValueError(f"语音包校验失败（期望 {expected_sha256[:10]}，实得 {actual_sha[:10]}）")
+
+        dest_dir = ota_voice_pack_dir(pack_id)
+        tmp_dir = dest_dir + ".tmp_extract"
+        if os.path.isdir(tmp_dir):
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        os.makedirs(tmp_dir, exist_ok=True)
+        tmp_real = os.path.realpath(tmp_dir)
+        allowed_ext = (".ogg", ".mp3", ".wav", ".opus", ".json", ".txt")
+        extracted = 0
+
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            for member in zf.infolist():
+                if member.is_dir():
+                    continue
+                norm = os.path.normpath(member.filename)
+                if norm.startswith("..") or os.path.isabs(norm):
+                    raise ValueError(f"语音包路径异常：{member.filename}")
+                if not norm.lower().endswith(allowed_ext):
+                    continue
+                target = os.path.realpath(os.path.join(tmp_dir, norm))
+                if not target.startswith(tmp_real + os.sep):
+                    raise ValueError(f"语音包路径越界：{member.filename}")
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with zf.open(member, "r") as src_f, open(target, "wb") as dst_f:
+                    shutil.copyfileobj(src_f, dst_f, 65536)
+                extracted += 1
+
+        if extracted == 0:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            raise ValueError("语音压缩包内未包含有效音频文件")
+
+        if os.path.isdir(dest_dir):
+            shutil.rmtree(dest_dir, ignore_errors=True)
+        os.replace(tmp_dir, dest_dir)
+        return (dest_dir, actual_sha, extracted)
+
+    def ota_download_voice_pack_async(pack_id):
+        """按需异步下载并解压指定可选日语语音包到 savedir/ota_voice/<pack_id>（绝不自动触发）。"""
+        if ota_is_busy():
+            renpy.notify("正在同步或下载其他资源，请稍候…")
+            return None
+
+        target_vp = None
+        for vp in ota_get_voice_packs():
+            if vp.get("id") == pack_id:
+                target_vp = vp
+                break
+        if not target_vp:
+            renpy.notify("未找到对应语音包信息，请先检查更新")
+            return None
+
+        url_candidates = _ota_build_url_candidates(
+            target_vp.get("url") or "",
+            target_vp.get("fallback_urls") or [],
+        )
+        if not url_candidates:
+            renpy.notify("该语音包暂未开放下载链接")
+            return None
+
+        title = target_vp.get("title") or pack_id
+        expected_sha = str(target_vp.get("sha256") or "")
+        expected_size = int(target_vp.get("size_bytes") or 0)
+
+        _ota_bump(
+            downloading=True,
+            downloading_ep_id=None,
+            downloading_voice_id=pack_id,
+            step=3,
+            progress=0.05,
+            downloaded_bytes=0,
+            total_bytes=expected_size,
+            status=f"正在按需下载可选语音包「{title}」…",
+            error="",
+        )
+
+        def _worker():
+            tmp_zip = os.path.join(ota_voice_root(), f".tmp_{pack_id}.zip")
+            last_err = ""
+            try:
+                for url in url_candidates:
+                    mirror_lbl = _ota_mirror_label(url)
+                    try:
+                        _ota_bump(active_mirror=mirror_lbl, status=f"正在通过 {mirror_lbl} 下载语音包「{title}」…")
+                        resp, _ = _ota_urlopen(url, timeout=30)
+                        try:
+                            total = int(resp.headers.get("Content-Length") or expected_size or 0)
+                            done = 0
+                            with open(tmp_zip, "wb") as out_f:
+                                while True:
+                                    chunk = resp.read(65536)
+                                    if not chunk:
+                                        break
+                                    out_f.write(chunk)
+                                    done += len(chunk)
+                                    pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
+                                    _ota_bump(
+                                        downloaded_bytes=done,
+                                        total_bytes=total if total > 0 else done,
+                                        progress=pct,
+                                    )
+                        finally:
+                            resp.close()
+
+                        _ota_bump(progress=0.95, status=f"正在校验并解压语音包「{title}」…")
+                        dest_dir, actual_sha, extracted = _ota_extract_voice_zip_safely(tmp_zip, pack_id, expected_sha)
+                        installed = dict(persistent.installed_voice_packs or {})
+                        installed[pack_id] = {
+                            "id": pack_id,
+                            "title": title,
+                            "description": target_vp.get("description", ""),
+                            "version": target_vp.get("version", "1.0.0"),
+                            "sha256": actual_sha,
+                            "file_count": extracted,
+                            "size_bytes": _ota_dir_size_bytes(dest_dir),
+                        }
+                        persistent.installed_voice_packs = installed
+                        _ota_bump(
+                            save_persistent=True,
+                            downloading=False,
+                            downloading_voice_id=None,
+                            step=4,
+                            progress=1.0,
+                            status=f"可选语音包「{title}」已就绪（共 {extracted} 条语音）！",
+                            error="",
+                        )
+                        return
+                    except Exception as exc:
+                        last_err = f"{mirror_lbl}: {exc}"
+                _ota_bump(
+                    downloading=False,
+                    downloading_voice_id=None,
+                    step=2,
+                    progress=0.0,
+                    status=f"语音包「{title}」下载未完成，可切换线路重试",
+                    error=last_err,
+                )
+            finally:
+                try:
+                    if os.path.isfile(tmp_zip):
+                        os.remove(tmp_zip)
+                except Exception:
+                    pass
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return None
+
+    def ota_delete_voice_pack(pack_id):
+        """删除已下载的可选日语语音包以释放手机空间，不影响剧情与存档。"""
+        pdir = ota_voice_pack_dir(pack_id)
+        try:
+            if os.path.isdir(pdir):
+                shutil.rmtree(pdir, ignore_errors=True)
+            installed = dict(persistent.installed_voice_packs or {})
+            if pack_id in installed:
+                installed.pop(pack_id, None)
+                persistent.installed_voice_packs = installed
+                try:
+                    renpy.save_persistent()
+                except Exception:
+                    pass
+            renpy.notify("已删除该可选日语语音包，手机空间已释放")
+            renpy.restart_interaction()
+        except Exception as exc:
+            renpy.notify(f"删除语音包失败：{exc}")
+        return None
+
+    def ota_find_voice_file(filename):
+        """在已下载的 savedir/ota_voice/ 中查找匹配的本地日语语音文件；未下载则返回 None 静默无报错。"""
+        if not filename:
+            return None
+        vroot = os.path.join(config.savedir, "ota_voice")
+        if not os.path.isdir(vroot):
+            return None
+        raw_name = str(filename).strip().replace("\\", "/")
+        bn = os.path.basename(raw_name)
+        rel_candidates = [raw_name, bn]
+        if raw_name.startswith("audio/voice/"):
+            rel_candidates.append(raw_name[len("audio/voice/"):])
+        elif raw_name.startswith("voice/"):
+            rel_candidates.append(raw_name[len("voice/"):])
+        if "." not in bn:
+            for ext in (".ogg", ".mp3", ".wav", ".opus"):
+                rel_candidates.append(raw_name + ext)
+                rel_candidates.append(bn + ext)
+
+        try:
+            pack_dirs = [
+                os.path.join(vroot, d)
+                for d in os.listdir(vroot)
+                if os.path.isdir(os.path.join(vroot, d)) and not d.startswith(".")
+            ]
+        except Exception:
+            return None
+
+        for pdir in pack_dirs:
+            for rel in rel_candidates:
+                cand = os.path.join(pdir, rel)
+                if os.path.isfile(cand):
+                    try:
+                        with open(cand, "rb") as f:
+                            data = f.read()
+                        return AudioData(data, os.path.basename(cand))
+                    except Exception:
+                        continue
+        return None
+
+    ## -----------------------------------------------------------------------
+    ## 共享换装/多表情/新角色季包（savedir/ota_assets/{pack_id}/）
+    ## -----------------------------------------------------------------------
+    def ota_assets_root():
+        root = os.path.join(config.savedir, "ota_assets")
+        try:
+            os.makedirs(root, exist_ok=True)
+        except Exception:
+            pass
+        return root
+
+    def ota_asset_pack_dir(pack_id):
+        safe_id = "".join(c for c in str(pack_id) if c.isalnum() or c in ("_", "-"))
+        return os.path.join(ota_assets_root(), safe_id)
+
+    def ota_get_asset_packs():
+        """合并云端可选共享素材季包（换装/多表情/新角色）与本地已安装季包。"""
+        snap = ota_snapshot()
+        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
+        installed_map = dict(persistent.installed_asset_packs or {})
+        items = []
+        seen = set()
+        for ap in manifest.get("asset_packs") or []:
+            if not isinstance(ap, _py_builtins.dict):
+                continue
+            pid = str(ap.get("id") or "").strip()
+            if not pid or pid in seen:
+                continue
+            seen.add(pid)
+            rec = dict(ap)
+            pdir = ota_asset_pack_dir(pid)
+            rec["is_installed"] = bool(pid in installed_map and os.path.isdir(pdir))
+            rec["local_size_str"] = ota_format_size(_ota_dir_size_bytes(pdir)) if os.path.isdir(pdir) else "0 字节"
+            items.append(rec)
+        return items
+
+    def ota_find_shared_asset(rel_candidates):
+        """在 savedir/ota_assets/{pack_id}/ 中按候选路径顺序查找共享立绘/背景/CG（支持 .webp/.png）。"""
+        aroot = os.path.join(config.savedir, "ota_assets")
+        if not os.path.isdir(aroot):
+            return None
+        try:
+            pack_dirs = sorted(
+                [
+                    os.path.join(aroot, d)
+                    for d in os.listdir(aroot)
+                    if os.path.isdir(os.path.join(aroot, d)) and not d.startswith(".")
+                ],
+                reverse=True,
+            )
+        except Exception:
+            return None
+        for pdir in pack_dirs:
+            for rel in rel_candidates:
+                cand = os.path.join(pdir, rel)
+                if os.path.isfile(cand):
+                    return cand
+        return None
+
+    def ota_download_asset_pack_async(pack_id):
+        """后台按需下载并安全解压共享素材季包到 savedir/ota_assets/{pack_id}/。"""
+        if ota_is_busy():
+            renpy.notify("正在同步或下载其他资源，请稍候…")
+            return None
+        target = None
+        for ap in ota_get_asset_packs():
+            if ap.get("id") == pack_id:
+                target = ap
+                break
+        if not target or not target.get("url"):
+            renpy.notify("未找到对应共享季包下载链接")
+            return None
+        url_candidates = _ota_build_url_candidates(target.get("url"), target.get("fallback_urls") or [])
+        title = target.get("title") or pack_id
+        expected_sha = str(target.get("sha256") or "")
+        expected_size = int(target.get("size_bytes") or 0)
+
+        _ota_bump(
+            downloading=True,
+            step=3,
+            progress=0.05,
+            downloaded_bytes=0,
+            total_bytes=expected_size,
+            status=f"正在下载共享季包「{title}」…",
+            error="",
+        )
+
+        def _worker():
+            tmp_zip = os.path.join(ota_assets_root(), f".tmp_{pack_id}.zip")
+            last_err = ""
+            try:
+                for url in url_candidates:
+                    mirror_lbl = _ota_mirror_label(url)
+                    try:
+                        resp, _ = _ota_urlopen(url, timeout=30)
+                        try:
+                            total = int(resp.headers.get("Content-Length") or expected_size or 0)
+                            done = 0
+                            with open(tmp_zip, "wb") as out_f:
+                                while True:
+                                    chunk = resp.read(65536)
+                                    if not chunk:
+                                        break
+                                    out_f.write(chunk)
+                                    done += len(chunk)
+                                    pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
+                                    _ota_bump(downloaded_bytes=done, total_bytes=total if total > 0 else done, progress=pct)
+                        finally:
+                            resp.close()
+                        h = hashlib.sha256()
+                        with open(tmp_zip, "rb") as rf:
+                            for chunk in iter(lambda: rf.read(65536), b""):
+                                h.update(chunk)
+                        actual_sha = h.hexdigest().lower()
+                        if expected_sha and actual_sha != expected_sha.strip().lower():
+                            raise ValueError("共享季包校验不通过")
+                        dest_dir = ota_asset_pack_dir(pack_id)
+                        tmp_dir = dest_dir + ".tmp_extract"
+                        if os.path.isdir(tmp_dir):
+                            shutil.rmtree(tmp_dir, ignore_errors=True)
+                        os.makedirs(tmp_dir, exist_ok=True)
+                        tmp_real = os.path.realpath(tmp_dir)
+                        allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
+                        with zipfile.ZipFile(tmp_zip, "r") as zf:
+                            for member in zf.infolist():
+                                if member.is_dir():
+                                    continue
+                                norm = os.path.normpath(member.filename)
+                                if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
+                                    continue
+                                dst = os.path.realpath(os.path.join(tmp_dir, norm))
+                                if not dst.startswith(tmp_real + os.sep):
+                                    continue
+                                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                                with zf.open(member, "r") as sf, open(dst, "wb") as df:
+                                    shutil.copyfileobj(sf, df, 65536)
+                        if os.path.isdir(dest_dir):
+                            shutil.rmtree(dest_dir, ignore_errors=True)
+                        os.replace(tmp_dir, dest_dir)
+                        installed = dict(persistent.installed_asset_packs or {})
+                        installed[pack_id] = {"id": pack_id, "title": title, "sha256": actual_sha}
+                        persistent.installed_asset_packs = installed
+                        _ota_bump(save_persistent=True, downloading=False, step=4, progress=1.0, status=f"共享季包「{title}」已安装生效！", error="")
+                        return
+                    except Exception as exc:
+                        last_err = f"{mirror_lbl}: {exc}"
+                _ota_bump(downloading=False, step=2, progress=0.0, status=f"共享季包「{title}」下载未完成", error=last_err)
+            finally:
+                if os.path.isfile(tmp_zip):
+                    try:
+                        os.remove(tmp_zip)
+                    except Exception:
+                        pass
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return None
+
+    ## -----------------------------------------------------------------------
+    ## 「汐见手账」陪伴收集页数据聚合（四季印章 / 7+1 押花书签 / 角色与书单 / 汐见日历）
+    ## -----------------------------------------------------------------------
+    def get_shiomi_journal_data():
+        catalog = ota_get_catalog()
+        installed_eps = persistent.installed_episodes or {}
+        unlocked_cgs = persistent.unlocked_cgs or set()
+        aff = getattr(store, "affection", {}) or {}
+
+        cleared_count = sum(
+            1 for flag in (
+                getattr(persistent, "clear_hina", False),
+                getattr(persistent, "clear_shiori", False),
+                getattr(persistent, "clear_honoka", False),
+                getattr(persistent, "clear_rion", False),
+            ) if flag
+        )
+        watched_eps = [ep for ep in catalog if ep.get("is_watched")]
+        installed_ep_list = [ep for ep in catalog if ep.get("is_installed")]
+        has_s2 = bool(watched_eps or installed_ep_list)
+        ep01_done = bool(installed_eps.get("s2_ep01", {}).get("watched")) or ("s2_ep01" in installed_eps)
+        ep02_done = bool(installed_eps.get("s2_ep02", {}).get("watched")) or ("s2_ep02" in installed_eps)
+
+        ## ① 四季印章：4 枚汐见临海电车四季印章格
+        stamps = [
+            {
+                "id": "summer",
+                "season": "夏之章",
+                "title": "夏 · 琉璃风铃",
+                "station": "汐见临海电车 · 盛夏始发站",
+                "desc": "旧玻璃花房的琉璃风铃在海风里清脆作响，盛夏的约定由此启程。",
+                "unlocked": True,
+                "unlock_hint": "开启《汐见风铃与盛夏微光》自动点亮",
+                "accent": "#66D2FF",
+            },
+            {
+                "id": "autumn",
+                "season": "秋之章",
+                "title": "秋 · 红叶书本",
+                "station": "汐见旧书阁 · 初秋藏书站",
+                "desc": "秋樱押花夹进三十年前的《海风诗抄》，斜阳下的书页泛起暖金微光。",
+                "unlocked": has_s2,
+                "unlock_hint": "在「追更更新」下载或观看任意初秋书阁连载点亮",
+                "accent": "#FFB070",
+            },
+            {
+                "id": "winter",
+                "season": "冬之章",
+                "title": "冬 · 初雪暖灯",
+                "station": "汐见海角站 · 冬夜暖灯站",
+                "desc": "海风带着初雪的微凉，玻璃窗内温热的红茶与并肩自习的灯光最是安心。",
+                "unlocked": (cleared_count >= 2 or len(watched_eps) >= 6),
+                "unlock_hint": "通关任意 2 位女主路线，或观看至冬季连载点亮",
+                "accent": "#B4D8FF",
+            },
+            {
+                "id": "spring",
+                "season": "春之章",
+                "title": "春 · 樱道花笺",
+                "station": "汐见樱花坡道 · 春日约定站",
+                "desc": "樱瓣穿过薄荷色电车窗棂，写满心愿的花笺终将在来年春天如约重逢。",
+                "unlocked": bool(all_routes_cleared() or getattr(persistent, "seen_true_epilogue", False)),
+                "unlock_hint": "全通四位女主路线或解锁终章彩蛋「盛夏微光」点亮",
+                "accent": "#FFB6D0",
+            },
+        ]
+
+        ## ② 押花书签：7 + 1 枚记忆押花书签收集墙
+        bookmarks = [
+            {
+                "num": "第 1 枚",
+                "title": "秋樱初笺 · 借书卡之约",
+                "poem": "「风停在旧书阁窗台时，三十年前的浅蓝字迹替我们翻开了第一页。」",
+                "origin": "初秋书阁 · 9月2日（第二季第 1 集）",
+                "unlocked": ep01_done or ("cg_common_opening" in unlocked_cgs),
+                "hint": "观看本篇序章或第二季第 1 集后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 2 枚",
+                "title": "白桃奶冻 · 斜阳自习室",
+                "poem": "「西窗白纱帘被海风吹起一角，偷渡的甜点香气和猫爪印一起落在草稿纸上。」",
+                "origin": "斜阳自习室 · 9月3日（第二季第 2 集）",
+                "unlocked": ep02_done or ("cg_honoka_dessert" in unlocked_cgs),
+                "hint": "观看第二季第 2 集或解锁穗花午后回忆后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 3 枚",
+                "title": "向日葵信 · 碧海坡道",
+                "poem": "「拧开柠檬汽水的瞬间，盛夏的阳光就顺着坡道一路滚进了海面。」",
+                "origin": "向日葵坡道 · 8月盛夏",
+                "unlocked": bool(getattr(persistent, "clear_hina", False) or ("cg_hina_sunflower" in unlocked_cgs)),
+                "hint": "解锁日向阳菜坡道回忆或通关阳菜线后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 4 枚",
+                "title": "汐砂琉璃 · 指尖微光",
+                "poem": "「把碎掉的琉璃重新拼回原样，听见的不只是风声，还有藏了很久的心事。」",
+                "origin": "旧玻璃花房 · 8月星夜",
+                "unlocked": bool(getattr(persistent, "clear_shiori", False) or ("cg_shiori_repair" in unlocked_cgs)),
+                "hint": "解锁白露栞修复回忆或通关栞线后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 5 枚",
+                "title": "樱瓣押花 · 阶梯花圃",
+                "poem": "「把今天最温柔的一阵风压进书页里，等下次疲惫时再轻轻翻出来。」",
+                "origin": "阶梯花圃 · 8月午后",
+                "unlocked": bool(getattr(persistent, "clear_honoka", False) or ("cg_honoka_flowers" in unlocked_cgs)),
+                "hint": "解锁浅羽穗花花圃告白或通关穗花线后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 6 枚",
+                "title": "星海竖笛 · 白灯塔夜风",
+                "poem": "「海浪替我们打着拍子，连平时最嘴硬的旋律也悄悄放轻了声音。」",
+                "origin": "白灯塔海角 · 8月夏夜",
+                "unlocked": bool(getattr(persistent, "clear_rion", False) or ("cg_rion_flute" in unlocked_cgs)),
+                "hint": "解锁星野凛音合奏回忆或通关凛音线后收藏",
+                "special": False,
+            },
+            {
+                "num": "第 7 枚",
+                "title": "花火余韵 · 汐见夏祭",
+                "poem": "「烟火散落在海面上的那几秒，所有人都在心里许下了同一个愿望。」",
+                "origin": "汐见海岸 · 夏祭之夜",
+                "unlocked": bool(("cg_common_festival" in unlocked_cgs) or cleared_count >= 1),
+                "hint": "经历汐见花火夏祭夜或通关任意一条路线后收藏",
+                "special": False,
+            },
+            {
+                "num": "特别笺 +1",
+                "title": "盛夏与来年 · 终章星辰押花",
+                "poem": "「四季电车会一站站驶向远方，而你写下的每一页，都会被风铃稳稳接住。」",
+                "origin": "终章彩蛋 · 盛夏微光",
+                "unlocked": bool(getattr(persistent, "seen_true_epilogue", False) or ("cg_true_epilogue" in unlocked_cgs)),
+                "hint": "全通四线并抵达终章彩蛋「盛夏微光」后点亮特别纪念书签",
+                "special": True,
+            },
+        ]
+
+        ## ③ 角色与书单：4 位女主好感、阶段、代表小物与共读书单/里程碑
+        def _stage_label(val, cleared):
+            if cleared:
+                return "盛夏恋人 · 心愿圆满"
+            if val >= 8:
+                return "心意相通 · 彼此倾心"
+            if val >= 4:
+                return "渐生默契 · 悄悄靠近"
+            return "初遇微风 · 汐见相识"
+
+        heroines = [
+            {
+                "id": "hina",
+                "name": "日向 阳菜",
+                "badge": "gui/textbox/badge_hina.png",
+                "color": "#FFB066",
+                "affection": int(aff.get("hina", 0) or 0),
+                "cleared": bool(getattr(persistent, "clear_hina", False)),
+                "stage": _stage_label(int(aff.get("hina", 0) or 0), bool(getattr(persistent, "clear_hina", False))),
+                "item": "柠檬汽水弹珠与向日葵发卡",
+                "book": "《临海电车摄影手记》",
+                "milestone": "已共赴碧海坡道向日葵告白" if getattr(persistent, "clear_hina", False) else "期待在向日葵坡道并肩吹海风",
+            },
+            {
+                "id": "shiori",
+                "name": "白露 栞",
+                "badge": "gui/textbox/badge_shiori.png",
+                "color": "#78D2FF",
+                "affection": int(aff.get("shiori", 0) or 0),
+                "cleared": bool(getattr(persistent, "clear_shiori", False)),
+                "stage": _stage_label(int(aff.get("shiori", 0) or 0), bool(getattr(persistent, "clear_shiori", False))),
+                "item": "三十年前的汐砂琉璃风铃",
+                "book": "《海风诗抄》（初代图书委员藏本）",
+                "milestone": "已共同点亮星夜百枚琉璃风铃齐鸣" if getattr(persistent, "clear_shiori", False) else "等待在玻璃花房听见风铃深处的回响",
+            },
+            {
+                "id": "honoka",
+                "name": "浅羽 穗花",
+                "badge": "gui/textbox/badge_honoka.png",
+                "color": "#FFB3C6",
+                "affection": int(aff.get("honoka", 0) or 0),
+                "cleared": bool(getattr(persistent, "clear_honoka", False)),
+                "stage": _stage_label(int(aff.get("honoka", 0) or 0), bool(getattr(persistent, "clear_honoka", False))),
+                "item": "秋樱押花书签与白桃红茶罐",
+                "book": "《季节押花与小镇甜点图鉴》",
+                "milestone": "已在阶梯花圃交换樱瓣书签誓约" if getattr(persistent, "clear_honoka", False) else "期待午后在书阁分享限定草莓白桃奶冻",
+            },
+            {
+                "id": "rion",
+                "name": "星野 凛音",
+                "badge": "gui/textbox/badge_rion.png",
+                "color": "#A8B4FF",
+                "affection": int(aff.get("rion", 0) or 0),
+                "cleared": bool(getattr(persistent, "clear_rion", False)),
+                "stage": _stage_label(int(aff.get("rion", 0) or 0), bool(getattr(persistent, "clear_rion", False))),
+                "item": "星形手写错题笔记与木制竖笛",
+                "book": "《汐见海岸星座观测指南》",
+                "milestone": "已在白灯塔星空下定格合奏之约" if getattr(persistent, "clear_rion", False) else "期待放学后在自习室听她轻声讲星轨",
+            },
+        ]
+
+        ## ④ 汐见日历：故事内世界日期季节天气 + 现实考研陪伴日签
+        if has_s2:
+            latest_ep = watched_eps[-1] if watched_eps else installed_ep_list[-1]
+            _, world_month_lbl = ota_get_episode_month(latest_ep)
+            world_date = ota_format_story_date(latest_ep)
+            world_weather = "初秋晴朗 · 桂花海风微凉"
+            world_place = "旧校舍二楼 · 汐见书阁"
+        else:
+            world_month_lbl = "2026年8月 · 盛夏风铃"
+            world_date = f"故事内 {getattr(store, 'current_date_num', '08.15')}"
+            world_weather = f"{getattr(store, 'current_weather', '晴')} · {getattr(store, 'current_date', '海风微暖')}"
+            world_place = str(getattr(store, "current_location", "汐见町 · 临海电车坡道") or "汐见町 · 临海电车坡道")
+
+        ky_today = get_kaoyan_daily_note()
+        # 为 4 位女主各取一句今日暖心鼓励
+        today_ord = datetime.date.today().toordinal()
+        heroine_notes = []
+        for hid in ("hina", "shiori", "honoka", "rion"):
+            pool = [item for item in KAOYAN_DAILY_NOTES if item[0] == hid]
+            pick = pool[(today_ord + int(store.kaoyan_note_offset)) % len(pool)]
+            heroine_notes.append({
+                "id": pick[0],
+                "name": pick[1],
+                "badge": pick[2],
+                "color": pick[3],
+                "quote": pick[4],
+            })
+
+        return {
+            "stamps": stamps,
+            "stamps_unlocked": sum(1 for s in stamps if s["unlocked"]),
+            "bookmarks": bookmarks,
+            "bookmarks_unlocked": sum(1 for b in bookmarks if b["unlocked"]),
+            "heroines": heroines,
+            "world_month_lbl": world_month_lbl,
+            "world_date": world_date,
+            "world_weather": world_weather,
+            "world_place": world_place,
+            "kaoyan": ky_today,
+            "heroine_notes": heroine_notes,
+        }
 
 init 11 python:
     ota_hotpatch_boot_guard()

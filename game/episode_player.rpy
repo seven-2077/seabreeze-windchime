@@ -109,6 +109,16 @@ init python:
                     raw = f.read()
                 return AudioData(raw, os.path.basename(full))
 
+        if kind == "voice":
+            try:
+                _finder = getattr(store, "ota_find_voice_file", None)
+                if callable(_finder):
+                    _ext_voice = _finder(ref_s)
+                    if _ext_voice is not None:
+                        return _ext_voice
+            except Exception:
+                pass
+
         base_candidates = [
             ref_s,
             f"audio/{kind}/{ref_s}",
@@ -119,15 +129,42 @@ init python:
                 return path
         return None
 
+    def _ota_load_shared_image(sub_candidates, scale_to_1080=False, sprite_zoom=None):
+        """从共享季包 savedir/ota_assets/{pack_id}/ 加载换装/多表情/新角色或共享背景 CG。"""
+        finder = getattr(store, "ota_find_shared_asset", None)
+        if not callable(finder):
+            return None
+        full = finder(sub_candidates)
+        if not full:
+            return None
+        try:
+            with open(full, "rb") as f:
+                raw = f.read()
+            disp = renpy.display.im.Data(raw, os.path.basename(full))
+            if scale_to_1080:
+                return Transform(disp, fit="cover", xsize=1920, ysize=1080, xalign=0.5, yalign=0.5)
+            if sprite_zoom is not None:
+                return Transform(disp, zoom=sprite_zoom)
+            return disp
+        except Exception:
+            return None
+
     def _ota_resolve_bg(ep_dir, name):
         n = str(name or "").strip()
-        local = _ota_load_local_image(
-            ep_dir,
-            [n, os.path.join("bg", n), os.path.join("bg", f"{n}.png"), os.path.join("bg", f"bg_{n}.png")],
-            scale_to_1080=True,
-        )
+        cands = [
+            n,
+            os.path.join("bg", n),
+            os.path.join("bg", f"{n}.webp"),
+            os.path.join("bg", f"bg_{n}.webp"),
+            os.path.join("bg", f"{n}.png"),
+            os.path.join("bg", f"bg_{n}.png"),
+        ]
+        local = _ota_load_local_image(ep_dir, cands, scale_to_1080=True)
         if local is not None:
             return ("local", local)
+        shared = _ota_load_shared_image(cands, scale_to_1080=True)
+        if shared is not None:
+            return ("local", shared)
         clean = n[3:] if n.startswith("bg_") else n
         if renpy.has_image(("bg", clean), exact=True):
             return ("image", ("bg", clean))
@@ -137,13 +174,20 @@ init python:
 
     def _ota_resolve_cg(ep_dir, name):
         n = str(name or "").strip()
-        local = _ota_load_local_image(
-            ep_dir,
-            [n, os.path.join("cg", n), os.path.join("cg", f"{n}.png"), os.path.join("cg", f"cg_{n}.png")],
-            scale_to_1080=True,
-        )
+        cands = [
+            n,
+            os.path.join("cg", n),
+            os.path.join("cg", f"{n}.webp"),
+            os.path.join("cg", f"cg_{n}.webp"),
+            os.path.join("cg", f"{n}.png"),
+            os.path.join("cg", f"cg_{n}.png"),
+        ]
+        local = _ota_load_local_image(ep_dir, cands, scale_to_1080=True)
         if local is not None:
             return ("local", local)
+        shared = _ota_load_shared_image(cands, scale_to_1080=True)
+        if shared is not None:
+            return ("local", shared)
         clean = n[3:] if n.startswith("cg_") else n
         if renpy.has_image(("cg", clean), exact=True):
             return ("image", ("cg", clean))
@@ -154,16 +198,18 @@ init python:
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
         e = str(expr or "neutral").strip().lower()
-        local = _ota_load_local_image(
-            ep_dir,
-            [
-                os.path.join("sprites", f"{w}_{e}.png"),
-                os.path.join("sprites", f"{w}_{e}.webp"),
-            ],
-            sprite_zoom=0.68,
-        )
+        cands = [
+            os.path.join("sprites", f"{w}_{e}.webp"),
+            os.path.join("sprites", f"{w}_{e}.png"),
+            f"{w}_{e}.webp",
+            f"{w}_{e}.png",
+        ]
+        local = _ota_load_local_image(ep_dir, cands, sprite_zoom=0.68)
         if local is not None:
             return ("local", local)
+        shared = _ota_load_shared_image(cands, sprite_zoom=0.68)
+        if shared is not None:
+            return ("local", shared)
         if renpy.has_image((w, e), exact=True):
             return ("image", (w, e))
         if renpy.has_image((w, "neutral"), exact=True):
@@ -723,6 +769,9 @@ label play_ota_episode:
         _end_info = None
         if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
             store.current_chapter = _ep_data.get("title", _ep_id)
+            _recap_lines = _ep_data.get("recap_lines") if (not _resume_flag) else None
+            if isinstance(_recap_lines, _ep_builtins.list) and len(_recap_lines) > 0:
+                renpy.call_screen("ota_recap_card", title=_ep_data.get("title", _ep_id), recap_lines=_recap_lines[:3])
             _steps = _ep_data["script"]
             _lbl_idx = {}
             for _i, _s in enumerate(_steps):
