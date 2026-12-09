@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T06:52:59Z",
+  "updated_at": "2026-12-09T07:23:57Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -19,20 +19,20 @@
       "code": "S2 · EP.01",
       "title": "海风旧书阁的押花借书卡",
       "subtitle": "《汐见书签与秋樱微光》初回特别篇",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月2日",
       "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
-      "version": "1.1.0",
-      "release_date": "2026-12-08",
-      "size_bytes": 12251,
-      "sha256": "240760d205ebd3898ca090ade1ae07b48bcd1fb6296f8de05e1968136f860c09",
+      "version": "1.2.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 13034,
+      "sha256": "b650c3a84209dd8d07c29bc3a3f1ffb2339af13d14f54ff0c007957f6b0dadec",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
       ],
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月2日",
       "tags": [
         "全员",
         "浅羽穗花",
@@ -53,20 +53,20 @@
       "code": "S2 · EP.02",
       "title": "斜阳自习室与偷渡的草莓奶冻",
       "subtitle": "《汐见书签与秋樱微光》第 2 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月3日",
       "synopsis": "次日放学后的汐见书阁迎来首次大扫除与斜阳自习！白猫波子竟从西窗白纱帘后扒出穗花偷藏的秋季限定草莓白桃奶冻，风纪委员星野凛音「只尝一口检查违禁品」却被白露栞精准冷吐槽拆穿；暮色中到访的老站长宗介，也首次揭晓了旧借书卡上浅蓝钢笔字的主人——三十年前初代图书委员「朝雾澄子」之名。",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "release_date": "2026-12-09",
-      "size_bytes": 22965,
-      "sha256": "3e8916f420d1e900eea720af685fa7dc2bbb820aae77af9b019e030df3e060e7",
+      "size_bytes": 22995,
+      "sha256": "e564c00f53057d0aaf576502652a0f46db06835d7273e84575d5aef7aa3173f4",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
       ],
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月3日",
       "tags": [
         "全员",
         "浅羽穗花",
@@ -103,10 +103,10 @@
         "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
         "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "release_date": "2026-12-09",
-      "size_bytes": 23318,
-      "sha256": "e2b4adc99204367ba302a7e85a353566084e381a0dbc0156af884a3965a63658",
+      "size_bytes": 23316,
+      "sha256": "6ffb38e1ef906f1494d91b45a45c0cca70688ca51aa9294e1a42092615261393",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
       "fallback_urls": [
@@ -132,16 +132,16 @@
         "白露栞",
         "橘琴叶"
       ],
-      "synopsis": "九月六日周日，星野凛音迎来十七岁生日！在白帆咖啡屋取齐低糖抹茶蛋糕与秋日红茶后，琴叶以新闻部宣传照为由将风纪委员请入汐见书阁，众人用惊喜花筒、温柔礼物与海景走廊的微苦抹茶白桃芭菲茶会为她庆生。暖金黄昏下，全员默契退场留出独处时光——晴真揭晓私藏的书阁斜阳胶片侧脸照，并亲手替耳尖爆红的凛音别上全新的银蓝星形发夹，许下十七岁的书阁约定。",
+      "synopsis": "九月六日周日，星野凛音迎来十七岁生日！在白帆咖啡屋取齐低糖抹茶蛋糕与秋日红茶后，琴叶以新闻部宣传照为由将风纪委员请入汐见书阁，众人用惊喜花筒、温柔礼物与海景走廊的微苦抹茶白桃芭菲茶会为她庆生。秋日黄昏下，全员默契退场留出独处时光——晴真揭晓私藏的书阁斜阳胶片侧脸照，并亲手替脸颊微红的凛音别上全新的银蓝星形发夹，许下十七岁的书阁约定。",
       "recap_lines": [
         "周五放学后，五人在汐见书阁胡桃木卡盒最底层发现了三十年前朝雾澄子手绘的《初代藏书索引》与星号缺本清单。",
         "晴真留意到星野凛音左刘海的银蓝星形发夹夹扣微松，趁她归还钥匙的空档与众人奔赴白帆咖啡屋筹备秘密庆生。",
         "众人商定在周日九月六日为凛音举办十七岁秘密读书茶会，并合资挑好全新银蓝琉璃星形发夹礼盒，险些在藏礼时被折返的她抓包。"
       ],
-      "version": "1.0.0",
+      "version": "1.2.0",
       "release_date": "2026-12-09",
-      "size_bytes": 22712,
-      "sha256": "29e5ab0c6e831e58852e8340d1a3f5ee8575aa8b6c14a28267b6f20697a759f8",
+      "size_bytes": 22769,
+      "sha256": "4801cef717eff9125c8ea50dc470dfa6da3413f81761f06f63f9dd4ab98f894e",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
       "fallback_urls": [
