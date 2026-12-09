@@ -43,7 +43,22 @@ init -1 python:
         sc = max(0.85, min(1.50, sc))
         return max(min_px, min(max_px, int(round(base_px * sc))))
 
-    fs = scaled_font
+    def fs(base_px, min_px=18, max_px=64):
+        return scaled_font(base_px, min_px=min_px, max_px=max_px)
+
+    def get_say_text_metrics():
+        """返回 screen say 在当前 font_scale 下的双语/单语字号与行距（确保 1.40x 超大档在 256px 安全区内 0 裁切）。"""
+        try:
+            sc = float(persistent.font_scale or 1.15)
+        except Exception:
+            sc = 1.15
+        bi_ja_sz = scaled_font(30, 22, 40)
+        bi_zh_sz = scaled_font(25, 19, 33)
+        mono_sz = scaled_font(33, 24, 46)
+        bi_gap = 8 if sc < 1.30 else 3
+        bi_ls = 6 if sc < 1.30 else 2
+        mono_ls = 10 if sc < 1.30 else 6
+        return (bi_ja_sz, bi_zh_sz, mono_sz, bi_gap, bi_ls, mono_ls)
 
     def get_font_scale_label():
         try:
@@ -368,10 +383,19 @@ init 2 python:
 ## 6. 持久化偏好、通关旗标、好感度与场景状态变量
 ## ---------------------------------------------------------------------------
 
+default persistent.save_schema = 0
+define CURRENT_SAVE_SCHEMA = 4
+
 default persistent.text_mode = "bilingual"
 default persistent.font_scale = 1.15
-default persistent.mobile_fill_screen = True
+default persistent.mobile_fill_screen = False
+default persistent.mobile_pillarbox_style = "ocean"
 default persistent.fx_particles = True
+
+default persistent.hotpatch_version = ""
+default persistent.hotpatch_pending_verify = False
+default persistent.hotpatch_boot_attempts = 0
+default persistent.hotpatch_installed_files = []
 
 default persistent.clear_hina = False
 default persistent.clear_shiori = False
@@ -470,3 +494,100 @@ define takumi = Character("藤堂 拓海", color="#7CC49E", ctc="ctc_chime_anim"
 define kotoha = Character("橘 琴叶", color="#F5B971", ctc="ctc_chime_anim", ctc_position="nestled")
 define sosuke = Character("海原 宗介", color="#C8B89E", ctc="ctc_chime_anim", ctc_position="nestled")
 define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_anim", ctc_position="nestled")
+
+## ---------------------------------------------------------------------------
+## 8. 存档 Schema 版本幂等迁移引擎（平滑兼容 v0/v1/v2/v3 老存档，绝不丢进度）
+## ---------------------------------------------------------------------------
+init 10 python:
+    def migrate_persistent_schema():
+        """幂等迁移 persistent 字段至 CURRENT_SAVE_SCHEMA，兼容历史版本老存档。"""
+        import builtins as _mig_builtins
+        changed = False
+        try:
+            ver = int(getattr(persistent, "save_schema", 0) or 0)
+        except Exception:
+            ver = 0
+
+        # v0 -> v1: 基础偏好、解锁集合与字号边界校验
+        if ver < 1:
+            if not isinstance(persistent.unlocked_cgs, _mig_builtins.set):
+                persistent.unlocked_cgs = set(persistent.unlocked_cgs or [])
+            if not isinstance(persistent.unlocked_bgm, _mig_builtins.set):
+                persistent.unlocked_bgm = set(persistent.unlocked_bgm or [])
+            if persistent.text_mode not in ("bilingual", "zh", "ja"):
+                persistent.text_mode = "bilingual"
+            try:
+                sc = float(persistent.font_scale or 1.15)
+            except Exception:
+                sc = 1.15
+            persistent.font_scale = max(0.85, min(1.50, sc))
+            ver = 1
+            changed = True
+
+        # v1 -> v2: OTA 已安装记录、旧版 ota_checkpoints 平滑迁入 ota_progress
+        if ver < 2:
+            if not isinstance(persistent.installed_episodes, _mig_builtins.dict):
+                persistent.installed_episodes = {}
+            if not isinstance(persistent.ota_progress, _mig_builtins.dict):
+                persistent.ota_progress = {}
+            if not isinstance(persistent.ota_checkpoints, _mig_builtins.dict):
+                persistent.ota_checkpoints = {}
+            for _eid, _old_cp in list(persistent.ota_checkpoints.items()):
+                if _eid not in persistent.ota_progress and isinstance(_old_cp, _mig_builtins.dict):
+                    persistent.ota_progress[_eid] = dict(_old_cp)
+            ver = 2
+            changed = True
+
+        # v2 -> v3: 线路偏好、考研日签与主检查点时间戳类型规整
+        if ver < 3:
+            if persistent.ota_route_mode not in ("auto", "mirror1", "mirror2", "direct"):
+                persistent.ota_route_mode = "auto"
+            persistent.show_kaoyan_note = bool(True if persistent.show_kaoyan_note is None else persistent.show_kaoyan_note)
+            try:
+                persistent.main_checkpoint_time = float(persistent.main_checkpoint_time or 0.0)
+            except Exception:
+                persistent.main_checkpoint_time = 0.0
+            if persistent.main_checkpoint_label is None:
+                persistent.main_checkpoint_label = ""
+            ver = 3
+            changed = True
+
+        # v3 -> v4: 废除全面屏拉伸、补齐 OTA 好感快照字段、初始化热补丁状态字段
+        if ver < 4:
+            persistent.mobile_fill_screen = False
+            if getattr(persistent, "mobile_pillarbox_style", None) not in ("ocean", "cinema"):
+                persistent.mobile_pillarbox_style = "ocean"
+            if isinstance(persistent.ota_progress, _mig_builtins.dict):
+                migrated_prog = {}
+                for _eid, _rec in persistent.ota_progress.items():
+                    if isinstance(_rec, _mig_builtins.dict):
+                        r = dict(_rec)
+                        if not isinstance(r.get("affection_applied"), _mig_builtins.dict):
+                            r["affection_applied"] = {}
+                        if not isinstance(r.get("applied_affection_ids"), _mig_builtins.list):
+                            r["applied_affection_ids"] = []
+                        migrated_prog[_eid] = r
+                persistent.ota_progress = migrated_prog
+            if getattr(persistent, "hotpatch_version", None) is None:
+                persistent.hotpatch_version = ""
+            if getattr(persistent, "hotpatch_pending_verify", None) is None:
+                persistent.hotpatch_pending_verify = False
+            if getattr(persistent, "hotpatch_boot_attempts", None) is None:
+                persistent.hotpatch_boot_attempts = 0
+            if not isinstance(getattr(persistent, "hotpatch_installed_files", None), _mig_builtins.list):
+                persistent.hotpatch_installed_files = []
+            ver = 4
+            changed = True
+
+        if int(getattr(persistent, "save_schema", 0) or 0) != CURRENT_SAVE_SCHEMA:
+            persistent.save_schema = CURRENT_SAVE_SCHEMA
+            changed = True
+
+        if changed:
+            try:
+                renpy.save_persistent()
+            except Exception:
+                pass
+        return CURRENT_SAVE_SCHEMA
+
+    migrate_persistent_schema()

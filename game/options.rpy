@@ -6,7 +6,7 @@
 define config.name = _("汐见风铃与盛夏微光")
 define config.language = "schinese"
 define gui.show_name = True
-define config.version = "1.0.3"
+define config.version = "1.0.4"
 
 define gui.about = _p("""
 《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光）
@@ -95,15 +95,13 @@ define config.autosave_on_choice = True
 define config.autosave_on_quit = True
 define config.autosave_frequency = 15
 
-## 手机端全面屏铺满适配 + 自动检查点（槽位 1-1）+ 全引擎纯中文弹窗覆盖
+## 手机端严格 16:9 等比沉浸适配（永不拉伸变形）+ 自动检查点（槽位 1-1）+ 全引擎纯中文弹窗覆盖
 init 5 python:
     import time as _opt_time
 
     def _shiomi_adjust_view_size(width, height):
+        """始终严格保持 16:9 等比缩放（1:1 比例锁定），彻底杜绝 20:9 / 21:9 全面屏横向拉伸人物与 UI。"""
         if width <= 0 or height <= 0:
-            return (width, height)
-        is_mobile = bool(getattr(renpy, "android", False) or renpy.variant("mobile") or renpy.variant("phone"))
-        if is_mobile and getattr(persistent, "mobile_fill_screen", True):
             return (width, height)
         aspect = float(config.screen_width) / float(config.screen_height)
         if width / float(height) > aspect:
@@ -112,41 +110,62 @@ init 5 python:
 
     config.adjust_view_size = _shiomi_adjust_view_size
 
-    def apply_mobile_screen_mode(fill_mode):
-        persistent.mobile_fill_screen = bool(fill_mode)
+    def _shiomi_sync_pillarbox_color():
+        style = str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean")
+        config.gl_clear_color = "#050810" if style == "cinema" else "#0C1830"
+
+    _shiomi_sync_pillarbox_color()
+
+    def apply_mobile_pillarbox_style(style_name):
+        """切换全面屏等比沉浸两侧过渡底色（始终保持 16:9 严格等比不拉伸）。返回 None 避免打断菜单交互。"""
+        persistent.mobile_pillarbox_style = "cinema" if str(style_name) == "cinema" else "ocean"
+        persistent.mobile_fill_screen = False
+        _shiomi_sync_pillarbox_color()
         try:
             renpy.save_persistent()
         except Exception:
             pass
+        renpy.notify(
+            "已切换为「纯黑影院边栏」（16:9 严格等比不拉伸）"
+            if persistent.mobile_pillarbox_style == "cinema"
+            else "已切换为「深海沉浸边栏」（16:9 严格等比不拉伸）"
+        )
+        renpy.restart_interaction()
+        return None
+
+    def apply_mobile_screen_mode(fill_mode=False):
+        """向后兼容旧版调用：彻底废除非等比拉伸，始终保持 16:9 严格等比缩放。"""
+        persistent.mobile_fill_screen = False
+        _shiomi_sync_pillarbox_color()
         try:
-            if hasattr(renpy.display, "draw") and renpy.display.draw is not None:
-                renpy.display.draw.resize()
-            if hasattr(renpy.display, "interface") and renpy.display.interface is not None:
-                renpy.display.interface.set_mode()
+            renpy.save_persistent()
         except Exception:
             pass
-        renpy.notify("已切换为「全面屏铺满」显示" if fill_mode else "已切换为「16:9 原比例」显示")
+        renpy.notify("已锁定「16:9 严格等比沉浸」显示（人物永不拉伸变形）")
         renpy.restart_interaction()
+        return None
 
     def save_latest_checkpoint(extra_info=None):
-        """静默将最新推进进度写入固定 1-1 检查点槽位（仅在正常游戏流程中生效，绝不在主菜单报错）。"""
+        """静默将最新推进进度写入固定 1-1 检查点槽位。
+        ⚠️ 必须返回 None：该函数通过 Function(save_latest_checkpoint) 挂在按钮动作链中，
+        若返回 True/False（非 None）会导致 Ren'Py 的 ui.interact() 提前结束并吞掉后续 MainMenu()/ShowMenu() 弹窗！"""
         try:
             if getattr(store, "main_menu", True):
-                return False
+                return None
             if getattr(store, "_in_replay", False):
-                return False
+                return None
             ctx = renpy.context()
             if getattr(ctx, "_main_menu", False):
-                return False
+                return None
             if getattr(renpy.game.log, "current", None) is None:
-                return False
+                return None
             info = str(extra_info or getattr(store, "current_chapter", "") or getattr(store, "current_location", "") or "自动检查点 · 最新进度")
             renpy.save("1-1", extra_info=info)
             persistent.main_checkpoint_time = _opt_time.time()
             persistent.main_checkpoint_label = info
-            return True
         except Exception:
-            return False
+            pass
+        return None
 
     ## 100% 纯中文覆盖引擎内置确认提示与升级用户的语言偏好，杜绝英文弹窗蹦出
     if getattr(_preferences, "language", None) != "schinese":

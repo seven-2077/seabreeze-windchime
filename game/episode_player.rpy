@@ -244,8 +244,18 @@ init python:
         if m == "dust":
             renpy.show("glass_shimmer_dust")
 
-    def _ota_save_episode_progress(ep_id, ep_data, step_id, scene_idx, scene_total, preview_text="", completed=False):
-        """将 OTA 剧集进度写入 persistent.ota_progress（不调用 renpy.save，精准基于稳定 step_id 续播）。"""
+    def _ota_save_episode_progress(
+        ep_id,
+        ep_data,
+        step_id,
+        scene_idx,
+        scene_total,
+        preview_text="",
+        completed=False,
+        affection_applied=None,
+        applied_affection_ids=None,
+    ):
+        """将 OTA 剧集进度与截至当前步的累计好感快照写入 persistent.ota_progress（精准基于稳定 step_id 续播）。"""
         try:
             prog = dict(persistent.ota_progress or {})
             _, zh = split_bilingual(preview_text)
@@ -260,6 +270,8 @@ init python:
                 "total": max(1, int(scene_total)),
                 "preview": preview_short,
                 "completed": bool(completed),
+                "affection_applied": dict(affection_applied or {}),
+                "applied_affection_ids": list(applied_affection_ids or []),
                 "updated_at": _ep_time.strftime("%Y-%m-%d %H:%M"),
                 "ts": _ep_time.time(),
             }
@@ -355,24 +367,85 @@ init python:
                 if src is not None:
                     renpy.music.play(src, channel="music", fadein=0.6, loop=True)
 
-    def _ota_execute_step_list(ep_dir, ep_data, steps, label_index=None, start_pc=0, track_root=True):
-        """在 Ren'Py 游戏上下文中逐条执行 episode.json 指令，基于稳定 step_id 定期写入 persistent.ota_progress。"""
+    def _ota_restore_affection_until(steps, target_pc, saved_rec, aff_state):
+        """续播跳过前置步骤时，按快照还原已累计好感并补齐未记录的前置 affection 步骤，绝不漏算也不重复累加。"""
+        saved_applied = {}
+        saved_ids = []
+        if isinstance(saved_rec, _ep_builtins.dict):
+            if isinstance(saved_rec.get("affection_applied"), _ep_builtins.dict):
+                for k, v in saved_rec["affection_applied"].items():
+                    try:
+                        saved_applied[str(k)] = int(v)
+                    except Exception:
+                        pass
+            if isinstance(saved_rec.get("applied_affection_ids"), _ep_builtins.list):
+                saved_ids = [str(x) for x in saved_rec["applied_affection_ids"] if x]
+
+        # 1. 静默恢复快照中已累计的好感增量（含前置分支选择获得的好感）
+        for hid, delta in saved_applied.items():
+            if hid in store.affection:
+                store.affection[hid] += delta
+            aff_state["applied"][hid] = aff_state["applied"].get(hid, 0) + delta
+        for aid in saved_ids:
+            if aid not in aff_state["ids"]:
+                aff_state["ids"].append(aid)
+
+        # 2. 扫描 0..target_pc-1 中尚未记入 applied_affection_ids 的主线 affection 步骤并静默补齐
+        for i in range(0, min(target_pc, len(steps))):
+            st = steps[i]
+            if not isinstance(st, _ep_builtins.dict):
+                continue
+            if str(st.get("op") or "").strip().lower() != "affection":
+                continue
+            aff_key = str(st.get("id") or f"aff@{i}")
+            if aff_key in aff_state["ids"]:
+                continue
+            hid = str(st.get("who") or "shiori").strip().lower()
+            try:
+                delta = int(st.get("delta", 1))
+            except Exception:
+                delta = 1
+            if hid in store.affection:
+                store.affection[hid] += delta
+            aff_state["applied"][hid] = aff_state["applied"].get(hid, 0) + delta
+            aff_state["ids"].append(aff_key)
+
+    def _ota_execute_step_list(
+        ep_dir,
+        ep_data,
+        steps,
+        label_index=None,
+        start_pc=0,
+        track_root=True,
+        saved_rec=None,
+        aff_state=None,
+    ):
+        """在 Ren'Py 游戏上下文中逐条执行 episode.json 指令，基于稳定 step_id 定期写入 persistent.ota_progress 与好感快照。"""
         ep_id = ep_data.get("id") or store.ota_active_ep_id
         total_says = max(1, sum(1 for s in steps if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice")))
         say_counter = 0
         pc = max(0, min(int(start_pc or 0), len(steps)))
+        if aff_state is None:
+            aff_state = {"applied": {}, "ids": []}
+        if track_root:
+            store._history = True
         if track_root and pc > 0:
             say_counter = sum(1 for s in steps[:pc] if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice"))
             _ota_restore_visual_state_until(ep_dir, steps, pc)
+            _ota_restore_affection_until(steps, pc, saved_rec, aff_state)
         endcard_info = None
+        last_step_id = ""
 
         while pc < len(steps):
+            cur_idx = pc
             step = steps[pc]
             pc += 1
             if not isinstance(step, _ep_builtins.dict):
                 continue
             op = str(step.get("op") or "").strip().lower()
             step_id = str(step.get("id") or "").strip()
+            if step_id:
+                last_step_id = step_id
 
             if op == "meta":
                 store.current_date_num = str(step.get("date", "09.02"))
@@ -473,44 +546,80 @@ init python:
                 say_counter += 1
                 # 仅在开场首句与每 10 句处落盘，避免高频 IO，零调用 renpy.save
                 if track_root and (say_counter == 1 or say_counter % 10 == 0):
-                    _ota_save_episode_progress(ep_id, ep_data, step_id, say_counter, total_says, text, completed=False)
+                    _ota_save_episode_progress(
+                        ep_id, ep_data, step_id, say_counter, total_says, text,
+                        completed=False,
+                        affection_applied=aff_state["applied"],
+                        applied_affection_ids=aff_state["ids"],
+                    )
                 renpy.say(char_obj, text)
 
             elif op == "affection":
-                add_affection(
-                    step.get("who", "shiori"),
-                    int(step.get("delta", 1)),
-                    title=step.get("title"),
-                    subtitle=step.get("subtitle"),
-                )
+                aff_key = str(step_id or f"aff@{cur_idx}")
+                if aff_key not in aff_state["ids"]:
+                    _awho = str(step.get("who", "shiori")).strip().lower()
+                    _adelta = int(step.get("delta", 1))
+                    add_affection(
+                        _awho,
+                        _adelta,
+                        title=step.get("title"),
+                        subtitle=step.get("subtitle"),
+                    )
+                    aff_state["applied"][_awho] = aff_state["applied"].get(_awho, 0) + _adelta
+                    aff_state["ids"].append(aff_key)
+                    if track_root:
+                        _ota_save_episode_progress(
+                            ep_id, ep_data, last_step_id or step_id, max(1, say_counter), total_says, "",
+                            completed=False,
+                            affection_applied=aff_state["applied"],
+                            applied_affection_ids=aff_state["ids"],
+                        )
 
             elif op == "choice":
                 opts = step.get("options") or []
                 if opts:
                     say_counter += 1
-                    # 每个 choice 步骤前强制落盘稳定 step_id
+                    # 每个 choice 步骤前强制落盘稳定 step_id 与好感快照
                     if track_root:
-                        _ota_save_episode_progress(ep_id, ep_data, step_id, say_counter, total_says, "剧情分支选择", completed=False)
+                        _ota_save_episode_progress(
+                            ep_id, ep_data, step_id, say_counter, total_says, "剧情分支选择",
+                            completed=False,
+                            affection_applied=aff_state["applied"],
+                            applied_affection_ids=aff_state["ids"],
+                        )
                     menu_items = [(str(o.get("label", "继续")), idx) for idx, o in enumerate(opts)]
                     picked_idx = renpy.display_menu(menu_items)
                     chosen = opts[picked_idx] if 0 <= picked_idx < len(opts) else opts[0]
                     aff = chosen.get("affection")
-                    if isinstance(aff, _ep_builtins.list) and len(aff) >= 2:
-                        add_affection(
-                            aff[0],
-                            int(aff[1]),
-                            title=(aff[2] if len(aff) > 2 else None),
-                            subtitle=(aff[3] if len(aff) > 3 else None),
-                        )
-                    elif isinstance(aff, _ep_builtins.dict):
-                        add_affection(
-                            aff.get("who", "shiori"),
-                            int(aff.get("delta", 1)),
-                            title=aff.get("title"),
-                            subtitle=aff.get("subtitle"),
-                        )
+                    c_aff_key = f"choice_aff@{step_id or cur_idx}:{picked_idx}"
+                    if aff and c_aff_key not in aff_state["ids"]:
+                        if isinstance(aff, _ep_builtins.list) and len(aff) >= 2:
+                            _cwho = str(aff[0]).strip().lower()
+                            _cdelta = int(aff[1])
+                            add_affection(
+                                _cwho,
+                                _cdelta,
+                                title=(aff[2] if len(aff) > 2 else None),
+                                subtitle=(aff[3] if len(aff) > 3 else None),
+                            )
+                            aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
+                            aff_state["ids"].append(c_aff_key)
+                        elif isinstance(aff, _ep_builtins.dict):
+                            _cwho = str(aff.get("who", "shiori")).strip().lower()
+                            _cdelta = int(aff.get("delta", 1))
+                            add_affection(
+                                _cwho,
+                                _cdelta,
+                                title=aff.get("title"),
+                                subtitle=aff.get("subtitle"),
+                            )
+                            aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
+                            aff_state["ids"].append(c_aff_key)
                     if chosen.get("steps"):
-                        sub_end = _ota_execute_step_list(ep_dir, ep_data, chosen["steps"], label_index=label_index, start_pc=0, track_root=False)
+                        sub_end = _ota_execute_step_list(
+                            ep_dir, ep_data, chosen["steps"],
+                            label_index=label_index, start_pc=0, track_root=False, aff_state=aff_state,
+                        )
                         if sub_end is not None:
                             endcard_info = sub_end
                             break
@@ -530,7 +639,12 @@ init python:
 
             elif op == "ending":
                 ota_mark_episode_watched(ep_id)
-                _ota_save_episode_progress(ep_id, ep_data, "ending", total_says, total_says, "本集完", completed=True)
+                _ota_save_episode_progress(
+                    ep_id, ep_data, "ending", total_says, total_says, "本集完",
+                    completed=True,
+                    affection_applied=aff_state["applied"],
+                    applied_affection_ids=aff_state["ids"],
+                )
                 endcard_info = {
                     "code": ota_format_episode_badge(ep_data),
                     "title": step.get("title") or ep_data.get("title", "本集完"),
@@ -615,11 +729,15 @@ label play_ota_episode:
                 if isinstance(_s, _ep_builtins.dict) and _s.get("op") == "label" and _s.get("name"):
                     _lbl_idx[_s["name"]] = _i
             _start_pc = 0
+            _cp = None
             if _resume_flag:
                 _cp = ota_get_episode_checkpoint(_ep_id)
                 if _cp:
                     _start_pc = _ota_locate_resume_pc(_steps, _cp)
-            _end_info = _ota_execute_step_list(_ep_dir, _ep_data, _steps, label_index=_lbl_idx, start_pc=_start_pc, track_root=True)
+            _end_info = _ota_execute_step_list(
+                _ep_dir, _ep_data, _steps,
+                label_index=_lbl_idx, start_pc=_start_pc, track_root=True, saved_rec=_cp,
+            )
             if _end_info is None:
                 ota_mark_episode_watched(_ep_id)
                 _ota_save_episode_progress(_ep_id, _ep_data, "ending", 1, 1, "本集完", completed=True)
