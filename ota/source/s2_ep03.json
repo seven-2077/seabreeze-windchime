@@ -21,7 +21,7 @@
     "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
     "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "release_date": "2026-12-09",
   "pack_type": "formal",
   "script": [
@@ -33,7 +33,7 @@
     },
     {
       "op": "bg",
-      "name": "classroom_day",
+      "name": "classroom_dusk",
       "transition": "sunlight_fade",
       "particles": "bokeh"
     },
@@ -73,7 +73,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "happy_wink",
       "pos": "left",
       "anim": "hop"
     },
@@ -110,7 +110,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "pout_strict",
       "pos": "right",
       "anim": "breathe"
     },
@@ -180,7 +180,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "sunlight_fade",
       "particles": "both"
     },
@@ -252,7 +252,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "teasing_grin",
       "pos": "left",
       "anim": "hop"
     },
@@ -277,7 +277,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "happy",
+      "expr": "happy_beam",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -296,7 +296,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_shy",
       "pos": "midleft",
       "anim": "shy"
     },
@@ -309,7 +309,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "smile_closed",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -345,7 +345,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "ocean_dissolve",
       "particles": "bokeh"
     },
@@ -390,7 +390,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "surprised",
+      "expr": "surprised_stiff",
       "pos": "right",
       "anim": "shock"
     },
@@ -482,7 +482,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "blush",
+      "expr": "blush_pout",
       "pos": "left",
       "anim": "shy"
     },
@@ -495,7 +495,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "smile",
+      "expr": "smile_sweet",
       "pos": "midleft",
       "anim": "breathe"
     },
@@ -514,7 +514,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_cover",
       "pos": "midleft",
       "anim": "shy"
     },
@@ -556,7 +556,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "sunlight_fade",
       "particles": "bokeh"
     },
@@ -572,7 +572,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "thinking_read",
       "pos": "midleft",
       "anim": "breathe"
     },
@@ -603,7 +603,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "blush",
+      "expr": "blush_whisper",
       "pos": "midleft",
       "anim": "shy"
     },
@@ -802,7 +802,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "ocean_dissolve",
       "particles": "bokeh"
     },
@@ -878,7 +878,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "surprised",
+      "expr": "surprised_sparkle",
       "pos": "left",
       "anim": "hop"
     },
@@ -963,7 +963,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "sunset_fade",
       "particles": "both"
     },
@@ -1010,7 +1010,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "happy_gentle",
       "pos": "midleft",
       "anim": "breathe"
     },
@@ -1052,7 +1052,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "thinking_focus",
       "pos": "right",
       "anim": "breathe"
     },
@@ -1116,7 +1116,7 @@
     },
     {
       "op": "bg",
-      "name": "corridor_dusk",
+      "name": "old_stairs_dusk",
       "transition": "ocean_dissolve",
       "particles": "bokeh"
     },
@@ -1163,7 +1163,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "right",
       "anim": "shy"
     },
@@ -1201,7 +1201,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "smile",
+      "expr": "smile_dere",
       "pos": "right",
       "anim": "breathe"
     },
@@ -1238,14 +1238,14 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "happy_wink",
       "pos": "left",
       "anim": "hop"
     },
     {
       "op": "show",
       "who": "honoka",
-      "expr": "happy",
+      "expr": "cheer_encourage",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -1419,7 +1419,7 @@
     },
     {
       "op": "bg",
-      "name": "cafe_dusk",
+      "name": "cafe_reading_booth",
       "transition": "sunlight_fade",
       "particles": "bokeh"
     },
@@ -1453,7 +1453,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "surprised_sparkle",
       "pos": "left",
       "anim": "hop"
     },
@@ -1466,7 +1466,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "happy",
+      "expr": "happy_beam",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -1491,7 +1491,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "smile_closed",
       "pos": "right",
       "anim": "breathe"
     },
@@ -1631,7 +1631,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "ocean_dissolve",
       "particles": "bokeh"
     },
@@ -1697,7 +1697,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "surprised",
+      "expr": "surprised_fluster",
       "pos": "midleft",
       "anim": "shock"
     },
@@ -1726,7 +1726,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "pout_strict",
       "pos": "right",
       "anim": "shock"
     },
@@ -1883,7 +1883,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "sunset_fade",
       "particles": "bokeh"
     },
@@ -1946,7 +1946,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "happy_gentle",
       "pos": "center",
       "anim": "breathe"
     },
@@ -2002,7 +2002,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "smile",
+      "expr": "smile_dere",
       "pos": "midright",
       "anim": "breathe"
     },

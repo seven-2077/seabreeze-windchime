@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T05:54:08Z",
+  "updated_at": "2026-12-09T06:52:59Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -19,6 +19,17 @@
       "code": "S2 · EP.01",
       "title": "海风旧书阁的押花借书卡",
       "subtitle": "《汐见书签与秋樱微光》初回特别篇",
+      "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
+      "version": "1.1.0",
+      "release_date": "2026-12-08",
+      "size_bytes": 12251,
+      "sha256": "240760d205ebd3898ca090ade1ae07b48bcd1fb6296f8de05e1968136f860c09",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
+      ],
       "month": "2026-09",
       "month_label": "2026年9月 · 初秋书阁",
       "story_date": "9月2日",
@@ -29,20 +40,10 @@
         "日向阳菜",
         "白露栞"
       ],
-      "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
       "recap_lines": [
         "盛夏琉璃风铃展圆满落幕，四枚失声古风铃与星汐主铃全部修复，旧玻璃花房获批永久保留。",
         "九月入秋后风铃安静休眠，宗介在泛黄档案册中留下「秋日书阁再会」的温柔引子。",
         "高二第二学期开学在即，晴真带着外公旧诗集《海风诗抄》，搭上了初秋第一班汐见线电车。"
-      ],
-      "version": "1.0.0",
-      "release_date": "2026-12-08",
-      "size_bytes": 12107,
-      "sha256": "8213562defb06622efbcf762256789edfa7158d16b1b318bb539d6aebd9db9b7",
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
       ]
     },
     {
@@ -52,6 +53,17 @@
       "code": "S2 · EP.02",
       "title": "斜阳自习室与偷渡的草莓奶冻",
       "subtitle": "《汐见书签与秋樱微光》第 2 集",
+      "synopsis": "次日放学后的汐见书阁迎来首次大扫除与斜阳自习！白猫波子竟从西窗白纱帘后扒出穗花偷藏的秋季限定草莓白桃奶冻，风纪委员星野凛音「只尝一口检查违禁品」却被白露栞精准冷吐槽拆穿；暮色中到访的老站长宗介，也首次揭晓了旧借书卡上浅蓝钢笔字的主人——三十年前初代图书委员「朝雾澄子」之名。",
+      "version": "1.1.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 22965,
+      "sha256": "3e8916f420d1e900eea720af685fa7dc2bbb820aae77af9b019e030df3e060e7",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
+      ],
       "month": "2026-09",
       "month_label": "2026年9月 · 初秋书阁",
       "story_date": "9月3日",
@@ -62,21 +74,10 @@
         "白露栞",
         "海原宗介"
       ],
-      "synopsis": "次日放学后的汐见书阁迎来首次大扫除与斜阳自习！白猫波子竟从西窗白纱帘后扒出穗花偷藏的秋季限定草莓白桃奶冻，风纪委员星野凛音「只尝一口检查违禁品」却被白露栞精准冷吐槽拆穿；暮色中到访的老站长宗介，也首次揭晓了旧借书卡上浅蓝钢笔字的主人——三十年前初代图书委员「朝雾澄子」之名。",
       "recap_lines": [
         "开学首日，琴叶带来旧校舍二楼「汐见书阁」面临学期末改建为电子终端室的危机消息。",
         "众人在书阁重聚：穗花赠予秋樱押花书签，凛音借出贴满星形便利贴的复习笔记。",
         "栞在《海风诗抄》封底发现三十年前借书卡与 1/7 记忆押花书签，五人立下秋日读书祭守护之约。"
-      ],
-      "version": "1.0.0",
-      "release_date": "2026-12-09",
-      "size_bytes": 22763,
-      "sha256": "16ce9aea1478c634f6432fec2ed6b9de4107f320dbc42a7e3aa06735853422a9",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
       ]
     },
     {
@@ -102,10 +103,10 @@
         "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
         "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "release_date": "2026-12-09",
-      "size_bytes": 23034,
-      "sha256": "82bdc0ea992909b29f64861b6900bf2eed0ffa9a2b3f99ea5eb69d11f0e48a03",
+      "size_bytes": 23318,
+      "sha256": "e2b4adc99204367ba302a7e85a353566084e381a0dbc0156af884a3965a63658",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
       "fallback_urls": [
@@ -220,17 +221,23 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.2",
-    "display_version": "1.0.4-p2",
-    "notes": "全新电影级慢过渡开机动画（专属清晨风铃空镜）；注册 20 张日系校园新场景与四女主 32 款角色专属多版本微表情定义，支持未下载扩展包平滑降级映射。",
-    "size_bytes": 140974,
-    "sha256": "f14fdfc0f04065bf2a1bebbd3d64e70ec9e5aeacabae741f577cf048e76f8a31",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip",
+    "version": "1.0.4.3",
+    "display_version": "1.0.4-p3",
+    "notes": "追更剧场升级 4 页签新增「美术扩展包」页（支持一键全量下载 20 场景与 32 款角色微表情及释放空间）；新增共享资源 O(1) 内存索引、剧集目录体积缓存及手机端 256MB 贴图缓存与 24 句预读优化；同步包含电影级清晨风铃开机动画与扩展资产定义。",
+    "size_bytes": 371497,
+    "sha256": "ba34a8468ab72981540f7ef34d9f89eaea3b22298300ef751d8683f411af43f6",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p2/hotpatch_1.0.4_p2.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip"
     ],
     "files": [
+      "screens.rpy",
+      "screens.rpyc",
+      "ota_updater.rpy",
+      "ota_updater.rpyc",
+      "options.rpy",
+      "options.rpyc",
       "definitions.rpy",
       "definitions.rpyc",
       "script.rpy",
@@ -239,6 +246,6 @@
       "episode_player.rpyc",
       "images/bg/bg_splash_windchime_dawn.webp"
     ],
-    "updated_at": "2026-12-09T05:54:08Z"
+    "updated_at": "2026-12-09T06:52:59Z"
   }
 }

@@ -74,6 +74,8 @@ init -1 python:
     _ota_auto_check_started = False
     _ota_last_ui_rev = -1
     _ota_pending_persist_save = False
+    _OTA_DIR_SIZE_CACHE = {}
+    _OTA_SHARED_ASSET_INDEX = None
 
     ota_state = {
         "rev": 0,
@@ -82,6 +84,7 @@ init -1 python:
         "downloading": False,
         "downloading_ep_id": None,
         "downloading_voice_id": None,
+        "downloading_asset_id": None,
         "progress": 0.0,
         "downloaded_bytes": 0,
         "total_bytes": 0,
@@ -321,16 +324,33 @@ init -1 python:
             return None
         return cp
 
-    def _ota_dir_size_bytes(path):
-        total = 0
-        if not os.path.isdir(path):
+    def _ota_invalidate_dir_size_cache(path=None):
+        """清理目录体积缓存，避免 104 集时每次重绘都递归 os.walk。"""
+        with _ota_lock:
+            if path is None:
+                _OTA_DIR_SIZE_CACHE.clear()
+            else:
+                _OTA_DIR_SIZE_CACHE.pop(str(path), None)
+
+    def _ota_dir_size_bytes(path, use_cache=True):
+        key = str(path or "")
+        if not key:
             return 0
-        for root, _dirs, files in os.walk(path):
-            for fn in files:
-                try:
-                    total += os.path.getsize(os.path.join(root, fn))
-                except Exception:
-                    pass
+        if use_cache:
+            with _ota_lock:
+                cached = _OTA_DIR_SIZE_CACHE.get(key)
+            if cached is not None:
+                return cached
+        total = 0
+        if os.path.isdir(key):
+            for root, _dirs, files in os.walk(key):
+                for fn in files:
+                    try:
+                        total += os.path.getsize(os.path.join(root, fn))
+                    except Exception:
+                        pass
+        with _ota_lock:
+            _OTA_DIR_SIZE_CACHE[key] = total
         return total
 
     def ota_get_storage_summary():
@@ -369,6 +389,7 @@ init -1 python:
         freed = _ota_dir_size_bytes(ep_dir)
         if os.path.isdir(ep_dir):
             shutil.rmtree(ep_dir, ignore_errors=True)
+        _ota_invalidate_dir_size_cache(ep_dir)
         if notify:
             renpy.notify(f"已释放本地空间 {ota_format_size(freed)}（通关记录与进度已保留，随时可重下）")
         _ota_bump(status=f"已释放本集空间 {ota_format_size(freed)}，观看记录完整保留")
@@ -389,6 +410,7 @@ init -1 python:
             if bool((info and info.get("watched")) or p_rec.get("completed")):
                 freed += _ota_dir_size_bytes(ep_dir)
                 shutil.rmtree(ep_dir, ignore_errors=True)
+                _ota_invalidate_dir_size_cache(ep_dir)
                 cleaned += 1
         if cleaned > 0:
             renpy.notify(f"已清理 {cleaned} 集已看完内容，释放 {ota_format_size(freed)}（进度与通关记录均已保留）")
@@ -508,6 +530,7 @@ init -1 python:
             "installed_at": time.strftime("%Y-%m-%d %H:%M"),
         }
         persistent.installed_episodes = installed
+        _ota_invalidate_dir_size_cache(dest_dir)
 
     def ota_install_local_zip(zip_path, ep_meta=None):
         """本地校验并安装剧集 .zip（供冒烟测试或离线包导入复用完整 OTA 安装链路）。"""
@@ -596,6 +619,7 @@ init -1 python:
         hp_avail = bool(hp_info and hp_ver and hp_info.get("url") and ota_version_gt(hp_ver, hp_base))
         persistent.ota_latest_manifest = manifest
         persistent.ota_last_check = time.strftime("%Y-%m-%d %H:%M")
+        _ota_invalidate_dir_size_cache()
         eps = [e for e in (manifest.get("episodes") or []) if isinstance(e, _py_builtins.dict) and not e.get("revoked")]
         _ota_bump(
             save_persistent=True,
@@ -1723,9 +1747,10 @@ init -1 python:
                             "version": target_vp.get("version", "1.0.0"),
                             "sha256": actual_sha,
                             "file_count": extracted,
-                            "size_bytes": _ota_dir_size_bytes(dest_dir),
+                            "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
                         }
                         persistent.installed_voice_packs = installed
+                        _ota_invalidate_dir_size_cache(dest_dir)
                         _ota_bump(
                             save_persistent=True,
                             downloading=False,
@@ -1762,6 +1787,7 @@ init -1 python:
         try:
             if os.path.isdir(pdir):
                 shutil.rmtree(pdir, ignore_errors=True)
+            _ota_invalidate_dir_size_cache(pdir)
             installed = dict(persistent.installed_voice_packs or {})
             if pack_id in installed:
                 installed.pop(pack_id, None)
@@ -1832,7 +1858,7 @@ init -1 python:
         return os.path.join(ota_assets_root(), safe_id)
 
     def ota_get_asset_packs():
-        """合并云端可选共享素材季包（换装/多表情/新角色）与本地已安装季包。"""
+        """合并云端可选共享素材季包（场景/多表情/换装）与本地已安装季包。"""
         snap = ota_snapshot()
         manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
         installed_map = dict(persistent.installed_asset_packs or {})
@@ -1847,36 +1873,207 @@ init -1 python:
             seen.add(pid)
             rec = dict(ap)
             pdir = ota_asset_pack_dir(pid)
-            rec["is_installed"] = bool(pid in installed_map and os.path.isdir(pdir))
-            rec["local_size_str"] = ota_format_size(_ota_dir_size_bytes(pdir)) if os.path.isdir(pdir) else "0 字节"
+            is_inst = bool(pid in installed_map and os.path.isdir(pdir))
+            rec["is_installed"] = is_inst
+            sz_remote = int(ap.get("size_bytes") or 0)
+            rec["remote_size_str"] = ota_format_size(sz_remote) if sz_remote > 0 else "敬请期待"
+            rec["local_size_str"] = ota_format_size(_ota_dir_size_bytes(pdir)) if is_inst else "0 字节"
+            status_val = str(ap.get("status") or ("ready" if ap.get("url") else "coming_soon")).strip().lower()
+            rec["status"] = status_val
             items.append(rec)
         return items
 
-    def ota_find_shared_asset(rel_candidates):
-        """在 savedir/ota_assets/{pack_id}/ 中按候选路径顺序查找共享立绘/背景/CG（支持 .webp/.png）。"""
+    def ota_count_pending_asset_packs():
+        """返回尚未下载的可用（status == 'ready'）美术扩展包数量。"""
+        cnt = 0
+        for ap in ota_get_asset_packs():
+            if ap.get("status") == "ready" and ap.get("url") and not ap.get("is_installed"):
+                cnt += 1
+        return cnt
+
+    def ota_refresh_shared_asset_index():
+        """扫描 savedir/ota_assets/ 一次性构建 O(1) 内存路径索引，消除逐句台词的磁盘 I/O。"""
+        global _OTA_SHARED_ASSET_INDEX
         aroot = os.path.join(config.savedir, "ota_assets")
-        if not os.path.isdir(aroot):
+        new_index = {}
+        if os.path.isdir(aroot):
+            try:
+                pack_dirs = sorted(
+                    [
+                        os.path.join(aroot, d)
+                        for d in os.listdir(aroot)
+                        if os.path.isdir(os.path.join(aroot, d)) and not d.startswith(".")
+                    ],
+                    reverse=True,
+                )
+            except Exception:
+                pack_dirs = []
+            for pdir in pack_dirs:
+                try:
+                    for root, _dirs, files in os.walk(pdir):
+                        for fn in files:
+                            full_path = os.path.join(root, fn)
+                            rel = os.path.relpath(full_path, pdir).replace("\\", "/").lstrip("/").lower()
+                            if rel and rel not in new_index:
+                                new_index[rel] = full_path
+                except Exception:
+                    pass
+        with _ota_lock:
+            _OTA_SHARED_ASSET_INDEX = new_index
+        return new_index
+
+    def ota_find_shared_asset(rel_candidates):
+        """通过内存索引 O(1) 查找 savedir/ota_assets/{pack_id}/ 中的共享立绘/背景/CG（支持 str 或候选列表）。"""
+        global _OTA_SHARED_ASSET_INDEX
+        if not rel_candidates:
             return None
-        try:
-            pack_dirs = sorted(
-                [
-                    os.path.join(aroot, d)
-                    for d in os.listdir(aroot)
-                    if os.path.isdir(os.path.join(aroot, d)) and not d.startswith(".")
-                ],
-                reverse=True,
-            )
-        except Exception:
+        with _ota_lock:
+            idx = _OTA_SHARED_ASSET_INDEX
+        if idx is None:
+            idx = ota_refresh_shared_asset_index()
+        if not idx:
             return None
-        for pdir in pack_dirs:
-            for rel in rel_candidates:
-                cand = os.path.join(pdir, rel)
-                if os.path.isfile(cand):
-                    return cand
+        if isinstance(rel_candidates, _py_builtins.str):
+            cands = (rel_candidates,)
+        else:
+            cands = rel_candidates
+        for rel in cands:
+            key = str(rel or "").replace("\\", "/").lstrip("/").lower()
+            hit = idx.get(key)
+            if hit:
+                return hit
         return None
 
+    def ota_delete_asset_pack(pack_id):
+        """删除已下载的美术扩展包以释放手机空间，刷新内存索引与缓存，不影响剧情与存档。"""
+        if ota_is_busy():
+            renpy.notify("正在同步或下载其他资源，请稍候…")
+            return None
+        pdir = ota_asset_pack_dir(pack_id)
+        try:
+            freed = _ota_dir_size_bytes(pdir, use_cache=False) if os.path.isdir(pdir) else 0
+            if os.path.isdir(pdir):
+                shutil.rmtree(pdir, ignore_errors=True)
+            installed = dict(persistent.installed_asset_packs or {})
+            info = installed.pop(pack_id, None)
+            persistent.installed_asset_packs = installed
+            try:
+                renpy.save_persistent()
+            except Exception:
+                pass
+            _ota_invalidate_dir_size_cache(pdir)
+            ota_refresh_shared_asset_index()
+            title = (info.get("title") if isinstance(info, _py_builtins.dict) else "") or pack_id
+            msg = f"已删除美术扩展包「{title}」，释放 {ota_format_size(freed)}"
+            _ota_bump(status=msg, error="")
+            renpy.notify(msg)
+            renpy.restart_interaction()
+        except Exception as exc:
+            renpy.notify(f"删除美术扩展包失败：{exc}")
+        return None
+
+    def _ota_download_single_asset_pack_sync(target, batch_label="", base_progress=0.0, progress_span=1.0):
+        """同步下载、SHA-256 校验并安全解压单个共享美术扩展包（供单包与一键全量下载复用）。"""
+        pack_id = str(target.get("id") or "").strip()
+        title = target.get("title") or pack_id
+        expected_sha = str(target.get("sha256") or "")
+        expected_size = int(target.get("size_bytes") or 0)
+        url_candidates = _ota_build_url_candidates(
+            target.get("url"),
+            (target.get("fallback_urls") or []) + (target.get("mirrors") or []),
+        )
+        prefix = f"{batch_label} " if batch_label else ""
+        tmp_zip = os.path.join(ota_assets_root(), f".tmp_{pack_id}.zip")
+        last_err = ""
+        try:
+            for url in url_candidates:
+                mirror_lbl = _ota_mirror_label(url)
+                _ota_bump(
+                    downloading=True,
+                    downloading_asset_id=pack_id,
+                    active_mirror=mirror_lbl,
+                    step=3,
+                    status=f"{prefix}正在通过 {mirror_lbl} 下载「{title}」…",
+                    error="",
+                )
+                try:
+                    resp, _ = _ota_urlopen(url, timeout=30)
+                    try:
+                        total = int(resp.headers.get("Content-Length") or expected_size or 0)
+                        done = 0
+                        with open(tmp_zip, "wb") as out_f:
+                            while True:
+                                chunk = resp.read(65536)
+                                if not chunk:
+                                    break
+                                out_f.write(chunk)
+                                done += len(chunk)
+                                sub_pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
+                                overall_pct = min(0.98, base_progress + sub_pct * progress_span)
+                                _ota_bump(
+                                    downloaded_bytes=done,
+                                    total_bytes=total if total > 0 else done,
+                                    progress=overall_pct,
+                                )
+                    finally:
+                        resp.close()
+                    _ota_bump(
+                        progress=min(0.98, base_progress + 0.94 * progress_span),
+                        status=f"{prefix}正在校验并解压「{title}」…",
+                    )
+                    h = hashlib.sha256()
+                    with open(tmp_zip, "rb") as rf:
+                        for chunk in iter(lambda: rf.read(65536), b""):
+                            h.update(chunk)
+                    actual_sha = h.hexdigest().lower()
+                    if expected_sha and actual_sha != expected_sha.strip().lower():
+                        raise ValueError("扩展包校验不通过")
+                    dest_dir = ota_asset_pack_dir(pack_id)
+                    tmp_dir = dest_dir + ".tmp_extract"
+                    if os.path.isdir(tmp_dir):
+                        shutil.rmtree(tmp_dir, ignore_errors=True)
+                    os.makedirs(tmp_dir, exist_ok=True)
+                    tmp_real = os.path.realpath(tmp_dir)
+                    allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
+                    with zipfile.ZipFile(tmp_zip, "r") as zf:
+                        for member in zf.infolist():
+                            if member.is_dir():
+                                continue
+                            norm = os.path.normpath(member.filename)
+                            if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
+                                continue
+                            dst = os.path.realpath(os.path.join(tmp_dir, norm))
+                            if not dst.startswith(tmp_real + os.sep):
+                                continue
+                            os.makedirs(os.path.dirname(dst), exist_ok=True)
+                            with zf.open(member, "r") as sf, open(dst, "wb") as df:
+                                shutil.copyfileobj(sf, df, 65536)
+                    if os.path.isdir(dest_dir):
+                        shutil.rmtree(dest_dir, ignore_errors=True)
+                    os.replace(tmp_dir, dest_dir)
+                    installed = dict(persistent.installed_asset_packs or {})
+                    installed[pack_id] = {
+                        "id": pack_id,
+                        "title": title,
+                        "sha256": actual_sha,
+                        "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
+                    }
+                    persistent.installed_asset_packs = installed
+                    _ota_invalidate_dir_size_cache(dest_dir)
+                    ota_refresh_shared_asset_index()
+                    return True, ""
+                except Exception as exc:
+                    last_err = f"{mirror_lbl}: {exc}"
+            return False, last_err or "所有镜像线路均未响应"
+        finally:
+            if os.path.isfile(tmp_zip):
+                try:
+                    os.remove(tmp_zip)
+                except Exception:
+                    pass
+
     def ota_download_asset_pack_async(pack_id):
-        """后台按需下载并安全解压共享素材季包到 savedir/ota_assets/{pack_id}/。"""
+        """后台按需下载并安全解压单个共享美术扩展包到 savedir/ota_assets/{pack_id}/。"""
         if ota_is_busy():
             renpy.notify("正在同步或下载其他资源，请稍候…")
             return None
@@ -1886,89 +2083,115 @@ init -1 python:
                 target = ap
                 break
         if not target or not target.get("url"):
-            renpy.notify("未找到对应共享季包下载链接")
+            renpy.notify("未找到对应美术扩展包下载链接")
             return None
-        url_candidates = _ota_build_url_candidates(target.get("url"), target.get("fallback_urls") or [])
         title = target.get("title") or pack_id
-        expected_sha = str(target.get("sha256") or "")
         expected_size = int(target.get("size_bytes") or 0)
 
         _ota_bump(
             downloading=True,
+            downloading_asset_id=pack_id,
             step=3,
             progress=0.05,
             downloaded_bytes=0,
             total_bytes=expected_size,
-            status=f"正在下载共享季包「{title}」…",
+            status=f"正在下载美术扩展包「{title}」…",
             error="",
         )
 
         def _worker():
-            tmp_zip = os.path.join(ota_assets_root(), f".tmp_{pack_id}.zip")
-            last_err = ""
-            try:
-                for url in url_candidates:
-                    mirror_lbl = _ota_mirror_label(url)
-                    try:
-                        resp, _ = _ota_urlopen(url, timeout=30)
-                        try:
-                            total = int(resp.headers.get("Content-Length") or expected_size or 0)
-                            done = 0
-                            with open(tmp_zip, "wb") as out_f:
-                                while True:
-                                    chunk = resp.read(65536)
-                                    if not chunk:
-                                        break
-                                    out_f.write(chunk)
-                                    done += len(chunk)
-                                    pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
-                                    _ota_bump(downloaded_bytes=done, total_bytes=total if total > 0 else done, progress=pct)
-                        finally:
-                            resp.close()
-                        h = hashlib.sha256()
-                        with open(tmp_zip, "rb") as rf:
-                            for chunk in iter(lambda: rf.read(65536), b""):
-                                h.update(chunk)
-                        actual_sha = h.hexdigest().lower()
-                        if expected_sha and actual_sha != expected_sha.strip().lower():
-                            raise ValueError("共享季包校验不通过")
-                        dest_dir = ota_asset_pack_dir(pack_id)
-                        tmp_dir = dest_dir + ".tmp_extract"
-                        if os.path.isdir(tmp_dir):
-                            shutil.rmtree(tmp_dir, ignore_errors=True)
-                        os.makedirs(tmp_dir, exist_ok=True)
-                        tmp_real = os.path.realpath(tmp_dir)
-                        allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
-                        with zipfile.ZipFile(tmp_zip, "r") as zf:
-                            for member in zf.infolist():
-                                if member.is_dir():
-                                    continue
-                                norm = os.path.normpath(member.filename)
-                                if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
-                                    continue
-                                dst = os.path.realpath(os.path.join(tmp_dir, norm))
-                                if not dst.startswith(tmp_real + os.sep):
-                                    continue
-                                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                                with zf.open(member, "r") as sf, open(dst, "wb") as df:
-                                    shutil.copyfileobj(sf, df, 65536)
-                        if os.path.isdir(dest_dir):
-                            shutil.rmtree(dest_dir, ignore_errors=True)
-                        os.replace(tmp_dir, dest_dir)
-                        installed = dict(persistent.installed_asset_packs or {})
-                        installed[pack_id] = {"id": pack_id, "title": title, "sha256": actual_sha}
-                        persistent.installed_asset_packs = installed
-                        _ota_bump(save_persistent=True, downloading=False, step=4, progress=1.0, status=f"共享季包「{title}」已安装生效！", error="")
-                        return
-                    except Exception as exc:
-                        last_err = f"{mirror_lbl}: {exc}"
-                _ota_bump(downloading=False, step=2, progress=0.0, status=f"共享季包「{title}」下载未完成", error=last_err)
-            finally:
-                if os.path.isfile(tmp_zip):
-                    try:
-                        os.remove(tmp_zip)
-                    except Exception:
-                        pass
+            ok, err = _ota_download_single_asset_pack_sync(target)
+            if ok:
+                _ota_bump(
+                    save_persistent=True,
+                    downloading=False,
+                    downloading_asset_id=None,
+                    step=4,
+                    progress=1.0,
+                    status=f"美术扩展包「{title}」已安装生效，全剧集通用！",
+                    error="",
+                )
+            else:
+                _ota_bump(
+                    downloading=False,
+                    downloading_asset_id=None,
+                    step=2,
+                    progress=0.0,
+                    status=f"美术扩展包「{title}」下载未完成",
+                    error=err,
+                )
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return None
+
+    def ota_download_all_ready_asset_packs_async():
+        """顺序一键下载全部 status == 'ready' 且尚未安装的美术扩展包，带实时进度反馈。"""
+        if ota_is_busy():
+            renpy.notify("正在同步或下载其他资源，请稍候…")
+            return None
+        pending = [
+            ap for ap in ota_get_asset_packs()
+            if ap.get("status") == "ready" and ap.get("url") and not ap.get("is_installed")
+        ]
+        if not pending:
+            renpy.notify("全部可用美术扩展包已是最新，无需重复下载")
+            return None
+
+        total_packs = len(pending)
+        first_size = int(pending[0].get("size_bytes") or 0)
+        _ota_bump(
+            downloading=True,
+            downloading_asset_id=pending[0].get("id"),
+            step=3,
+            progress=0.02,
+            downloaded_bytes=0,
+            total_bytes=first_size,
+            status=f"准备一键下载 {total_packs} 个美术扩展包（全量常驻，全剧集通用）…",
+            error="",
+        )
+
+        def _worker():
+            ok_cnt = 0
+            failed = []
+            span = 1.0 / float(total_packs)
+            for idx, ap in enumerate(pending):
+                title = ap.get("title") or ap.get("id")
+                batch_lbl = f"[{idx + 1}/{total_packs}]"
+                ok, err = _ota_download_single_asset_pack_sync(
+                    ap,
+                    batch_label=batch_lbl,
+                    base_progress=idx * span,
+                    progress_span=span,
+                )
+                if ok:
+                    ok_cnt += 1
+                    _ota_bump(
+                        save_persistent=True,
+                        progress=min(0.99, (idx + 1) * span),
+                        status=f"{batch_lbl} 「{title}」已安装生效！",
+                    )
+                else:
+                    failed.append(f"{title}({err})")
+            if not failed:
+                _ota_bump(
+                    save_persistent=True,
+                    downloading=False,
+                    downloading_asset_id=None,
+                    step=4,
+                    progress=1.0,
+                    status=f"已一键安装全部 {ok_cnt} 个美术扩展包，全剧集立即生效！",
+                    error="",
+                )
+            else:
+                _ota_bump(
+                    save_persistent=True,
+                    downloading=False,
+                    downloading_asset_id=None,
+                    step=2,
+                    progress=(ok_cnt / float(total_packs)),
+                    status=f"已完成 {ok_cnt}/{total_packs} 个扩展包，部分包下载未完成",
+                    error="；".join(failed),
+                )
 
         threading.Thread(target=_worker, daemon=True).start()
         return None

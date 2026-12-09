@@ -1969,7 +1969,7 @@ style journal_top_tab_text:
     selected_color "#FFFFFF"
 
 ## ---------------------------------------------------------------------------
-## 10.6 追更剧场与在线升级界面 (ota_theater) — 3 页签 + 按月筛选 + 可选语音包
+## 10.6 追更剧场与在线升级界面 (ota_theater) — 4 页签 + 按月筛选 + 美术扩展包 + 可选语音包
 ## ---------------------------------------------------------------------------
 
 screen ota_theater():
@@ -1983,6 +1983,9 @@ screen ota_theater():
     $ _valid_mkeys = [m["key"] for m in _months]
     $ _active_month = ui_ota_month if ui_ota_month in _valid_mkeys else "all"
     $ _catalog = ota_get_filtered_catalog(_active_month)
+    $ _asset_packs = ota_get_asset_packs()
+    $ _ap_inst_cnt = sum(1 for ap in _asset_packs if ap.get("is_installed"))
+    $ _ap_pending_cnt = ota_count_pending_asset_packs()
     $ _voice_packs = ota_get_voice_packs()
     $ _busy = ota_is_busy()
     $ _apk_info = ota_get_apk_info()
@@ -2017,22 +2020,23 @@ screen ota_theater():
                         size 24
                         color "#FFF8EE"
 
-            ## 顶部 3 大纯中文切换页签：追更剧集 / 可选语音包 / 本体与热补丁
+            ## 顶部 4 大等宽纯中文切换页签：追更剧集 / 美术扩展包 / 可选语音包 / 本体与热补丁
             hbox:
-                spacing 18
+                spacing 14
                 textbutton _("追更剧集"):
-                    style "prefs_top_tab"
-                    xsize 462
+                    style "ota_top_tab"
                     action SetVariable("ui_ota_tab", "episodes")
                     selected (ui_ota_tab == "episodes")
-                textbutton _("可选语音包（已装 [_vp_inst_cnt]）"):
-                    style "prefs_top_tab"
-                    xsize 462
+                textbutton (_("美术扩展包 ★") if _ap_pending_cnt > 0 else _("美术扩展包")):
+                    style "ota_top_tab"
+                    action SetVariable("ui_ota_tab", "assets")
+                    selected (ui_ota_tab == "assets")
+                textbutton (_("可选语音包 ([_vp_inst_cnt])") if _vp_inst_cnt > 0 else _("可选语音包")):
+                    style "ota_top_tab"
                     action SetVariable("ui_ota_tab", "voice")
                     selected (ui_ota_tab == "voice")
                 textbutton (_("本体与热补丁 ★") if (_apk_info["has_update"] or _hp_info["has_update"] or _hp_info["ready_restart"]) else _("本体与热补丁")):
-                    style "prefs_top_tab"
-                    xsize 462
+                    style "ota_top_tab"
                     action SetVariable("ui_ota_tab", "system")
                     selected (ui_ota_tab == "system")
 
@@ -2084,6 +2088,30 @@ screen ota_theater():
 
             ## 页签 1：追更剧集（清爽大按钮月份筛选条 + 含故事内日期的剧集卡片）
             if ui_ota_tab == "episodes":
+                ## 温柔提示条：若存在未下载的美术扩展包，提供快捷跳转（不阻断直接观看）
+                if _ap_pending_cnt > 0:
+                    frame:
+                        background Solid("#1A355CE0")
+                        padding (20, 10, 20, 10)
+                        xsize 1420
+                        hbox:
+                            xfill True
+                            yalign 0.5
+                            spacing 16
+                            text _("✦ 有 [_ap_pending_cnt] 个美术扩展包待下载：一键解锁 20 张全新校园场景与 32 款角色定制表情（不下载也可直接流畅观看）"):
+                                font gui.bold_text_font
+                                size 21
+                                color "#FCEABC"
+                                yalign 0.5
+                                xmaximum 1140
+                            textbutton _("去下载美术包"):
+                                style "ota_play_btn"
+                                xsize 210
+                                ysize 46
+                                xalign 1.0
+                                yalign 0.5
+                                action SetVariable("ui_ota_tab", "assets")
+
                 ## 月份筛选条（支持未来 104 集按月归类不杂乱）
                 frame:
                     background Solid("#0F2342C8")
@@ -2113,7 +2141,7 @@ screen ota_theater():
 
                 viewport:
                     xsize 1420
-                    ysize 586
+                    ysize (514 if _ap_pending_cnt > 0 else 586)
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2279,7 +2307,131 @@ screen ota_theater():
                                                     activate_sound gui.sfx_confirm
                                                     action Function(ota_download_episode_async, ep)
 
-            ## 页签 2：可选语音包（明确声明默认不下载，随时按需下载或删除释放空间）
+            ## 页签 2：美术扩展包（全量常驻共享场景与表情包，一键下载或释放空间）
+            elif ui_ota_tab == "assets":
+                frame:
+                    background Solid("#142C52DE")
+                    padding (28, 16, 28, 16)
+                    xsize 1420
+                    hbox:
+                        xfill True
+                        yalign 0.5
+                        spacing 20
+                        vbox:
+                            spacing 6
+                            xmaximum 920
+                            text _("全量常驻美术扩展包（场景 · 角色定制表情）") font gui.name_text_font size 28 color "#FCEABC"
+                            text _("表情差分与场景扩展包为全量共享资源，下载一次后全剧集通用，无需按集重复下载。") font gui.bold_text_font size 23 color "#FFF8EE"
+                            text _("未下载扩展包时剧集仍可正常播放并自动柔和降级；下载后立刻解锁 20 张新校园场景与 32 款专属微表情。") size 20 color "#CFE4FA"
+                        vbox:
+                            xalign 1.0
+                            yalign 0.5
+                            if _ap_pending_cnt > 0:
+                                textbutton _("↓ 一键下载全部可用扩展包（[_ap_pending_cnt]）"):
+                                    style "ota_watch_btn"
+                                    xsize 410
+                                    ysize 66
+                                    sensitive (not _busy)
+                                    activate_sound gui.sfx_confirm
+                                    action Function(ota_download_all_ready_asset_packs_async)
+                            else:
+                                textbutton _("✓ 全部美术扩展包已是最新"):
+                                    style "prefs_flat_tab"
+                                    xsize 360
+                                    ysize 66
+                                    sensitive False
+
+                viewport:
+                    xsize 1420
+                    ysize 500
+                    scrollbars "vertical"
+                    mousewheel True
+                    draggable True
+                    pagekeys True
+
+                    vbox:
+                        spacing 14
+                        xsize 1388
+
+                        if not _asset_packs:
+                            frame:
+                                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                padding (36, 30, 36, 30)
+                                xsize 1384
+                                vbox:
+                                    spacing 12
+                                    text _("尚未同步美术扩展包清单") font gui.bold_text_font size 30 color "#FCEABC"
+                                    text _("点击上方「一键检查更新」，即可查看并下载最新日系校园场景包与四女主定制表情包。") size 24 color "#D2E8FF" xmaximum 1300
+                        else:
+                            for _ap in _asset_packs:
+                                $ _apid = _ap.get("id", "")
+                                $ _aptitle = _ap.get("title", _apid)
+                                $ _apdesc = _ap.get("description", "")
+                                $ _apinst = bool(_ap.get("is_installed"))
+                                $ _apstatus = str(_ap.get("status") or "coming_soon")
+                                $ _ap_dl = bool(_snap.get("downloading") and _snap.get("downloading_asset_id") == _apid)
+                                $ _ap_rsz = _ap.get("remote_size_str", "敬请期待")
+                                $ _ap_lsz = _ap.get("local_size_str", "0 字节")
+
+                                frame:
+                                    background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                    padding (32, 20, 32, 20)
+                                    xsize 1384
+                                    hbox:
+                                        xfill True
+                                        yalign 0.5
+                                        spacing 20
+                                        vbox:
+                                            spacing 8
+                                            xmaximum 940
+                                            hbox:
+                                                spacing 14
+                                                yalign 0.5
+                                                text "[_aptitle]" font gui.bold_text_font size 28 color "#FFF8EE" xmaximum 680
+                                                if _apinst:
+                                                    text _("✓ 全量常驻 · 已安装") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                elif _apstatus == "ready" and _ap.get("url"):
+                                                    text _("★ 可下载") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                else:
+                                                    text _("⏳ 制作中") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
+                                            text "[_apdesc]" size 22 color "#D4E8FF" xmaximum 920 line_spacing 5
+                                            if _apinst:
+                                                text "本地占用：[_ap_lsz]  ·  全量常驻，全剧集共享复用" size 20 color "#FCEABC"
+                                            elif _apstatus == "ready" and _ap.get("url"):
+                                                text "扩展包体积：[_ap_rsz]  ·  下载一次，全剧集通用" size 20 color "#A4C8EC"
+                                            else:
+                                                text "扩展包体积：敬请期待  ·  后续上线后可一键下载" size 20 color "#8EAED2"
+
+                                        vbox:
+                                            xalign 1.0
+                                            yalign 0.5
+                                            spacing 10
+                                            if _apinst:
+                                                textbutton _("删除释放空间"):
+                                                    style "prefs_flat_tab"
+                                                    xsize 280
+                                                    ysize 66
+                                                    sensitive (not _busy)
+                                                    action Confirm(
+                                                        _("确定删除美术扩展包「[_aptitle]」以释放空间吗？（不影响剧集进度与存档，随时可重新下载）"),
+                                                        Function(ota_delete_asset_pack, _apid),
+                                                    )
+                                            elif _apstatus == "ready" and _ap.get("url"):
+                                                textbutton (_("下载中…") if _ap_dl else _("↓ 立即下载")):
+                                                    style "ota_play_btn"
+                                                    xsize 280
+                                                    ysize 66
+                                                    sensitive (not _busy)
+                                                    activate_sound gui.sfx_confirm
+                                                    action Function(ota_download_asset_pack_async, _apid)
+                                            else:
+                                                textbutton _("敬请期待"):
+                                                    style "prefs_flat_tab"
+                                                    xsize 280
+                                                    ysize 66
+                                                    sensitive False
+
+            ## 页签 3：可选语音包（明确声明默认不下载，随时按需下载或删除释放空间）
             elif ui_ota_tab == "voice":
                 frame:
                     background Solid("#142C52DE")
@@ -2531,6 +2683,14 @@ style ota_watch_btn_text:
     idle_color "#FFFDF8"
     hover_color "#FCEABC"
     insensitive_color "#88A4C488"
+
+style ota_top_tab is prefs_top_tab:
+    xsize 345
+    ysize 68
+    padding (10, 8, 10, 8)
+
+style ota_top_tab_text is prefs_top_tab_text:
+    size 28
 
 style ota_route_btn is button:
     ysize 48

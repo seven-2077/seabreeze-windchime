@@ -6,7 +6,7 @@
   "title": "斜阳自习室与偷渡的草莓奶冻",
   "subtitle": "《汐见书签与秋樱微光》第 2 集",
   "synopsis": "次日放学后的汐见书阁迎来首次大扫除与斜阳自习！白猫波子竟从西窗白纱帘后扒出穗花偷藏的秋季限定草莓白桃奶冻，风纪委员星野凛音「只尝一口检查违禁品」却被白露栞精准冷吐槽拆穿；暮色中到访的老站长宗介，也首次揭晓了旧借书卡上浅蓝钢笔字的主人——三十年前初代图书委员「朝雾澄子」之名。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "release_date": "2026-12-09",
   "pack_type": "formal",
   "script": [
@@ -108,7 +108,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "right",
       "anim": "shy"
     },
@@ -143,7 +143,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "blush_pout",
       "pos": "left",
       "anim": "hop"
     },
@@ -213,7 +213,7 @@
     },
     {
       "op": "bg",
-      "name": "corridor_dusk",
+      "name": "corridor_sea_day",
       "transition": "ocean_dissolve",
       "particles": "bokeh"
     },
@@ -241,7 +241,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "surprised",
+      "expr": "surprised_fluster",
       "pos": "center",
       "anim": "shock"
     },
@@ -254,7 +254,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_shy",
       "pos": "midright",
       "anim": "shy"
     },
@@ -353,7 +353,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "sunlight_fade",
       "particles": "both"
     },
@@ -381,7 +381,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "thinking_focus",
       "pos": "right",
       "anim": "breathe"
     },
@@ -423,7 +423,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "surprised",
+      "expr": "surprised_stiff",
       "pos": "right",
       "anim": "shock"
     },
@@ -463,7 +463,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "neutral",
+      "expr": "thinking_read",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -489,7 +489,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "blush",
+      "expr": "blush_avert",
       "pos": "midright",
       "anim": "shy"
     },
@@ -539,7 +539,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "sunset_fade",
       "particles": "both"
     },
@@ -616,7 +616,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "right",
       "anim": "shy"
     },
@@ -639,7 +639,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "smile",
+      "expr": "thinking_note",
       "pos": "left",
       "anim": "breathe"
     },
@@ -658,7 +658,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_cover",
       "pos": "left",
       "anim": "shy"
     },
@@ -777,7 +777,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "pout_strict",
       "pos": "right",
       "anim": "shock"
     },
@@ -802,7 +802,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "sad",
+      "expr": "sad_teary",
       "pos": "midleft",
       "anim": "shy"
     },
@@ -972,7 +972,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "deadpan_tease",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -1011,7 +1011,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_melting",
       "pos": "right",
       "anim": "shock"
     },
@@ -1148,7 +1148,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "ocean_dissolve",
       "particles": "both"
     },
@@ -1176,7 +1176,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "smile",
+      "expr": "smile_sweet",
       "pos": "left",
       "anim": "breathe"
     },
@@ -1195,7 +1195,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_cover",
       "pos": "left",
       "anim": "shy"
     },
@@ -1354,7 +1354,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "smile",
+      "expr": "happy_proud",
       "pos": "right",
       "anim": "breathe"
     },
@@ -1504,7 +1504,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "smile_closed",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -1579,7 +1579,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "smile",
+      "expr": "smile_dere",
       "pos": "right",
       "anim": "breathe"
     },
@@ -1604,7 +1604,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "happy",
+      "expr": "cheer_encourage",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -1920,7 +1920,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "sunlight_fade",
       "particles": "bokeh"
     },
@@ -1932,7 +1932,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "happy_wink",
       "pos": "left",
       "anim": "hop"
     },
@@ -2009,7 +2009,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "right",
       "anim": "shy"
     },

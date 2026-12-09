@@ -6,7 +6,7 @@
   "title": "海风旧书阁的押花借书卡",
   "subtitle": "《汐见书签与秋樱微光》初回特别篇",
   "synopsis": "盛夏琉璃风铃展落幕后的初秋新学期，旧校舍二楼的「汐见书阁」面临拆除危机。浅羽穗花递来第一枚秋樱押花书签、星野凛音悄悄塞来星形手写笔记、而三十年前的《海风诗抄》中竟浮现了泛着暖金微光的「1 / 7」旧借书卡……",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "release_date": "2026-12-08",
   "script": [
     {
@@ -68,7 +68,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "happy_wink",
       "pos": "center",
       "anim": "hop"
     },
@@ -180,7 +180,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "right",
       "anim": "shy"
     },
@@ -206,7 +206,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "sunlight_fade",
       "particles": "both"
     },
@@ -257,7 +257,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "blush",
+      "expr": "blush_shy",
       "pos": "center",
       "anim": "shy"
     },
@@ -276,7 +276,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "smile",
+      "expr": "smile_sweet",
       "pos": "center",
       "anim": "breathe"
     },
@@ -359,7 +359,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "smile_closed",
       "pos": "right",
       "anim": "breathe"
     },
@@ -389,7 +389,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "neutral",
+      "expr": "deadpan_tease",
       "pos": "right",
       "anim": "breathe"
     },
@@ -415,7 +415,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "teasing_grin",
       "pos": "left",
       "anim": "hop"
     },
@@ -428,7 +428,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "neutral",
+      "expr": "pout_strict",
       "pos": "right",
       "anim": "shock"
     },
@@ -463,7 +463,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_tsun",
       "pos": "center",
       "anim": "shy"
     },
@@ -569,7 +569,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "happy",
+      "expr": "surprised_sparkle",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -625,7 +625,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "surprised",
+      "expr": "surprised_blink",
       "pos": "center",
       "anim": "breathe"
     },
@@ -683,14 +683,14 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_dusk",
+      "name": "library_dusk",
       "transition": "dream_fade",
       "particles": "both"
     },
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "happy_gentle",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -703,7 +703,7 @@
     {
       "op": "show",
       "who": "honoka",
-      "expr": "happy",
+      "expr": "cheer_encourage",
       "pos": "midleft",
       "anim": "hop"
     },
@@ -731,7 +731,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "smile",
+      "expr": "smile_dere",
       "pos": "right",
       "anim": "breathe"
     },
@@ -769,7 +769,7 @@
     },
     {
       "op": "bg",
-      "name": "slope_dusk",
+      "name": "tram_dusk",
       "transition": "sunset_fade",
       "particles": "bokeh"
     },
@@ -791,7 +791,7 @@
     {
       "op": "show",
       "who": "hina",
-      "expr": "smile",
+      "expr": "sleepy_yawn",
       "pos": "center",
       "anim": "breathe"
     },
@@ -845,7 +845,7 @@
     },
     {
       "op": "bg",
-      "name": "conservatory_day",
+      "name": "library_day",
       "transition": "sunlight_fade",
       "particles": "bokeh"
     },
@@ -895,7 +895,7 @@
     {
       "op": "show",
       "who": "shiori",
-      "expr": "smile",
+      "expr": "deadpan_tease",
       "pos": "midright",
       "anim": "breathe"
     },
@@ -908,7 +908,7 @@
     {
       "op": "show",
       "who": "rion",
-      "expr": "blush",
+      "expr": "blush_melting",
       "pos": "right",
       "anim": "shock"
     },

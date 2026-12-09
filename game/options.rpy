@@ -199,7 +199,10 @@ init 5 python:
     layout.FAST_SKIP_SEEN = "确定要快进至下一个选项吗？"
     layout.FAST_SKIP_UNSEEN = "确定要跳过未读内容至下一个选项吗？"
 
-## 默认阅读偏好
+## 默认阅读偏好与手机端贴图缓存/预读调优
+## 显式设定 256MB 贴图缓存与 24 句预读，兼顾 40 场景 + 56 立绘流畅切换与内存安全，翻页零顿挫
+define config.image_cache_size_mb = 256
+define config.predict_statements = 24
 default preferences.text_cps = 36
 default preferences.afm_time = 12
 default preferences.gl_tearing = False
