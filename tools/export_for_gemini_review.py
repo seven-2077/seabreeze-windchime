@@ -26,6 +26,8 @@ SPEAKER_NAMES = {
     "kotoha": "橘琴叶",
     "sosuke": "海原宗介",
     "ramune": "波子（白猫）",
+    "saku": "雾岛朔",
+    "saku_unknown": "青年",
     "narrator": "旁白",
     "": "旁白",
     None: "旁白",

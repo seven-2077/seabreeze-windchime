@@ -26,6 +26,8 @@ init python:
             "kotoha": kotoha,
             "sosuke": sosuke,
             "ramune": ramune,
+            "saku": saku,
+            "saku_unknown": saku_unknown,
         }
         k = str(who_key).strip().lower()
         if k in mapping:
@@ -78,6 +80,8 @@ init python:
         return mapping.get(str(anim_name).strip().lower())
 
     def _ota_load_local_image(ep_dir, sub_candidates, scale_to_1080=False, sprite_zoom=None):
+        if not ep_dir:
+            return None
         for rel in sub_candidates:
             full = os.path.join(ep_dir, rel)
             if os.path.isfile(full):
@@ -290,15 +294,27 @@ init python:
         ("deadpan", "neutral"),
     )
 
+    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "takumi", "kotoha", "sosuke", "ramune"))
+
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
         e = str(expr or "neutral").strip().lower()
+        if not w:
+            return None
         cands = [
             os.path.join("sprites", f"{w}_{e}.webp"),
             os.path.join("sprites", f"{w}_{e}.png"),
             f"{w}_{e}.webp",
             f"{w}_{e}.png",
         ]
+        ## 若新角色仅先出了一套基准立绘（如 saku_default_gentle），允许其他表情平滑回退
+        if w == "saku" and e != "default_gentle":
+            cands.extend([
+                os.path.join("sprites", f"{w}_default_gentle.webp"),
+                os.path.join("sprites", f"{w}_default_gentle.png"),
+                f"{w}_default_gentle.webp",
+                f"{w}_default_gentle.png",
+            ])
         ## 1) 本集包内优先
         local = _ota_load_local_image(ep_dir, cands, sprite_zoom=0.68)
         if local is not None:
@@ -328,6 +344,8 @@ init python:
             return ("image", (w, fb_expr))
         if renpy.has_image((w, e), exact=True):
             return ("image", (w, e))
+        if w == "saku" and renpy.has_image((w, "default_gentle"), exact=True):
+            return ("image", (w, "default_gentle"))
         if renpy.has_image((w, "neutral"), exact=True):
             return ("image", (w, "neutral"))
         return None
@@ -364,8 +382,9 @@ init python:
                 elif op == "cg":
                     _ota_resolve_cg(ep_dir, step.get("name"))
                 elif op == "show":
-                    sp = _ota_resolve_sprite(ep_dir, step.get("who"), step.get("expr"))
-                    if sp is None:
+                    who_k = str(step.get("who") or "").strip().lower()
+                    sp = _ota_resolve_sprite(ep_dir, who_k, step.get("expr"))
+                    if sp is None and who_k not in _OTA_OPTIONAL_SPRITE_CHARS:
                         raise ValueError(f"立绘未解析：{step.get('who')} {step.get('expr')}")
                 elif op == "bgm":
                     nm = step.get("name")

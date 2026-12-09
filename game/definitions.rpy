@@ -129,6 +129,8 @@ init -1 python:
         "橘 琴叶": "kotoha", "橘 琴葉": "kotoha",
         "海原 宗介": "sosuke",
         "波子（白猫）": "ramune", "ラムネ": "ramune",
+        "雾岛朔": "saku", "雾岛 朔": "saku", "霧島朔": "saku", "霧島 朔": "saku",
+        "青年": "saku_unknown",
     }
 
     SPEAKER_BILINGUAL_TEXT = {
@@ -141,6 +143,8 @@ init -1 python:
         "kotoha": ("橘 琴葉", "橘 琴叶"),
         "sosuke": ("海原 宗介", "海原 宗介"),
         "ramune": ("ラムネ", "波子（白猫）"),
+        "saku": ("霧島 朔", "雾岛朔"),
+        "saku_unknown": ("青年", "青年"),
     }
 
     def _resolve_speaker_id(who):
@@ -196,6 +200,8 @@ init -1 python:
         "honoka": "#FFB3C6",  # 温柔樱粉
         "rion": "#8E9BFF",    # 银蓝星紫
         "haruma": "#7ED6DF",  # 海风晴青
+        "saku": "#6B8E78",    # 橄榄书卷绿
+        "saku_unknown": "#6B8E78",  # 橄榄书卷绿
     }
 
     def get_speaker_accent_color(who):
@@ -217,6 +223,8 @@ init -1 python:
             return "#8E9BFF"
         if "haruma" in wl or "夏川" in w or "晴真" in w:
             return "#7ED6DF"
+        if "saku" in wl or "雾岛" in w or "霧島" in w:
+            return "#6B8E78"
         return "#FCEABC"
 
     def _has_leading_quote(s):
@@ -713,6 +721,8 @@ define takumi = Character("藤堂 拓海", color="#7CC49E", ctc="ctc_chime_anim"
 define kotoha = Character("橘 琴叶", color="#F5B971", ctc="ctc_chime_anim", ctc_position="nestled")
 define sosuke = Character("海原 宗介", color="#C8B89E", ctc="ctc_chime_anim", ctc_position="nestled")
 define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_anim", ctc_position="nestled")
+define saku = Character("雾岛朔", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
+define saku_unknown = Character("青年", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
 
 ## ---------------------------------------------------------------------------
 ## 8. 存档 Schema 版本幂等迁移引擎（平滑兼容 v0/v1/v2/v3 老存档，绝不丢进度）

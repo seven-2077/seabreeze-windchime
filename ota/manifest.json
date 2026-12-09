@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T08:15:00Z",
+  "updated_at": "2026-12-09T09:01:50Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -182,6 +182,42 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
+      ]
+    },
+    {
+      "id": "s2_ep07",
+      "season": 2,
+      "episode": 7,
+      "code": "S2 · EP.07",
+      "title": "骤雨中的无人海滨站、油纸旧书与暗房微光",
+      "subtitle": "《汐见书签与秋樱微光》第 7 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月12日",
+      "tags": [
+        "全员",
+        "白露栞",
+        "日向阳菜",
+        "浅羽穗花",
+        "星野凛音",
+        "藤堂拓海",
+        "雾岛朔"
+      ],
+      "synopsis": "九月十二日周六，距秋季摸底小测仅剩四天。上午众人穿着初秋长袖校服在汐见书阁自习，晴真将洗净熨平的浅樱棉手帕还给浅羽穗花，藤堂拓海带两位外班同学签下打卡本使外班来访推进至四人后便溜去拍电车，中午星野凛音汇合，五人同赴临海无人小站。不料骤雨突至、列车晚点，五人在木质候车亭玩起雨声英语抢答赛，更偶遇怀护油纸旧书的「海猫旧书店」年轻店主雾岛朔。白露栞认出与周二回执一致的深蓝橡皮章，罕见主动攀谈，不仅畅聊手工补脊与绝版诗集，更听闻三十年前爱在书脊画蓝星的常客旧闻，收下手绘老巷名片。雨过天晴后，阳菜拉晴真顺路去「潮音老照相馆」取回暑假日常胶片，走过飘着豆腐汤香气的秋樱小径，最终全员在白帆咖啡屋攻克英语长难句，也迎来了下周三高三副会长神崎学姐抽查书阁台账的新悬念。",
+      "recap_lines": [
+        "九月八日周二，拓海与高一园艺社同学先后签下外班打卡（2/30），众人更在中庭旧木箱找回朝雾澄子星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执。",
+        "放学逛完站前商场并捧着热可乐饼走过暮色坡道后，四人在临海站台约好周六上午书阁自习，午后全员穿校服去白帆咖啡屋攻克英语长难句。",
+        "九月十二日周六，距秋季摸底小测仅剩四天，初秋阵雨将至，五人即将踏上临海无人站台，迎来意料之外的雨中奇遇。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 44967,
+      "sha256": "834af0a2bcf1115845dfe1a1c67cd6ec330714dc26031ca5c4e0e35ff0e09ebb",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
       ]
     }
   ],
