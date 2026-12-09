@@ -132,6 +132,7 @@ init -1 python:
         "雾岛朔": "saku", "雾岛 朔": "saku", "霧島朔": "saku", "霧島 朔": "saku",
         "青年": "saku_unknown",
         "神崎凪纱": "nagisa", "神崎 凪纱": "nagisa", "神崎凪紗": "nagisa", "神崎 凪紗": "nagisa",
+        "日向美咲": "misaki", "日向 美咲": "misaki",
         "邻座男生": "classmate_a", "隣の席の男子": "classmate_a",
         "隔壁班女生": "classmate_b", "隣クラスの女子": "classmate_b",
     }
@@ -149,6 +150,7 @@ init -1 python:
         "saku": ("霧島 朔", "雾岛朔"),
         "saku_unknown": ("青年", "青年"),
         "nagisa": ("神崎凪紗", "神崎凪纱"),
+        "misaki": ("日向美咲", "日向美咲"),
         "classmate_a": ("隣の席の男子", "邻座男生"),
         "classmate_b": ("隣クラスの女子", "隔壁班女生"),
     }
@@ -209,6 +211,7 @@ init -1 python:
         "saku": "#6B8E78",    # 橄榄书卷绿
         "saku_unknown": "#6B8E78",  # 橄榄书卷绿
         "nagisa": "#5B7399",  # 冷靛蓝
+        "misaki": "#F2B880",  # 暖栗蜜柑色
     }
 
     def get_speaker_accent_color(who):
@@ -220,6 +223,8 @@ init -1 python:
             return SPEAKER_ACCENT_COLORS[sid]
         w = str(who).strip()
         wl = w.lower()
+        if "misaki" in wl or "美咲" in w:
+            return "#F2B880"
         if "hina" in wl or "日向" in w or "阳菜" in w or "陽菜" in w:
             return "#FF9F45"
         if "shiori" in wl or "白露" in w or "栞" in w:
@@ -518,6 +523,7 @@ init 2 python:
         ("cosmos_path_dusk", "images/bg/bg_cosmos_path_dusk", "images/bg/bg_slope_dusk"),
         ("shrine_autumn_dusk", "images/bg/bg_shrine_autumn_dusk", "images/bg/bg_slope_dusk"),
         ("station_platform_dusk", "images/bg/bg_station_platform_dusk", "images/bg/bg_station_rain"),
+        ("gymnasium_day", "images/bg/bg_gymnasium_day", "images/bg/bg_classroom_day"),
     ]
     for tag, base_p, fb_p in _BG_CONTRACT:
         src = _resolve_image_asset(base_p, fb_p)
@@ -733,6 +739,7 @@ define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_
 define saku = Character("雾岛朔", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
 define saku_unknown = Character("青年", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
 define nagisa = Character("神崎凪纱", color="#5B7399", ctc="ctc_chime_anim", ctc_position="nestled")
+define misaki = Character("日向美咲", color="#F2B880", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_a = Character("邻座男生", color="#B8C9DB", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_b = Character("隔壁班女生", color="#D8B8C8", ctc="ctc_chime_anim", ctc_position="nestled")
 

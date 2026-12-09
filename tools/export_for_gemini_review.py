@@ -29,6 +29,7 @@ SPEAKER_NAMES = {
     "saku": "雾岛朔",
     "saku_unknown": "青年",
     "nagisa": "神崎凪纱",
+    "misaki": "日向美咲",
     "classmate_a": "邻座男生",
     "classmate_b": "隔壁班女生",
     "narrator": "旁白",

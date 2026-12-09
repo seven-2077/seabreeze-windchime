@@ -29,6 +29,7 @@ init python:
             "saku": saku,
             "saku_unknown": saku_unknown,
             "nagisa": nagisa,
+            "misaki": misaki,
             "classmate_a": classmate_a,
             "classmate_b": classmate_b,
         }
@@ -178,6 +179,7 @@ init python:
         "cosmos_path_dusk": "slope_dusk",
         "shrine_autumn_dusk": "slope_dusk",
         "station_platform_dusk": "station_rain",
+        "gymnasium_day": "classroom_day",
     }
 
     def _ota_resolve_bg(ep_dir, name):
@@ -297,7 +299,7 @@ init python:
         ("deadpan", "neutral"),
     )
 
-    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "classmate_a", "classmate_b", "takumi", "kotoha", "sosuke", "ramune"))
+    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "misaki", "classmate_a", "classmate_b", "takumi", "kotoha", "sosuke", "ramune"))
 
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
@@ -317,6 +319,13 @@ init python:
                 os.path.join("sprites", f"{w}_default_gentle.png"),
                 f"{w}_default_gentle.webp",
                 f"{w}_default_gentle.png",
+            ])
+        if w == "misaki" and e != "default_warm":
+            cands.extend([
+                os.path.join("sprites", f"{w}_default_warm.webp"),
+                os.path.join("sprites", f"{w}_default_warm.png"),
+                f"{w}_default_warm.webp",
+                f"{w}_default_warm.png",
             ])
         ## 1) 本集包内优先
         local = _ota_load_local_image(ep_dir, cands, sprite_zoom=0.68)
@@ -349,6 +358,8 @@ init python:
             return ("image", (w, e))
         if w == "saku" and renpy.has_image((w, "default_gentle"), exact=True):
             return ("image", (w, "default_gentle"))
+        if w == "misaki" and renpy.has_image((w, "default_warm"), exact=True):
+            return ("image", (w, "default_warm"))
         if renpy.has_image((w, "neutral"), exact=True):
             return ("image", (w, "neutral"))
         return None
