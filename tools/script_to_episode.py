@@ -489,6 +489,11 @@ def main() -> int:
 
     preserved, created = assign_immutable_step_ids(data, prev_data)
 
+    if isinstance(prev_data, dict):
+        for meta_k in ("month", "month_label", "story_date", "tags", "recap_lines"):
+            if meta_k not in data and prev_data.get(meta_k) is not None:
+                data[meta_k] = prev_data[meta_k]
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

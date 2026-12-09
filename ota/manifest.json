@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T07:23:57Z",
+  "updated_at": "2026-12-09T07:44:50Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -147,6 +147,41 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+      ]
+    },
+    {
+      "id": "s2_ep05",
+      "season": 2,
+      "episode": 5,
+      "code": "S2 · EP.05",
+      "title": "周一的书阁备案与摸底考作战",
+      "subtitle": "《汐见书签与秋樱微光》第 5 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月7日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞",
+        "藤堂拓海"
+      ],
+      "synopsis": "九月七日周一，星野凛音佩戴新银蓝星形发夹端庄返校，午休验收晴真的数学错题本并兑现抹茶硬糖奖励。放学后五人向教导处递交企划书，获批《汐见书阁读书会临时活动备案受理回执》，同时也领下了「十月底前攒够 30 人次外班同学打卡」的硬考核指标。随后全员清点普通架位、记挂着朝雾澄子目录上的带星号缺本清单，在斜阳书阁正式打响距摸底考仅剩九天的互助复习作战，并在傍晚电车归途中迎来干净利落的初秋约定。",
+      "recap_lines": [
+        "九月六日周日，众人与橘琴叶在汐见书阁及海景走廊为星野凛音举办了十七岁秘密读书茶会。",
+        "全员合送全新银蓝琉璃星形发夹，晴真在暮色独处时揭晓书阁斜阳胶片侧脸照，并亲手替凛音换戴新发夹。",
+        "周一放学后，五人将携齐心准备的企划书前往教导处递交「汐见书阁读书会」临时活动备案，并打响摸底考九天作战。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 25667,
+      "sha256": "466185813d07d3c36f4ad3a18d52fd5f70575d33fa8ffa1bf59b75159465c7cf",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
       ]
     }
   ],
