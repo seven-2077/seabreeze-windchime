@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
+import sys
 import time
 import zipfile
 from pathlib import Path
@@ -20,6 +22,7 @@ SOURCE_DIR = OTA_DIR / "source"
 EPISODES_DIR = OTA_DIR / "episodes"
 MANIFEST_PATH = OTA_DIR / "manifest.json"
 ANDROID_JSON = PROJECT_ROOT / "android.json"
+STORY_CHECK_PY = PROJECT_ROOT / "story_memory" / "07_tools" / "check.py"
 
 REPO_OWNER = "seven-2077"
 REPO_NAME = "seabreeze-windchime"
@@ -44,6 +47,23 @@ VALID_OPS = {
 }
 
 ASSET_SUBDIRS = ("bg", "cg", "sprites", "bgm", "sfx", "voice")
+
+
+def run_story_memory_gate() -> None:
+    """Hard gate: run story_memory/07_tools/check.py before packaging any episode."""
+    if not STORY_CHECK_PY.is_file():
+        raise SystemExit(f"[BLOCKED] 缺少故事记忆一致性门禁脚本：{STORY_CHECK_PY}")
+    print("==> [Gate 1/2] Running story_memory/07_tools/check.py ...")
+    proc = subprocess.run(
+        [sys.executable, str(STORY_CHECK_PY)],
+        cwd=str(PROJECT_ROOT),
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise SystemExit(
+            f"[BLOCKED] story_memory/07_tools/check.py 未通过（exit={proc.returncode}），拒绝打包发布！请先修复上述 FAIL 项。"
+        )
+    print("==> [Gate 1/2] PASSED (0 FAIL)\n")
 
 
 def read_apk_version() -> str:
@@ -250,6 +270,7 @@ def publish_one(ep_id: str) -> dict:
         "release_date": str(data.get("release_date") or time.strftime("%Y-%m-%d")),
         "size_bytes": size_bytes,
         "sha256": sha256,
+        "revoked": bool(data.get("revoked", False)),
         "url": primary_url,
         "fallback_urls": fallback_urls,
     }
@@ -270,9 +291,11 @@ def main() -> None:
     if not targets:
         raise SystemExit("请指定剧集 ID（例如：python tools/publish_episode.py s2_ep01）或传入 --all")
 
+    run_story_memory_gate()
+
     updated: dict[str, dict] = {}
     for ep_id in targets:
-        print(f"\n==> Publishing episode: {ep_id}")
+        print(f"\n==> [Gate 2/2] Publishing episode: {ep_id}")
         entry = publish_one(ep_id)
         updated[entry["id"]] = entry
 
