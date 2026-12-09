@@ -32,6 +32,10 @@ init python:
             "misaki": misaki,
             "classmate_a": classmate_a,
             "classmate_b": classmate_b,
+            "c_boy": c_boy,
+            "neighbor_girl_a": neighbor_girl_a,
+            "neighbor_girl_b": neighbor_girl_b,
+            "referee": referee,
         }
         k = str(who_key).strip().lower()
         if k in mapping:
@@ -299,7 +303,7 @@ init python:
         ("deadpan", "neutral"),
     )
 
-    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "misaki", "classmate_a", "classmate_b", "takumi", "kotoha", "sosuke", "ramune"))
+    _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "misaki", "classmate_a", "classmate_b", "c_boy", "neighbor_girl_a", "neighbor_girl_b", "referee", "takumi", "kotoha", "sosuke", "ramune"))
 
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()

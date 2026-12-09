@@ -32,6 +32,10 @@ SPEAKER_NAMES = {
     "misaki": "日向美咲",
     "classmate_a": "邻座男生",
     "classmate_b": "隔壁班女生",
+    "c_boy": "C班排球男生",
+    "neighbor_girl_a": "隔壁班女生甲",
+    "neighbor_girl_b": "隔壁班女生乙",
+    "referee": "体育老师裁判",
     "narrator": "旁白",
     "": "旁白",
     None: "旁白",
@@ -46,10 +50,27 @@ def split_bilingual(raw: str) -> tuple[str, str]:
     return "", s
 
 
+def _format_affection_item(who_raw: str | None, delta: int | str) -> str:
+    who = SPEAKER_NAMES.get(who_raw, str(who_raw or ""))
+    return f"{who} `+{delta}`"
+
+
 def format_steps(steps: list[dict], indent: str = "") -> list[str]:
     lines: list[str] = []
+    pending_affs: list[str] = []
+
+    def flush_affs() -> None:
+        if pending_affs:
+            lines.append(f"{indent}【好感变化】" + "、".join(pending_affs))
+            pending_affs.clear()
+
     for st in steps:
         op = st.get("op")
+        if op == "affection":
+            pending_affs.append(_format_affection_item(st.get("who"), st.get("delta", 1)))
+            continue
+        if op in ("meta", "bg", "bgm", "show", "say", "choice"):
+            flush_affs()
         if op == "meta":
             lines.append(
                 f"\n{indent}> **时间/地点/天气**：{st.get('date', '')} · {st.get('location', '')}（{st.get('weather', '')}）"
@@ -86,15 +107,20 @@ def format_steps(steps: list[dict], indent: str = "") -> list[str]:
                 zh_lbl = opt.get("zh") or zh_lbl
                 ja_lbl = opt.get("ja") or ja_lbl
                 lines.append(f"{indent}#### 选项 {idx}：{zh_lbl}" + (f"（{ja_lbl}）" if ja_lbl else ""))
-                lines.extend(format_steps(opt.get("steps") or [], indent=indent + "  "))
+                opt_indent = indent + "  "
+                opt_lines = format_steps(opt.get("steps") or [], indent=opt_indent)
                 aff = opt.get("affection")
                 if isinstance(aff, list) and len(aff) >= 2:
-                    who = SPEAKER_NAMES.get(aff[0], str(aff[0]))
-                    lines.append(f"{indent}  【好感变化】{who} `+{aff[1]}`")
+                    primary = _format_affection_item(aff[0], aff[1])
+                    aff_prefix = f"{opt_indent}【好感变化】"
+                    if opt_lines and opt_lines[-1].startswith(aff_prefix):
+                        trailing = opt_lines.pop()[len(aff_prefix):]
+                        opt_lines.append(f"{aff_prefix}{primary}、{trailing}")
+                    else:
+                        opt_lines.append(f"{aff_prefix}{primary}")
+                lines.extend(opt_lines)
             lines.append(f"{indent}（分支汇回主线）\n")
-        elif op == "affection":
-            who = SPEAKER_NAMES.get(st.get("who"), st.get("who", ""))
-            lines.append(f"{indent}【好感变化】{who} `+{st.get('delta', 1)}`")
+    flush_affs()
     return lines
 
 

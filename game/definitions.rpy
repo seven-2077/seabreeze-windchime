@@ -135,6 +135,10 @@ init -1 python:
         "日向美咲": "misaki", "日向 美咲": "misaki",
         "邻座男生": "classmate_a", "隣の席の男子": "classmate_a",
         "隔壁班女生": "classmate_b", "隣クラスの女子": "classmate_b",
+        "C班排球男生": "c_boy", "C組バレー部男子": "c_boy", "Ｃ組バレー部男子": "c_boy",
+        "隔壁班女生甲": "neighbor_girl_a", "隣クラスの女子A": "neighbor_girl_a", "隣クラスの女子Ａ": "neighbor_girl_a",
+        "隔壁班女生乙": "neighbor_girl_b", "隣クラスの女子B": "neighbor_girl_b", "隣クラスの女子Ｂ": "neighbor_girl_b",
+        "体育老师裁判": "referee", "体育教師": "referee",
     }
 
     SPEAKER_BILINGUAL_TEXT = {
@@ -153,6 +157,10 @@ init -1 python:
         "misaki": ("日向美咲", "日向美咲"),
         "classmate_a": ("隣の席の男子", "邻座男生"),
         "classmate_b": ("隣クラスの女子", "隔壁班女生"),
+        "c_boy": ("C組バレー部男子", "C班排球男生"),
+        "neighbor_girl_a": ("隣クラスの女子A", "隔壁班女生甲"),
+        "neighbor_girl_b": ("隣クラスの女子B", "隔壁班女生乙"),
+        "referee": ("体育教師", "体育老师裁判"),
     }
 
     def _resolve_speaker_id(who):
@@ -742,6 +750,10 @@ define nagisa = Character("神崎凪纱", color="#5B7399", ctc="ctc_chime_anim",
 define misaki = Character("日向美咲", color="#F2B880", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_a = Character("邻座男生", color="#B8C9DB", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_b = Character("隔壁班女生", color="#D8B8C8", ctc="ctc_chime_anim", ctc_position="nestled")
+define c_boy = Character("C班排球男生", color="#A8C6DC", ctc="ctc_chime_anim", ctc_position="nestled")
+define neighbor_girl_a = Character("隔壁班女生甲", color="#D8B8C8", ctc="ctc_chime_anim", ctc_position="nestled")
+define neighbor_girl_b = Character("隔壁班女生乙", color="#CBBCE0", ctc="ctc_chime_anim", ctc_position="nestled")
+define referee = Character("体育老师裁判", color="#C6CFBF", ctc="ctc_chime_anim", ctc_position="nestled")
 
 ## ---------------------------------------------------------------------------
 ## 8. 存档 Schema 版本幂等迁移引擎（平滑兼容 v0/v1/v2/v3 老存档，绝不丢进度）
