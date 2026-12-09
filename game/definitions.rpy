@@ -190,6 +190,42 @@ init -1 python:
             return zh
         return f"{ja} / {zh}" if ja != zh else ja
 
+    SPEAKER_ACCENT_COLORS = {
+        "hina": "#FF9F45",    # 暖橘向日葵
+        "shiori": "#5CC8FF",  # 琉璃冰蓝
+        "honoka": "#FFB3C6",  # 温柔樱粉
+        "rion": "#8E9BFF",    # 银蓝星紫
+        "haruma": "#7ED6DF",  # 海风晴青
+    }
+
+    def get_speaker_accent_color(who):
+        """根据角色 ID 或中/日文显示名返回专属主题色（未知/配角回退暖香槟金）。"""
+        if not who:
+            return "#FCEABC"
+        sid = _resolve_speaker_id(who)
+        if sid in SPEAKER_ACCENT_COLORS:
+            return SPEAKER_ACCENT_COLORS[sid]
+        w = str(who).strip()
+        wl = w.lower()
+        if "hina" in wl or "日向" in w or "阳菜" in w or "陽菜" in w:
+            return "#FF9F45"
+        if "shiori" in wl or "白露" in w or "栞" in w:
+            return "#5CC8FF"
+        if "honoka" in wl or "浅羽" in w or "穗花" in w or "穂花" in w:
+            return "#FFB3C6"
+        if "rion" in wl or "星野" in w or "凛音" in w or "凜音" in w:
+            return "#8E9BFF"
+        if "haruma" in wl or "夏川" in w or "晴真" in w:
+            return "#7ED6DF"
+        return "#FCEABC"
+
+    def _has_leading_quote(s):
+        """检测对话文本去首空白后是否以日系/中文左引号开头，用于光学悬挂排版。"""
+        if not s:
+            return False
+        t = str(s).lstrip()
+        return bool(t) and t[0] in ("「", "『", "（", "“")
+
     ## -----------------------------------------------------------------------
     ## 3. ENGINE_CONTRACT 第 6 节标准全局辅助函数（100% 纯中文 + 自动检查点）
     ## -----------------------------------------------------------------------

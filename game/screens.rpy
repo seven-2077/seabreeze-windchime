@@ -91,14 +91,43 @@ style frame:
     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
 
 ## ---------------------------------------------------------------------------
-## 1. 核心双语对话框界面 (say) — 4 档可调字体严格防超框 + 无框名签 + 宽敞快捷栏
+## 1. 核心双语对话框界面 (say) — 番剧微透旁白 + 角色丝带 + 悬挂引号 + 单语黄金留白
 ## ---------------------------------------------------------------------------
+
+transform say_ribbon_glow:
+    alpha 0.85
+    block:
+        ease 1.6 alpha 0.94
+        ease 1.6 alpha 0.76
+        repeat
+
+transform say_ctc_breathe:
+    alpha 0.88
+    yoffset 0
+    block:
+        ease 0.85 yoffset -4 alpha 1.0
+        ease 0.85 yoffset 2 alpha 0.45
+        repeat
 
 screen say(who, what):
     style_prefix "say"
 
     $ store._last_say_who = who or ""
     $ store._last_say_what = what or ""
+    $ _is_narration = (who is None or str(who).strip() == "")
+    $ _accent_color = get_speaker_accent_color(who)
+    $ _ja_line, _zh_line = split_bilingual(what)
+    $ _is_bilingual = (persistent.text_mode == "bilingual" and _ja_line != _zh_line)
+    $ _bi_ja_sz, _bi_zh_sz, _mono_sz, _bi_gap, _bi_ls, _mono_ls = get_say_text_metrics()
+
+    $ _ja_sz = max(18, _bi_ja_sz - 2) if _is_narration else _bi_ja_sz
+    $ _zh_sz = max(18, _bi_zh_sz - 2) if _is_narration else _bi_zh_sz
+    $ _m_sz = max(18, _mono_sz - 2) if _is_narration else _mono_sz
+    $ _ja_ls = (_bi_ls + 2) if _is_narration else _bi_ls
+    $ _zh_ls = (max(2, _bi_ls - 1) + 2) if _is_narration else max(2, _bi_ls - 1)
+    $ _m_ls = (_mono_ls + 2) if _is_narration else _mono_ls
+    $ _primary_color = "#C9DFF5" if _is_narration else "#FFFFFF"
+    $ _secondary_color = "#B2CDE8" if _is_narration else "#D6ECFF"
 
     ## 左上角纯中文电影日历水签（留足挖孔屏安全边距 xpos 44）
     if show_hud_ribbon:
@@ -130,7 +159,7 @@ screen say(who, what):
                     text "[current_location]" size 25 color "#FFF8EE" font gui.bold_text_font outlines [(2, "#0C1830CC", 0, 2)] xmaximum 350
                     text "[current_date]" size 19 color "#FCEABCE6" outlines [(1, "#0C1830CC", 0, 1)] xmaximum 350
 
-    ## 底部核心对话框容器（1780×326 旧玻璃花房彩窗，兼容至 1.40x 超大字号绝不超框）
+    ## 底部核心对话框容器（1780×326 旧玻璃花房彩窗，旁白轻度提透 0.84 不跳框）
     window:
         id "window"
         xalign 0.5
@@ -138,7 +167,7 @@ screen say(who, what):
         yoffset -18
         xsize 1780
         ysize 326
-        background "gui/textbox/textbox_base.png"
+        background (Transform("gui/textbox/textbox_base.png", alpha=0.84) if _is_narration else "gui/textbox/textbox_base.png")
 
         ## 角落动态呼吸棱镜星芒装饰
         add Transform("gui/textbox/prism_sparkle.png", zoom=0.64) at prism_twinkle:
@@ -148,8 +177,8 @@ screen say(who, what):
             xpos 872
             ypos 28
 
-        ## 无边框渐变角色名签 + 边缘四向羽化磨砂光带 + 悬浮角色无框微标
-        if who is not None:
+        ## 无边框渐变角色名签 + 边缘四向羽化磨砂光带 + 悬浮角色无框微标（旁白自动隐藏）
+        if not _is_narration:
             $ _name_img = get_speaker_name_image(who, persistent.text_mode)
             $ _name_txt = get_speaker_display_name(who, persistent.text_mode)
             window:
@@ -176,54 +205,92 @@ screen say(who, what):
                         xmaximum 410
                         outlines [(3, "#0E1C38F0", 0, 0), (2, "#0A1428CC", 0, 3)]
 
-        ## 严格防超框对话安全文字区（显式 get_say_text_metrics() 动态字号 + 适配行距，兼容 1.40 超大档绝不裁切）
-        $ _ja_line, _zh_line = split_bilingual(what)
-        $ _bi_ja_sz, _bi_zh_sz, _mono_sz, _bi_gap, _bi_ls, _mono_ls = get_say_text_metrics()
+            ## 角色专属细丝带竖签（4px 宽，位于文本区左侧 18px 处，微光呼吸）
+            add Solid(_accent_color, xsize=4, ysize=(132 if _is_bilingual else 96)) at say_ribbon_glow:
+                xpos (164 if _is_bilingual else 202)
+                ypos (102 if _is_bilingual else 114)
 
-        fixed:
-            xpos 186
-            ypos 50
-            xsize 1320
-            ysize 256
+        ## 严格防超框对话安全文字区（光学悬挂引号：rest_indent + 负 xoffset 实现精确 -0.52*sz 左探且 0 裁剪）
+        if _is_bilingual:
+            $ _ja_hang = int(round(_ja_sz * 0.52)) if (not _is_narration and _has_leading_quote(_ja_line)) else 0
+            $ _zh_hang = int(round(_zh_sz * 0.52)) if (not _is_narration and _has_leading_quote(_zh_line)) else 0
+            fixed:
+                xpos 186
+                ypos 50
+                xsize 1320
+                ysize 256
 
-            if persistent.text_mode == "bilingual" and _ja_line != _zh_line:
                 vbox:
                     xsize 1320
                     yfit True
                     ymaximum 256
+                    yalign 0.46
                     spacing _bi_gap
                     text _ja_line id "what":
                         font gui.text_font
-                        size _bi_ja_sz
-                        color "#FFFDF8"
-                        xmaximum 1320
-                        line_spacing _bi_ls
+                        size _ja_sz
+                        color _primary_color
+                        first_indent 0
+                        rest_indent _ja_hang
+                        xoffset -_ja_hang
+                        xmaximum (1320 + _ja_hang)
+                        line_spacing _ja_ls
                         outlines [(2, "#0B162CD8", 0, 2)]
                     text _zh_line:
                         font gui.text_font
-                        size _bi_zh_sz
-                        color "#D2E8FF"
-                        xmaximum 1320
-                        line_spacing max(2, _bi_ls - 1)
+                        size _zh_sz
+                        color _secondary_color
+                        first_indent 0
+                        rest_indent _zh_hang
+                        xoffset -_zh_hang
+                        xmaximum (1320 + _zh_hang)
+                        line_spacing _zh_ls
                         outlines [(2, "#0B162CCC", 0, 2)]
-            elif persistent.text_mode == "ja":
-                text _ja_line id "what":
-                    font gui.text_font
-                    size _mono_sz
-                    color "#FFFDF8"
-                    xmaximum 1320
+        else:
+            $ _mono_text = _ja_line if persistent.text_mode == "ja" else _zh_line
+            $ _mono_hang = int(round(_m_sz * 0.52)) if (not _is_narration and _has_leading_quote(_mono_text)) else 0
+            fixed:
+                xpos 224
+                ypos 50
+                xsize 1244
+                ysize 256
+
+                vbox:
+                    xsize 1244
+                    yfit True
                     ymaximum 256
-                    line_spacing _mono_ls
-                    outlines [(2, "#0B162CD8", 0, 2)]
-            else:
-                text _zh_line id "what":
-                    font gui.text_font
-                    size _mono_sz
-                    color "#FFF8EE"
-                    xmaximum 1320
-                    ymaximum 256
-                    line_spacing _mono_ls
-                    outlines [(2, "#0B162CD8", 0, 2)]
+                    yalign 0.44
+                    text _mono_text id "what":
+                        font gui.text_font
+                        size _m_sz
+                        color _primary_color
+                        first_indent 0
+                        rest_indent _mono_hang
+                        xoffset -_mono_hang
+                        xmaximum (1244 + _mono_hang)
+                        ymaximum 256
+                        line_spacing _m_ls
+                        outlines [(2, "#0B162CD8", 0, 2)]
+
+        ## 随角色变色的琉璃星芒等待光标（CTC，DejaVuSans 确保全平台矢量清晰渲染）
+        if _is_narration:
+            text "◦":
+                font "DejaVuSans.ttf"
+                xpos 1584
+                ypos 248
+                size 24
+                color "#A8D0F4CC"
+                outlines [(1, "#0B162CAA", 0, 0)]
+                at say_ctc_breathe
+        else:
+            text "✦":
+                font "DejaVuSans.ttf"
+                xpos 1584
+                ypos 248
+                size 26
+                color _accent_color
+                outlines [(2, "#0B162CCC", 0, 0)]
+                at say_ctc_breathe
 
         ## 右上檐宽敞大触控快捷工具列（7 个高频大按钮，手机一按即中）
         use quick_menu

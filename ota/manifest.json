@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T07:44:50Z",
+  "updated_at": "2026-12-09T08:15:00Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -256,15 +256,15 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.3",
-    "display_version": "1.0.4-p3",
-    "notes": "追更剧场升级 4 页签新增「美术扩展包」页（支持一键全量下载 20 场景与 32 款角色微表情及释放空间）；新增共享资源 O(1) 内存索引、剧集目录体积缓存及手机端 256MB 贴图缓存与 24 句预读优化；同步包含电影级清晨风铃开机动画与扩展资产定义。",
-    "size_bytes": 371497,
-    "sha256": "ba34a8468ab72981540f7ef34d9f89eaea3b22298300ef751d8683f411af43f6",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip",
+    "version": "1.0.4.4",
+    "display_version": "1.0.4-p4",
+    "notes": "顶级日系 Galgame 对话框美学升级：1) 角色专属主题色映射（阳菜暖橘/栞冰蓝/穗花樱粉/凛音星紫/晴真晴青/配角香槟金）；2) 番剧镜头感角色说话与纯旁白微形态呼吸切换（旁白底图提透 0.84、海雾浅银蓝柔光色温与微缩字号舒展行距、角色专属 4px 呼吸细丝带竖签）；3) 日系精装级左引号光学悬挂排版（「『（“ 零裁剪微探半格，首行正文与次行严格垂直对齐）；4) 单语模式黄金呼吸留白（yalign 0.44 光学居中）与随角色变色的琉璃星芒等待光标（✦ / ◦）。同步包含此前全部追更剧场与性能优化。",
+    "size_bytes": 375699,
+    "sha256": "d3d3911c0ad29f9458756c74a5129ec8c1149a3eeade61410b1dc2497e9cbaee",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p3/hotpatch_1.0.4_p3.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip"
     ],
     "files": [
       "screens.rpy",
@@ -281,6 +281,6 @@
       "episode_player.rpyc",
       "images/bg/bg_splash_windchime_dawn.webp"
     ],
-    "updated_at": "2026-12-09T06:52:59Z"
+    "updated_at": "2026-12-09T08:15:00Z"
   }
 }
