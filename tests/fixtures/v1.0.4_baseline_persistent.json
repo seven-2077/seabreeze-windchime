@@ -1,0 +1,78 @@
+{
+  "save_schema": 4,
+  "text_mode": "bilingual",
+  "font_scale": 1.15,
+  "mobile_fill_screen": false,
+  "mobile_pillarbox_style": "ocean",
+  "fx_particles": true,
+  "hotpatch_version": "",
+  "hotpatch_pending_verify": false,
+  "hotpatch_boot_attempts": 0,
+  "hotpatch_installed_files": [],
+  "clear_hina": true,
+  "clear_shiori": true,
+  "clear_honoka": false,
+  "clear_rion": false,
+  "seen_true_epilogue": false,
+  "unlocked_cgs": [
+    "cg_common_opening",
+    "cg_hina_sunflower",
+    "cg_shiori_repair"
+  ],
+  "unlocked_bgm": [
+    "bgm_title",
+    "bgm_summer_daily",
+    "bgm_conservatory"
+  ],
+  "installed_episodes": {
+    "s2_ep01": {
+      "version": "1.0.0",
+      "sha256": "8213562defb06622efbcf762256789edfa7158d16b1b318bb539d6aebd9db9b7"
+    },
+    "s2_ep02": {
+      "version": "1.0.0",
+      "sha256": "16ce9aea1478c634f6432fec2ed6b9de4107f320dbc42a7e3aa06735853422a9"
+    }
+  },
+  "ota_progress": {
+    "s2_ep01": {
+      "step_id": "s065",
+      "completed": true,
+      "bookmark": "海风旧书阁 · 1/7 借书卡苏醒",
+      "affection_applied": {
+        "hina": 1,
+        "shiori": 1,
+        "honoka": 1,
+        "rion": 1
+      },
+      "applied_affection_ids": [
+        "s2_ep01_aff_01"
+      ]
+    },
+    "s2_ep02": {
+      "step_id": "s120",
+      "completed": false,
+      "bookmark": "海景走廊 · 草莓白桃奶冻",
+      "affection_applied": {
+        "honoka": 2,
+        "rion": 1
+      },
+      "applied_affection_ids": [
+        "s2_ep02_aff_01",
+        "s2_ep02_aff_02"
+      ]
+    }
+  },
+  "ota_checkpoints": {},
+  "ota_latest_checkpoint": {
+    "ep_id": "s2_ep02",
+    "step_id": "s120",
+    "title": "斜阳自习室与偷渡的草莓奶冻"
+  },
+  "main_checkpoint_time": 1733702400.0,
+  "main_checkpoint_label": "act2_conservatory_afternoon",
+  "show_kaoyan_note": true,
+  "ota_last_check": "2026-12-09 08:30",
+  "ota_route_mode": "auto",
+  "installed_voice_packs": {}
+}

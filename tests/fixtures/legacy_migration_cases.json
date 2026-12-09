@@ -1,0 +1,145 @@
+{
+  "v0_legacy": {
+    "save_schema": 0,
+    "text_mode": "invalid_mode",
+    "font_scale": 2.5,
+    "clear_hina": true,
+    "clear_shiori": true,
+    "clear_honoka": false,
+    "clear_rion": false,
+    "unlocked_cgs": [
+      "cg_common_opening",
+      "cg_hina_sunflower"
+    ],
+    "unlocked_bgm": [
+      "bgm_title",
+      "bgm_summer_daily"
+    ],
+    "installed_episodes": {
+      "s2_ep01": {
+        "version": "1.0.0"
+      }
+    },
+    "ota_checkpoints": {
+      "s2_ep01": {
+        "step_id": "s042",
+        "bookmark": "书阁初开 · 借书卡"
+      }
+    },
+    "ota_progress": {},
+    "mobile_fill_screen": true
+  },
+  "v1_legacy": {
+    "save_schema": 1,
+    "text_mode": "zh",
+    "font_scale": 1.0,
+    "clear_honoka": true,
+    "unlocked_cgs": [
+      "cg_honoka_dessert"
+    ],
+    "unlocked_bgm": [
+      "bgm_honoka_theme"
+    ],
+    "installed_episodes": {
+      "s2_ep01": {
+        "version": "1.0.0"
+      }
+    },
+    "ota_checkpoints": {
+      "s2_ep01": {
+        "step_id": "s038",
+        "line_idx": 38,
+        "bookmark": "木梯押花"
+      }
+    },
+    "ota_progress": {},
+    "ota_route_mode": "invalid_route",
+    "main_checkpoint_time": "1733600000",
+    "main_checkpoint_label": "act1_tram_morning",
+    "mobile_fill_screen": true
+  },
+  "v2_legacy": {
+    "save_schema": 2,
+    "text_mode": "bilingual",
+    "font_scale": 1.25,
+    "clear_rion": true,
+    "unlocked_cgs": [
+      "cg_rion_flute",
+      "cg_rion_starlight"
+    ],
+    "unlocked_bgm": [
+      "bgm_rion_theme"
+    ],
+    "installed_episodes": {
+      "s2_ep01": {
+        "version": "1.0.0"
+      },
+      "s2_ep02": {
+        "version": "1.0.0"
+      }
+    },
+    "ota_checkpoints": {},
+    "ota_progress": {
+      "s2_ep01": {
+        "step_id": "s065",
+        "completed": true,
+        "bookmark": "第一集通关"
+      },
+      "s2_ep02": {
+        "step_id": "s088",
+        "completed": false,
+        "bookmark": "斜阳自习中段"
+      }
+    },
+    "ota_route_mode": "mirror1",
+    "show_kaoyan_note": null,
+    "main_checkpoint_time": 1733650000.5,
+    "main_checkpoint_label": "act2_flower_terrace",
+    "mobile_fill_screen": true,
+    "mobile_pillarbox_style": "invalid_style"
+  },
+  "v3_legacy": {
+    "save_schema": 3,
+    "text_mode": "bilingual",
+    "font_scale": 1.15,
+    "clear_hina": true,
+    "clear_honoka": true,
+    "unlocked_cgs": [
+      "cg_common_festival"
+    ],
+    "unlocked_bgm": [
+      "bgm_festival"
+    ],
+    "installed_episodes": {
+      "s2_ep02": {
+        "version": "1.0.0"
+      }
+    },
+    "ota_checkpoints": {},
+    "ota_progress": {
+      "s2_ep02": {
+        "step_id": "s120",
+        "completed": false,
+        "bookmark": "走廊奶冻名场面",
+        "affection_applied": {
+          "honoka": 2,
+          "rion": 1
+        },
+        "applied_affection_ids": [
+          "aff_01",
+          "aff_02"
+        ]
+      }
+    },
+    "ota_route_mode": "auto",
+    "show_kaoyan_note": true,
+    "main_checkpoint_time": 1733700000.0,
+    "main_checkpoint_label": "act3_windchime_expo",
+    "mobile_fill_screen": true,
+    "mobile_pillarbox_style": "cinema",
+    "hotpatch_version": null,
+    "hotpatch_pending_verify": null,
+    "hotpatch_boot_attempts": null,
+    "hotpatch_installed_files": null
+  }
+}

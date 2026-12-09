@@ -426,6 +426,48 @@ FORBIDDEN_STYLE_WORDS = [
     "心中涌起一股难以言喻的暖流",
 ]
 
+MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+STORY_DATE_RE = re.compile(
+    r"^(?:(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\d|3[01])日|(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01]))$"
+)
+VOL_DIR_RE = re.compile(r"^vol\d+$")
+
+
+def is_valid_month(val: Any) -> bool:
+    return isinstance(val, str) and bool(MONTH_RE.fullmatch(val.strip()))
+
+
+def is_valid_story_date(val: Any) -> bool:
+    return isinstance(val, str) and bool(STORY_DATE_RE.fullmatch(val.strip()))
+
+
+def scan_archive_subdirs(base_dir: Path) -> Tuple[List[str], List[str], List[str]]:
+    """Scan monthly (YYYY-MM) and legacy (volN) archive dirs under 03_skeleton/ or 04_scripts/."""
+    monthly: List[str] = []
+    legacy_vol: List[str] = []
+    unknown: List[str] = []
+    if not base_dir.is_dir():
+        return monthly, legacy_vol, unknown
+    for child in sorted(base_dir.iterdir()):
+        if not child.is_dir() or child.name.startswith("_") or child.name.startswith("."):
+            continue
+        if MONTH_RE.fullmatch(child.name):
+            monthly.append(child.name)
+        elif VOL_DIR_RE.fullmatch(child.name):
+            legacy_vol.append(child.name)
+        else:
+            unknown.append(child.name)
+    return monthly, legacy_vol, unknown
+
+
+def extract_meta_date_from_script(meta: Dict[str, Any]) -> Optional[str]:
+    script_list = meta.get("script", meta.get("lines", []))
+    if isinstance(script_list, list):
+        for step in script_list:
+            if isinstance(step, dict) and step.get("op") == "meta" and step.get("date"):
+                return str(step.get("date")).strip()
+    return None
+
 
 def generate_latest_recap(
     recap_path: Path,
@@ -438,7 +480,11 @@ def generate_latest_recap(
     lines.append("# 自动前情提要（Latest Recap · 由 `07_tools/check.py` 自动生成）")
     lines.append("")
     lines.append(f"> **剧集进度**：{timeline.get('current_ep_code', 'N/A')}（Vol.{timeline.get('current_volume', 1)} · 已发至 E{int(timeline.get('current_ep', 0)):02d}）｜**下集目标**：E{int(timeline.get('next_ep', 0)):02d}《{timeline.get('next_ep_title', '')}》")
-    lines.append(f"> **故事内时间**：`{timeline.get('in_story_date', '')}`（{timeline.get('in_story_day_note', '')}）｜**当前着装**：{timeline.get('outfit_season', '')}")
+    month_tag = timeline.get("month_label") or timeline.get("story_month") or ""
+    weather_tag = timeline.get("weather") or timeline.get("weather_recent") or ""
+    outfit_tag = timeline.get("season_outfit") or timeline.get("outfit_season") or ""
+    lines.append(f"> **故事内时间**：`{timeline.get('story_month', '')}`（{month_tag}）· `{timeline.get('in_story_date', '')}`（{timeline.get('in_story_day_note', '')}）")
+    lines.append(f"> **近期天气与着装**：{weather_tag}｜{outfit_tag}")
     lines.append(f"> **核心收藏进度**：记忆押花书签 `{timeline.get('bookmarks_found', 0)} / {timeline.get('bookmarks_total', 7)}`｜四季车票印章已亮：`{', '.join(timeline.get('ticket_stamps_lit', []))}`")
     lines.append("")
     lines.append("---")
@@ -533,9 +579,32 @@ def main() -> int:
     relations_root = loaded.get("relations") if isinstance(loaded.get("relations"), dict) else {}
     relations: List[Dict[str, Any]] = relations_root.get("relations", []) if isinstance(relations_root.get("relations"), list) else []
 
-    for req in ("current_ep", "in_story_date", "season", "outfit_season", "recent_events", "published_episodes"):
+    for req in (
+        "current_ep",
+        "story_year",
+        "story_month",
+        "month_label",
+        "in_story_date",
+        "season",
+        "weather",
+        "season_outfit",
+        "outfit_season",
+        "recent_events",
+        "published_episodes",
+    ):
         if req not in timeline:
             c7_issues.append(f"timeline.yaml 缺少必填字段: {req}")
+
+    if "story_month" in timeline and not is_valid_month(timeline.get("story_month")):
+        c7_issues.append(f"timeline.yaml 的 story_month 格式非法（应为 YYYY-MM）: {timeline.get('story_month')!r}")
+
+    # 扫描按月目录（YYYY-MM）与历史兼容目录（volN）
+    skel_monthly, skel_vol, skel_unknown = scan_archive_subdirs(memory_root / "03_skeleton")
+    scr_monthly, scr_vol, scr_unknown = scan_archive_subdirs(memory_root / "04_scripts")
+    for bad_dir in skel_unknown:
+        c7_issues.append(f"03_skeleton/ 存在非规范归档目录（应为 YYYY-MM 或 volN）: {bad_dir}")
+    for bad_dir in scr_unknown:
+        c7_issues.append(f"04_scripts/ 存在非规范归档目录（应为 YYYY-MM 或 volN）: {bad_dir}")
 
     req_char_fields = (
         "name",
@@ -572,15 +641,51 @@ def main() -> int:
     ota_files = sorted(ota_dir.glob("*.json")) if ota_dir.exists() else []
     rpy_files = sorted(game_dir.glob("script_*.rpy")) if game_dir.exists() else []
 
+    manifest_path = project_root / "ota" / "manifest.json"
+    manifest_ep_map: Dict[str, Dict[str, Any]] = {}
+    if manifest_path.is_file():
+        try:
+            manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for ep_item in manifest_data.get("episodes", []) or []:
+                if isinstance(ep_item, dict) and ep_item.get("id"):
+                    manifest_ep_map[str(ep_item["id"])] = ep_item
+        except Exception as exc:
+            c7_issues.append(f"ota/manifest.json 解析失败: {exc}")
+
     all_dialogues: List[DialogueEntry] = []
     all_choices: List[ChoiceEntry] = []
     ota_meta_map: Dict[str, Tuple[Path, Dict[str, Any], List[DialogueEntry], List[ChoiceEntry]]] = {}
 
     for of in ota_files:
         meta, dlgs, chs = extract_from_ota_json(of)
-        ota_meta_map[meta.get("id", of.stem)] = (of, meta, dlgs, chs)
+        ep_id = str(meta.get("id", of.stem))
+        ota_meta_map[ep_id] = (of, meta, dlgs, chs)
         all_dialogues.extend(dlgs)
         all_choices.extend(chs)
+
+        # 校验每集 JSON（以及 manifest 联动项）的 month (YYYY-MM) 与 story_date 格式合法性
+        manifest_entry = manifest_ep_map.get(ep_id, {})
+        ep_month = meta.get("month") if "month" in meta else manifest_entry.get("month")
+        if ep_month is None:
+            c7_issues.append(f"{of.name} 缺少 month 字段（JSON 顶层与 ota/manifest.json 均未声明 YYYY-MM）")
+        elif not is_valid_month(ep_month):
+            c7_issues.append(f"{of.name} 的 month 格式非法（应为 YYYY-MM）: {ep_month!r}")
+
+        ep_story_date = (
+            meta.get("story_date")
+            if "story_date" in meta
+            else (manifest_entry.get("story_date") or extract_meta_date_from_script(meta))
+        )
+        if ep_story_date is None:
+            c7_issues.append(f"{of.name} 缺少 story_date 字段（应为如 '9月2日' 或 '09.02'）")
+        elif not is_valid_story_date(ep_story_date):
+            c7_issues.append(f"{of.name} 的 story_date 格式非法（应为如 '9月2日' 或 '09.02'）: {ep_story_date!r}")
+
+    for ep_id, m_entry in manifest_ep_map.items():
+        if "month" in m_entry and not is_valid_month(m_entry.get("month")):
+            c7_issues.append(f"ota/manifest.json 剧集 {ep_id} 的 month 格式非法: {m_entry.get('month')!r}")
+        if "story_date" in m_entry and not is_valid_story_date(m_entry.get("story_date")):
+            c7_issues.append(f"ota/manifest.json 剧集 {ep_id} 的 story_date 格式非法: {m_entry.get('story_date')!r}")
 
     for rf in rpy_files:
         dlgs, chs = extract_from_rpy(rf)
@@ -827,10 +932,11 @@ def main() -> int:
     # -------------------------------------------------------------------------
     # Check 7 输出: 状态层 YAML 结构完整性校验
     # -------------------------------------------------------------------------
-    print(f"\n[7/8] 状态层 YAML 结构完整性校验（解析引擎：{parser_engine}）")
+    print(f"\n[7/8] 状态层 YAML、按月目录与剧集日期校验（解析引擎：{parser_engine}）")
     if not c7_issues:
         print(
-            f"      ✅ PASS — 4 份状态 YAML 结构完整（角色 {len(characters)} 名｜伏笔 {len(threads)} 条｜关系 {len(relations)} 组）。"
+            f"      ✅ PASS — 4 份状态 YAML 结构完整（角色 {len(characters)} 名｜伏笔 {len(threads)} 条｜关系 {len(relations)} 组），"
+            f"按月目录（骨架：{skel_monthly + skel_vol}｜剧本：{scr_monthly + scr_vol}）及 {len(ota_meta_map)} 集 month/story_date 均合法。"
         )
     else:
         for issue in c7_issues:

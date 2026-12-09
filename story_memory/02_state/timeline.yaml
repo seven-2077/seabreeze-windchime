@@ -11,11 +11,24 @@ next_ep: 3
 next_ep_id: "s2_ep03"
 next_ep_title: "星形发夹与九月六日的秘密茶会"
 
+story_year: 2026
+story_month: "2026-09"
+month_label: "2026年9月 · 初秋书阁"
 in_story_date: "09.03"
 in_story_day_note: "高二第二学期开学第三天（汐见书阁大扫除与首次斜阳自习日）"
 season: "early_autumn"
-outfit_season: "初秋长袖校服（白衬衫/水手服 + 轻薄针织开衫或披肩，早晚微凉）"
+weather: "晴转三十度暖金斜阳"
 weather_recent: "晴转三十度暖金斜阳"
+season_outfit: "初秋长袖校服（白衬衫/水手服 + 轻薄针织开衫或披肩，早晚微凉）"
+outfit_season: "初秋长袖校服（白衬衫/水手服 + 轻薄针织开衫或披肩，早晚微凉）"
+
+# 按月归档目录约定（兼容既有 vol1/ 不破坏）
+archive_convention:
+  skeleton_monthly_dir: "story_memory/03_skeleton/2026-09/"
+  scripts_monthly_dir: "story_memory/04_scripts/2026-09/"
+  legacy_compat_dirs:
+    - "story_memory/03_skeleton/vol1/"
+    - "story_memory/04_scripts/vol1/"
 
 # 全年核心进度指标
 bookmarks_found: 1
@@ -41,6 +54,9 @@ published_episodes:
     ep_num: 1
     code: "S2 · EP.01"
     title: "海风旧书阁的押花借书卡"
+    month: "2026-09"
+    month_label: "2026年9月 · 初秋书阁"
+    story_date: "9月2日"
     in_story_date: "09.02"
     release_date: "2026-12-08"
     file: "ota/source/s2_ep01.json"
@@ -56,6 +72,9 @@ published_episodes:
     ep_num: 2
     code: "S2 · EP.02"
     title: "斜阳自习室与偷渡的草莓奶冻"
+    month: "2026-09"
+    month_label: "2026年9月 · 初秋书阁"
+    story_date: "9月3日"
     in_story_date: "09.03"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep02.json"

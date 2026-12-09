@@ -10,11 +10,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
 import zipfile
 from pathlib import Path
+
+MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+STORY_DATE_RE = re.compile(
+    r"^(?:(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\d|3[01])日|(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01]))$"
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OTA_DIR = PROJECT_ROOT / "ota"
@@ -131,6 +137,19 @@ def validate_episode_json(data: dict, src_path: Path) -> None:
             raise ValueError(f"{src_path.name}: 缺少必填字段 '{k}'")
     if not isinstance(data["script"], list) or not data["script"]:
         raise ValueError(f"{src_path.name}: script 必须是非空数组")
+    if data.get("month") is not None:
+        m_val = str(data["month"]).strip()
+        if not MONTH_RE.fullmatch(m_val):
+            raise ValueError(f"{src_path.name}: month 格式非法（应为 YYYY-MM）: {m_val!r}")
+    if data.get("story_date") is not None:
+        sd_val = str(data["story_date"]).strip()
+        if not STORY_DATE_RE.fullmatch(sd_val):
+            raise ValueError(f"{src_path.name}: story_date 格式非法（应为如 '9月2日' 或 '09.02'）: {sd_val!r}")
+    if data.get("tags") is not None and not isinstance(data["tags"], list):
+        raise ValueError(f"{src_path.name}: tags 必须是字符串数组")
+    if data.get("recap_lines") is not None:
+        if not isinstance(data["recap_lines"], list) or not all(isinstance(x, str) for x in data["recap_lines"]):
+            raise ValueError(f"{src_path.name}: recap_lines 必须是字符串数组")
 
     labels = {
         s.get("name")
@@ -209,7 +228,13 @@ def update_manifest(entries_by_id: dict[str, dict]) -> None:
         manifest = {}
 
     existing = {e["id"]: e for e in manifest.get("episodes", []) if isinstance(e, dict) and e.get("id")}
-    existing.update(entries_by_id)
+    for ep_id, incoming in entries_by_id.items():
+        prev = existing.get(ep_id) or {}
+        merged = dict(incoming)
+        for passthrough_key in ("month", "month_label", "story_date", "tags", "recap_lines"):
+            if not merged.get(passthrough_key) and prev.get(passthrough_key) is not None:
+                merged[passthrough_key] = prev[passthrough_key]
+        existing[ep_id] = merged
     sorted_eps = sorted(
         existing.values(),
         key=lambda e: (int(e.get("season", 0)), int(e.get("episode", 0)), str(e.get("id", ""))),
@@ -222,7 +247,7 @@ def update_manifest(entries_by_id: dict[str, dict]) -> None:
         f"https://gh-proxy.com/{default_apk_url}",
     ]
     new_manifest = {
-        "schema_version": 1,
+        "schema_version": int(manifest.get("schema_version") or 1),
         "repo": f"{REPO_OWNER}/{REPO_NAME}",
         "latest_apk_version": apk_ver,
         "latest_apk_size_mb": int(manifest.get("latest_apk_size_mb") or 240),
@@ -231,6 +256,10 @@ def update_manifest(entries_by_id: dict[str, dict]) -> None:
         "latest_apk_notes": manifest.get("latest_apk_notes") or "全面屏适配、4档字体可调、纯中文界面、可视化进度更新、自动检查点保护与本体升级支持",
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "episodes": sorted_eps,
+        "voice_packs": manifest.get("voice_packs") if isinstance(manifest.get("voice_packs"), list) else [],
+        "asset_packs": manifest.get("asset_packs") if isinstance(manifest.get("asset_packs"), list) else [],
+        "month_indexes": manifest.get("month_indexes") if isinstance(manifest.get("month_indexes"), list) else [],
+        "ui_hotpatch": manifest.get("ui_hotpatch") if "ui_hotpatch" in manifest else None,
     }
     MANIFEST_PATH.write_text(json.dumps(new_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -265,7 +294,12 @@ def publish_one(ep_id: str) -> dict:
         "code": str(data.get("code") or f"S{data['season']} · EP.{int(data['episode']):02d}"),
         "title": str(data["title"]),
         "subtitle": str(data.get("subtitle") or ""),
+        "month": str(data.get("month") or "").strip(),
+        "month_label": str(data.get("month_label") or "").strip(),
+        "story_date": str(data.get("story_date") or "").strip(),
+        "tags": [str(t).strip() for t in (data.get("tags") or []) if str(t).strip()],
         "synopsis": str(data.get("synopsis") or ""),
+        "recap_lines": [str(x).strip() for x in (data.get("recap_lines") or []) if str(x).strip()],
         "version": str(data["version"]),
         "release_date": str(data.get("release_date") or time.strftime("%Y-%m-%d")),
         "size_bytes": size_bytes,
@@ -274,6 +308,10 @@ def publish_one(ep_id: str) -> dict:
         "url": primary_url,
         "fallback_urls": fallback_urls,
     }
+    # 若源 JSON 未显式填写可选元数据，移除空值以便 update_manifest 自动保留 manifest 既有字段
+    for opt_k in ("month", "month_label", "story_date", "tags", "recap_lines"):
+        if not entry[opt_k]:
+            entry.pop(opt_k, None)
     print(f"    Packaged -> {out_zip.relative_to(PROJECT_ROOT)} ({size_bytes} B, {file_count} files)")
     print(f"    SHA-256  : {sha256}")
     return entry

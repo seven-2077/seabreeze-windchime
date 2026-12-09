@@ -20,3 +20,15 @@
   3. 锁定全员双向称谓矩阵、知情边界 `unaware_of`、三十年前夏川凪/白露澄/宗介/朝雾澄子真相与七枚押花书签总账；
   4. 初始化 `02_state/*.yaml` 至 S2 EP.01（故事内日期 `09.02`）定稿后状态，并产出于下次可直接开写的 `03_skeleton/vol1/E02_beat_sheet.yaml` 12-beat 施工骨架。
 - **影响范围**：全库基线建立，无历史脚本破坏。
+
+---
+
+## [v1.1.0] - 2026-12-09 · 汐见世界时间日历与按月归档升级（World Calendar & Monthly Archiving）
+
+- **操作人**：汐见世界时间与按月剧情架构师
+- **变更类型**：冻结层新增（Frozen Calendar）+ 状态层/工具链兼容升级
+- **变更明细**：
+  1. 新增 `story_memory/01_frozen/world_calendar.md`：锁定 `2026-08`（盛夏风铃本体）→ `2027-12`（冬海考研之约）共 17 个自然月的汐见町完整故事内日历、5 位主角生日（对齐 `docs/CHARACTERS.md`）、校园日程/考试/节日、统一季节着装防穿帮规范与每月 ~6–8 集配额；
+  2. 同步升级 `story_memory/02_state/timeline.yaml`：新增 `story_year`、`story_month`、`month_label`、`weather`、`season_outfit` 字段，并建立 `03_skeleton/2026-09/` 与 `04_scripts/2026-09/` 按月归档目录（完全保留 `vol1/` 兼容）；
+  3. 同步升级 `story_memory/07_tools/check.py`：兼容按月目录扫描，新增 `month` (`YYYY-MM`) 与 `story_date` 格式合法性校验。
+- **影响范围**：全库新增按月维度索引，既有 `vol1/` 与已发 `s2_ep01` / `s2_ep02` zip 包体零破坏。
