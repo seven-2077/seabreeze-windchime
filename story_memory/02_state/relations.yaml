@@ -7,8 +7,8 @@ relations:
     from: "hina"
     to: "haruma"
     stage: "青梅默契·心跳初萌"
-    trust: 92
-    affection: 38
+    trust: 93
+    affection: 40
     calls_zh:
       - "晴真"
     calls_ja:
@@ -27,8 +27,8 @@ relations:
     from: "haruma"
     to: "hina"
     stage: "青梅默契·心跳初萌"
-    trust: 92
-    affection: 38
+    trust: 93
+    affection: 40
     calls_zh:
       - "阳菜"
     calls_ja:
@@ -45,8 +45,8 @@ relations:
     from: "shiori"
     to: "haruma"
     stage: "融冰信赖·清冷微甜"
-    trust: 84
-    affection: 34
+    trust: 86
+    affection: 36
     calls_zh:
       - "夏川同学"
       - "夏川君"
@@ -65,8 +65,8 @@ relations:
     from: "haruma"
     to: "shiori"
     stage: "融冰信赖·清冷微甜"
-    trust: 84
-    affection: 34
+    trust: 86
+    affection: 36
     calls_zh:
       - "栞"
     calls_ja:
@@ -82,8 +82,8 @@ relations:
     from: "honoka"
     to: "haruma"
     stage: "初恋憧憬·书签之约"
-    trust: 86
-    affection: 37
+    trust: 88
+    affection: 39
     calls_zh:
       - "前辈"
       - "晴真前辈"
@@ -102,8 +102,8 @@ relations:
     from: "haruma"
     to: "honoka"
     stage: "初恋憧憬·书签之约"
-    trust: 86
-    affection: 37
+    trust: 88
+    affection: 39
     calls_zh:
       - "穗花"
       - "小穗花"
@@ -121,8 +121,8 @@ relations:
     from: "rion"
     to: "haruma"
     stage: "欢喜冤家·笔记暗糖"
-    trust: 85
-    affection: 36
+    trust: 87
+    affection: 39
     calls_zh:
       - "夏川"
       - "夏川晴真"
@@ -146,8 +146,8 @@ relations:
     from: "haruma"
     to: "rion"
     stage: "欢喜冤家·笔记暗糖"
-    trust: 85
-    affection: 36
+    trust: 87
+    affection: 39
     calls_zh:
       - "凛音"
       - "星野"

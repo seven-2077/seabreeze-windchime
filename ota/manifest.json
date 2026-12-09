@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T01:05:00Z",
+  "updated_at": "2026-12-09T01:59:19Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -77,6 +77,40 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
+      ]
+    },
+    {
+      "id": "s2_ep03",
+      "season": 2,
+      "episode": 3,
+      "code": "S2 · EP.03",
+      "title": "星形发夹与九月六日的秘密茶会",
+      "subtitle": "《汐见书签与秋樱微光》第 3 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月4日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "周五放学后的汐见书阁迎来「各带一本最爱的书」共享会，五人更从胡桃木借书卡盒深处翻出了三十年前朝雾澄子亲手绘制的藏书索引！趁风纪委员星野凛音归还钥匙的空档，阳菜、穗花、栞与晴真火速奔赴白帆咖啡屋与琴叶汇合，为两天后的九月六日秘密筹备十七岁读书茶会与新银蓝星形发夹惊喜，却在回书阁藏匿礼盒时险些被折返的凛音当场抓包？！",
+      "recap_lines": [
+        "放学后的汐见书阁迎来首次大扫除与斜阳自习，白猫波子从西窗白纱帘后扒出穗花藏匿的草莓白桃奶冻。",
+        "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
+        "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 23034,
+      "sha256": "82bdc0ea992909b29f64861b6900bf2eed0ffa9a2b3f99ea5eb69d11f0e48a03",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
       ]
     }
   ],
