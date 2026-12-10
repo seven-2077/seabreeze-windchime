@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T13:40:33Z",
+  "updated_at": "2026-12-10T14:07:58Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -428,6 +428,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip"
+      ]
+    },
+    {
+      "id": "w03_ep01",
+      "season": 2,
+      "episode": 8,
+      "code": "W03 · EP.01",
+      "title": "白帆老板娘的旧日暗号与预算表风波",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 1 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月16日",
+      "synopsis": "十月十六日周五放学后，星野凛音独自盯着学生会退回的秋风读书祭预算砍半通知单咬牙硬扛——展台桌布、麻绳、展示木夹与手写标签卡经费被削去四成，她甚至打算自掏腰包垫付。晴真与阳菜、穗花、栞一起劝住凛音，栞提醒今天正好要前往海角老巷取回雾岛朔先生修好的三册古籍。晴真顺势陪凛音先赴海猫旧书店取书，雾岛朔不仅交付了修缮一新的《汐见旧诗集》等三册古书，还笑着引荐隔壁海边木造咖啡屋「白帆」的老板娘望月绫乃——店里刚进新烘焙的埃塞俄比亚咖啡豆，正好攒了七八只印着航海纹样的厚实麻袋无处安放。两人赶赴「白帆」，三十四岁的温柔店主望月绫乃端出免费试饮的棉花糖热可可，轻声说起白帆菜单背面的旧日热可可暗号与三十年前那位爱把旧书页当宝贝的女生，并爽快将八只航海麻袋相赠。随后两人在商店街百元店开启精打细算比价模式，不仅补齐材料还省下结余。傍晚归途斜坡上，晴真递出一罐热玉米浓汤，接住凛音强撑的倔强，也敲定了周末邻镇海滨水族馆采风的约定。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 39770,
+      "sha256": "3efe9d3868755031005c019109676c48024955b9772659cad5817ab969260d8c",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip"
       ]
     }
   ],
