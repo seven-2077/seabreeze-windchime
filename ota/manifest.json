@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repo": "seven-2077/seabreeze-windchime",
-  "latest_apk_version": "1.0.4",
-  "latest_apk_size_mb": 150.43,
-  "latest_apk_sha256": "8c306eb23fb7a901c45ef82875bf13889ec4eb7c9406505cf2a482654c3a7337",
-  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk",
+  "latest_apk_version": "1.0.5",
+  "latest_apk_size_mb": 162.69,
+  "latest_apk_sha256": "b17a9d20c7dcbff2185dc1f597eb052d75d502e4c6b098b8ea71fb3440ed36f0",
+  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk",
   "latest_apk_mirrors": [
-    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk",
-    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
+    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk",
+    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
-  "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T14:50:13Z",
+  "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
+  "updated_at": "2026-12-10T15:15:09Z",
   "episodes": [
     {
       "id": "s2_ep01",

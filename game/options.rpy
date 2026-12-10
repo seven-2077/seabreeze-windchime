@@ -6,7 +6,7 @@
 define config.name = _("汐见风铃与盛夏微光")
 define config.language = "schinese"
 define gui.show_name = True
-define config.version = "1.0.4"
+define config.version = "1.0.5"
 
 define gui.about = _p("""
 《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光）

@@ -2836,7 +2836,12 @@ screen about():
             vbox:
                 spacing 18
                 text "[config.name!t]" font gui.title_text_font size 44 color "#FCE8BA"
-                text _("当前版本：[config.version!t]") size 28 color "#9BD4FF" font gui.bold_text_font
+                $ _about_ver = (
+                    persistent.hotpatch_version
+                    if (getattr(persistent, "hotpatch_version", "") and ota_version_gt(persistent.hotpatch_version, config.version))
+                    else config.version
+                )
+                text _("当前版本：[_about_ver!t]") size 28 color "#9BD4FF" font gui.bold_text_font
                 if gui.about:
                     text "[gui.about!t]" size 28 color "#FFF8EE" line_spacing 10
 

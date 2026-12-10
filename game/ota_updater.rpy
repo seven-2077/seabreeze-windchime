@@ -68,7 +68,7 @@ init -1 python:
         renpy.notify(f"已切换下载线路：{lbl}")
         renpy.restart_interaction()
 
-    OTA_USER_AGENT = "ShiomiWindchime-OTA/1.0.4 (RenPy)"
+    OTA_USER_AGENT = "ShiomiWindchime-OTA/1.0.5 (RenPy)"
 
     _ota_lock = threading.Lock()
     _ota_auto_check_started = False
@@ -1196,8 +1196,12 @@ init -1 python:
         return None
 
     def ota_hotpatch_boot_guard():
-        """防变砖启动保险：若上次热补丁写入后未能顺利抵达 main_menu，则第 2 次启动自动回滚至内置原版 UI。"""
+        """防变砖与跨版本清理保险：若包体本身版本已高于/等于残留热补丁，自动清理旧热补丁；若热补丁连续启动失败则回滚。"""
         try:
+            cur_hp_ver = str(getattr(persistent, "hotpatch_version", "") or "").strip()
+            if cur_hp_ver and not ota_version_gt(cur_hp_ver, config.version):
+                ota_rollback_hotpatch("")
+                return None
             if not getattr(persistent, "hotpatch_pending_verify", False):
                 return None
             attempts = int(getattr(persistent, "hotpatch_boot_attempts", 0) or 0) + 1
