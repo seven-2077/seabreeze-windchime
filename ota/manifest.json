@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T14:30:00Z",
+  "updated_at": "2026-12-10T14:50:13Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -472,6 +472,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip"
+      ]
+    },
+    {
+      "id": "w03_ep03",
+      "season": 2,
+      "episode": 10,
+      "code": "W03 · EP.03",
+      "title": "十年愿望玻璃瓶开封！三条笨拙的童年约定",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 3 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月18日",
+      "synopsis": "十月十八日周日下午两点，汐见书阁五人组身穿初秋长袖校服准时汇合旧校舍二楼海景走廊长椅，白猫波子更首次戴上浅蓝小水母领巾作为「荣誉海风店长」亮相窗台。晴真备好从外公处借来的保温壶、温水盆与干棉毛巾，在走廊通风处以六十五度温水浸泡锈死铁盖一分钟，伴随清脆「啵」声成功开封六年前小学五年级埋下的「十年愿望玻璃瓶」（F07）。三条泛黄纸条依次揭晓：晴真想拍出大海照片与长高到一米八的童年愿望、两人合写的「守住听见风铃声的秘密基地」约定，以及阳菜折成星星的「每年十月陪我看秋樱、绝不许搬走」。随后田径部高一学妹偶遇戴领巾的波子并借书登记，外班打卡稳步跃升至 21/30。伙伴们默契退场后，晴真陪阳菜漫步站前商业街买弹珠汽水与脆皮鲷鱼烧，意外撞见下周六「秋日跳蚤市集」红枫布旗。夕阳防波堤上，两人笑着定下市集旧书换书签的推广大计。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 40842,
+      "sha256": "76f0131a5eb334ffa8660bb8e1b31336228fc4dc8d7652b47bd614f986f2171f",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip"
       ]
     }
   ],

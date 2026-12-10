@@ -32,6 +32,7 @@ SPEAKER_NAMES = {
     "misaki": "日向美咲",
     "ayano": "望月绫乃",
     "mei": "黑川芽衣",
+    "track_junior": "田径部学妹",
     "classmate_a": "邻座男生",
     "classmate_b": "隔壁班女生",
     "c_boy": "C班排球男生",
