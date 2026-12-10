@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T13:08:12Z",
+  "updated_at": "2026-12-10T13:22:45Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -348,6 +348,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
+      ]
+    },
+    {
+      "id": "w02_ep06",
+      "season": 2,
+      "episode": 6,
+      "code": "W02 · EP.06",
+      "title": "海猫旧书店寻宝、漂流盲盒爆红与窗下叮当声",
+      "subtitle": "《汐见书签与秋樱微光》第二周第 6 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月12日",
+      "synopsis": "十月十二日周一，神崎凪纱支招的复古字体海报与「手写一句话书腰·匿名盲盒漂流书」正式在汐见书阁上线！浅羽穗花细心打包牛皮纸盲盒、星野凛音认真核对编号并严守室内零饮食校规，六名外班同学接连闻讯拆盲盒打卡，外班来访一口气跃升至 17/30；神崎凪纱路过嘴上挑刺两句，却趁人不备悄悄塞进一册自己包好的古典推理书！放学后五人赴站前文具店补货，再带着散架古诗集与乡土志登门拜访海角老巷的「海猫旧书店」，向店主雾岛朔学习四眼麻线装帧，并拿到了第二本星标缺本《潮风花木手记》的线索（押花书签仍守 1/7）。傍晚众人回校修剪旧校舍东侧窗下花坛与爬墙虎时，穗花的小铁铲竟「叮」地磕到泥土深处一只封口锈死的厚玻璃瓶肩，众人插签标记留待明日叫上阳菜一同揭晓。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 43696,
+      "sha256": "f1722fbfaba375c16a0a3f937c664a653551abb8b488b9e5db9550eaccdec179",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip"
       ]
     },
     {
