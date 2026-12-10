@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T00:38:24Z",
+  "updated_at": "2026-12-10T12:47:29Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -71,10 +71,10 @@
         "雨过天晴后，白露栞在白帆咖啡屋用树状括号法帮日向阳菜彻底攻克英语长难句，全员信心满满迎来九月十六日秋季摸底小测。",
         "九月十六日周三既是摸底考发卷日，也是学生会高三副会长神崎凪纱亲临旧校舍抽查台账的日子，W02 第二周正式拉开序幕。"
       ],
-      "version": "1.0.0",
-      "release_date": "2026-12-09",
-      "size_bytes": 43854,
-      "sha256": "b0c86c19ffecec9693df84cf73239b6a20d9ea78ee92da6ef097329cf4402bbb",
+      "version": "1.0.1",
+      "release_date": "2026-12-10",
+      "size_bytes": 43892,
+      "sha256": "ac49156400a4f6a28e784bd4be860348befb50283017a64848a9d75d0c95d296",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
       "fallback_urls": [
@@ -211,10 +211,10 @@
         "羽毛球环节星野凛音连挥三记空拍，经晴真点拨多等半拍轻推终于清脆过网；浅羽穗花记下补水节奏，决定周五自制冰镇柠檬蜂蜜片应援。",
         "午后六人在家庭餐厅海风亭敲定赛后邀外班同学来书阁看抓拍照并签打卡本的计划，当前打卡稳守六人次（6/30），九月二十五日球技大会正赛正式鸣哨。"
       ],
-      "version": "1.0.0",
-      "release_date": "2026-12-09",
-      "size_bytes": 45341,
-      "sha256": "f8d37fc613dde0df84131dd19ad88ef967921e16ca90ff65c1126a60c06d0656",
+      "version": "1.0.1",
+      "release_date": "2026-12-10",
+      "size_bytes": 45353,
+      "sha256": "83510734c4af6795a35a7c333e23b69361068d9ecdddec6a57880b43b474315e",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
       "fallback_urls": [
@@ -317,10 +317,10 @@
         "放学逛完站前商场并捧着热可乐饼走过暮色坡道后，四人在临海站台约好周六上午书阁自习，午后全员穿校服去白帆咖啡屋攻克英语长难句。",
         "九月十二日周六，距秋季摸底小测仅剩四天，初秋阵雨将至，五人即将踏上临海无人站台，迎来意料之外的雨中奇遇。"
       ],
-      "version": "1.0.0",
-      "release_date": "2026-12-09",
-      "size_bytes": 44967,
-      "sha256": "834af0a2bcf1115845dfe1a1c67cd6ec330714dc26031ca5c4e0e35ff0e09ebb",
+      "version": "1.0.1",
+      "release_date": "2026-12-10",
+      "size_bytes": 44988,
+      "sha256": "6b368742b846d197e24ab02ce5b11d1a93ac2e9b4a4019d85bc5207ffd341456",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
       "fallback_urls": [
@@ -385,6 +385,26 @@
       "status": "ready"
     },
     {
+      "id": "pack_w02_cast_and_scenes",
+      "title": "W02 新登场配角与商业街夜景扩展包（20 项资源）",
+      "description": "包含雾岛朔/神崎凪纱/美咲 12 款全新角色立绘，以及体育馆、站前商场、扭蛋角、美食层黄昏、商业街夜景、老照相馆、深夜便利店、星空天台等 8 张 1920×1080 场景（共享季包，整季剧集复用）。",
+      "season": "2026-autumn",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 3144453,
+      "sha256": "0aaa96eebca9d553b18c728cef4bf1d0db2b9061fc81357fe38f5309999a4045",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
+      ],
+      "mirrors": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
+      ],
+      "status": "ready"
+    },
+    {
       "id": "pack_autumn_outfits",
       "title": "秋季针织换装与多表情扩展包",
       "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",
@@ -400,15 +420,15 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.5",
-    "display_version": "1.0.4-p5",
-    "notes": "启动/主菜单/历史记录与热更新修复：1) 内置开机风铃空镜 (bg_splash_windchime_dawn.webp) 与 8 层 60fps 动态主菜单海风电车图层 (gui/live_menu/*.webp)，彻底解决未下载扩展包时的开屏与主界面缺图/乱码；2) 主菜单「继续游戏」置顶于「开启盛夏」上方，强化 OTA 续播与阅读历史 (_history_list) 恢复；3) 修复热补丁加载与旧存档迁移兼容性。",
-    "size_bytes": 953196,
-    "sha256": "504c8e3c2815524e521e293019385c7b6591fdb01d4fa6fa6ac708c7272872bb",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip",
+    "version": "1.0.4.6",
+    "display_version": "1.0.4-p6",
+    "notes": "追更剧场界面精简与场景补全：1) 追更剧场默认仅展示待下载/有更新剧集，新增「查看已下剧集 / 仅看新更新」切换；2) 移除追更剧场与设置维护弹窗中的单集删除/清理入口，避免误删已下载剧集；3) 补充站前商场、扭蛋角、美食层黄昏、商业街夜景、老照相馆等 8 处场景优雅降级映射。",
+    "size_bytes": 951398,
+    "sha256": "134c307290fc72f7c3a4d3775779e03460c4cd4db5f10a57a9fc5b904b915baf",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip"
     ],
     "files": [
       "definitions.rpy",
@@ -435,6 +455,6 @@
       "gui/live_menu/tram_sprite.webp",
       "gui/live_menu/windchime_glint.webp"
     ],
-    "updated_at": "2026-12-10T00:38:24Z"
+    "updated_at": "2026-12-10T12:47:29Z"
   }
 }

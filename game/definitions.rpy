@@ -669,6 +669,7 @@ default ui_pref_tab = "text"
 default ui_journal_tab = "stamps"
 default ui_ota_tab = "episodes"
 default ui_ota_month = "all"
+default ui_ota_show_installed = False
 
 default affection = {
     "hina": 0,

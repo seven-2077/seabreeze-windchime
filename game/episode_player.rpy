@@ -184,6 +184,13 @@ init python:
         "shrine_autumn_dusk": "slope_dusk",
         "station_platform_dusk": "station_rain",
         "gymnasium_day": "classroom_day",
+        "station_mall_day": "shopping_street_day",
+        "arcade_gacha_corner": "cafe_dusk",
+        "mall_foodcourt_dusk": "cafe_dusk",
+        "shopping_street_night": "festival_night",
+        "photo_shop_street_day": "shopping_street_day",
+        "convenience_store_night": "workshop_night",
+        "rooftop_starry_night": "conservatory_night",
     }
 
     def _ota_resolve_bg(ep_dir, name):

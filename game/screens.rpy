@@ -1060,10 +1060,10 @@ screen preferences():
             spacing 20
             xsize 1432
 
-            ## 顶部 3 大分页标签（纯中文、大字号、大触控区）
+            ## 顶部 3 大清爽分页
             hbox:
                 spacing 20
-                textbutton _("文字与语言"):
+                textbutton _("阅读与文字"):
                     style "prefs_top_tab"
                     action SetVariable("ui_pref_tab", "text")
                     selected (ui_pref_tab == "text")
@@ -1071,7 +1071,7 @@ screen preferences():
                     style "prefs_top_tab"
                     action SetVariable("ui_pref_tab", "audio")
                     selected (ui_pref_tab == "audio")
-                textbutton _("画面与更新"):
+                textbutton _("画面与演出"):
                     style "prefs_top_tab"
                     action SetVariable("ui_pref_tab", "display")
                     selected (ui_pref_tab == "display")
@@ -1082,13 +1082,13 @@ screen preferences():
 
                 if ui_pref_tab == "text":
                     vbox:
-                        spacing 22
+                        spacing 24
                         xfill True
 
-                        ## 1) 语言模式 3 档大按钮
+                        ## 1) 语言模式
                         vbox:
                             spacing 12
-                            text _("文字语言显示") style "prefs_section_title"
+                            text _("文字语言") style "prefs_section_title"
                             hbox:
                                 spacing 20
                                 textbutton _("日文 + 中译"):
@@ -1107,14 +1107,14 @@ screen preferences():
                                     action [SetField(persistent, "text_mode", "ja"), Function(reset_preview_pos)]
                                     selected (persistent.text_mode == "ja")
 
-                        ## 2) 字体大小 4 档实时一键切换（偏小 / 标准 / 偏大 / 超大）
+                        ## 2) 字体大小
                         $ _font_tier_lbl = get_font_scale_label()
                         vbox:
                             spacing 12
                             hbox:
-                                spacing 18
-                                text _("字体大小调节") style "prefs_section_title"
-                                text "（当前：[_font_tier_lbl]）" font gui.bold_text_font size 26 color "#A8DAFF" yalign 0.5
+                                spacing 16
+                                text _("字号大小") style "prefs_section_title"
+                                text "（[_font_tier_lbl]）" font gui.bold_text_font size 26 color "#A8DAFF" yalign 0.5
                             hbox:
                                 spacing 20
                                 for _flbl, _fval in FONT_SCALE_PRESETS:
@@ -1124,19 +1124,19 @@ screen preferences():
                                         action [SetField(persistent, "font_scale", _fval), Function(renpy.save_persistent), Function(reset_preview_pos)]
                                         selected is_font_preset_selected(_fval)
 
-                        ## 3) 文字速度 & 自动推进大滑块
+                        ## 3) 文字速度 & 自动推进
                         hbox:
                             spacing 48
                             vbox:
                                 spacing 10
-                                text _("文字显示速度（左慢 / 右快）") style "prefs_item_label"
+                                text _("文字显示速度") style "prefs_item_label"
                                 bar value Preference("text speed") xsize 640 released Function(play_ui_sfx, "slider")
                             vbox:
                                 spacing 10
-                                text _("自动阅读等待时间") style "prefs_item_label"
+                                text _("自动阅读速度") style "prefs_item_label"
                                 bar value Preference("auto-forward time") xsize 640 released Function(play_ui_sfx, "slider")
 
-                        ## 4) 实时字号与双语效果预览框（显式 fs() + yfit True 绝不裁切）
+                        ## 4) 实时效果预览框
                         $ _pja, _pzh = split_bilingual(store.preview_sample_raw)
                         $ _prev_ja_sz = fs(30, 22, 42)
                         $ _prev_zh_sz = fs(25, 19, 35)
@@ -1146,18 +1146,18 @@ screen preferences():
                             spacing 10
                             hbox:
                                 xfill True
-                                text _("实时效果预览（切换语言或字体大小立即生效）") style "prefs_section_title"
-                                textbutton _("重新演示"):
+                                text _("效果预览") style "prefs_section_title"
+                                textbutton _("重播"):
                                     style "prefs_flat_tab"
-                                    xsize 176
-                                    ysize 48
+                                    xsize 140
+                                    ysize 46
                                     xalign 1.0
                                     action Function(reset_preview_pos)
 
                             frame:
                                 background Solid("#0A162CC8")
                                 xsize 1344
-                                yminimum 228
+                                yminimum 220
                                 padding (28, 14, 28, 14)
                                 vbox:
                                     spacing 5
@@ -1174,10 +1174,10 @@ screen preferences():
 
                 elif ui_pref_tab == "audio":
                     vbox:
-                        spacing 28
+                        spacing 32
                         xfill True
 
-                        text _("音量与纯日语配音调节") style "prefs_section_title"
+                        text _("音量调节") style "prefs_section_title"
 
                         vbox:
                             spacing 12
@@ -1186,20 +1186,20 @@ screen preferences():
 
                         vbox:
                             spacing 12
-                            text _("背景音乐音量（默认 72%）") style "prefs_item_label"
+                            text _("背景音乐") style "prefs_item_label"
                             bar value Preference("music volume") xsize 1320 released Function(play_ui_sfx, "slider")
 
                         vbox:
                             spacing 12
-                            text _("界面与风铃音效音量") style "prefs_item_label"
+                            text _("界面音效") style "prefs_item_label"
                             bar value Preference("sound volume") xsize 1320 released Function(play_ui_sfx, "slider")
 
                         vbox:
                             spacing 12
-                            text _("角色日语配音音量（发声时自动柔和压低背景音乐）") style "prefs_item_label"
+                            text _("角色配音") style "prefs_item_label"
                             bar value Preference("voice volume") xsize 1320 released Function(play_ui_sfx, "slider")
 
-                        null height 6
+                        null height 8
 
                         hbox:
                             spacing 28
@@ -1208,126 +1208,159 @@ screen preferences():
                                 xsize 360
                                 ysize 74
                                 action Preference("all mute", "toggle")
-                            textbutton _("♪ 试听风铃音效"):
+                            textbutton _("♪ 试听风铃"):
                                 style "ota_play_btn"
-                                xsize 400
+                                xsize 380
                                 ysize 74
                                 activate_sound None
                                 action Function(audition_ui_or_voice)
 
-                        text _("全篇角色采用纯原创日语配音，点击「试听风铃音效」可轮换试听玻璃风铃清音。") size 24 color "#FFC6DA"
-
                 else:
                     vbox:
-                        spacing 15
+                        spacing 30
                         xfill True
 
-                        text _("画面适配、光影特效与运维备份") style "prefs_section_title"
+                        text _("画面与演出") style "prefs_section_title"
 
+                        ## 1) 显示模式 / 护眼边栏
                         if renpy.variant("pc") or renpy.variant("web"):
                             hbox:
                                 spacing 24
-                                text _("显示模式") style "prefs_item_label" xsize 320 yalign 0.5
-                                textbutton _("窗口模式") style "prefs_flat_tab" xsize 280 ysize 60 action Preference("display", "window")
-                                textbutton _("全屏剧场") style "prefs_flat_tab" xsize 280 ysize 60 action Preference("display", "fullscreen")
-                                text _("16:9 严格等比护眼显示（绝不拉伸立绘）") size 21 color "#98E6C4" yalign 0.5
+                                text _("显示模式") style "prefs_item_label" xsize 300 yalign 0.5
+                                textbutton _("窗口模式") style "prefs_flat_tab" xsize 300 ysize 64 action Preference("display", "window")
+                                textbutton _("全屏模式") style "prefs_flat_tab" xsize 300 ysize 64 action Preference("display", "fullscreen")
                         else:
                             hbox:
-                                spacing 18
-                                text _("宽屏护眼边栏") style "prefs_item_label" xsize 320 yalign 0.5
-                                textbutton _("深海过渡边栏") style "prefs_flat_tab" xsize 260 ysize 60 action Function(apply_mobile_pillarbox_style, "ocean") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") != "cinema")
-                                textbutton _("纯黑影院边栏") style "prefs_flat_tab" xsize 260 ysize 60 action Function(apply_mobile_pillarbox_style, "cinema") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") == "cinema")
-                                text _("16:9 严格等比护眼显示（绝不拉伸立绘）") size 20 color "#98E6C4" yalign 0.5
+                                spacing 24
+                                text _("宽屏边栏") style "prefs_item_label" xsize 300 yalign 0.5
+                                textbutton _("深海边栏") style "prefs_flat_tab" xsize 300 ysize 64 action Function(apply_mobile_pillarbox_style, "ocean") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") != "cinema")
+                                textbutton _("纯黑影院") style "prefs_flat_tab" xsize 300 ysize 64 action Function(apply_mobile_pillarbox_style, "cinema") selected (str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean") == "cinema")
 
+                        ## 2) 柔光护眼
                         hbox:
-                            spacing 18
-                            text _("睡前柔光护眼") style "prefs_item_label" xsize 320 yalign 0.5
+                            spacing 24
+                            text _("护眼模式") style "prefs_item_label" xsize 300 yalign 0.5
                             textbutton _("关闭"):
                                 style "prefs_flat_tab"
-                                xsize 210
-                                ysize 56
+                                xsize 220
+                                ysize 64
                                 action Function(set_night_eye_care, 0)
                                 selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 0)
-                            textbutton _("暖光护眼"):
+                            textbutton _("暖光"):
                                 style "prefs_flat_tab"
-                                xsize 240
-                                ysize 56
+                                xsize 220
+                                ysize 64
                                 action Function(set_night_eye_care, 1)
                                 selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 1)
-                            textbutton _("深夜降亮"):
+                            textbutton _("暗光"):
                                 style "prefs_flat_tab"
-                                xsize 240
-                                ysize 56
+                                xsize 220
+                                ysize 64
                                 action Function(set_night_eye_care, 2)
                                 selected (int(getattr(persistent, "night_eye_care", 0) or 0) == 2)
 
+                        ## 3) 演出与快进开关（精简成一行 3 颗常用开关）
                         hbox:
                             spacing 24
-                            text _("光斑与花瓣特效") style "prefs_item_label" xsize 320 yalign 0.5
-                            textbutton _("开启特效") style "prefs_flat_tab" xsize 340 ysize 60 action SetField(persistent, "fx_particles", True) selected persistent.fx_particles
-                            textbutton _("节能关闭") style "prefs_flat_tab" xsize 340 ysize 60 action SetField(persistent, "fx_particles", False) selected (not persistent.fx_particles)
-
-                        hbox:
-                            spacing 24
-                            text _("左上日期水签") style "prefs_item_label" xsize 320 yalign 0.5
-                            textbutton _("显示水签") style "prefs_flat_tab" xsize 340 ysize 60 action SetVariable("show_hud_ribbon", True) selected show_hud_ribbon
-                            textbutton _("隐藏水签") style "prefs_flat_tab" xsize 340 ysize 60 action SetVariable("show_hud_ribbon", False) selected (not show_hud_ribbon)
-
-                        hbox:
-                            spacing 24
-                            text _("考研陪伴日签") style "prefs_item_label" xsize 320 yalign 0.5
-                            textbutton _("开启显示") style "prefs_flat_tab" xsize 340 ysize 60 action SetField(persistent, "show_kaoyan_note", True) selected persistent.show_kaoyan_note
-                            textbutton _("暂时隐藏") style "prefs_flat_tab" xsize 340 ysize 60 action SetField(persistent, "show_kaoyan_note", False) selected (not persistent.show_kaoyan_note)
-
-                        hbox:
-                            spacing 24
-                            text _("快进与演出控制") style "prefs_item_label" xsize 320 yalign 0.5
-                            textbutton _("跳过未读对话") style "prefs_flat_tab" xsize 340 ysize 60 action Preference("skip", "toggle")
-                            textbutton _("跳过画面转场") style "prefs_flat_tab" xsize 340 ysize 60 action InvertSelected(Preference("transitions", "toggle"))
-
-                        $ _pref_st = ota_get_storage_summary()
-                        $ _pref_st_str = _pref_st["total_str"]
-                        $ _pref_st_cnt = _pref_st["installed_count"]
-                        hbox:
-                            spacing 24
-                            text _("已下载剧集占用") style "prefs_item_label" xsize 320 yalign 0.5
-                            text "[_pref_st_str]（共 [_pref_st_cnt] 集）" font gui.bold_text_font size 26 color "#A8DAFF" xsize 340 yalign 0.5
-                            textbutton _("清理已看完剧集"):
-                                style "prefs_flat_tab"
-                                xsize 340
-                                ysize 60
-                                action Function(ota_clean_completed_episodes)
-
-                        hbox:
-                            spacing 18
-                            text _("运维与存档备份") style "prefs_item_label" xsize 320 yalign 0.5
-                            textbutton _("导出诊断信息"):
+                            text _("演出与快进") style "prefs_item_label" xsize 300 yalign 0.5
+                            textbutton _("花瓣光斑特效"):
                                 style "prefs_flat_tab"
                                 xsize 310
-                                ysize 60
-                                action Function(ota_export_diagnostics)
-                            textbutton _("导出存档备份"):
+                                ysize 64
+                                action ToggleField(persistent, "fx_particles")
+                                selected persistent.fx_particles
+                            textbutton _("跳过未读对话"):
                                 style "prefs_flat_tab"
                                 xsize 310
-                                ysize 60
-                                action Function(ota_export_saves_backup)
-                            textbutton _("导入存档恢复"):
+                                ysize 64
+                                action Preference("skip", "toggle")
+                            textbutton _("跳过转场"):
+                                style "prefs_flat_tab"
+                                xsize 280
+                                ysize 64
+                                action InvertSelected(Preference("transitions", "toggle"))
+
+                        ## 4) 界面挂件开关
+                        hbox:
+                            spacing 24
+                            text _("界面小组件") style "prefs_item_label" xsize 300 yalign 0.5
+                            textbutton _("左上日期水签"):
                                 style "prefs_flat_tab"
                                 xsize 310
-                                ysize 60
-                                action Confirm(
-                                    _("将从 shiomi_saves_backup.zip 恢复存档并覆盖当前本地存档，确定继续吗？"),
-                                    Function(ota_import_saves_backup),
-                                )
+                                ysize 64
+                                action ToggleVariable("show_hud_ribbon")
+                                selected show_hud_ribbon
+                            textbutton _("陪伴日签"):
+                                style "prefs_flat_tab"
+                                xsize 310
+                                ysize 64
+                                action ToggleField(persistent, "show_kaoyan_note")
+                                selected persistent.show_kaoyan_note
 
-                        null height 4
+                        null height 14
 
-                        textbutton _("★ 打开追更更新 · 检查最新剧集与软件版本"):
-                            style "ota_play_btn"
-                            xsize 1320
-                            ysize 72
-                            activate_sound gui.sfx_confirm
-                            action ShowMenu("ota_theater")
+                        ## 5) 追更更新 & 高级备份（运维/诊断收进二级弹窗，不干扰主面板）
+                        hbox:
+                            spacing 24
+                            textbutton _("追更与剧集管理"):
+                                style "ota_play_btn"
+                                xsize 650
+                                ysize 74
+                                activate_sound gui.sfx_confirm
+                                action ShowMenu("ota_theater")
+                            textbutton _("存档备份与维护"):
+                                style "prefs_flat_tab"
+                                xsize 650
+                                ysize 74
+                                action Show("prefs_maintenance_modal")
+
+screen prefs_maintenance_modal():
+    modal True
+    zorder 200
+    add Solid("#060D1ACC")
+
+    frame:
+        background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+        xalign 0.5
+        yalign 0.5
+        xsize 920
+        padding (44, 36, 44, 36)
+
+        vbox:
+            spacing 24
+            xfill True
+
+            hbox:
+                xfill True
+                text _("存档备份与维护") style "prefs_section_title"
+                textbutton _("关闭"):
+                    style "prefs_flat_tab"
+                    xsize 140
+                    ysize 52
+                    xalign 1.0
+                    action Hide("prefs_maintenance_modal")
+
+            hbox:
+                spacing 20
+                textbutton _("导出存档备份"):
+                    style "prefs_flat_tab"
+                    xsize 406
+                    ysize 66
+                    action Function(ota_export_saves_backup)
+                textbutton _("导入存档恢复"):
+                    style "prefs_flat_tab"
+                    xsize 406
+                    ysize 66
+                    action Confirm(
+                        _("将从 shiomi_saves_backup.zip 恢复存档并覆盖当前本地存档，确定继续吗？"),
+                        Function(ota_import_saves_backup),
+                    )
+
+            textbutton _("导出诊断日志"):
+                style "prefs_flat_tab"
+                xsize 832
+                ysize 66
+                action Function(ota_export_diagnostics)
 
 style prefs_top_tab is button:
     xsize 464
@@ -2064,7 +2097,8 @@ screen ota_theater():
     $ _months = ota_get_months()
     $ _valid_mkeys = [m["key"] for m in _months]
     $ _active_month = ui_ota_month if ui_ota_month in _valid_mkeys else "all"
-    $ _catalog = ota_get_filtered_catalog(_active_month)
+    $ _raw_catalog = ota_get_filtered_catalog(_active_month)
+    $ _catalog = [ep for ep in _raw_catalog if ui_ota_show_installed or (not ep.get("is_installed")) or ep.get("has_update")]
     $ _asset_packs = ota_get_asset_packs()
     $ _ap_inst_cnt = sum(1 for ap in _asset_packs if ap.get("is_installed"))
     $ _ap_pending_cnt = ota_count_pending_asset_packs()
@@ -2204,7 +2238,7 @@ screen ota_theater():
                         yalign 0.5
                         text _("按月筛选：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
                         viewport:
-                            xsize 1240
+                            xsize 1020
                             ysize 54
                             draggable True
                             mousewheel "horizontal"
@@ -2220,6 +2254,13 @@ screen ota_theater():
                                         ysize 50
                                         action SetVariable("ui_ota_month", _mk)
                                         selected (_active_month == _mk)
+                        textbutton (_("仅看新更新") if ui_ota_show_installed else _("查看已下剧集")):
+                            style "ota_route_btn"
+                            xsize 208
+                            ysize 50
+                            yalign 0.5
+                            action ToggleVariable("ui_ota_show_installed")
+                            selected ui_ota_show_installed
 
                 viewport:
                     xsize 1420
@@ -2233,7 +2274,7 @@ screen ota_theater():
                         spacing 14
                         xsize 1388
 
-                        if not _catalog:
+                        if not _raw_catalog:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
                                 padding (40, 32, 40, 32)
@@ -2242,6 +2283,15 @@ screen ota_theater():
                                     spacing 12
                                     text _("汐见书阁连载剧集准备就绪") font gui.bold_text_font size 32 color "#FCEABC"
                                     text _("点击上方「一键检查更新」，即可免重新安装直接拉取《第二季：汐见书签与秋樱微光》最新连载并离线观看。") size 25 color "#D2E8FF"
+                        elif not _catalog:
+                            frame:
+                                background Frame("gui/history_card.png", 28, 22, 28, 22)
+                                padding (40, 32, 40, 32)
+                                xsize 1384
+                                vbox:
+                                    spacing 10
+                                    text _("✓ 已发布的剧集已全部下载完毕，暂无新更新") font gui.bold_text_font size 30 color "#98E6C4"
+                                    text _("如需重温已下载剧集，可点击右上角「查看已下剧集」或前往首页章节入口。") size 23 color "#D2E8FF"
                         else:
                             for ep in _catalog:
                                 $ _eid = ep.get("id", "")
@@ -2343,7 +2393,7 @@ screen ota_theater():
                                                     spacing 8
                                                     textbutton _("从头观看"):
                                                         style "ota_route_btn"
-                                                        xsize 104
+                                                        xsize 156
                                                         ysize 48
                                                         sensitive (not _is_dl)
                                                         action (
@@ -2357,29 +2407,20 @@ screen ota_theater():
                                                     if _has_upd:
                                                         textbutton _("更新本集"):
                                                             style "ota_route_btn"
-                                                            xsize 104
+                                                            xsize 156
                                                             ysize 48
                                                             sensitive (not _busy)
                                                             action Function(ota_download_episode_async, ep)
                                                     else:
                                                         textbutton _("重新下载"):
                                                             style "ota_route_btn"
-                                                            xsize 104
+                                                            xsize 156
                                                             ysize 48
                                                             sensitive (not _busy)
                                                             action Confirm(
                                                                 _("将重新下载并校验本集完整资源（观看记录与进度保留），确定吗？"),
                                                                 Function(ota_download_episode_async, ep),
                                                             )
-                                                    textbutton _("释放空间"):
-                                                        style "ota_route_btn"
-                                                        xsize 104
-                                                        ysize 48
-                                                        sensitive (not _busy)
-                                                        action Confirm(
-                                                            _("将删除本集本地缓存以释放手机空间，已看完记录与进度完整保留，随时可重新下载，确定吗？"),
-                                                            Function(ota_delete_episode_files, _eid),
-                                                        )
                                             else:
                                                 textbutton (_("下载中…") if _is_dl else _("↓ 立即下载")):
                                                     style "ota_play_btn"
@@ -2710,25 +2751,6 @@ screen ota_theater():
                                         ysize 60
                                         action Function(ota_set_route_mode, _rk)
                                         selected (str(persistent.ota_route_mode or "auto") == _rk)
-
-                        ## 4) 本地空间管理
-                        frame:
-                            background Solid("#0D1E38C8")
-                            padding (24, 16, 24, 16)
-                            xfill True
-                            hbox:
-                                xfill True
-                                yalign 0.5
-                                vbox:
-                                    spacing 4
-                                    text _("本地追更缓存空间管理") font gui.bold_text_font size 26 color "#FCEABC"
-                                    text "已下载剧集占用：[_storage_str]（共 [_storage_cnt] 集）  ·  清理缓存不会丢失已看完记录与书签收集" size 21 color "#CFE4FA"
-                                textbutton _("清理已看完剧集"):
-                                    style "prefs_flat_tab"
-                                    xsize 280
-                                    ysize 58
-                                    xalign 1.0
-                                    action Function(ota_clean_completed_episodes)
 
 style ota_play_btn is button:
     background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
