@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T12:54:31Z",
+  "updated_at": "2026-12-10T13:08:12Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -326,6 +326,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
+      ]
+    },
+    {
+      "id": "w02_ep05",
+      "season": 2,
+      "episode": 5,
+      "code": "W02 · EP.05",
+      "title": "台风外围的旧书修复课与第一声秋樱微光",
+      "subtitle": "《汐见书签与秋樱微光》第二周第 5 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月4日",
+      "synopsis": "十月四日周日，受南海秋台风外围环流影响，汐见町从清晨起便刮起潮润阵风与斜雨。夏川晴真与白露栞如约身着初秋长袖校服返校护书，在旧校舍东翼二楼走廊遇见避雨的白猫波子，并在书阁长桌上发现浅羽穗花周六提前备好的无香吸湿纸、修补棉纸与走廊保温茶篮。两人分工加塞防风木楔、逐格铺设吸湿纸、严守书阁零饮食校规在海景走廊分饮热大麦茶，并在午后雨声里合力用棉纸与竹骨折纸刀加固了书脊松脱的《海风诗抄》。傍晚四点四十五分，西侧厚云裂开一线澄澈夕光，两人并肩核对修好诗页并轻声共读同一句秋风诗行时，桌角木盒中沉寂的秋樱书签古铃骤然轻颤一响，荡开两秒如梦似幻的淡粉微光与旧日海风残响——既而老电路受潮短时跳闸，两人从容借助手机微光锁好窗栓，在风歇后的澄净细雨中撑伞归途。外班打卡静守 11/30，记忆书签静守 1/7，而古铃的第一声微光已悄然苏醒。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 42120,
+      "sha256": "f773f59318e74482b5896ff95ffe9c7b4980192989e9ae2741d086541488063d",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
       ]
     },
     {
