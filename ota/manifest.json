@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T14:07:58Z",
+  "updated_at": "2026-12-10T14:16:56Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -544,15 +544,15 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.6",
-    "display_version": "1.0.4-p6",
-    "notes": "追更剧场界面精简与场景补全：1) 追更剧场默认仅展示待下载/有更新剧集，新增「查看已下剧集 / 仅看新更新」切换；2) 移除追更剧场与设置维护弹窗中的单集删除/清理入口，避免误删已下载剧集；3) 补充站前商场、扭蛋角、美食层黄昏、商业街夜景、老照相馆等 8 处场景优雅降级映射。",
-    "size_bytes": 951398,
-    "sha256": "134c307290fc72f7c3a4d3775779e03460c4cd4db5f10a57a9fc5b904b915baf",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip",
+    "version": "1.0.4.7",
+    "display_version": "1.0.4-p7",
+    "notes": "修复 Android 手机端热补丁加载时因 loader 缓存导致找不到 gui/live_menu/*.webp 与开屏 bg_splash_windchime_dawn.webp 的红字报错与回退问题（新增 hp_resolve_asset 直接读取热补丁绝对磁盘路径并放宽重启保护阈值至 3 次），保留设置精简与新追更列表。",
+    "size_bytes": 950986,
+    "sha256": "e84c3cccae6a0573784545a31c52e95d4553407ec9b2baa6196423eebd607099",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p6/hotpatch_1.0.4_p6.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip"
     ],
     "files": [
       "definitions.rpy",
@@ -579,6 +579,6 @@
       "gui/live_menu/tram_sprite.webp",
       "gui/live_menu/windchime_glint.webp"
     ],
-    "updated_at": "2026-12-10T12:47:29Z"
+    "updated_at": "2026-12-10T14:16:56Z"
   }
 }

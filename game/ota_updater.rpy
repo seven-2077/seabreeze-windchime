@@ -1203,7 +1203,7 @@ init -1 python:
             attempts = int(getattr(persistent, "hotpatch_boot_attempts", 0) or 0) + 1
             persistent.hotpatch_boot_attempts = attempts
             renpy.save_persistent()
-            if attempts >= 2:
+            if attempts >= 3:
                 ota_rollback_hotpatch("检测到上次界面热补丁启动异常，已自动回滚至内置原版界面")
         except Exception:
             pass

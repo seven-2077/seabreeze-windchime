@@ -555,21 +555,28 @@ screen main_menu():
     on "show" action [Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
     timer 0.45 repeat True action Function(ota_poll_ui_tick)
 
-    ## 60fps 动态主界面壁纸（无电车底图 + 海面波光 + 透视循环电车 + 前景草坡遮罩 + 棱镜/风铃星芒/海风花瓣）
-    ## 整体置于 1920x1080 fixed 容器内共享微幅 Ken Burns 呼吸，确保各分层像素级锁定不漂移；缺失时回退原静态图
-    if renpy.loadable("gui/live_menu/bg_title_no_tram.webp"):
+    ## 60fps 动态主界面壁纸（通过 hp_resolve_asset 优先读取热补丁绝对路径，彻底避免 Android loader 找不到文件红字）
+    $ _lm_bg = hp_resolve_asset("gui/live_menu/bg_title_no_tram.webp")
+    $ _lm_sea_a = hp_resolve_asset("gui/live_menu/sea_shimmer_a.webp")
+    $ _lm_sea_b = hp_resolve_asset("gui/live_menu/sea_shimmer_b.webp")
+    $ _lm_tram = hp_resolve_asset("gui/live_menu/tram_sprite.webp")
+    $ _lm_hill = hp_resolve_asset("gui/live_menu/hill_foreground_mask.webp")
+    $ _lm_chime = hp_resolve_asset("gui/live_menu/windchime_glint.webp")
+    $ _lm_prism = hp_resolve_asset("gui/live_menu/prism_shimmer.webp")
+    $ _lm_petals = hp_resolve_asset("gui/live_menu/breeze_petals.webp")
+    if _lm_bg and _lm_sea_a and _lm_sea_b and _lm_tram and _lm_hill and _lm_chime and _lm_prism and _lm_petals:
         fixed at main_menu_ken_burns:
             xsize 1920
             ysize 1080
-            add "gui/live_menu/bg_title_no_tram.webp"
-            add "gui/live_menu/sea_shimmer_a.webp" at live_sea_shimmer_a
-            add "gui/live_menu/sea_shimmer_b.webp" at live_sea_shimmer_b
-            add "gui/live_menu/tram_sprite.webp" at live_tram_loop
-            add "gui/live_menu/hill_foreground_mask.webp" pos (520, 650)
-            add "gui/live_menu/windchime_glint.webp" at live_windchime_glint
-            add "gui/live_menu/prism_shimmer.webp" at live_prism_drift
-            add "gui/live_menu/breeze_petals.webp" at live_petal_drift_1
-            add "gui/live_menu/breeze_petals.webp" at live_petal_drift_2
+            add _lm_bg
+            add _lm_sea_a at live_sea_shimmer_a
+            add _lm_sea_b at live_sea_shimmer_b
+            add _lm_tram at live_tram_loop
+            add _lm_hill pos (520, 650)
+            add _lm_chime at live_windchime_glint
+            add _lm_prism at live_prism_drift
+            add _lm_petals at live_petal_drift_1
+            add _lm_petals at live_petal_drift_2
     else:
         add "bg title_seabreeze" at main_menu_ken_burns
 

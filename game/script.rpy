@@ -86,8 +86,9 @@ label splashscreen_finish:
         play music "audio/bgm/bgm_title.ogg" fadein 1.4
     hide splash_poem_line
     hide splash_brand_title
-    if renpy.loadable("gui/live_menu/bg_title_no_tram.webp"):
-        scene expression "gui/live_menu/bg_title_no_tram.webp" with Dissolve(1.4)
+    $ _sp_title_bg = hp_resolve_asset("gui/live_menu/bg_title_no_tram.webp")
+    if _sp_title_bg:
+        scene expression _sp_title_bg with Dissolve(1.4)
     else:
         scene bg title_seabreeze with Dissolve(1.4)
     return

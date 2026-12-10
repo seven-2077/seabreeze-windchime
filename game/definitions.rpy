@@ -475,17 +475,33 @@ init -1 python:
 ##    真图落盘即无缝启用，未到位前安全降级至最相近场景不崩溃
 ## ---------------------------------------------------------------------------
 init 2 python:
+    def hp_resolve_asset(rel_path, fallback=None):
+        """优先从热补丁覆盖目录 (ANDROID_PUBLIC/game/ 或 game/_hotpatch/) 解析绝对磁盘路径，绕过 Android APK loader 索引缓存。"""
+        try:
+            hp_dir = ota_get_hotpatch_dir() if "ota_get_hotpatch_dir" in globals() else None
+            if hp_dir:
+                abs_p = os.path.join(hp_dir, *rel_path.split("/"))
+                if os.path.isfile(abs_p):
+                    return abs_p
+        except Exception:
+            pass
+        if renpy.loadable(rel_path):
+            return rel_path
+        return fallback
+
     def _resolve_image_asset(base_no_ext, fallback=None):
-        """优先加载轻量高画质 .webp，并保留 .png 自动回退以 100% 兼容外部旧包。"""
+        """优先加载轻量高画质 .webp（含热补丁目录绝对路径），并保留 .png 自动回退以 100% 兼容外部旧包。"""
         for ext in (".webp", ".png"):
             cand = base_no_ext + ext
-            if renpy.loadable(cand):
-                return cand
+            resolved = hp_resolve_asset(cand)
+            if resolved:
+                return resolved
         if fallback and not fallback.endswith((".webp", ".png", ".jpg", ".jpeg")):
             for ext in (".webp", ".png"):
                 cand = fallback + ext
-                if renpy.loadable(cand):
-                    return cand
+                resolved = hp_resolve_asset(cand)
+                if resolved:
+                    return resolved
             return "gui/main_menu_bg.png"
         return fallback
 
