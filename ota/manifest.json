@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T13:22:45Z",
+  "updated_at": "2026-12-10T13:40:33Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -406,6 +406,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
+      ]
+    },
+    {
+      "id": "w02_ep07",
+      "season": 2,
+      "episode": 7,
+      "code": "W02 · EP.07",
+      "title": "十年愿望玻璃瓶出土与逆光焦糖红枫叶",
+      "subtitle": "《汐见书签与秋樱微光》第二周第 7 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月14日",
+      "synopsis": "十月十三日周二放学后，五人按约定先守在汐见书阁值完借阅当番——神崎学姐暗塞的『A-13』热可可钟楼推理盲盒被一位推理迷男生一眼相中借走，外班打卡稳步跃升至 20/30！随后众人戴上手套、拎着小铁铲与软毛刷汇合旧校舍东侧窗下花坛，小心翼翼挖出昨晚磕到的厚玻璃瓶。刷净黑土、露出瓶肩褪色向日葵贴纸后，阳菜与晴真猛然认出这是小学五年级两人共同埋下的「十年愿望玻璃瓶」（F07），偏偏铁盖彻底锈死纹丝不动，众人决定留待周末除锈再揭晓三条愿望。次日十月十四日周三午后，五人在书阁筹备读书祭四季押花展板时，四点十五分清亮斜阳穿透穗花手账末页那片焦糖红枫叶，叶背竟在逆光中悄然浮现一行白色墨水手写字迹：『10.14 愿下一个爱花又爱读书的女孩也在这里遇见温柔的人』（F04）。傍晚众人于海边防波堤共享热红豆汤，在 20/30 的坚实进度与双重温柔悬念中，圆满收官第二周。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 41295,
+      "sha256": "9b0eba31f39d35f9e442664c4f78109344cadd11acd3eeed8c88d2f8b12d4ba4",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip"
       ]
     }
   ],
