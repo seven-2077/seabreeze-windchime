@@ -49,43 +49,47 @@ transform splash_slow_brand_reveal:
     alpha 0.0
     yoffset 12
     easein 0.95 alpha 1.0 yoffset 0
-    pause 0.75
-    easeout 0.55 alpha 0.92
+    pause 0.95
+    easeout 0.60 alpha 0.0 yoffset -6
 
 ## ---------------------------------------------------------------------------
-## 1. 电影级慢过渡开机动画（全程约 5.0 秒，轻点任意处即时跳过）
+## 1. 电影级慢过渡开机动画（全程约 5.5 秒，轻点任意处即时跳过）
 ##    使用全新专属空镜 `bg splash_windchime_dawn`，绝不与主界面壁纸或剧情场景重复
 ## ---------------------------------------------------------------------------
 label splashscreen:
-    ## 第 1 拍（0.0–1.4s · 深海柔光黑幕缓缓淡入专属清晨风铃空镜，施加 5.0s 极轻柔呼吸推镜）
+    ## 第 1 拍（0.0–1.4s · 深海柔光黑幕缓缓淡入专属清晨风铃空镜，施加 5.5s 极轻柔呼吸推镜）
     scene splash_deep_sea
     if renpy.loadable("audio/sfx/sfx_ocean_breeze.ogg"):
         play sound "audio/sfx/sfx_ocean_breeze.ogg" fadein 0.8
     $ play_ui_sfx("chime")
-    scene bg splash_windchime_dawn at splash_slow_dawn_drift with Dissolve(1.4)
+    scene bg splash_windchime_dawn at splash_slow_dawn_drift
     if persistent.fx_particles:
-        show shinkai_bokeh_field with Dissolve(0.8)
+        show shinkai_bokeh_field
+    with Dissolve(1.4)
 
-    ## 第 2 拍（1.4–4.1s · 纯中文极简序诗温柔浮现并淡出，提前轻声起音主旋律）
+    ## 第 2 拍（1.4–4.45s · 纯中文极简序诗温柔浮现并完整淡出，提前轻声起音主旋律）
     if renpy.loadable("audio/bgm/bgm_title.ogg"):
         play music "audio/bgm/bgm_title.ogg" fadein 2.0
     show splash_poem_line at splash_slow_poem_reveal
-    if renpy.pause(2.55, hard=False):
+    if renpy.pause(3.05, hard=False):
         jump splashscreen_finish
     hide splash_poem_line
 
-    ## 第 3 拍（4.1–5.1s · 轻柔浮现中文主标题）
+    ## 第 3 拍（4.45–7.0s · 轻柔浮现中文主标题并柔和淡出）
     show splash_brand_title at splash_slow_brand_reveal
-    if renpy.pause(1.25, hard=False):
+    if renpy.pause(2.55, hard=False):
         jump splashscreen_finish
 
 label splashscreen_finish:
-    ## 丝滑长渐变溶入主界面（无跳变、零黑屏）
+    ## 丝滑长渐变溶入主界面（自动对齐动态主界面底图，无跳变、零黑屏）
     if renpy.loadable("audio/bgm/bgm_title.ogg") and not renpy.music.get_playing(channel="music"):
         play music "audio/bgm/bgm_title.ogg" fadein 1.4
     hide splash_poem_line
     hide splash_brand_title
-    scene bg title_seabreeze with Dissolve(1.4)
+    if renpy.loadable("gui/live_menu/bg_title_no_tram.webp"):
+        scene expression "gui/live_menu/bg_title_no_tram.webp" with Dissolve(1.4)
+    else:
+        scene bg title_seabreeze with Dissolve(1.4)
     return
 
 ## ---------------------------------------------------------------------------

@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-09T12:24:47Z",
+  "updated_at": "2026-12-10T00:38:24Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -400,31 +400,41 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.4",
-    "display_version": "1.0.4-p4",
-    "notes": "顶级日系 Galgame 对话框美学升级：1) 角色专属主题色映射（阳菜暖橘/栞冰蓝/穗花樱粉/凛音星紫/晴真晴青/配角香槟金）；2) 番剧镜头感角色说话与纯旁白微形态呼吸切换（旁白底图提透 0.84、海雾浅银蓝柔光色温与微缩字号舒展行距、角色专属 4px 呼吸细丝带竖签）；3) 日系精装级左引号光学悬挂排版（「『（“ 零裁剪微探半格，首行正文与次行严格垂直对齐）；4) 单语模式黄金呼吸留白（yalign 0.44 光学居中）与随角色变色的琉璃星芒等待光标（✦ / ◦）。同步包含此前全部追更剧场与性能优化。",
-    "size_bytes": 375699,
-    "sha256": "d3d3911c0ad29f9458756c74a5129ec8c1149a3eeade61410b1dc2497e9cbaee",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip",
+    "version": "1.0.4.5",
+    "display_version": "1.0.4-p5",
+    "notes": "启动/主菜单/历史记录与热更新修复：1) 内置开机风铃空镜 (bg_splash_windchime_dawn.webp) 与 8 层 60fps 动态主菜单海风电车图层 (gui/live_menu/*.webp)，彻底解决未下载扩展包时的开屏与主界面缺图/乱码；2) 主菜单「继续游戏」置顶于「开启盛夏」上方，强化 OTA 续播与阅读历史 (_history_list) 恢复；3) 修复热补丁加载与旧存档迁移兼容性。",
+    "size_bytes": 953196,
+    "sha256": "504c8e3c2815524e521e293019385c7b6591fdb01d4fa6fa6ac708c7272872bb",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p4/hotpatch_1.0.4_p4.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p5/hotpatch_1.0.4_p5.zip"
     ],
     "files": [
-      "screens.rpy",
-      "screens.rpyc",
-      "ota_updater.rpy",
-      "ota_updater.rpyc",
-      "options.rpy",
-      "options.rpyc",
       "definitions.rpy",
       "definitions.rpyc",
-      "script.rpy",
-      "script.rpyc",
+      "effects.rpy",
+      "effects.rpyc",
       "episode_player.rpy",
       "episode_player.rpyc",
-      "images/bg/bg_splash_windchime_dawn.webp"
+      "options.rpy",
+      "options.rpyc",
+      "ota_updater.rpy",
+      "ota_updater.rpyc",
+      "screens.rpy",
+      "screens.rpyc",
+      "script.rpy",
+      "script.rpyc",
+      "images/bg/bg_splash_windchime_dawn.webp",
+      "gui/live_menu/bg_title_no_tram.webp",
+      "gui/live_menu/breeze_petals.webp",
+      "gui/live_menu/hill_foreground_mask.webp",
+      "gui/live_menu/prism_shimmer.webp",
+      "gui/live_menu/sea_shimmer_a.webp",
+      "gui/live_menu/sea_shimmer_b.webp",
+      "gui/live_menu/tram_sprite.webp",
+      "gui/live_menu/windchime_glint.webp"
     ],
-    "updated_at": "2026-12-09T08:15:00Z"
+    "updated_at": "2026-12-10T00:38:24Z"
   }
 }

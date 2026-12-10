@@ -843,6 +843,31 @@ init 10 python:
             persistent.save_schema = CURRENT_SAVE_SCHEMA
             changed = True
 
+        # 全版本幂等兜底：确保收藏台词、扩展包映射、护眼档位与通关标记在任何 OTA 更新后绝不被清空或置 None
+        for _clr_k in ("clear_hina", "clear_shiori", "clear_honoka", "clear_rion", "seen_true_epilogue"):
+            _clr_v = bool(getattr(persistent, _clr_k, False))
+            if getattr(persistent, _clr_k, None) is not _clr_v:
+                setattr(persistent, _clr_k, _clr_v)
+                changed = True
+        if not isinstance(getattr(persistent, "favorite_quotes", None), _mig_builtins.list):
+            persistent.favorite_quotes = []
+            changed = True
+        if not isinstance(getattr(persistent, "installed_voice_packs", None), _mig_builtins.dict):
+            persistent.installed_voice_packs = {}
+            changed = True
+        if not isinstance(getattr(persistent, "installed_asset_packs", None), _mig_builtins.dict):
+            persistent.installed_asset_packs = {}
+            changed = True
+        try:
+            _nec = int(getattr(persistent, "night_eye_care", 0) or 0)
+        except Exception:
+            _nec = 0
+        if _nec not in (0, 1, 2):
+            _nec = 0
+        if getattr(persistent, "night_eye_care", None) != _nec:
+            persistent.night_eye_care = _nec
+            changed = True
+
         if changed:
             try:
                 renpy.save_persistent()

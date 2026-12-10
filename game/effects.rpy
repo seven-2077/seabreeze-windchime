@@ -28,8 +28,90 @@ transform main_menu_ken_burns:
     yalign 0.5
     zoom 1.0
     block:
-        ease 12.0 zoom 1.035
+        ease 12.0 zoom 1.032
         ease 12.0 zoom 1.0
+        repeat
+
+## 动态主界面：薄荷绿临海电车 12 秒无缝透视循环（草坡后拐出 → 匀速近景放大 → 滑出左下角 → 留白 2.5s）
+transform live_tram_loop:
+    subpixel True
+    anchor (0.5, 0.5)
+    block:
+        pos (963, 805) zoom 0.340 alpha 0.0
+        linear 1.14 pos (922, 811) zoom 0.417 alpha 1.0
+        linear 1.24 pos (854, 820) zoom 0.543 alpha 1.0
+        linear 1.42 pos (756, 834) zoom 0.724 alpha 1.0
+        linear 1.43 pos (638, 851) zoom 0.943 alpha 1.0
+        linear 1.42 pos (492, 871) zoom 1.213 alpha 1.0
+        linear 1.42 pos (294, 899) zoom 1.580 alpha 1.0
+        linear 0.88 pos (-85, 952) zoom 2.280 alpha 1.0
+        linear 0.55 pos (-420, 999) zoom 2.900 alpha 0.0
+        pause 2.50
+        repeat
+
+## 动态主界面：左侧海面水平碎金波光 A / B 交替呼吸闪烁
+transform live_sea_shimmer_a:
+    subpixel True
+    pos (0, 698)
+    alpha 0.22
+    block:
+        ease 2.3 alpha 0.82 xoffset 4
+        ease 2.5 alpha 0.18 xoffset -2
+        repeat
+
+transform live_sea_shimmer_b:
+    subpixel True
+    pos (0, 698)
+    alpha 0.74
+    block:
+        ease 2.7 alpha 0.16 xoffset -4
+        ease 2.4 alpha 0.80 xoffset 3
+        repeat
+
+## 动态主界面：天空斜向彩虹棱镜光斑与微光缓缓流动呼吸
+transform live_prism_drift:
+    subpixel True
+    anchor (0.5, 0.5)
+    pos (960, 540)
+    zoom 2.04
+    alpha 0.28
+    block:
+        ease 5.5 pos (986, 558) alpha 0.54
+        ease 5.5 pos (942, 526) alpha 0.24
+        repeat
+
+## 动态主界面：右侧玻璃花房檐下风铃区轻柔星芒光点闪烁
+transform live_windchime_glint:
+    subpixel True
+    pos (1000, 240)
+    alpha 0.26
+    block:
+        ease 1.6 alpha 0.88
+        ease 1.9 alpha 0.22
+        ease 1.4 alpha 0.76
+        ease 2.1 alpha 0.26
+        repeat
+
+## 动态主界面：海风浅粉花瓣与夏日微光尘斜向轻飘（双层错相）
+transform live_petal_drift_1:
+    subpixel True
+    zoom 2.0
+    block:
+        pos (120, 120) alpha 0.0
+        linear 1.6 pos (40, 75) alpha 0.72
+        linear 6.4 pos (-280, -105) alpha 0.72
+        linear 1.6 pos (-360, -150) alpha 0.0
+        repeat
+
+transform live_petal_drift_2:
+    subpixel True
+    zoom 1.85
+    block:
+        pause 4.2
+        pos (260, 210) alpha 0.0
+        linear 1.8 pos (165, 150) alpha 0.58
+        linear 6.0 pos (-175, -60) alpha 0.58
+        linear 1.8 pos (-270, -120) alpha 0.0
         repeat
 
 ## 主界面视觉主角 START 玻璃风铃主按钮（微光呼吸 + 悬停柔和放大）

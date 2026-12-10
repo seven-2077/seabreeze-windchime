@@ -1342,7 +1342,14 @@ init -1 python:
         return None
 
     def ota_restart_for_hotpatch():
-        """重启引擎使热补丁生效。"""
+        """重启引擎使热补丁生效（若在剧情中则先自动保存 1-1 检查点与阅读历史，防止丢档）。"""
+        try:
+            if not getattr(store, "main_menu", True):
+                saver = globals().get("save_latest_checkpoint")
+                if callable(saver):
+                    saver()
+        except Exception:
+            pass
         try:
             renpy.save_persistent()
         except Exception:
@@ -1435,6 +1442,7 @@ init -1 python:
             os.makedirs(savedir, exist_ok=True)
             savedir_real = os.path.realpath(savedir)
             restored = 0
+            restored_persistent_bytes = None
             with zipfile.ZipFile(zip_path, "r") as zf:
                 for member in zf.infolist():
                     if member.is_dir():
@@ -1448,12 +1456,28 @@ init -1 python:
                     target = os.path.realpath(os.path.join(savedir, norm))
                     if not target.startswith(savedir_real + os.sep):
                         continue
-                    with zf.open(member, "r") as src_f, open(target, "wb") as dst_f:
-                        shutil.copyfileobj(src_f, dst_f, 65536)
+                    with zf.open(member, "r") as src_f:
+                        data = src_f.read()
+                    with open(target, "wb") as dst_f:
+                        dst_f.write(data)
+                    if norm == "persistent":
+                        restored_persistent_bytes = data
                     restored += 1
             if restored == 0:
                 renpy.notify("备份包中未找到可恢复的存档文件")
                 return None
+            if restored_persistent_bytes is not None:
+                try:
+                    loaded_p = renpy.persistent.loads(restored_persistent_bytes)
+                    for pk, pv in vars(loaded_p).items():
+                        if not pk.startswith("_"):
+                            setattr(persistent, pk, pv)
+                    migrator = globals().get("migrate_persistent_schema")
+                    if callable(migrator):
+                        migrator()
+                    renpy.save_persistent()
+                except Exception:
+                    pass
             try:
                 renpy.loadsave.location.scan()
             except Exception:

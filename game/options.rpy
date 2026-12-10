@@ -89,8 +89,9 @@ define config.exit_transition = Dissolve(0.26)
 define config.intra_transition = Dissolve(0.22)
 define config.after_load_transition = Dissolve(0.38)
 define config.end_game_transition = Fade(0.45, 0.25, 0.55, color="#FFF8EE")
+define config.end_splash_transition = Dissolve(0.55)
 
-## 窗口图标、存档目录与自动检查点配置
+## 窗口图标、存档目录（全版本/OTA 跨版本不可变契约，严禁随版本号修改）与自动检查点配置
 define config.window_icon = "gui/window_icon.png"
 define config.save_directory = "ShiomiWindchime-1768001"
 define config.window = "auto"

@@ -29,6 +29,9 @@ pipeline/flowmusic_raw/
 pipeline/raw_cache/
 pipeline/bg_expansion/
 pipeline/sprite_expansion/
+pipeline/*_sprites/
+pipeline/extra_girls_batch2/
+pipeline/fullbody_cast_roster/
 pipeline/__pycache__/
 pipeline/err_*.png
 pipeline/*.wav

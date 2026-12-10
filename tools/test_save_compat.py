@@ -361,11 +361,44 @@ init 999 python:
             _sc_assert(len(re_blob) > 100, "基线重新序列化异常")
             return f"v1.0.4 二进制基线加载 + 双次幂等迁移通过（{len(re_blob)} B）"
 
+        # Case 6: OTA 跨版本存档目录契约 + 收藏摘录/扩展包保留 + OTA 续播阅读历史恢复
+        def _test_ota_history_retention():
+            _sc_assert(
+                config.save_directory == "ShiomiWindchime-1768001",
+                f"config.save_directory 发生漂移: {config.save_directory}",
+            )
+            sample_quote = {"who": "白露 栞", "raw": "風鈴の音。||风铃的声音。", "ja": "風鈴の音。", "zh": "风铃的声音。"}
+            persistent.favorite_quotes = [sample_quote]
+            persistent.installed_voice_packs = {"vp_s2_01": {"version": "1.0.0"}}
+            persistent.installed_asset_packs = {"ap_s2_01": {"version": "1.0.0"}}
+            persistent.night_eye_care = 2
+            migrate_persistent_schema()
+            _sc_assert(persistent.favorite_quotes == [sample_quote], "favorite_quotes 在迁移后丢失")
+            _sc_assert("vp_s2_01" in persistent.installed_voice_packs, "installed_voice_packs 在迁移后丢失")
+            _sc_assert("ap_s2_01" in persistent.installed_asset_packs, "installed_asset_packs 在迁移后丢失")
+            _sc_assert(persistent.night_eye_care == 2, "night_eye_care 在迁移后被重置")
+
+            store._history = True
+            store._history_list = []
+            sample_steps = [
+                {"id": "s001", "op": "bg", "name": "bg slope_day"},
+                {"id": "s002", "op": "say", "who": "shiori", "text": "第一句对白。||First line."},
+                {"id": "s003", "op": "say", "who": "narrator", "text": "第二句旁白。||Second line."},
+                {"id": "s004", "op": "say", "who": "hina", "text": "第三句断点处。||Resume line."},
+            ]
+            _ota_restore_history_until(sample_steps, 3)
+            _sc_assert(len(store._history_list) == 2, f"续播未恢复前 2 句阅读历史，实得 {len(store._history_list)}")
+            _sc_assert("第一句对白" in store._history_list[0].what, "第 1 句历史内容不匹配")
+            _sc_assert("第二句旁白" in store._history_list[1].what, "第 2 句历史内容不匹配")
+            store._history_list = []
+            return "save_directory 契约锁定 + 摘录/扩展包保留 + OTA 续播 _history_list 恢复通过"
+
         _run_case("v0 -> CURRENT_SAVE_SCHEMA", _test_v0)
         _run_case("v1 -> CURRENT_SAVE_SCHEMA", _test_v1)
         _run_case("v2 -> CURRENT_SAVE_SCHEMA", _test_v2)
         _run_case("v3 -> CURRENT_SAVE_SCHEMA", _test_v3)
         _run_case("v1.0.4 基线二进制反序列化与双次幂等迁移", _test_v104_baseline)
+        _run_case("OTA 跨版本存档目录契约与阅读历史恢复", _test_ota_history_retention)
 
         with open(args.result_json, "w", encoding="utf-8") as rf:
             _sc_json.dump(results, rf, ensure_ascii=False, indent=2)

@@ -453,6 +453,7 @@ init python:
         completed=False,
         affection_applied=None,
         applied_affection_ids=None,
+        flush_disk=True,
     ):
         """将 OTA 剧集进度与截至当前步的累计好感快照写入 persistent.ota_progress（精准基于稳定 step_id 续播）。"""
         try:
@@ -477,7 +478,8 @@ init python:
             prog[ep_id] = rec
             persistent.ota_progress = prog
             persistent.ota_latest_checkpoint = None if completed else dict(rec)
-            renpy.save_persistent()
+            if flush_disk:
+                renpy.save_persistent()
         except Exception:
             pass
 
@@ -609,6 +611,29 @@ init python:
             aff_state["applied"][hid] = aff_state["applied"].get(hid, 0) + delta
             aff_state["ids"].append(aff_key)
 
+    def _ota_restore_history_until(steps, target_pc):
+        """续播追更剧集断点时，回填 0..target_pc-1 已读对白至 _history_list，防止 OTA 更新/重启后阅读历史清空。"""
+        if not getattr(store, "_history", True):
+            return
+        if not isinstance(getattr(store, "_history_list", None), _ep_builtins.list):
+            store._history_list = []
+        if len(store._history_list) > 0:
+            return
+        max_items = int(getattr(config, "history_length", 250) or 250)
+        say_steps = [
+            st for st in steps[:min(target_pc, len(steps))]
+            if isinstance(st, _ep_builtins.dict)
+            and str(st.get("op") or "").strip().lower() == "say"
+            and str(st.get("text") or "").strip()
+        ]
+        if max_items > 0 and len(say_steps) > max_items:
+            say_steps = say_steps[-max_items:]
+        for st in say_steps:
+            char_obj = _ota_get_character(st.get("who"))
+            text = str(st.get("text") or "")
+            if hasattr(char_obj, "add_history"):
+                char_obj.add_history("adv", getattr(char_obj, "name", None), text)
+
     def _ota_execute_step_list(
         ep_dir,
         ep_data,
@@ -632,6 +657,7 @@ init python:
             say_counter = sum(1 for s in steps[:pc] if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice"))
             _ota_restore_visual_state_until(ep_dir, steps, pc)
             _ota_restore_affection_until(steps, pc, saved_rec, aff_state)
+            _ota_restore_history_until(steps, pc)
         endcard_info = None
         last_step_id = ""
 
@@ -743,13 +769,14 @@ init python:
                 char_obj = _ota_get_character(step.get("who"))
                 text = str(step.get("text") or "")
                 say_counter += 1
-                # 仅在开场首句与每 10 句处落盘，避免高频 IO，零调用 renpy.save
-                if track_root and (say_counter == 1 or say_counter % 10 == 0):
+                # 每句实时更新内存断点，首句与每 5 句落盘，兼顾零丢步与低 IO
+                if track_root:
                     _ota_save_episode_progress(
                         ep_id, ep_data, step_id, say_counter, total_says, text,
                         completed=False,
                         affection_applied=aff_state["applied"],
                         applied_affection_ids=aff_state["ids"],
+                        flush_disk=(say_counter == 1 or say_counter % 5 == 0),
                     )
                 renpy.say(char_obj, text)
 

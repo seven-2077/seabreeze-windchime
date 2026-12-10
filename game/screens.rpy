@@ -555,8 +555,23 @@ screen main_menu():
     on "show" action [Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
     timer 0.45 repeat True action Function(ota_poll_ui_tick)
 
-    ## 电影级 Ken Burns 24 秒微呼吸推拉镜头
-    add "bg title_seabreeze" at main_menu_ken_burns
+    ## 60fps 动态主界面壁纸（无电车底图 + 海面波光 + 透视循环电车 + 前景草坡遮罩 + 棱镜/风铃星芒/海风花瓣）
+    ## 整体置于 1920x1080 fixed 容器内共享微幅 Ken Burns 呼吸，确保各分层像素级锁定不漂移；缺失时回退原静态图
+    if renpy.loadable("gui/live_menu/bg_title_no_tram.webp"):
+        fixed at main_menu_ken_burns:
+            xsize 1920
+            ysize 1080
+            add "gui/live_menu/bg_title_no_tram.webp"
+            add "gui/live_menu/sea_shimmer_a.webp" at live_sea_shimmer_a
+            add "gui/live_menu/sea_shimmer_b.webp" at live_sea_shimmer_b
+            add "gui/live_menu/tram_sprite.webp" at live_tram_loop
+            add "gui/live_menu/hill_foreground_mask.webp" pos (520, 650)
+            add "gui/live_menu/windchime_glint.webp" at live_windchime_glint
+            add "gui/live_menu/prism_shimmer.webp" at live_prism_drift
+            add "gui/live_menu/breeze_petals.webp" at live_petal_drift_1
+            add "gui/live_menu/breeze_petals.webp" at live_petal_drift_2
+    else:
+        add "bg title_seabreeze" at main_menu_ken_burns
 
     if persistent.fx_particles:
         add "shinkai_bokeh_field"
@@ -567,27 +582,27 @@ screen main_menu():
         xpos 54
         ypos 40
 
-    ## 1号主角：开启盛夏（纯中文）
-    imagebutton at collage_start_anim:
-        xpos 291
-        ypos 435
-        idle "gui/menu_collage/btn_start_idle.png"
-        hover "gui/menu_collage/btn_start_hover.png"
-        hover_sound gui.sfx_hover
-        activate_sound gui.sfx_confirm
-        action Start()
-
-    ## 2号实物：续写夏风（智能直达最新自动检查点 1-1 或追更断点！）
+    ## 1号实物：续写夏风（置顶方便直接续看最新自动检查点 1-1 或追更断点！）
     $ _cont_action = get_main_menu_continue_action()
-    imagebutton at collage_item_anim(tilt=-3.2, delay=0.22):
+    imagebutton at collage_item_anim(tilt=-3.2, delay=0.14):
         xpos 232
-        ypos 560
+        ypos 435
         idle "gui/menu_collage/btn_continue_idle.png"
         hover "gui/menu_collage/btn_continue_hover.png"
         insensitive Transform("gui/menu_collage/btn_continue_idle.png", alpha=0.52)
         hover_sound gui.sfx_hover
         activate_sound gui.sfx_load
         action _cont_action
+
+    ## 2号主角：开启盛夏（纯中文）
+    imagebutton at collage_start_anim:
+        xpos 291
+        ypos 560
+        idle "gui/menu_collage/btn_start_idle.png"
+        hover "gui/menu_collage/btn_start_hover.png"
+        hover_sound gui.sfx_hover
+        activate_sound gui.sfx_confirm
+        action Start()
 
     ## 3号实物：拾光记忆 · 明信片读档
     imagebutton at collage_item_anim(tilt=2.8, delay=0.30):
