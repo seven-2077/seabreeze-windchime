@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T12:47:29Z",
+  "updated_at": "2026-12-10T12:54:31Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -255,6 +255,42 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+      ]
+    },
+    {
+      "id": "w02_ep04",
+      "season": 2,
+      "episode": 4,
+      "code": "W02 · EP.04",
+      "title": "白帆菜单背面的秘密暗号与高冷学姐的破功",
+      "subtitle": "《汐见书签与秋樱微光》第二周第 4 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月1日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "神崎凪纱",
+        "橘琴叶",
+        "白露栞",
+        "浅羽穗花",
+        "星野凛音"
+      ],
+      "synopsis": "十月一日周四换季首日，距海风秋日读书祭整剩三十天。橘琴叶高举《海风学园新闻·球技大会特刊》冲进汐见书阁，头版藤堂拓海三米救球与右下角书阁推荐栏吸引高一摄影部男生与高二美术部女生慕名来访，全员严守书阁零饮食校规、外班打卡跃升至 11/30。随后六人各携一册旧书赴白帆咖啡屋，在牛皮纸菜单背面发现「十月海风起，携一册旧书点热可可，享半价」花体暗号，正式激活 F09。阳菜起身喊店员时越过木格挡板，竟撞破高三学生会副会长神崎凪纱摘镜散长发偷读古典推理并喝棉花糖热可可，四目相对瞬间学姐慌忙将半框眼镜上下颠倒戴反、上唇还沾着一小点白奶泡！众人以绝对保密换得学姐两条读书祭破圈妙招——复古旧印刷字体海报与「手写一句话书腰·匿名盲盒漂流书」，并转战汐见商店街露天二手书摊淘老杂志、分食烤糯米团子。傍晚秋樱小道暮云转潮，气象推送预报周日十月四日将受南海秋台风外围阵风与高湿影响，白露栞与晴真约定周日穿校服返校铺吸湿纸护书，静谧勾向下集风浪。",
+      "recap_lines": [
+        "九月二十五日周五秋季球技大会上，藤堂拓海三米滑行拳背捞球助高二 B 班以二十六比二十四险胜 C 班，星野凛音亦读懂晴真场边半拍手势完成羽毛球单打逆转。",
+        "赛后三位外班同学受邀来到汐见书阁，先在海景走廊喝茶尝冰柠檬蜂蜜片再入室赏照签名，令外班来访打卡本跃升至九人次（9/30），记忆押花书签仍守 1/7。",
+        "傍晚站前商业综合体庆功宴上，橘琴叶神秘预告十月一日换季首日放学将带大家去白帆咖啡屋，解锁老熟客才知道的菜单背面秘密暗号。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-09",
+      "size_bytes": 45818,
+      "sha256": "cd6145c60b4d506525a215e8bbbb3a30b9cf4629e3eba87daf5b80cf49277beb",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip"
       ]
     },
     {
