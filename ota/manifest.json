@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.4/seabreeze_windchime_v1.0.4.apk"
   ],
   "latest_apk_notes": "全量WebP瘦身直降90MB(150MB)、修复立绘拉伸与返回主菜单、新增汐见手账5分页/心动金句摘录/上集前情提要卡、躺床单手手势与睡前柔光护眼、音乐盒睡眠定时、追更剧场按月筛选与可选语音包/共享换装季包底层",
-  "updated_at": "2026-12-10T14:16:56Z",
+  "updated_at": "2026-12-10T14:30:00Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -450,6 +450,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip"
+      ]
+    },
+    {
+      "id": "w03_ep02",
+      "season": 2,
+      "episode": 9,
+      "code": "W03 · EP.02",
+      "title": "邻镇海滨水族馆采风！水母蓝光与胶片快门",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 2 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月17日",
+      "synopsis": "十月十七日周六清晨九点，汐见书阁五人组身穿初秋长袖校服携学生证在汐见站汇合，搭乘临海慢车前往邻镇海滨水族馆进行秋风读书祭校外取材。前一日虽从白帆咖啡屋获赠八只航海麻袋，但穗花与栞仍苦恼展板缺少「浅海光影的通透蓝」。馆内浅海展区前，兼职解说员兼海滨美大一年级生黑川芽衣慵懒登场，随手掏出涂染淡海蓝水彩的半透明描图纸，一语点破「叠印透光」的神级布展巧思。随后众人分组参观，晴真陪白露栞步入静谧的深蓝水母柱展厅，在她凝望水母微光、轻诵《汐见旧诗集》诗句的一刻，悄悄举起半格胶片相机定格侧影。午后五人在纪念品店替白猫波子选好「荣誉海风店长」水母小领巾，并在海风露台共享海盐香草霜淇淋，芽衣更在穗花速写本角添上一笔Q版戴水母帽波子。傍晚乘橘色海岸电车返抵汐见站，阳菜与晴真约定明午全员汇合旧校舍，用温水法开启沉睡十年的愿望玻璃瓶。",
+      "version": "1.0.0",
+      "release_date": "2026-12-10",
+      "size_bytes": 40617,
+      "sha256": "fdf1d856594d2fb4baae7f940bed3ed63c8b518f90a904561f94f34e17d8c18d",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip"
       ]
     }
   ],
