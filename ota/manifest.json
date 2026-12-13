@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
   "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-13T12:27:57Z",
+  "updated_at": "2026-12-13T12:46:43Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -538,6 +538,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip"
+      ]
+    },
+    {
+      "id": "w03_ep06",
+      "season": 2,
+      "episode": 13,
+      "code": "W03 · EP.06",
+      "title": "市集前夜的防风绳！从二十一到二十五的秋日冲刺",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 6 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10.21",
+      "synopsis": "十月二十一日周三午休，五人将修正后的『秋风读书祭』红枫波子海报与白帆航海麻袋展示样张贴上校园公告栏，拓海自告奋勇当「人形立牌」在走廊吆喝，却不慎把波子的浅蓝水母领巾当传单举起引发轻喜剧；田径部高一学妹携两位同班女生来还书续借，外班打卡稳步跃升至 24/30。放学后众人于汐见书阁将 8 只航海麻袋、淡海蓝描图纸秋樱书签与旧书打包备货，并齐心处理混入书箱的微潮旧诗集。次日周四放学踩点商店街时突发风波：免费摊位紧邻超大音量特卖喇叭、借来的折叠桌木架横撑松动且预报周六清晨有阵风。学会信任伙伴的凛音不再独自硬扛，与晴真、拓海及白帆绫乃姐合力借来木工夹具与防风绳索加固桌架，阳菜亦重新规划「波子立牌＋描图纸透光帘」吸睛区。傍晚又有一位别班文学社同学受海报吸引前来借书打卡，进度跃升至 25/30。金红夕阳穿透西窗描图纸，五人满怀期待迎接周六秋日跳蚤市集。",
+      "version": "1.0.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 41328,
+      "sha256": "0e32c5aae7def88f81da4bbfe268f6076bc3e90d8742263943a10cf058b39b45",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip"
       ]
     }
   ],
