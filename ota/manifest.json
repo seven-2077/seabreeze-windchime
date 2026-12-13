@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
   "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-10T15:15:09Z",
+  "updated_at": "2026-12-13T12:00:36Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -494,6 +494,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip"
+      ]
+    },
+    {
+      "id": "w03_ep04",
+      "season": 2,
+      "episode": 11,
+      "code": "W03 · EP.04",
+      "title": "差一枚盖章的申请表，与暮色雨中的并肩同行",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 4 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10.19",
+      "synopsis": "十月十九日周一清晨，阳菜踩铃冲进教室拍下涂鸦市集海报草图，拓海热心题字却写错遭凛音红笔敲头，校园日常鲜活热闹。午休时凛音独自持填满雨天预案的申请表赴教导处盖章，却接连撞上顾问老师外县出差无法副署、以及副会长神崎凪纱关于「单点赌博与雨天零收益」的冷静冷水。责任感极强的凛音独自咽下退件消息，放学后五人赴商店街事务局才知缺章无法受理且免费摊位仅剩最后一名额。回到飘起细雨的汐见书阁，晴真与凛音爆发克制却刺痛的争执，凛音含泪转身离去。书阁外海景走廊上，栞奉上热茶一针见血点破凛音害怕再次搞砸大家心血的不安；阳菜、穗花急赴白帆请绫乃姐出面留住名额，拓海冒雨护纸箱制造轻喜剧，晴真亦在旧摄影集夹页发现夹着枯叶与胶片编号的旧便条。暮色细雨中，晴真撑伞在汐见站长椅找到抱膝的凛音，递上延期纸条与热可可笨拙道歉，两人共撑一伞走过橘黄路灯下的归途。",
+      "version": "1.0.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 40718,
+      "sha256": "e27875846e13d318bfb751a83d37e9fc656e32602ec789d3bad05ac4261c600a",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip"
       ]
     }
   ],
