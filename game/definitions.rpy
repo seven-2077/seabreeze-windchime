@@ -476,21 +476,29 @@ init -1 python:
 ## ---------------------------------------------------------------------------
 init 2 python:
     def hp_resolve_asset(rel_path, fallback=None):
-        """优先从热补丁覆盖目录 (ANDROID_PUBLIC/game/ 或 game/_hotpatch/) 解析绝对磁盘路径，绕过 Android APK loader 索引缓存。"""
+        """确保热补丁覆盖目录已挂载至 searchpath，并通过 renpy.loadable 返回安全可加载的相对路径（绝不返回不可加载的 OS 绝对路径）。"""
+        norm_rel = str(rel_path or "").replace("\\", "/").lstrip("/")
+        if not norm_rel:
+            return fallback
         try:
-            hp_dir = ota_get_hotpatch_dir() if "ota_get_hotpatch_dir" in globals() else None
-            if hp_dir:
-                abs_p = os.path.join(hp_dir, *rel_path.split("/"))
-                if os.path.isfile(abs_p):
-                    return abs_p
+            mounter = globals().get("ota_mount_hotpatch_searchpath")
+            if callable(mounter):
+                mounter()
         except Exception:
             pass
-        if renpy.loadable(rel_path):
-            return rel_path
-        return fallback
+        if renpy.loadable(norm_rel):
+            return norm_rel
+        if fallback:
+            if isinstance(fallback, _mig_builtins.str):
+                norm_fb = fallback.replace("\\", "/").lstrip("/")
+                if renpy.loadable(norm_fb):
+                    return norm_fb
+                return None
+            return fallback
+        return None
 
     def _resolve_image_asset(base_no_ext, fallback=None):
-        """优先加载轻量高画质 .webp（含热补丁目录绝对路径），并保留 .png 自动回退以 100% 兼容外部旧包。"""
+        """优先加载轻量高画质 .webp（含热补丁目录覆写），并保留 .png 自动回退与安全兜底，彻底杜绝缺图报错。"""
         for ext in (".webp", ".png"):
             cand = base_no_ext + ext
             resolved = hp_resolve_asset(cand)
@@ -502,8 +510,10 @@ init 2 python:
                 resolved = hp_resolve_asset(cand)
                 if resolved:
                     return resolved
-            return "gui/main_menu_bg.png"
-        return fallback
+            return hp_resolve_asset("gui/main_menu_bg.png") or Solid("#000000")
+        if fallback and isinstance(fallback, _mig_builtins.str):
+            return hp_resolve_asset(fallback) or Solid("#000000")
+        return fallback or Solid("#000000")
 
     _BG_CONTRACT = [
         ("title_seabreeze", "images/bg/bg_title_seabreeze", "gui/main_menu_bg.png"),

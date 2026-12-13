@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
   "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-13T14:42:05Z",
+  "updated_at": "2026-12-13T14:55:29Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -711,23 +711,18 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.4.7",
-    "display_version": "1.0.4-p7",
-    "notes": "修复 Android 手机端热补丁加载时因 loader 缓存导致找不到 gui/live_menu/*.webp 与开屏 bg_splash_windchime_dawn.webp 的红字报错与回退问题（新增 hp_resolve_asset 直接读取热补丁绝对磁盘路径并放宽重启保护阈值至 3 次），保留设置精简与新追更列表。",
-    "size_bytes": 950986,
-    "sha256": "e84c3cccae6a0573784545a31c52e95d4553407ec9b2baa6196423eebd607099",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip",
+    "version": "1.0.5.1",
+    "notes": "UI 细节打磨、纯黑无闪屏启动、开屏动画可点击跳过，以及热补丁 searchpath 挂载与启动保护修复",
+    "size_bytes": 282259,
+    "sha256": "9df384c872efd42884eee22a3b03fe89799b88130fa20d8f70c8204831fb3d32",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.1/ui_patch_1.0.5.1.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-hotpatch-1.0.4-p7/hotpatch_1.0.4_p7.zip"
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.1/ui_patch_1.0.5.1.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.1/ui_patch_1.0.5.1.zip"
     ],
     "files": [
       "definitions.rpy",
       "definitions.rpyc",
-      "effects.rpy",
-      "effects.rpyc",
-      "episode_player.rpy",
-      "episode_player.rpyc",
       "options.rpy",
       "options.rpyc",
       "ota_updater.rpy",
@@ -735,17 +730,8 @@
       "screens.rpy",
       "screens.rpyc",
       "script.rpy",
-      "script.rpyc",
-      "images/bg/bg_splash_windchime_dawn.webp",
-      "gui/live_menu/bg_title_no_tram.webp",
-      "gui/live_menu/breeze_petals.webp",
-      "gui/live_menu/hill_foreground_mask.webp",
-      "gui/live_menu/prism_shimmer.webp",
-      "gui/live_menu/sea_shimmer_a.webp",
-      "gui/live_menu/sea_shimmer_b.webp",
-      "gui/live_menu/tram_sprite.webp",
-      "gui/live_menu/windchime_glint.webp"
+      "script.rpyc"
     ],
-    "updated_at": "2026-12-10T14:16:56Z"
+    "updated_at": "2026-12-13T14:55:29Z"
   }
 }

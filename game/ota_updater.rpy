@@ -1129,6 +1129,26 @@ init -1 python:
             pass
         return target
 
+    def ota_mount_hotpatch_searchpath():
+        """将热补丁覆盖目录挂载至 config.searchpath 首位，确保 Ren'Py 通过相对路径原生加载热补丁资产并刷新 loadable 缓存。"""
+        try:
+            hp_dir = ota_get_hotpatch_dir()
+            if hp_dir and os.path.isdir(hp_dir):
+                while hp_dir in config.searchpath:
+                    config.searchpath.remove(hp_dir)
+                config.searchpath.insert(0, hp_dir)
+                loader_mod = getattr(renpy, "loader", None)
+                if loader_mod is not None and hasattr(loader_mod, "loadable_cache"):
+                    try:
+                        loader_mod.loadable_cache.clear()
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+        return None
+
+    ota_mount_hotpatch_searchpath()
+
     def ota_get_hotpatch_info():
         snap = ota_snapshot()
         manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
@@ -2470,5 +2490,6 @@ init -1 python:
             "heroine_notes": heroine_notes,
         }
 
-init 11 python:
+init 1 python:
     ota_hotpatch_boot_guard()
+    ota_mount_hotpatch_searchpath()

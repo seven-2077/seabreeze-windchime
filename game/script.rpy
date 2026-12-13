@@ -29,8 +29,12 @@ transform splash_slow_dawn_drift:
     xalign 0.5
     yalign 0.5
     subpixel True
+    alpha 0.0
     zoom 1.04
-    ease 5.0 zoom 1.0
+    parallel:
+        easein 1.35 alpha 1.0
+    parallel:
+        ease 5.5 zoom 1.0
 
 transform splash_slow_poem_reveal:
     xalign 0.5
@@ -52,45 +56,82 @@ transform splash_slow_brand_reveal:
     pause 0.95
     easeout 0.60 alpha 0.0 yoffset -6
 
+screen splashscreen_skip_overlay():
+    zorder 200
+    modal False
+
+    button:
+        xfill True
+        yfill True
+        background None
+        action Jump("splashscreen_finish")
+
+    key "K_SPACE" action Jump("splashscreen_finish")
+    key "K_RETURN" action Jump("splashscreen_finish")
+    key "K_KP_ENTER" action Jump("splashscreen_finish")
+    key "K_ESCAPE" action Jump("splashscreen_finish")
+    key "mouseup_1" action Jump("splashscreen_finish")
+    key "dismiss" action Jump("splashscreen_finish")
+
+    text _("轻触屏幕或按空格跳过"):
+        xalign 1.0
+        xoffset -44
+        yalign 1.0
+        yoffset -32
+        font gui.bold_text_font
+        size 22
+        color "#FFF8EE88"
+        outlines [(1, "#000000AA", 0, 1)]
+
 ## ---------------------------------------------------------------------------
-## 1. 电影级慢过渡开机动画（全程约 5.5 秒，轻点任意处即时跳过）
+## 1. 电影级慢过渡开机动画（纯黑起幕，轻点/空格/回车/ESC 随时即时跳过）
 ##    使用全新专属空镜 `bg splash_windchime_dawn`，绝不与主界面壁纸或剧情场景重复
 ## ---------------------------------------------------------------------------
 label splashscreen:
-    ## 第 1 拍（0.0–1.4s · 深海柔光黑幕缓缓淡入专属清晨风铃空镜，施加 5.5s 极轻柔呼吸推镜）
-    scene splash_deep_sea
+    ## 第 0 拍：纯黑起幕并立即挂载全屏跳过热区（零壁纸闪现）
+    scene black
+    show screen splashscreen_skip_overlay
+
+    ## 第 1 拍（0.0–1.35s · 纯黑渐入专属清晨风铃空镜，施加极轻柔呼吸推镜，全程可随时点击跳过）
     if renpy.loadable("audio/sfx/sfx_ocean_breeze.ogg"):
         play sound "audio/sfx/sfx_ocean_breeze.ogg" fadein 0.8
     $ play_ui_sfx("chime")
-    scene bg splash_windchime_dawn at splash_slow_dawn_drift
+    if renpy.has_image("bg splash_windchime_dawn", exact=True):
+        show bg splash_windchime_dawn at splash_slow_dawn_drift
+    elif renpy.has_image("bg title_seabreeze", exact=True):
+        show bg title_seabreeze at splash_slow_dawn_drift
     if persistent.fx_particles:
         show shinkai_bokeh_field
-    with Dissolve(1.4)
+    if renpy.pause(1.35, hard=False) is False:
+        jump splashscreen_finish
 
-    ## 第 2 拍（1.4–4.45s · 纯中文极简序诗温柔浮现并完整淡出，提前轻声起音主旋律）
+    ## 第 2 拍（1.35–4.40s · 纯中文极简序诗温柔浮现并完整淡出，提前轻声起音主旋律）
     if renpy.loadable("audio/bgm/bgm_title.ogg"):
         play music "audio/bgm/bgm_title.ogg" fadein 2.0
     show splash_poem_line at splash_slow_poem_reveal
-    if renpy.pause(3.05, hard=False):
+    if renpy.pause(3.05, hard=False) is False:
         jump splashscreen_finish
     hide splash_poem_line
 
-    ## 第 3 拍（4.45–7.0s · 轻柔浮现中文主标题并柔和淡出）
+    ## 第 3 拍（4.40–6.95s · 轻柔浮现中文主标题并柔和淡出）
     show splash_brand_title at splash_slow_brand_reveal
-    if renpy.pause(2.55, hard=False):
+    if renpy.pause(2.55, hard=False) is False:
         jump splashscreen_finish
 
 label splashscreen_finish:
-    ## 丝滑长渐变溶入主界面（自动对齐动态主界面底图，无跳变、零黑屏）
+    hide screen splashscreen_skip_overlay
+    ## 丝滑长渐变溶入主界面（自动对齐动态主界面底图，无跳变、零缺失图报错）
     if renpy.loadable("audio/bgm/bgm_title.ogg") and not renpy.music.get_playing(channel="music"):
         play music "audio/bgm/bgm_title.ogg" fadein 1.4
     hide splash_poem_line
     hide splash_brand_title
     $ _sp_title_bg = hp_resolve_asset("gui/live_menu/bg_title_no_tram.webp")
     if _sp_title_bg:
-        scene expression _sp_title_bg with Dissolve(1.4)
+        scene expression _sp_title_bg with Dissolve(0.95)
+    elif renpy.has_image("bg title_seabreeze", exact=True):
+        scene bg title_seabreeze with Dissolve(0.95)
     else:
-        scene bg title_seabreeze with Dissolve(1.4)
+        scene black with Dissolve(0.5)
     return
 
 ## ---------------------------------------------------------------------------

@@ -99,7 +99,7 @@ define config.window_show_transition = Dissolve(0.22)
 define config.window_hide_transition = Dissolve(0.22)
 
 ## 全面屏深海过渡底色、手机单手手势与自动保存检查点参数
-define config.gl_clear_color = "#0C1830"
+define config.gl_clear_color = "#000000"
 define config.gestures = {
     "w": "rollback",
     "n": "game_menu",
@@ -128,8 +128,7 @@ init 5 python:
     def _shiomi_sync_pillarbox_color():
         style = str(getattr(persistent, "mobile_pillarbox_style", "ocean") or "ocean")
         config.gl_clear_color = "#050810" if style == "cinema" else "#0C1830"
-
-    _shiomi_sync_pillarbox_color()
+        return None
 
     if "night_eye_care_overlay" not in config.overlay_screens:
         config.overlay_screens.append("night_eye_care_overlay")

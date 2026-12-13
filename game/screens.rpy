@@ -552,10 +552,10 @@ style choice_button_text:
 screen main_menu():
     tag menu
 
-    on "show" action [Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
+    on "show" action [Function(_shiomi_sync_pillarbox_color), Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
     timer 0.45 repeat True action Function(ota_poll_ui_tick)
 
-    ## 60fps 动态主界面壁纸（通过 hp_resolve_asset 优先读取热补丁绝对路径，彻底避免 Android loader 找不到文件红字）
+    ## 60fps 动态主界面壁纸（通过 hp_resolve_asset 确保热补丁与内置资产均可安全加载，绝不报错）
     $ _lm_bg = hp_resolve_asset("gui/live_menu/bg_title_no_tram.webp")
     $ _lm_sea_a = hp_resolve_asset("gui/live_menu/sea_shimmer_a.webp")
     $ _lm_sea_b = hp_resolve_asset("gui/live_menu/sea_shimmer_b.webp")
@@ -577,8 +577,10 @@ screen main_menu():
             add _lm_prism at live_prism_drift
             add _lm_petals at live_petal_drift_1
             add _lm_petals at live_petal_drift_2
-    else:
+    elif renpy.has_image("bg title_seabreeze", exact=True):
         add "bg title_seabreeze" at main_menu_ken_burns
+    else:
+        add Solid("#0B1626")
 
     if persistent.fx_particles:
         add "shinkai_bokeh_field"
@@ -649,7 +651,7 @@ screen main_menu():
         xalign 1.0
         xoffset -44
         yalign 1.0
-        yoffset -316
+        yoffset -320
         xsize 420
         ysize 92
         background Frame("gui/prefs_card.png", 28, 22, 28, 22)
@@ -669,7 +671,7 @@ screen main_menu():
                 yalign 0.5
                 spacing 4
                 text _("汐见手账") font gui.name_text_font size 30 color "#FCEABC" outlines [(2, "#0C1830CC", 0, 2)]
-                text "印章 [_j_st_cnt]/4  ·  书签 [_j_bm_cnt]/8  ·  陪伴日签" font gui.bold_text_font size 18 color "#C8E4FF"
+                text "印章 [_j_st_cnt]/4  ·  书签 [_j_bm_cnt]/8  ·  陪伴日签" font gui.bold_text_font size 19 color "#DCEEFF" outlines [(1, "#0C1830AA", 0, 1)]
 
     ## 右下醒目大按钮 1：追更更新（纯中文拼贴卡片，一按直达可视化更新与本体升级！）
     $ _ota_badge = ota_update_badge_count()
@@ -677,7 +679,7 @@ screen main_menu():
         xalign 1.0
         xoffset -44
         yalign 1.0
-        yoffset -204
+        yoffset -208
         xsize 420
         ysize 104
         background "gui/menu_collage/btn_ota_idle.png"
@@ -695,15 +697,16 @@ screen main_menu():
                 yalign 0.5
                 spacing 4
                 text _("追更更新") font gui.name_text_font size 32 color "#FCEABC" outlines [(2, "#0C1830CC", 0, 2)]
-                text (_("发现 [_ota_badge] 项新内容 · 点击同步") if _ota_badge > 0 else _("连载剧场 · 在线升级")) font gui.bold_text_font size 19 color ("#FFC6DA" if _ota_badge > 0 else "#D6EAFF")
+                text (_("发现 [_ota_badge] 项新内容 · 点击同步") if _ota_badge > 0 else _("连载剧场 · 在线升级")) font gui.bold_text_font size 19 color ("#FFC6DA" if _ota_badge > 0 else "#DCEEFF") outlines [(1, "#0C1830AA", 0, 1)]
 
             if _ota_badge > 0:
                 frame:
                     xalign 1.0
                     yalign 0.0
-                    yoffset -2
+                    xoffset 4
+                    yoffset -4
                     background Solid("#DC4A78EE")
-                    padding (12, 3, 12, 3)
+                    padding (14, 4, 14, 4)
                     text _("新集") font gui.bold_text_font size 19 color "#FFFFFF"
 
     ## 右下醒目大按钮 2：终章彩蛋 · 盛夏微光（100% 纯中文）
@@ -712,7 +715,7 @@ screen main_menu():
         xalign 1.0
         xoffset -44
         yalign 1.0
-        yoffset -100
+        yoffset -102
         xsize 420
         ysize 92
         background ("gui/menu_collage/true_epilogue_idle.png" if _ep_unlocked else "gui/menu_collage/true_epilogue_locked.png")
@@ -725,8 +728,8 @@ screen main_menu():
         vbox:
             yalign 0.5
             spacing 4
-            text _("终章彩蛋 · 盛夏微光") font gui.name_text_font size 25 color ("#FCEABC" if _ep_unlocked else "#C4DDF6") outlines [(2, "#0C1830CC", 0, 1)]
-            text (_("点击进入终章真结局") if _ep_unlocked else _("全通四位女主后点亮解锁")) font gui.interface_text_font size 18 color ("#FFC6DA" if _ep_unlocked else "#A8C6E4")
+            text _("终章彩蛋 · 盛夏微光") font gui.name_text_font size 25 color ("#FCEABC" if _ep_unlocked else "#D2E6FA") outlines [(2, "#0C1830CC", 0, 1)]
+            text (_("点击进入终章真结局") if _ep_unlocked else _("全通四位女主后点亮解锁")) font gui.interface_text_font size 19 color ("#FFC6DA" if _ep_unlocked else "#B6D2EE") outlines [(1, "#0C1830AA", 0, 1)]
 
     ## 右下大字底栏：系统设置 / 关于汐见 / 告别盛夏（留足安全边距）
     frame:
@@ -734,14 +737,14 @@ screen main_menu():
         xoffset -40
         yalign 1.0
         yoffset -20
-        xsize 560
+        xsize 580
         ysize 68
         background "gui/menu_collage/footer_mist.png"
-        padding (28, 4, 24, 4)
+        padding (30, 4, 28, 4)
         hbox:
             xalign 0.5
             yalign 0.5
-            spacing 24
+            spacing 28
             textbutton _("◆ 系统设置"):
                 style "footer_star_btn"
                 action ShowMenu("preferences")
@@ -1162,10 +1165,10 @@ screen preferences():
                                     action Function(reset_preview_pos)
 
                             frame:
-                                background Solid("#0A162CC8")
+                                background Solid("#0A162CD8")
                                 xsize 1344
                                 yminimum 220
-                                padding (28, 14, 28, 14)
+                                padding (32, 18, 32, 18)
                                 vbox:
                                     spacing 5
                                     xmaximum 1288
@@ -1224,7 +1227,7 @@ screen preferences():
 
                 else:
                     vbox:
-                        spacing 30
+                        spacing 26
                         xfill True
 
                         text _("画面与演出") style "prefs_section_title"
@@ -2165,8 +2168,8 @@ screen ota_theater():
 
             ## 公用紧凑进度状态栏 + 一键检查更新按钮
             frame:
-                background Solid("#0A162CC8")
-                padding (24, 12, 24, 12)
+                background Solid("#0A162CD8")
+                padding (24, 14, 24, 14)
                 xsize 1420
                 vbox:
                     spacing 8
