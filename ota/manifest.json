@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
   "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-13T14:29:51Z",
+  "updated_at": "2026-12-13T14:33:12Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -348,6 +348,41 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
+      ]
+    },
+    {
+      "id": "s2_ep06",
+      "season": 2,
+      "episode": 6,
+      "code": "W01 · EP.06",
+      "title": "炒面面包、牙印小抄与野花志回执",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 6 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月8日",
+      "tags": [
+        "浅羽穗花",
+        "日向阳菜",
+        "白露栞",
+        "藤堂拓海",
+        "星野凛音",
+        "波子"
+      ],
+      "synopsis": "九月八日周二，午休教室的炒面面包争抢与藤堂拓海古文助动词听写翻车拉开热闹序幕。放学后汐见书阁正式迎客，拓海签下第一号访客记录，白猫波子顽皮叼走白露栞手写的红绳古文小抄并啃出两个牙印，众人慌乱护梯时意外从高架深处找回首本星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执，更迎来高一园艺社同学成为第二位访客。傍晚大伙顺道逛站前商场买香草精与热可乐饼，在暮色站台定格初秋日常微光。",
+      "recap_lines": [
+        "九月七日周一，五人向教导处递交企划书获批《汐见书阁读书会临时活动备案受理回执》，领下十月底前攒够 30 人次外班打卡的硬考核指标。",
+        "众人清点普通书架并记挂着朝雾澄子手绘索引上的星标缺本清单，同时打响距离九月十六日秋季摸底小测的互助复习作战。",
+        "周二午休与放学后，浅羽穗花、日向阳菜与白露栞接过主场接力棒，一边督促藤堂拓海冲刺古文破零打卡，一边迎来意想不到的追猫与缺本奇遇。"
+      ],
+      "version": "2.1.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 38907,
+      "sha256": "67936f72801c1d2d166bcf211e957fafac95f966294aaa082b72746c02d644ae",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
       ]
     },
     {
