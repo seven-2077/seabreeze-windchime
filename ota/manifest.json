@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
   ],
   "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-13T12:00:36Z",
+  "updated_at": "2026-12-13T12:27:57Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -516,6 +516,28 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip"
+      ]
+    },
+    {
+      "id": "w03_ep05",
+      "season": 2,
+      "episode": 12,
+      "code": "W03 · EP.05",
+      "title": "抢救回来的旧胶片，与白帆灯下的秋樱微光",
+      "subtitle": "《汐见书签与秋樱微光》第三周第 5 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10.20",
+      "synopsis": "十月二十日周二雨过天晴，阳菜与白露栞在早间教室敏锐捕捉到晴真与凛音昨晚共撑一伞后的微妙融洽，一番双关调侃逗得凛音耳尖微红；众人顺手把拓海的「秋风读薯祭」改回「秋风读书祭」，并凭指导老师传真副署顺利补盖公章、在神崎凪纱默许与商店街事务局核准下锁定周六最后一枚免费摊位。放学后五人携「海风旧胶片·No.04」便条赴海猫旧书店，却撞上两箱含三十年前旧相册与底片的待修旧物险些被误送废纸回收的突发危机。众人冒着清冽海风合力抢救回旧相册，在雾岛朔轻声追忆三十年前海风阳光的余韵中，正式取出并护好第 2/7 枚记忆押花书签——「向日葵胶片书签」。傍晚五人到白帆咖啡屋试摆周六市集小样时，一向温柔的浅羽穗花看着自己连夜制作的手工押花书签，流露出担心普通手艺配不上旧书与岁月的安静自我怀疑。晴真与伙伴们在晚霞映照的防波堤与白帆灯影下，以真心细数她亲手留住今秋的温度，五人定下周六并肩摆摊的温暖约定。",
+      "version": "1.0.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 39667,
+      "sha256": "de5170cb5dbf082553abe2e876264bfc82f0046172edac1f45fe44cc72b4065e",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip"
       ]
     }
   ],
