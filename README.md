@@ -2,7 +2,9 @@
 
 基于 **Ren'Py 8.5.3** 构建的视觉小说（支持 Windows 桌面端与 Android 手机端），提供「日文+中译 / 纯简体中文 / 纯日文」三档实时切换、四档护眼字号缩放、严格 16:9 等比沉浸显示（全面屏零拉伸变形），以及内置 GitHub OTA 连续剧追更剧场与轻量界面热补丁。
 
-- **当前版本**：`v1.0.4`
+- **当前版本**：`v1.0.5`（桌面与 Android 端）
+- **连载实时进度（2026-12-21）**：**已推进至 Vol.2 `W05 · EP.07`（E35 · 2026-11-18 白露栞 17 岁生日夜）**｜Vol.1 `26/26` 集圆满收官，Vol.2 `9/26` 集｜全项目玩家可见中文字数 **352,823 字**（S1 本体 `21,239` + 连载 `331,584`）｜汐见书阁已永久保留｜记忆押花书签 **`4 / 7`**（秋樱、向日葵、雨燕蓝花、夜星紫罗兰）｜`F04` 推进至 `3/4`
+- **AI / 协作者真值入口**：读取最新剧情状态请优先查阅 `story_memory/02_state/timeline.yaml`、`story_memory/02_state/threads.yaml` 与自动生成的 `story_memory/04_scripts/_recap/latest_recap.md`（每完成两周剧情提交后同步刷新本节）
 - **存档 Schema**：`CURRENT_SAVE_SCHEMA = 4`（自动幂等迁移历史存档，零丢档）
 - **应用包名**：`com.shiomi.seabreezewindchime`
 
@@ -20,7 +22,8 @@
 │   ├── episode_player.rpy  # 追更剧场播放器（断点续播、好感快照、历史记录）
 │   └── script_*.rpy        # 共通线、四位女主个人线与终章剧本
 ├── ota/                    # 云端剧集源文件与 manifest.json 清单
-├── tools/
+├── story_memory/           # ★ 长线连载四层记忆真值库（01_frozen / 02_state / 03_skeleton / 04_scripts / _recap）
+├── tools/                  # 转换、门禁校验、打包与 Android 构建脚本
 │   ├── publish_episode.py  # 打包新剧集 zip、计算 SHA-256、更新 manifest.json
 │   ├── build_android_apk.py# 构建 Android 签名 Release APK
 │   └── test_long_lines.py  # 1.40x 超大字号全剧本最长句防裁切实测工具
