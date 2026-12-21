@@ -502,6 +502,51 @@ init 999 python:
             globals()["_ota_wifi_probe_override"] = None
         return "断网恢复/回前台自动重检 + 蜂窝拦截 + Wi-Fi 自动下载全链路通过"
 
+    # ── 16 美术扩展包真实下载解压校验 + 失效镜像熔断降权 ──
+    def test_16_asset_pack_download_and_mirror_fallback():
+        import io
+        mpath = os.path.join(project_root, "ota", "manifest.json")
+        manifest = json.load(open(mpath, "r", encoding="utf-8"))
+        pack_meta = next(p for p in manifest["asset_packs"] if p["id"] == "pack_w02_cast_and_scenes")
+        local_zip = os.path.join(project_root, "ota", "asset_packs", "pack_w02_cast_and_scenes.zip")
+        raw_bytes = open(local_zip, "rb").read()
+
+        class FakeHTTPResponse:
+            def __init__(self, data):
+                self._bio = io.BytesIO(data)
+                self.headers = {"Content-Length": str(len(data))}
+                self.status = 200
+            def read(self, n=-1):
+                return self._bio.read(n)
+            def close(self):
+                self._bio.close()
+
+        orig_urlopen = globals()["_ota_urlopen"]
+        tried_urls = []
+        try:
+            _ota_bad_mirror_hosts.clear()
+            def fake_urlopen(url, timeout=12, extra_headers=None):
+                tried_urls.append(url)
+                if "ghfast.top" in url:
+                    raise OSError("[Errno 11001] getaddrinfo failed")
+                return FakeHTTPResponse(raw_bytes)
+
+            globals()["_ota_urlopen"] = fake_urlopen
+            ok, err = _ota_download_single_asset_pack_sync(pack_meta)
+            assert ok is True, f"扩展包下载失败: {err}"
+            assert "pack_w02_cast_and_scenes" in (persistent.installed_asset_packs or {}), "未注册到 installed_asset_packs"
+            hit = ota_find_shared_asset(["sprites/nagisa_default_cool.webp", "bg/bg_gymnasium_day.webp"])
+            assert hit is not None and os.path.isfile(hit), f"共享资产索引未命中: {hit}"
+
+            # 验证遇到 DNS 失败后会自动记录坏域名并降权
+            _ota_note_mirror_failure("https://ghfast.top/x", OSError("getaddrinfo failed"))
+            assert "ghfast.top" in _ota_bad_mirror_hosts
+            assert _ota_route_priority("https://ghfast.top/x") == 99
+        finally:
+            globals()["_ota_urlopen"] = orig_urlopen
+            _ota_bad_mirror_hosts.clear()
+        return f"美术扩展包下载/SHA-256/解压/索引命中全链路通过（尝试线路={len(tried_urls)}）"
+
     check("01_桌面热补丁阻断与清理", test_01_desktop_hotpatch_blocked)
     check("02_21集全清单安装与音频降级", test_02_manifest_21_install)
     check("03_备份导出导入往返与坏包预检", test_03_backup_roundtrip)
@@ -514,6 +559,7 @@ init 999 python:
     check("13_睡眠定时跨页常驻", test_13_sleep_timer)
     check("14_更新状态三态区分", test_14_update_status_states)
     check("15_断网恢复回前台自动重检与仅WiFi自动下载", test_15_auto_recheck_and_wifi_auto_download)
+    check("16_美术扩展包下载解压与失效镜像熔断", test_16_asset_pack_download_and_mirror_fallback)
 
     out_path = os.environ["TEST_RESULT_JSON"]
     with open(out_path, "w", encoding="utf-8") as f:

@@ -43,6 +43,10 @@ init -1 python:
     def _ota_route_priority(url):
         mode = str(getattr(persistent, "ota_route_mode", "auto") or "auto")
         u = str(url or "")
+        # 若某加速域名在本会话内已发生 DNS 解析失败，自动降权排至末尾避免反复卡顿
+        for bad_host in list(_ota_bad_mirror_hosts):
+            if bad_host and bad_host in u:
+                return 99
         is_m1 = "ghfast.top" in u
         is_m2 = "gh-proxy.com" in u
         is_cdn = "jsdelivr.net" in u
@@ -53,8 +57,16 @@ init -1 python:
             return 0 if is_m2 else (1 if is_m1 else (2 if is_direct else 3))
         if mode == "direct":
             return 0 if is_direct else (1 if is_m1 else (2 if is_m2 else 3))
-        # auto: 国内加速一 -> 国内加速二 -> 官方直连 -> CDN
-        return 0 if is_m1 else (1 if is_m2 else (2 if is_direct else 3))
+        # auto: 国内加速二 -> 官方直连 -> 国内加速一 -> CDN
+        return 0 if is_m2 else (1 if is_direct else (2 if is_m1 else 3))
+
+    def _ota_note_mirror_failure(url, exc):
+        """记录本会话内 DNS 失效的镜像域名，后续请求自动跳过或后置。"""
+        err_s = str(exc or "").lower()
+        if "getaddrinfo" in err_s or "nodename nor servname" in err_s or "name or service not known" in err_s:
+            for host in ("ghfast.top", "gh-proxy.com", "cdn.jsdelivr.net"):
+                if host in str(url or ""):
+                    _ota_bad_mirror_hosts.add(host)
 
     def ota_get_manifest_urls():
         return sorted(OTA_MANIFEST_URLS, key=_ota_route_priority)
@@ -85,6 +97,7 @@ init -1 python:
     _ota_network_probe_override = None
     _ota_wifi_probe_override = None
     _ota_auto_download_running = False
+    _ota_bad_mirror_hosts = set()
     _OTA_DIR_SIZE_CACHE = {}
     _OTA_SHARED_ASSET_INDEX = None
 
@@ -2357,7 +2370,7 @@ init -1 python:
                     mirror_lbl = _ota_mirror_label(url)
                     try:
                         _ota_bump(active_mirror=mirror_lbl, status=f"正在通过 {mirror_lbl} 下载语音包「{title}」…")
-                        resp, _ = _ota_urlopen(url, timeout=30)
+                        resp = _ota_urlopen(url, timeout=30)
                         try:
                             total = int(resp.headers.get("Content-Length") or expected_size or 0)
                             done = 0
@@ -2402,6 +2415,7 @@ init -1 python:
                         )
                         return
                     except Exception as exc:
+                        _ota_note_mirror_failure(url, exc)
                         last_err = f"{mirror_lbl}: {exc}"
                 _ota_bump(
                     downloading=False,
@@ -2637,7 +2651,7 @@ init -1 python:
                     error="",
                 )
                 try:
-                    resp, _ = _ota_urlopen(url, timeout=30)
+                    resp = _ota_urlopen(url, timeout=30)
                     try:
                         total = int(resp.headers.get("Content-Length") or expected_size or 0)
                         done = 0
@@ -2703,6 +2717,7 @@ init -1 python:
                     ota_refresh_shared_asset_index()
                     return True, ""
                 except Exception as exc:
+                    _ota_note_mirror_failure(url, exc)
                     last_err = f"{mirror_lbl}: {exc}"
             return False, last_err or "所有镜像线路均未响应"
         finally:
