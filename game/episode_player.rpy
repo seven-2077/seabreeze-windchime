@@ -347,6 +347,10 @@ init python:
         "saku": "default_gentle",
         "misaki": "default_warm",
         "nagisa": "default_cool",
+        "kotoha": "default_bright",
+        "takumi": "default_grin",
+        "sosuke": "default_gentle",
+        "ramune": "default_cute",
     }
 
     _OTA_SIDE_CHAR_EXPR_ALIAS = {

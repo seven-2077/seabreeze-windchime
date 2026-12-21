@@ -668,11 +668,15 @@ init 2 python:
             else:
                 renpy.image((cid, expr), Null(width=696, height=1044))
 
-    ## 自动注册本体已落盘的配角透明立绘（雾岛朔 / 神崎凪纱 / 日向美咲等），确保未下载扩展包也能原生显示
+    ## 自动注册本体已落盘的配角透明立绘（雾岛朔 / 神崎凪纱 / 日向美咲 / 橘琴叶 / 藤堂拓海 / 海原宗介 / 白猫波子）
     _SIDE_SPRITE_CONTRACT = {
         "saku": ("default_gentle", ["default_gentle", "smile_warm", "surprised_mild", "thinking_glasses"]),
         "nagisa": ("default_cool", ["default_cool", "off_glasses_fluster", "slight_nod", "strict_data", "surprised_blink"]),
         "misaki": ("default_warm", ["default_warm", "teasing_smile", "thankful_gentle"]),
+        "kotoha": ("default_bright", ["default_bright", "happy_scoop"]),
+        "takumi": ("default_grin", ["default_grin"]),
+        "sosuke": ("default_gentle", ["default_gentle"]),
+        "ramune": ("default_cute", ["default_cute"]),
     }
     for _scid, (_sdef, _sexprs) in _SIDE_SPRITE_CONTRACT.items():
         _sdef_p = _resolve_image_asset(f"images/sprites/{_scid}_{_sdef}", None)
