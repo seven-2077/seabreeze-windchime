@@ -547,6 +547,144 @@ init 999 python:
             _ota_bad_mirror_hosts.clear()
         return f"美术扩展包下载/SHA-256/解压/索引命中全链路通过（尝试线路={len(tried_urls)}）"
 
+    # ── 17 热补丁自动下载安装 + 新版 APK 应用内自动拉取与 SHA-256 校验 ──
+    def test_17_auto_hotpatch_and_apk_download():
+        import hashlib, io, zipfile as _z
+        fake_android_pub = os.path.join(sandbox_root, "android_pub_17")
+        os.makedirs(os.path.join(fake_android_pub, "game"), exist_ok=True)
+        orig_android = getattr(renpy, "android", False)
+        orig_ap = os.environ.get("ANDROID_PUBLIC")
+        orig_urlopen = globals()["_ota_urlopen"]
+        try:
+            renpy.android = True
+            os.environ["ANDROID_PUBLIC"] = fake_android_pub
+            persistent.ota_auto_download_episodes = True
+            persistent.ota_wifi_only = True
+            globals()["_ota_wifi_probe_override"] = True
+            globals()["_ota_network_probe_override"] = True
+
+            # 1) 造一个热补丁 zip 字节
+            hp_buf = io.BytesIO()
+            with _z.ZipFile(hp_buf, "w") as zf:
+                zf.writestr("gui/auto_hp_marker.txt", b"ok_hp")
+            hp_bytes = hp_buf.getvalue()
+            hp_sha = hashlib.sha256(hp_bytes).hexdigest()
+
+            # 2) 造一个模拟新版 APK 字节
+            apk_bytes = b"PK\x03\x04fake-apk-payload-for-sha256-verify" * 20
+            apk_sha = hashlib.sha256(apk_bytes).hexdigest()
+
+            class FakeResp:
+                def __init__(self, data):
+                    self._b = io.BytesIO(data)
+                    self.headers = {"Content-Length": str(len(data))}
+                    self.status = 200
+                def read(self, n=-1): return self._b.read(n)
+                def close(self): self._b.close()
+
+            def fake_urlopen(url, timeout=12, extra_headers=None):
+                if "ui_patch" in url:
+                    return FakeResp(hp_bytes)
+                return FakeResp(apk_bytes)
+
+            globals()["_ota_urlopen"] = fake_urlopen
+            hp_ver = f"{config.version}.9"
+            apk_ver = "9.9.9"
+            persistent.hotpatch_version = ""
+            persistent.hotpatch_failed_version = ""
+            persistent.hotpatch_pending_verify = False
+            with _ota_lock:
+                ota_state["checking"] = False
+                ota_state["downloading"] = False
+                ota_state["hotpatch_ready_restart"] = False
+                ota_state["hotpatch_info"] = None
+                ota_state["apk_ready_install"] = False
+                ota_state["apk_downloaded_path"] = ""
+                ota_state["latest_apk_version"] = ""
+                ota_state["apk_update_available"] = False
+            persistent.ota_latest_manifest = {
+                "latest_apk_version": apk_ver,
+                "latest_apk_size_mb": 1,
+                "latest_apk_sha256": apk_sha,
+                "latest_apk_url": f"https://github.com/seven-2077/seabreeze-windchime/releases/download/v{apk_ver}/test.apk",
+                "ui_hotpatch": {
+                    "version": hp_ver,
+                    "sha256": hp_sha,
+                    "url": f"https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v{hp_ver}/ui_patch_{hp_ver}.zip",
+                },
+                "episodes": [],
+            }
+
+            r_hp = ota_maybe_auto_download_hotpatch(sync_for_test=True)
+            assert r_hp == f"started_sync:{hp_ver}", f"热补丁自动下载未执行: {r_hp}"
+            ota_poll_ui_tick()
+            assert ota_snapshot().get("hotpatch_ready_restart") is True
+            assert os.path.isfile(os.path.join(fake_android_pub, "game", "gui", "auto_hp_marker.txt"))
+
+            r_apk = ota_download_apk_async(auto_triggered=True, sync_for_test=True)
+            assert r_apk == f"started_sync:{apk_ver}", f"APK 自动下载未执行: {r_apk}"
+            apk_info = ota_get_apk_info()
+            assert apk_info["ready_install"] is True and os.path.isfile(apk_info["downloaded_path"])
+        finally:
+            renpy.android = orig_android
+            if orig_ap is None: os.environ.pop("ANDROID_PUBLIC", None)
+            else: os.environ["ANDROID_PUBLIC"] = orig_ap
+            globals()["_ota_urlopen"] = orig_urlopen
+            globals()["_ota_wifi_probe_override"] = None
+            globals()["_ota_network_probe_override"] = None
+            with _ota_lock:
+                ota_state["checking"] = False
+                ota_state["downloading"] = False
+                ota_state["hotpatch_ready_restart"] = False
+                ota_state["apk_ready_install"] = False
+                ota_state["apk_downloaded_path"] = ""
+        return "热补丁自动下载安装 + 新版 APK 应用内自动拉取与 SHA-256 校验全部通过"
+
+    # ── 18 无缝下一集查找 + 200 集长期连载性能与存档体积压测 ──
+    def test_18_next_episode_and_200_ep_scale():
+        import zlib
+        eps_200 = []
+        prog_200 = {}
+        for idx in range(1, 201):
+            wk = ((idx - 1) // 7) + 1
+            ep_in_wk = ((idx - 1) % 7) + 1
+            mo = 9 + ((idx - 1) // 28)
+            yr = 2026 + ((mo - 1) // 12)
+            mo_num = ((mo - 1) % 12) + 1
+            eid = f"w{wk:02d}_ep{ep_in_wk:02d}"
+            eps_200.append({
+                "id": eid,
+                "season": 2,
+                "episode": ep_in_wk,
+                "code": f"W{wk:02d} · EP.{ep_in_wk:02d}",
+                "title": f"连载测试第 {idx} 集",
+                "month": f"{yr:04d}-{mo_num:02d}",
+                "story_date": f"{mo_num}月{((idx - 1) % 28) + 1}日",
+                "version": "1.0.0",
+            })
+            prog_200[eid] = {
+                "id": eid, "step_id": "ending", "idx": 120, "total": 120,
+                "completed": True, "affection_applied": {"shiori": 1},
+                "applied_affection_ids": ["aff@1"], "choice_history": {"c001": 0}, "branch_path": [],
+            }
+        persistent.installed_episodes = {}
+        persistent.ota_latest_manifest = {"episodes": list(reversed(eps_200))}
+        persistent.ota_progress = prog_200
+
+        t0 = time.perf_counter()
+        cat = ota_get_catalog()
+        months = ota_get_months()
+        nxt = ota_get_next_episode("w01_ep07")
+        jd = get_shiomi_journal_data()
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+        assert len(cat) == 200 and cat[0]["id"] == "w01_ep01" and cat[-1]["id"] == "w29_ep04"
+        assert nxt is not None and nxt["id"] == "w02_ep01", f"跨周下一集错误: {nxt}"
+        assert elapsed_ms < 200.0, f"200 集目录+月份+手账聚合耗时过长: {elapsed_ms:.1f} ms"
+        p_bytes = zlib.compress(renpy.persistent.dumps(persistent), 3)
+        assert len(p_bytes) < 65536, f"200 集存档压缩体积过大: {len(p_bytes)} B"
+        return f"200 集排序/月份/手账耗时 {elapsed_ms:.1f}ms，跨周下一集=w02_ep01，persistent 压缩体积={len(p_bytes)} B"
+
     check("01_桌面热补丁阻断与清理", test_01_desktop_hotpatch_blocked)
     check("02_21集全清单安装与音频降级", test_02_manifest_21_install)
     check("03_备份导出导入往返与坏包预检", test_03_backup_roundtrip)
@@ -560,6 +698,8 @@ init 999 python:
     check("14_更新状态三态区分", test_14_update_status_states)
     check("15_断网恢复回前台自动重检与仅WiFi自动下载", test_15_auto_recheck_and_wifi_auto_download)
     check("16_美术扩展包下载解压与失效镜像熔断", test_16_asset_pack_download_and_mirror_fallback)
+    check("17_热补丁自动下载安装与APK应用内自动拉取", test_17_auto_hotpatch_and_apk_download)
+    check("18_无缝下一集与200集性能存档压测", test_18_next_episode_and_200_ep_scale)
 
     out_path = os.environ["TEST_RESULT_JSON"]
     with open(out_path, "w", encoding="utf-8") as f:

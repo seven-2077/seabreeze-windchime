@@ -2694,16 +2694,24 @@ screen ota_theater():
                                     text "[_new_notes]" size 22 color "#FFF8EE" xmaximum 1300
                                     hbox:
                                         spacing 16
-                                        textbutton _("国内加速下载新版安装包"):
-                                            style "ota_play_btn"
-                                            xsize 420
+                                        if _apk_info.get("ready_install"):
+                                            textbutton _("立即安装 v[_new_ver]"):
+                                                style "ota_play_btn"
+                                                xsize 320
+                                                ysize 62
+                                                action Function(ota_launch_apk_installer, _apk_info.get("downloaded_path"))
+                                        else:
+                                            textbutton _("应用内下载更新"):
+                                                style "ota_play_btn"
+                                                xsize 300
+                                                ysize 62
+                                                sensitive (not _busy)
+                                                action Function(ota_download_apk_async, False)
+                                        textbutton _("浏览器下载"):
+                                            style "prefs_flat_tab"
+                                            xsize 220
                                             ysize 62
                                             action OpenURL(ota_get_apk_download_url(prefer_mirror=True))
-                                        textbutton _("直连线路下载"):
-                                            style "prefs_flat_tab"
-                                            xsize 260
-                                            ysize 62
-                                            action OpenURL(ota_get_apk_download_url(prefer_mirror=False))
                         elif _apk_info.get("check_state") == "up_to_date":
                             frame:
                                 background Solid("#122A4CD8")

@@ -959,12 +959,12 @@ init python:
                 char_obj = _ota_get_character(step.get("who"))
                 text = str(step.get("text") or "")
                 say_counter += 1
-                # 顶层每 5 句落盘、首句落盘；分支内逐句落盘，确保分支中途退出重进绝不退回选择题
+                # 每句实时落盘稳定断点，确保手机锁屏/切后台/系统杀后台后 0 丢步
                 _save_current_checkpoint(
                     step_id,
                     cur_idx,
                     text,
-                    flush_disk=(True if not track_root else (say_counter == 1 or say_counter % 5 == 0)),
+                    flush_disk=True,
                 )
                 renpy.say(char_obj, text)
 
@@ -1121,6 +1121,7 @@ init python:
                     branch_path=[],
                 )
                 endcard_info = {
+                    "ep_id": ep_id,
                     "code": ota_format_episode_badge(ep_data),
                     "title": step.get("title") or ep_data.get("title", "本集完"),
                     "subtitle": step.get("subtitle", ""),
@@ -1173,13 +1174,47 @@ screen ota_episode_endcard(info):
 
             null height 10
 
-            textbutton _("返回主界面 · 期待下集更新"):
-                style "confirm_btn"
-                xsize 460
-                ysize 76
-                xalign 0.5
-                activate_sound gui.sfx_confirm
-                action Return(True)
+            $ _next_ep = ota_get_next_episode(info.get("ep_id")) if "ota_get_next_episode" in globals() else None
+            if _next_ep is not None and _next_ep.get("is_installed"):
+                $ _nxt_title = _next_ep.get("title") or _next_ep.get("id")
+                textbutton _("▶ 立即连播下一集：[_nxt_title]"):
+                    style "ota_watch_btn"
+                    xsize 680
+                    ysize 76
+                    xalign 0.5
+                    activate_sound gui.sfx_confirm
+                    action Return(("next", _next_ep.get("id")))
+                textbutton _("返回主界面"):
+                    style "prefs_flat_tab"
+                    xsize 320
+                    ysize 58
+                    xalign 0.5
+                    activate_sound gui.sfx_cancel
+                    action Return(("menu", None))
+            elif _next_ep is not None:
+                $ _nxt_title = _next_ep.get("title") or _next_ep.get("id")
+                textbutton _("前往追更下载下一集：[_nxt_title]"):
+                    style "confirm_btn"
+                    xsize 680
+                    ysize 74
+                    xalign 0.5
+                    activate_sound gui.sfx_confirm
+                    action Return(("theater", _next_ep.get("id")))
+                textbutton _("返回主界面"):
+                    style "prefs_flat_tab"
+                    xsize 320
+                    ysize 58
+                    xalign 0.5
+                    activate_sound gui.sfx_cancel
+                    action Return(("menu", None))
+            else:
+                textbutton _("返回主界面 · 期待下集更新"):
+                    style "confirm_btn"
+                    xsize 460
+                    ysize 76
+                    xalign 0.5
+                    activate_sound gui.sfx_confirm
+                    action Return(("menu", None))
 
 ## ---------------------------------------------------------------------------
 ## 连续剧剧场主播放入口 Label
@@ -1196,6 +1231,11 @@ label play_ota_episode:
             _ep_id = store.ota_active_ep_id
             _resume_flag = bool(getattr(store, "ota_resume_from_checkpoint", False))
             store.ota_resume_from_checkpoint = False
+            if "ota_prefetch_next_episode" in globals():
+                try:
+                    ota_prefetch_next_episode(_ep_id)
+                except Exception:
+                    pass
             _ep_dir, _ep_data = ota_load_episode_data(_ep_id)
             _end_info = None
             if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
@@ -1222,6 +1262,7 @@ label play_ota_episode:
                     ota_mark_episode_watched(_ep_id)
                     _ota_save_episode_progress(_ep_id, _ep_data, "ending", 1, 1, "本集完", completed=True)
                     _end_info = {
+                        "ep_id": _ep_id,
                         "code": ota_format_episode_badge(_ep_data),
                         "title": _ep_data.get("title", "本集完"),
                         "subtitle": "感谢观看汐见追更剧场",
@@ -1235,6 +1276,15 @@ label play_ota_episode:
     if _end_info is not None:
         $ play_ui_sfx("chime")
         call screen ota_episode_endcard(_end_info)
+        if isinstance(_return, tuple) and len(_return) == 2 and _return[0] == "next" and _return[1]:
+            $ store.ota_active_ep_id = _return[1]
+            $ store.ota_resume_from_checkpoint = False
+            jump play_ota_episode
+        elif isinstance(_return, tuple) and len(_return) == 2 and _return[0] == "theater":
+            stop music fadeout 0.6
+            $ store.ota_in_episode = False
+            $ renpy.show_screen("ota_theater")
+            return
 
     stop music fadeout 0.8
     $ store.ota_in_episode = False

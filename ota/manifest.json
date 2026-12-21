@@ -10,7 +10,7 @@
     "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk"
   ],
   "latest_apk_notes": "v1.0.6 完整版：修复桌面遗留热补丁冲突与全清单21集安装校验、存档备份预检实时同步、分支逐句续播与历史画面恢复、追更隔离本篇检查点、清缓存保进度、配角内置立绘显示、跨页睡眠定时；新增断网恢复/回前台自动重检与仅Wi-Fi自动下载新集，精简系统设置排版。",
-  "updated_at": "2026-12-21T09:38:00Z",
+  "updated_at": "2026-12-21T11:23:29Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -710,5 +710,27 @@
     }
   ],
   "month_indexes": [],
-  "ui_hotpatch": null
+  "ui_hotpatch": {
+    "version": "1.0.6.1",
+    "notes": "修复资源包下载失败与失效镜像回退；新增热补丁自动下载安装、APK应用内自动拉取、逐句防杀后台落盘、片尾无缝连播下一集，并附带5张全新配角透明立绘",
+    "size_bytes": 891840,
+    "sha256": "0ac1a46bc1f5adb433ac8d5aac5746a3c6ae5cbe152c3bdb54f3637f6d909791",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip",
+    "mirrors": [
+      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip",
+      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip"
+    ],
+    "files": [
+      "definitions.rpyc",
+      "episode_player.rpyc",
+      "images/sprites/kotoha_default_bright.webp",
+      "images/sprites/kotoha_happy_scoop.webp",
+      "images/sprites/ramune_default_cute.webp",
+      "images/sprites/sosuke_default_gentle.webp",
+      "images/sprites/takumi_default_grin.webp",
+      "ota_updater.rpyc",
+      "screens.rpyc"
+    ],
+    "updated_at": "2026-12-21T11:23:29Z"
+  }
 }

@@ -124,6 +124,9 @@ init -1 python:
         "latest_apk_url": OTA_RELEASES_WEB_URL,
         "latest_apk_mirrors": [],
         "latest_apk_notes": "",
+        "apk_ready_install": False,
+        "apk_downloaded_path": "",
+        "apk_downloaded_version": "",
         "hotpatch_available": False,
         "hotpatch_version": "",
         "hotpatch_notes": "",
@@ -323,9 +326,13 @@ init -1 python:
             "error": err_msg,
             "version": latest_ver,
             "size_mb": size_mb,
+            "sha256": str(manifest.get("latest_apk_sha256") or "").strip().lower(),
             "notes": notes,
             "direct_url": direct_url,
             "mirrors": mirrors,
+            "ready_install": bool(snap.get("apk_ready_install") and snap.get("apk_downloaded_path") and os.path.isfile(str(snap.get("apk_downloaded_path") or ""))),
+            "downloaded_path": str(snap.get("apk_downloaded_path") or ""),
+            "downloaded_version": str(snap.get("apk_downloaded_version") or ""),
         }
 
     def ota_get_apk_download_url(prefer_mirror=True):
@@ -905,6 +912,264 @@ init -1 python:
         t.start()
         return f"started:{len(pending)}"
 
+    def ota_maybe_auto_download_hotpatch(sync_for_test=False):
+        """Android 端检测到新热补丁且满足自动更新与 Wi-Fi 条件时，后台自动下载并事务化安装（静候重启生效，绝不打断阅读）。"""
+        if not ota_hotpatch_supported():
+            return "unsupported"
+        if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
+            return "disabled"
+        hp = ota_get_hotpatch_info()
+        if hp.get("ready_restart"):
+            return "already_ready"
+        if not hp.get("has_update") or not hp.get("url"):
+            return "none"
+        if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
+            return "waiting_wifi"
+        if not ota_is_network_connected():
+            return "offline"
+        if ota_is_busy():
+            return "busy"
+
+        candidates = _ota_build_url_candidates(hp["url"], hp.get("mirrors"))
+        hp_ver = hp.get("version") or "latest"
+        old_installed = list(getattr(persistent, "hotpatch_installed_files", None) or [])
+
+        def _hp_auto_worker():
+            tmp_zip = os.path.join(ota_episodes_root(), "ui_hotpatch.auto.zip")
+            try:
+                _ota_bump(
+                    step=3,
+                    downloading=True,
+                    downloading_ep_id="__ui_hotpatch__",
+                    progress=0.1,
+                    status=f"正在后台自动下载热补丁 {hp_ver}…",
+                    error="",
+                )
+                downloaded = False
+                last_err = ""
+                for url in candidates:
+                    label = _ota_mirror_label(url)
+                    try:
+                        resp = _ota_urlopen(url, timeout=20)
+                        try:
+                            with open(tmp_zip, "wb") as out_f:
+                                shutil.copyfileobj(resp, out_f, 32768)
+                        finally:
+                            resp.close()
+                        downloaded = True
+                        break
+                    except Exception as exc:
+                        _ota_note_mirror_failure(url, exc)
+                        last_err = f"{label}: {exc}"
+                if not downloaded:
+                    raise RuntimeError(last_err or "热补丁自动下载失败")
+                installed_files, applied_ver = ota_apply_hotpatch_zip(tmp_zip, hp, old_installed_files=old_installed)
+                _ota_bump(
+                    save_persistent=True,
+                    hotpatch_persist=(installed_files, applied_ver),
+                    step=4,
+                    downloading=False,
+                    downloading_ep_id=None,
+                    progress=1.0,
+                    hotpatch_available=False,
+                    hotpatch_ready_restart=True,
+                    status=f"热补丁 {hp_ver} 已自动安装就绪！点击「一键重启」生效",
+                    error="",
+                )
+            except Exception as exc:
+                _ota_bump(
+                    step=0,
+                    downloading=False,
+                    downloading_ep_id=None,
+                    progress=0.0,
+                    status="热补丁自动更新暂未完成，已保持当前界面",
+                    error=str(exc),
+                )
+            finally:
+                if os.path.exists(tmp_zip):
+                    try:
+                        os.remove(tmp_zip)
+                    except Exception:
+                        pass
+
+        if sync_for_test:
+            _hp_auto_worker()
+            return f"started_sync:{hp_ver}"
+        threading.Thread(target=_hp_auto_worker, name="shiomi-ota-autohp", daemon=True).start()
+        return f"started:{hp_ver}"
+
+    def ota_launch_apk_installer(apk_path=None):
+        """在 Android 上拉起系统安装器安装已下载校验的新版 APK（桌面端或拉起失败时安全提示路径）。"""
+        path = str(apk_path or ota_snapshot().get("apk_downloaded_path") or "").strip()
+        if not path or not os.path.isfile(path):
+            renpy.notify("尚未找到已下载的新版安装包")
+            return False
+        if not getattr(renpy, "android", False):
+            renpy.notify(f"新版安装包已就绪：{path}")
+            return True
+        try:
+            from jnius import autoclass
+            PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+            Intent = autoclass("android.content.Intent")
+            File = autoclass("java.io.File")
+            Uri = autoclass("android.net.Uri")
+            BuildVersion = autoclass("android.os.Build$VERSION")
+            act = PythonActivity.mActivity
+            apk_file = File(path)
+            intent = Intent(Intent.ACTION_VIEW)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if int(BuildVersion.SDK_INT) >= 24:
+                try:
+                    FileProvider = autoclass("androidx.core.content.FileProvider")
+                    authority = f"{act.getPackageName()}.fileprovider"
+                    uri = FileProvider.getUriForFile(act, authority, apk_file)
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                except Exception:
+                    uri = Uri.fromFile(apk_file)
+            else:
+                uri = Uri.fromFile(apk_file)
+            intent.setDataAndType(uri, "application/vnd.android.package-archive")
+            act.startActivity(intent)
+            renpy.notify("正在拉起系统安装界面…")
+            return True
+        except Exception as exc:
+            renpy.notify(f"安装包已下载至：{path}（请点击安装，原因：{exc}）")
+            return False
+
+    def ota_download_apk_async(auto_triggered=False, sync_for_test=False):
+        """在应用内后台下载新版 APK 并完成 SHA-256 校验，就绪后可一键拉起系统安装升级。"""
+        info = ota_get_apk_info()
+        if not info.get("has_update"):
+            if not auto_triggered:
+                renpy.notify("当前软件本体已是最新版本")
+            return "none"
+        apk_ver = info.get("version") or "latest"
+        if info.get("ready_install") and info.get("downloaded_version") == apk_ver:
+            if not auto_triggered:
+                ota_launch_apk_installer(info.get("downloaded_path"))
+            return "already_ready"
+        if auto_triggered:
+            if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
+                return "disabled"
+            if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
+                return "waiting_wifi"
+            if not ota_is_network_connected():
+                return "offline"
+        if ota_is_busy():
+            return "busy"
+
+        candidates = _ota_build_url_candidates(info.get("direct_url"), info.get("mirrors"))
+        if not candidates:
+            return "no_url"
+        expected_sha = str(info.get("sha256") or "").strip().lower()
+        out_dir = ota_get_public_dir()
+        os.makedirs(out_dir, exist_ok=True)
+        final_apk = os.path.join(out_dir, f"seabreeze_windchime_v{apk_ver}.apk")
+        tmp_apk = final_apk + ".downloading"
+
+        def _apk_worker():
+            try:
+                _ota_bump(
+                    step=3,
+                    downloading=True,
+                    downloading_ep_id="__apk_update__",
+                    progress=0.05,
+                    downloaded_bytes=0,
+                    total_bytes=int(info.get("size_mb") or 0) * 1024 * 1024,
+                    status=f"正在下载新版安装包 v{apk_ver}…",
+                    error="",
+                )
+                downloaded = False
+                last_err = ""
+                for url in candidates:
+                    label = _ota_mirror_label(url)
+                    try:
+                        resp = _ota_urlopen(url, timeout=30)
+                        try:
+                            total = int(resp.headers.get("Content-Length") or 0)
+                            done = 0
+                            h = hashlib.sha256()
+                            last_rep = 0.0
+                            with open(tmp_apk, "wb") as out_f:
+                                while True:
+                                    chunk = resp.read(65536)
+                                    if not chunk:
+                                        break
+                                    out_f.write(chunk)
+                                    h.update(chunk)
+                                    done += len(chunk)
+                                    now = time.time()
+                                    if now - last_rep >= 0.15 or (total > 0 and done >= total):
+                                        last_rep = now
+                                        pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
+                                        _ota_bump(
+                                            active_mirror=label,
+                                            downloaded_bytes=done,
+                                            total_bytes=total if total > 0 else done,
+                                            progress=pct,
+                                            status=f"正在下载新版安装包 v{apk_ver}：{int(pct * 100)}%（{label}）",
+                                        )
+                        finally:
+                            resp.close()
+                        actual_sha = h.hexdigest().lower()
+                        if expected_sha and actual_sha != expected_sha:
+                            raise ValueError("新版安装包完整性校验未通过")
+                        os.replace(tmp_apk, final_apk)
+                        downloaded = True
+                        break
+                    except Exception as exc:
+                        _ota_note_mirror_failure(url, exc)
+                        last_err = f"{label}: {exc}"
+                if not downloaded:
+                    raise RuntimeError(last_err or "新版安装包下载失败")
+                _ota_bump(
+                    step=4,
+                    downloading=False,
+                    downloading_ep_id=None,
+                    progress=1.0,
+                    apk_ready_install=True,
+                    apk_downloaded_path=final_apk,
+                    apk_downloaded_version=apk_ver,
+                    status=f"新版安装包 v{apk_ver} 已下载就绪，点击「立即安装升级」",
+                    error="",
+                )
+            except Exception as exc:
+                _ota_bump(
+                    step=0,
+                    downloading=False,
+                    downloading_ep_id=None,
+                    progress=0.0,
+                    status="新版安装包下载未完成，可重试或使用浏览器下载",
+                    error=str(exc),
+                )
+            finally:
+                if os.path.exists(tmp_apk):
+                    try:
+                        os.remove(tmp_apk)
+                    except Exception:
+                        pass
+
+        if sync_for_test:
+            _apk_worker()
+            return f"started_sync:{apk_ver}"
+        threading.Thread(target=_apk_worker, name="shiomi-ota-apkdl", daemon=True).start()
+        return f"started:{apk_ver}"
+
+    def ota_maybe_auto_sync_all():
+        """清单同步后统一自动拉取调度：热补丁优先（免重装）→ 新剧集 → 新版 APK，全程受自动更新与仅 Wi-Fi 开关约束。"""
+        if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
+            return "disabled"
+        hp_res = ota_maybe_auto_download_hotpatch()
+        if str(hp_res).startswith("started"):
+            return f"hotpatch:{hp_res}"
+        ep_res = ota_maybe_auto_download_episodes()
+        if str(ep_res).startswith("started"):
+            return f"episodes:{ep_res}"
+        apk_res = ota_download_apk_async(auto_triggered=True)
+        if str(apk_res).startswith("started"):
+            return f"apk:{apk_res}"
+        return f"idle:{hp_res}/{ep_res}/{apk_res}"
+
     def _ota_apply_manifest(manifest, mirror_label):
         global _ota_last_check_ok_ts, _ota_fail_backoff_sec
         _ota_last_check_ok_ts = time.time()
@@ -950,7 +1215,7 @@ init -1 python:
         )
         if os.environ.get("SHIOMI_SKIP_AUTO_OTA") != "1":
             try:
-                ota_maybe_auto_download_episodes()
+                ota_maybe_auto_sync_all()
             except Exception:
                 pass
 
@@ -1371,6 +1636,35 @@ init -1 python:
             items.append(ep)
         items.sort(key=_ota_episode_sort_key)
         return items
+
+    def ota_get_next_episode(ep_id):
+        """按排好序的连载目录查找当前剧集的下一集（供片尾无缝连播与边看边预下载）。"""
+        cur_id = str(ep_id or "").strip()
+        if not cur_id:
+            return None
+        cat = ota_get_catalog()
+        for idx, ep in enumerate(cat):
+            if ep.get("id") == cur_id:
+                if idx + 1 < len(cat):
+                    return cat[idx + 1]
+                return None
+        return None
+
+    def ota_prefetch_next_episode(ep_id):
+        """观看当前集时静默预下载下一集（仅在开启自动下载且满足 Wi-Fi 条件时触发）。"""
+        if os.environ.get("SHIOMI_SKIP_AUTO_OTA") == "1":
+            return "skipped"
+        if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
+            return "disabled"
+        nxt = ota_get_next_episode(ep_id)
+        if not nxt or nxt.get("is_installed") or not nxt.get("url"):
+            return "none"
+        if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
+            return "waiting_wifi"
+        if not ota_is_network_connected() or ota_is_busy():
+            return "busy_or_offline"
+        ota_download_episode_async(nxt)
+        return f"prefetch:{nxt.get('id')}"
 
     def ota_update_badge_count():
         snap = ota_snapshot()

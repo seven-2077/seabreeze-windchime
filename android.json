@@ -14,7 +14,8 @@
     "permissions": [
         "VIBRATE",
         "INTERNET",
-        "ACCESS_NETWORK_STATE"
+        "ACCESS_NETWORK_STATE",
+        "REQUEST_INSTALL_PACKAGES"
     ],
     "source": false,
     "store": "none",
