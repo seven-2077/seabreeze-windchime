@@ -6,11 +6,11 @@
   "latest_apk_sha256": "63973c45bb78db3bbeb0ba258efc6f63d757391803f8a5c86c90ae825e1e8a3a",
   "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk",
   "latest_apk_mirrors": [
-    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk",
-    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk"
+    "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk",
+    "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk"
   ],
   "latest_apk_notes": "v1.0.6 完整版：修复桌面遗留热补丁冲突与全清单21集安装校验、存档备份预检实时同步、分支逐句续播与历史画面恢复、追更隔离本篇检查点、清缓存保进度、配角内置立绘显示、跨页睡眠定时；新增断网恢复/回前台自动重检与仅Wi-Fi自动下载新集，精简系统设置排版。",
-  "updated_at": "2026-12-21T11:23:29Z",
+  "updated_at": "2026-12-21T12:08:17Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -30,8 +30,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
       ],
       "tags": [
         "全员",
@@ -64,8 +64,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
       ],
       "tags": [
         "全员",
@@ -110,8 +110,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
       ]
     },
     {
@@ -145,8 +145,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
       ]
     },
     {
@@ -180,8 +180,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
       ]
     },
     {
@@ -215,8 +215,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
       ]
     },
     {
@@ -251,8 +251,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
       ]
     },
     {
@@ -287,8 +287,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip"
       ]
     },
     {
@@ -323,8 +323,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip"
       ]
     },
     {
@@ -359,8 +359,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip"
       ]
     },
     {
@@ -395,8 +395,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip"
       ]
     },
     {
@@ -417,8 +417,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
       ]
     },
     {
@@ -439,8 +439,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip"
       ]
     },
     {
@@ -461,8 +461,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip"
       ]
     },
     {
@@ -483,8 +483,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip"
       ]
     },
     {
@@ -505,8 +505,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip"
       ]
     },
     {
@@ -527,8 +527,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip"
       ]
     },
     {
@@ -549,8 +549,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip"
       ]
     },
     {
@@ -571,8 +571,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip"
       ]
     },
     {
@@ -593,8 +593,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip"
       ]
     },
     {
@@ -615,8 +615,8 @@
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip"
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip"
       ]
     }
   ],
@@ -646,12 +646,16 @@
       "sha256": "438f193d068a21646d33c35a950a184fc6a6cf0dc40561fc2bcf03ac13a1c948",
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_campus_scenes_20.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_campus_scenes_20.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
       ],
       "mirrors": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_campus_scenes_20.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_campus_scenes_20.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-campus-scenes-20/pack_campus_scenes_20.zip"
       ],
       "status": "ready"
     },
@@ -666,12 +670,16 @@
       "sha256": "27f6bbbd16b3f2d9d67065aa6fdf57b06efd37d3aced764aa76a75a7430cf99a",
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_expressions_32.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_expressions_32.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
       ],
       "mirrors": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_expressions_32.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_expressions_32.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-expressions-32/pack_expressions_32.zip"
       ],
       "status": "ready"
     },
@@ -686,12 +694,16 @@
       "sha256": "0aaa96eebca9d553b18c728cef4bf1d0db2b9061fc81357fe38f5309999a4045",
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
       "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_w02_cast_and_scenes.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_w02_cast_and_scenes.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
       ],
       "mirrors": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_w02_cast_and_scenes.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/asset_packs/pack_w02_cast_and_scenes.zip",
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w02-cast-scenes/pack_w02_cast_and_scenes.zip"
       ],
       "status": "ready"
     },
@@ -711,14 +723,16 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.6.1",
-    "notes": "修复资源包下载失败与失效镜像回退；新增热补丁自动下载安装、APK应用内自动拉取、逐句防杀后台落盘、片尾无缝连播下一集，并附带5张全新配角透明立绘",
-    "size_bytes": 891840,
-    "sha256": "0ac1a46bc1f5adb433ac8d5aac5746a3c6ae5cbe152c3bdb54f3637f6d909791",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip",
+    "version": "1.0.6.2",
+    "notes": "修复下载进度显示0B/0B与美术扩展包线路失败(新增gcore/fastly极速CDN与206断点续传)；移除设置侧边栏开启盛夏；精简追更更新界面文案并去除下载流程条",
+    "size_bytes": 891182,
+    "sha256": "97d7ee17da1186d7a21b4207c3915c453e673ef0403cbcd41b8d3b07e2caa8f1",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip",
     "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.1/ui_patch_1.0.6.1.zip"
+      "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.2.zip",
+      "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.2.zip",
+      "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip",
+      "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip"
     ],
     "files": [
       "definitions.rpyc",
@@ -731,6 +745,6 @@
       "ota_updater.rpyc",
       "screens.rpyc"
     ],
-    "updated_at": "2026-12-21T11:23:29Z"
+    "updated_at": "2026-12-21T12:08:17Z"
   }
 }

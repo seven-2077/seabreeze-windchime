@@ -778,9 +778,7 @@ screen navigation():
         ypos 124
         spacing 10
 
-        if main_menu:
-            textbutton _("开启盛夏") action Start()
-        else:
+        if not main_menu:
             textbutton _("阅读历史") action ShowMenu("history")
             textbutton _("保存进度") action ShowMenu("save")
 
@@ -2135,8 +2133,11 @@ screen ota_theater():
     $ _snap_error = _snap.get("error", "")
     $ _tls_warn = bool(_snap.get("tls_unverified_warning", False))
     $ _active_mirror = _snap.get("active_mirror", "") or _snap.get("source_mirror", "")
-    $ _dl_done_str = ota_format_size(_snap.get("downloaded_bytes", 0))
-    $ _dl_total_str = ota_format_size(_snap.get("total_bytes", 0))
+    $ _dl_done_bytes = int(_snap.get("downloaded_bytes") or 0)
+    $ _dl_total_bytes = int(_snap.get("total_bytes") or 0)
+    $ _dl_done_str = ota_format_size(_dl_done_bytes)
+    $ _dl_total_str = ota_format_size(_dl_total_bytes)
+    $ _dl_size_label = ("[_dl_done_str] / [_dl_total_str]" if _dl_total_bytes > 0 else ("已下 [_dl_done_str]" if _dl_done_bytes > 0 else "连接中…"))
     $ _vp_inst_cnt = sum(1 for vp in _voice_packs if vp.get("is_installed"))
 
     use game_menu(_("追更剧场 · 在线更新")):
@@ -2175,79 +2176,55 @@ screen ota_theater():
                     action SetVariable("ui_ota_tab", "system")
                     selected (ui_ota_tab == "system")
 
-            ## 公用紧凑进度状态栏 + 一键检查更新按钮
+            ## 极简状态栏 + 检查更新按钮（仅检查/下载时展开进度条）
             frame:
                 background Solid("#0A162CD8")
-                padding (24, 14, 24, 14)
+                padding (24, 12, 24, 12)
                 xsize 1420
                 vbox:
                     spacing 8
                     hbox:
                         xfill True
                         yalign 0.5
-                        spacing 14
-                        text _("① 连接云端") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 1 else ("#FCEABC" if _step == 1 else "#82A2C6"))
-                        text "→" size 22 color "#6E8EB4"
-                        text _("② 读取清单") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 2 else ("#FCEABC" if _step == 2 else "#82A2C6"))
-                        text "→" size 22 color "#6E8EB4"
-                        text _("③ 下载校验") font gui.bold_text_font size 22 color ("#8CE8C8" if _step > 3 else ("#FF9EC0" if _step == 3 else "#82A2C6"))
-                        text "→" size 22 color "#6E8EB4"
-                        text _("④ 准备就绪") font gui.bold_text_font size 22 color ("#8CE8C8" if _step >= 4 else "#82A2C6")
+                        spacing 16
+                        if _snap.get("downloading"):
+                            if _dl_total_bytes > 0:
+                                text "正在下载 [_vis_pct_int]%  ·  [_dl_done_str] / [_dl_total_str]" font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5 xmaximum 920
+                            elif _dl_done_bytes > 0:
+                                text "正在下载  ·  已下载 [_dl_done_str]" font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5 xmaximum 920
+                            else:
+                                text "正在连接下载线路…" font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5 xmaximum 920
+                        elif _snap_error:
+                            text "[_snap_error]" font gui.bold_text_font size 21 color "#FFB2C6" yalign 0.5 xmaximum 960
+                        elif _snap_status:
+                            text "[_snap_status]" font gui.bold_text_font size 22 color "#EEF6FF" yalign 0.5 xmaximum 960
+                        else:
+                            text "共 [len(_raw_catalog)] 集" font gui.bold_text_font size 22 color "#EEF6FF" yalign 0.5
 
                         hbox:
                             xalign 1.0
                             yalign 0.5
                             spacing 14
                             if _active_mirror:
-                                text "线路：[_active_mirror]" font gui.bold_text_font size 20 color "#9ED6FF" yalign 0.5
-                            textbutton (_("正在检查…") if _snap.get("checking") else _("一键检查更新")):
+                                text "[_active_mirror]" font gui.bold_text_font size 20 color "#9ED6FF" yalign 0.5
+                            textbutton (_("检查中…") if _snap.get("checking") else _("检查更新")):
                                 style "ota_play_btn"
-                                xsize 236
-                                ysize 50
+                                xsize 184
+                                ysize 48
                                 sensitive (not _busy)
                                 activate_sound gui.sfx_confirm
                                 action Function(ota_check_updates_async, False)
 
-                    bar value StaticValue(_vis_pct, 1.0):
-                        xsize 1368
-                        ysize 22
-                        left_bar Frame("gui/ota_progress_fill.png", 16, 8, 16, 8)
-                        right_bar Frame("gui/ota_progress_empty.png", 16, 8, 16, 8)
+                    if _snap.get("checking") or _snap.get("downloading"):
+                        bar value StaticValue(_vis_pct, 1.0):
+                            xsize 1368
+                            ysize 18
+                            left_bar Frame("gui/ota_progress_fill.png", 16, 8, 16, 8)
+                            right_bar Frame("gui/ota_progress_empty.png", 16, 8, 16, 8)
 
-                    if _snap.get("downloading"):
-                        text "正在下载：[_vis_pct_int]%  ·  [_dl_done_str] / [_dl_total_str]  ·  线路：[_active_mirror]" font gui.bold_text_font size 22 color "#FCEABC"
-                    else:
-                        text "[_snap_status]" font gui.bold_text_font size 22 color "#EEF6FF" xmaximum 1360
-                    if _snap_error:
-                        text "[_snap_error]" size 20 color "#FFB2C6" xmaximum 1360
-
-            ## 页签 1：追更剧集（清爽大按钮月份筛选条 + 含故事内日期的剧集卡片）
+            ## 页签 1：追更剧集（按月筛选 + 每集剧情简介）
             if ui_ota_tab == "episodes":
-                ## 温柔提示条：若存在未下载的美术扩展包，提供快捷跳转（不阻断直接观看）
-                if _ap_pending_cnt > 0:
-                    frame:
-                        background Solid("#1A355CE0")
-                        padding (20, 10, 20, 10)
-                        xsize 1420
-                        hbox:
-                            xfill True
-                            yalign 0.5
-                            spacing 16
-                            text _("✦ 有 [_ap_pending_cnt] 个美术扩展包待下载：一键解锁 20 张全新校园场景与 32 款角色定制表情（不下载也可直接流畅观看）"):
-                                font gui.bold_text_font
-                                size 21
-                                color "#FCEABC"
-                                yalign 0.5
-                                xmaximum 1140
-                            textbutton _("去下载美术包"):
-                                style "ota_play_btn"
-                                xsize 210
-                                ysize 46
-                                xalign 1.0
-                                yalign 0.5
-                                action SetVariable("ui_ota_tab", "assets")
-
-                ## 月份筛选条（支持未来 104 集按月归类不杂乱）
+                ## 月份筛选条
                 frame:
                     background Solid("#0F2342C8")
                     padding (20, 10, 20, 10)
@@ -2273,9 +2250,9 @@ screen ota_theater():
                                         ysize 50
                                         action SetVariable("ui_ota_month", _mk)
                                         selected (_active_month == _mk)
-                        textbutton (_("仅看新更新") if ui_ota_show_installed else _("查看已下剧集")):
+                        textbutton (_("仅看未下") if ui_ota_show_installed else _("显示全部")):
                             style "ota_route_btn"
-                            xsize 208
+                            xsize 184
                             ysize 50
                             yalign 0.5
                             action ToggleVariable("ui_ota_show_installed")
@@ -2283,7 +2260,7 @@ screen ota_theater():
 
                 viewport:
                     xsize 1420
-                    ysize (514 if _ap_pending_cnt > 0 else 586)
+                    ysize 640
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2296,21 +2273,15 @@ screen ota_theater():
                         if not _raw_catalog:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                padding (40, 32, 40, 32)
+                                padding (36, 28, 36, 28)
                                 xsize 1384
-                                vbox:
-                                    spacing 12
-                                    text _("汐见书阁连载剧集准备就绪") font gui.bold_text_font size 32 color "#FCEABC"
-                                    text _("点击上方「一键检查更新」，即可免重新安装直接拉取《第二季：汐见书签与秋樱微光》最新连载并离线观看。") size 25 color "#D2E8FF"
+                                text _("点击右上角「检查更新」获取连载目录") font gui.bold_text_font size 26 color "#D2E8FF"
                         elif not _catalog:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                padding (40, 32, 40, 32)
+                                padding (36, 28, 36, 28)
                                 xsize 1384
-                                vbox:
-                                    spacing 10
-                                    text _("✓ 已发布的剧集已全部下载完毕，暂无新更新") font gui.bold_text_font size 30 color "#98E6C4"
-                                    text _("如需重温已下载剧集，可点击右上角「查看已下剧集」或前往首页章节入口。") size 23 color "#D2E8FF"
+                                text _("✓ 当前筛选范围内暂无未下载剧集") font gui.bold_text_font size 26 color "#98E6C4"
                         else:
                             for ep in _catalog:
                                 $ _eid = ep.get("id", "")
@@ -2354,22 +2325,22 @@ screen ota_theater():
                                                     text "[_estory_date]" font gui.bold_text_font size 20 color "#FCEABC"
                                                 text "[_etitle]" font gui.bold_text_font size 30 color "#FFF8EE" xmaximum 440
                                                 if _has_upd:
-                                                    text _("★ 有新版本") font gui.bold_text_font size 21 color "#FF9EC0" yalign 0.5
+                                                    text _("★ 可更新") font gui.bold_text_font size 21 color "#FF9EC0" yalign 0.5
                                                 elif _cp is not None:
                                                     text _("● 观看中") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 elif _inst and _watched:
                                                     text _("✓ 已看完") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
                                                 elif _watched:
-                                                    text _("✓ 已看完 · 已释放空间") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                    text _("✓ 已看完") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
                                                 elif _inst:
-                                                    text _("● 已就绪") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                    text _("● 已下载") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 else:
-                                                    text _("☁ 待下载") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
+                                                    text _("☁ 未下载") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
 
                                             if _esyn:
                                                 text "[_esyn]" size 23 color "#D4E8FF" xmaximum 910 line_spacing 5
 
-                                            text "占用体积：[_size_str]   ·   版本 [_ever]   ·   发布 [_edate]" size 20 color "#A4C8EC"
+                                            text "[_size_str]  ·  [_edate]" size 19 color "#92B6DC"
 
                                         vbox:
                                             xalign 1.0
@@ -2451,43 +2422,37 @@ screen ota_theater():
                                                     activate_sound gui.sfx_confirm
                                                     action Function(ota_download_episode_async, ep)
 
-            ## 页签 2：美术扩展包（全量常驻共享场景与表情包，一键下载或释放空间）
+            ## 页签 2：美术扩展包（精简单行顶栏）
             elif ui_ota_tab == "assets":
                 frame:
                     background Solid("#142C52DE")
-                    padding (28, 16, 28, 16)
+                    padding (24, 12, 24, 12)
                     xsize 1420
                     hbox:
                         xfill True
                         yalign 0.5
-                        spacing 20
-                        vbox:
-                            spacing 6
-                            xmaximum 920
-                            text _("全量常驻美术扩展包（场景 · 角色定制表情）") font gui.name_text_font size 28 color "#FCEABC"
-                            text _("表情差分与场景扩展包为全量共享资源，下载一次后全剧集通用，无需按集重复下载。") font gui.bold_text_font size 23 color "#FFF8EE"
-                            text _("未下载扩展包时剧集仍可正常播放并自动柔和降级；下载后立刻解锁 20 张新校园场景与 32 款专属微表情。") size 20 color "#CFE4FA"
-                        vbox:
-                            xalign 1.0
-                            yalign 0.5
-                            if _ap_pending_cnt > 0:
-                                textbutton _("↓ 一键下载全部可用扩展包（[_ap_pending_cnt]）"):
-                                    style "ota_watch_btn"
-                                    xsize 410
-                                    ysize 66
-                                    sensitive (not _busy)
-                                    activate_sound gui.sfx_confirm
-                                    action Function(ota_download_all_ready_asset_packs_async)
-                            else:
-                                textbutton _("✓ 全部美术扩展包已是最新"):
-                                    style "prefs_flat_tab"
-                                    xsize 360
-                                    ysize 66
-                                    sensitive False
+                        spacing 16
+                        text _("共享美术扩展包 · 下载一次全剧集通用") font gui.bold_text_font size 24 color "#FCEABC" yalign 0.5
+                        if _ap_pending_cnt > 0:
+                            textbutton _("↓ 一键下载全部（[_ap_pending_cnt]）"):
+                                style "ota_watch_btn"
+                                xsize 300
+                                ysize 54
+                                xalign 1.0
+                                sensitive (not _busy)
+                                activate_sound gui.sfx_confirm
+                                action Function(ota_download_all_ready_asset_packs_async)
+                        else:
+                            textbutton _("✓ 均已安装"):
+                                style "prefs_flat_tab"
+                                xsize 200
+                                ysize 54
+                                xalign 1.0
+                                sensitive False
 
                 viewport:
                     xsize 1420
-                    ysize 500
+                    ysize 632
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2500,12 +2465,9 @@ screen ota_theater():
                         if not _asset_packs:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                padding (36, 30, 36, 30)
+                                padding (36, 28, 36, 28)
                                 xsize 1384
-                                vbox:
-                                    spacing 12
-                                    text _("尚未同步美术扩展包清单") font gui.bold_text_font size 30 color "#FCEABC"
-                                    text _("点击上方「一键检查更新」，即可查看并下载最新日系校园场景包与四女主定制表情包。") size 24 color "#D2E8FF" xmaximum 1300
+                                text _("点击右上角「检查更新」获取美术扩展包清单") font gui.bold_text_font size 26 color "#D2E8FF"
                         else:
                             for _ap in _asset_packs:
                                 $ _apid = _ap.get("id", "")
@@ -2515,11 +2477,11 @@ screen ota_theater():
                                 $ _apstatus = str(_ap.get("status") or "coming_soon")
                                 $ _ap_dl = bool(_snap.get("downloading") and _snap.get("downloading_asset_id") == _apid)
                                 $ _ap_rsz = _ap.get("remote_size_str", "敬请期待")
-                                $ _ap_lsz = _ap.get("local_size_str", "0 字节")
+                                $ _ap_lsz = _ap.get("local_size_str", "0 B")
 
                                 frame:
                                     background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                    padding (32, 20, 32, 20)
+                                    padding (32, 18, 32, 18)
                                     xsize 1384
                                     hbox:
                                         xfill True
@@ -2533,18 +2495,18 @@ screen ota_theater():
                                                 yalign 0.5
                                                 text "[_aptitle]" font gui.bold_text_font size 28 color "#FFF8EE" xmaximum 680
                                                 if _apinst:
-                                                    text _("✓ 全量常驻 · 已安装") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                    text _("✓ 已安装") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
                                                 elif _apstatus == "ready" and _ap.get("url"):
                                                     text _("★ 可下载") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 else:
                                                     text _("⏳ 制作中") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
                                             text "[_apdesc]" size 22 color "#D4E8FF" xmaximum 920 line_spacing 5
                                             if _apinst:
-                                                text "本地占用：[_ap_lsz]  ·  全量常驻，全剧集共享复用" size 20 color "#FCEABC"
+                                                text "已占用 [_ap_lsz]" size 19 color "#FCEABC"
                                             elif _apstatus == "ready" and _ap.get("url"):
-                                                text "扩展包体积：[_ap_rsz]  ·  下载一次，全剧集通用" size 20 color "#A4C8EC"
+                                                text "大小 [_ap_rsz]" size 19 color "#92B6DC"
                                             else:
-                                                text "扩展包体积：敬请期待  ·  后续上线后可一键下载" size 20 color "#8EAED2"
+                                                text "敬请期待" size 19 color "#8EAED2"
 
                                         vbox:
                                             xalign 1.0
@@ -2575,21 +2537,17 @@ screen ota_theater():
                                                     ysize 66
                                                     sensitive False
 
-            ## 页签 3：可选语音包（明确声明默认不下载，随时按需下载或删除释放空间）
+            ## 页签 3：可选语音包（精简单行提示）
             elif ui_ota_tab == "voice":
                 frame:
                     background Solid("#142C52DE")
-                    padding (28, 18, 28, 18)
+                    padding (24, 12, 24, 12)
                     xsize 1420
-                    vbox:
-                        spacing 8
-                        text _("外挂日语语音扩展包说明") font gui.name_text_font size 28 color "#FCEABC"
-                        text _("日语语音包为可选扩展，默认不下载，需要时可随时按需下载或删除释放空间。") font gui.bold_text_font size 24 color "#FFF8EE"
-                        text _("未下载语音包时，本篇与追更剧场均可完整畅玩且自动静音无报错；下载后角色发声时会自动柔和压低背景音乐。") size 21 color "#CFE4FA"
+                    text _("可选日语语音包 · 按需下载，随时可清理") font gui.bold_text_font size 24 color "#FCEABC"
 
                 viewport:
                     xsize 1420
-                    ysize 492
+                    ysize 644
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2602,12 +2560,9 @@ screen ota_theater():
                         if not _voice_packs:
                             frame:
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
-                                padding (36, 30, 36, 30)
+                                padding (36, 28, 36, 28)
                                 xsize 1384
-                                vbox:
-                                    spacing 12
-                                    text _("当前暂未发布新的可选日语语音扩展包") font gui.bold_text_font size 30 color "#FCEABC"
-                                    text _("外挂语音扩展引擎已全面就绪！未来各季或角色专属日语语音包上线后，点击上方「一键检查更新」即可在此按需勾选下载，绝不占用默认安装包体积。") size 24 color "#D2E8FF" xmaximum 1300 line_spacing 6
+                                text _("暂无可用语音扩展包") font gui.bold_text_font size 26 color "#D2E8FF"
                         else:
                             for _vp in _voice_packs:
                                 $ _vpid = _vp["id"]

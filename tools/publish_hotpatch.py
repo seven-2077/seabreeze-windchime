@@ -131,8 +131,10 @@ def main() -> int:
     release_tag = args.tag.strip() or f"ui-patch-v{version}"
     primary_url = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/{release_tag}/{zip_name}"
     mirrors = [
-        f"https://ghfast.top/{primary_url}",
-        f"https://gh-proxy.com/{primary_url}",
+        f"https://gcore.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@ota-cdn/hotpatches/{zip_name}",
+        f"https://fastly.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@ota-cdn/hotpatches/{zip_name}",
+        f"https://gh-proxy.org/{primary_url}",
+        f"https://v6.gh-proxy.com/{primary_url}",
     ]
 
     print(f"==> Layer-2 UI Hotpatch v{version} ({len(resolved_files)} files)")

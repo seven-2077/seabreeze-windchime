@@ -526,26 +526,39 @@ init 999 python:
         try:
             _ota_bad_mirror_hosts.clear()
             def fake_urlopen(url, timeout=12, extra_headers=None):
-                tried_urls.append(url)
-                if "ghfast.top" in url:
-                    raise OSError("[Errno 11001] getaddrinfo failed")
-                return FakeHTTPResponse(raw_bytes)
+                tried_urls.append((url, dict(extra_headers or {})))
+                if len(tried_urls) == 1:
+                    # 第一次模拟代理返回 HTML 报错页（必须被魔数校验拦截并切换）
+                    return FakeHTTPResponse(b"<html>502 Bad Gateway</html>")
+                if extra_headers and "Range" in extra_headers:
+                    start = int(extra_headers["Range"].split("=")[1].split("-")[0])
+                    r = FakeHTTPResponse(raw_bytes[start:])
+                    r.status = 206
+                    return r
+                # 第二次模拟下到一半断流（触发 HTTP Range 206 断点续传）
+                half = len(raw_bytes) // 2
+                return FakeHTTPResponse(raw_bytes[:half])
 
             globals()["_ota_urlopen"] = fake_urlopen
             ok, err = _ota_download_single_asset_pack_sync(pack_meta)
-            assert ok is True, f"扩展包下载失败: {err}"
+            assert ok is True, f"扩展包断点续传下载失败: {err}"
+            snap_after = ota_snapshot()
+            assert int(snap_after.get("downloaded_bytes") or 0) == len(raw_bytes), f"下载字节进度未更新: {snap_after}"
+            assert int(snap_after.get("total_bytes") or 0) == len(raw_bytes), f"总字节进度未更新: {snap_after}"
+            assert any("Range" in h for _, h in tried_urls), f"未触发 HTTP 206 断点续传: {tried_urls}"
             assert "pack_w02_cast_and_scenes" in (persistent.installed_asset_packs or {}), "未注册到 installed_asset_packs"
             hit = ota_find_shared_asset(["sprites/nagisa_default_cool.webp", "bg/bg_gymnasium_day.webp"])
             assert hit is not None and os.path.isfile(hit), f"共享资产索引未命中: {hit}"
 
-            # 验证遇到 DNS 失败后会自动记录坏域名并降权
-            _ota_note_mirror_failure("https://ghfast.top/x", OSError("getaddrinfo failed"))
-            assert "ghfast.top" in _ota_bad_mirror_hosts
-            assert _ota_route_priority("https://ghfast.top/x") == 99
+            # 验证已死域名永久降权 + 会话内超时/DNS 失败自动降权
+            assert _ota_route_priority("https://ghfast.top/x") >= 99
+            _ota_note_mirror_failure("https://gh-proxy.org/x", OSError("getaddrinfo failed"))
+            assert "gh-proxy.org" in _ota_bad_mirror_hosts
+            assert _ota_route_priority("https://gh-proxy.org/x") == 99
         finally:
             globals()["_ota_urlopen"] = orig_urlopen
             _ota_bad_mirror_hosts.clear()
-        return f"美术扩展包下载/SHA-256/解压/索引命中全链路通过（尝试线路={len(tried_urls)}）"
+        return f"美术扩展包 HTML 拦截 + Range 206 断点续传 + 非零字节进度 + 镜像降权全链路通过（尝试={len(tried_urls)}）"
 
     # ── 17 热补丁自动下载安装 + 新版 APK 应用内自动拉取与 SHA-256 校验 ──
     def test_17_auto_hotpatch_and_apk_download():

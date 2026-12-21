@@ -27,44 +27,66 @@ init -1 python:
     OTA_RELEASES_WEB_URL = "https://github.com/seven-2077/seabreeze-windchime/releases"
 
     OTA_MANIFEST_URLS = [
-        "https://ghfast.top/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/manifest.json",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/manifest.json",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/manifest.json",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/manifest.json",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/manifest.json",
+        "https://v6.gh-proxy.com/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/manifest.json",
         "https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/manifest.json",
-        "https://cdn.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/manifest.json",
     ]
 
     OTA_ROUTE_OPTIONS = [
         ("auto", "自动优选"),
-        ("mirror1", "国内加速一"),
+        ("mirror1", "极速加速一"),
         ("mirror2", "国内加速二"),
-        ("direct", "直连"),
+        ("direct", "官方直连"),
     ]
+
+    _OTA_DEAD_HOSTS = ("ghfast.top", "cdn.jsdelivr.net")
 
     def _ota_route_priority(url):
         mode = str(getattr(persistent, "ota_route_mode", "auto") or "auto")
         u = str(url or "")
-        # 若某加速域名在本会话内已发生 DNS 解析失败，自动降权排至末尾避免反复卡顿
+        for dead_h in _OTA_DEAD_HOSTS:
+            if dead_h in u:
+                return 120
+        # 若某加速域名在本会话内已发生 DNS/超时失败，自动降权排至末尾避免反复卡顿
         for bad_host in list(_ota_bad_mirror_hosts):
             if bad_host and bad_host in u:
                 return 99
-        is_m1 = "ghfast.top" in u
-        is_m2 = "gh-proxy.com" in u
-        is_cdn = "jsdelivr.net" in u
-        is_direct = not (is_m1 or is_m2 or is_cdn)
+        is_cdn = ("gcore.jsdelivr.net" in u) or ("fastly.jsdelivr.net" in u) or ("testingcf.jsdelivr.net" in u)
+        is_m1 = ("gh-proxy.org" in u)
+        is_m2 = ("v6.gh-proxy.com" in u) or ("cdn.gh-proxy.com" in u) or ("wget.la" in u) or ("gh-proxy.com" in u)
+        is_direct = not (is_cdn or is_m1 or is_m2)
         if mode == "mirror1":
-            return 0 if is_m1 else (1 if is_m2 else (2 if is_direct else 3))
+            return 0 if is_cdn else (1 if is_m1 else (2 if is_m2 else 3))
         if mode == "mirror2":
-            return 0 if is_m2 else (1 if is_m1 else (2 if is_direct else 3))
+            return 0 if is_m1 else (1 if is_m2 else (2 if is_cdn else 3))
         if mode == "direct":
-            return 0 if is_direct else (1 if is_m1 else (2 if is_m2 else 3))
-        # auto: 国内加速二 -> 官方直连 -> 国内加速一 -> CDN
-        return 0 if is_m2 else (1 if is_direct else (2 if is_m1 else 3))
+            return 0 if is_direct else (1 if is_cdn else (2 if is_m1 else 3))
+        # auto: 极速 CDN (gcore/fastly) -> 国内加速一 (gh-proxy.org) -> 国内加速二 (v6.gh-proxy.com) -> 官方直连
+        return 0 if is_cdn else (1 if is_m1 else (2 if is_m2 else 3))
 
     def _ota_note_mirror_failure(url, exc):
-        """记录本会话内 DNS 失效的镜像域名，后续请求自动跳过或后置。"""
+        """记录本会话内 DNS 失效或超时的镜像域名，后续请求自动后置。"""
         err_s = str(exc or "").lower()
-        if "getaddrinfo" in err_s or "nodename nor servname" in err_s or "name or service not known" in err_s:
-            for host in ("ghfast.top", "gh-proxy.com", "cdn.jsdelivr.net"):
+        if (
+            "getaddrinfo" in err_s
+            or "nodename nor servname" in err_s
+            or "name or service not known" in err_s
+            or "timed out" in err_s
+            or "10054" in err_s
+        ):
+            for host in (
+                "ghfast.top",
+                "gh-proxy.com",
+                "cdn.jsdelivr.net",
+                "gcore.jsdelivr.net",
+                "fastly.jsdelivr.net",
+                "gh-proxy.org",
+                "v6.gh-proxy.com",
+                "cdn.gh-proxy.com",
+                "wget.la",
+            ):
                 if host in str(url or ""):
                     _ota_bad_mirror_hosts.add(host)
 
@@ -112,7 +134,7 @@ init -1 python:
         "progress": 0.0,
         "downloaded_bytes": 0,
         "total_bytes": 0,
-        "status": "点击上方「一键检查更新」，即可同步最新连载剧集与软件版本",
+        "status": "点击右上角「检查更新」同步最新剧集",
         "error": "",
         "source_mirror": "",
         "active_mirror": "",
@@ -279,13 +301,16 @@ init -1 python:
         return urllib.request.urlopen(req, timeout=timeout)
 
     def _ota_mirror_label(url):
-        if "ghfast.top" in url:
+        u = str(url or "")
+        if "gcore.jsdelivr.net" in u or "fastly.jsdelivr.net" in u or "testingcf.jsdelivr.net" in u:
+            return "极速 CDN"
+        if "gh-proxy.org" in u:
             return "国内加速一"
-        if "gh-proxy.com" in url:
+        if "v6.gh-proxy.com" in u or "cdn.gh-proxy.com" in u or "wget.la" in u or "gh-proxy.com" in u:
             return "国内加速二"
-        if "jsdelivr.net" in url:
-            return "极速内容分发"
-        return "直连线路"
+        if "jsdelivr.net" in u:
+            return "极速 CDN"
+        return "官方直连"
 
     def ota_has_apk_update():
         snap = ota_snapshot()
@@ -344,14 +369,16 @@ init -1 python:
             return direct_url
         if mode == "mirror2":
             for u in mirrors:
-                if "gh-proxy.com" in u:
+                if "gh-proxy.org" in u or "v6.gh-proxy.com" in u:
                     return u
             if direct_url.startswith("https://github.com/"):
-                return "https://gh-proxy.com/" + direct_url
+                return "https://gh-proxy.org/" + direct_url
         if mirrors:
-            return mirrors[0]
+            for u in mirrors:
+                if not any(dh in u for dh in _OTA_DEAD_HOSTS):
+                    return u
         if direct_url.startswith("https://github.com/"):
-            return "https://ghfast.top/" + direct_url
+            return "https://gh-proxy.org/" + direct_url
         return direct_url
 
     def _ota_parse_week_ep(ep):
@@ -517,12 +544,16 @@ init -1 python:
         if primary:
             candidates.append(primary)
             if primary.startswith("https://github.com/"):
-                candidates.append("https://ghfast.top/" + primary)
-                candidates.append("https://gh-proxy.com/" + primary)
+                candidates.append("https://gh-proxy.org/" + primary)
+                candidates.append("https://v6.gh-proxy.com/" + primary)
         for fb in (extra_fallbacks or []):
             u = str(fb or "").strip()
-            # 剧集 zip 包不走 jsDelivr（规避 100MB 限制与限速）
-            if u and ("jsdelivr.net" not in u) and u not in candidates:
+            if not u:
+                continue
+            # 跳过已知停服/被重置的失效域名，避免无谓阻塞
+            if any(dh in u for dh in _OTA_DEAD_HOSTS):
+                continue
+            if u not in candidates:
                 candidates.append(u)
         seen = set()
         ordered = []
@@ -531,6 +562,97 @@ init -1 python:
                 seen.add(u)
                 ordered.append(u)
         return sorted(ordered, key=_ota_route_priority)
+
+    def _ota_stream_download_with_resume(url_list, out_path, expected_size=0, expect_zip=False, timeout=30, on_progress=None):
+        """通用可靠流式下载器：支持 HTTP Range 206 断点续传（单线路最多重试 3 次）、ZIP 魔数校验与实时字节回调。"""
+        last_err = ""
+        exp_sz = int(expected_size or 0)
+        for url in (url_list or []):
+            label = _ota_mirror_label(url)
+            for attempt in range(3):
+                existing = 0
+                if os.path.isfile(out_path):
+                    try:
+                        existing = os.path.getsize(out_path)
+                    except Exception:
+                        existing = 0
+                if exp_sz > 0 and existing >= exp_sz:
+                    existing = 0
+                extra_headers = {"Range": f"bytes={existing}-"} if existing > 0 else None
+                try:
+                    resp = _ota_urlopen(url, timeout=timeout, extra_headers=extra_headers)
+                    status_code = getattr(resp, "status", None)
+                    if status_code is None and hasattr(resp, "getcode"):
+                        status_code = resp.getcode()
+                    status_code = int(status_code or 200)
+                    resumed = (status_code == 206 and existing > 0)
+                    open_mode = "ab" if resumed else "wb"
+                    done = existing if resumed else 0
+                    hdr_len = resp.headers.get("Content-Length")
+                    stream_rem = int(hdr_len) if (hdr_len and str(hdr_len).isdigit()) else 0
+                    stream_total = (existing + stream_rem) if resumed else stream_rem
+                    eff_total = max(exp_sz, stream_total) if (exp_sz > 0 or stream_total > 0) else 0
+                    if on_progress is not None:
+                        on_progress(done, eff_total, label)
+                    last_rep = 0.0
+                    checked_magic = resumed
+                    try:
+                        with open(out_path, open_mode) as out_f:
+                            while True:
+                                chunk = resp.read(32768)
+                                if not chunk:
+                                    break
+                                if expect_zip and not checked_magic:
+                                    checked_magic = True
+                                    if not chunk.startswith(b"PK\x03\x04"):
+                                        raise ValueError("线路返回了非 ZIP 响应内容")
+                                out_f.write(chunk)
+                                done += len(chunk)
+                                if eff_total < done and exp_sz <= 0:
+                                    eff_total = done
+                                now = time.time()
+                                if on_progress is not None and (now - last_rep >= 0.08 or (eff_total > 0 and done >= eff_total)):
+                                    last_rep = now
+                                    on_progress(done, eff_total or done, label)
+                    finally:
+                        resp.close()
+                    if done <= 0:
+                        raise ValueError("下载内容为空")
+                    if exp_sz > 0 and done < exp_sz:
+                        # 断流未下完，进入下一次 attempt 使用 Range 206 续传
+                        last_err = f"{label}: 连接中断（{ota_format_size(done)}/{ota_format_size(exp_sz)}）"
+                        continue
+                    if on_progress is not None:
+                        on_progress(done, eff_total or done, label)
+                    return done, label
+                except urllib.error.HTTPError as herr:
+                    if herr.code == 416 and existing > 0:
+                        try:
+                            os.remove(out_path)
+                        except Exception:
+                            pass
+                        continue
+                    _ota_note_mirror_failure(url, herr)
+                    last_err = f"{label}: HTTP {herr.code}"
+                    break
+                except Exception as exc:
+                    _ota_note_mirror_failure(url, exc)
+                    last_err = f"{label}: {exc}"
+                    # 若已下载了一部分且是读超时，允许同线路再试一次断点续传；否则立刻切换下一线路
+                    cur_sz = os.path.getsize(out_path) if os.path.isfile(out_path) else 0
+                    if cur_sz > existing and attempt < 2:
+                        continue
+                    break
+            # 切换线路前保留已下载的半截文件（若支持 206 且为有效 ZIP 头），否则清理避免污染下一条线路
+            if os.path.isfile(out_path) and expect_zip:
+                try:
+                    with open(out_path, "rb") as chk_f:
+                        head = chk_f.read(4)
+                    if head != b"PK\x03\x04":
+                        os.remove(out_path)
+                except Exception:
+                    pass
+        raise RuntimeError(last_err or "所有下载线路均未响应")
 
     def ota_build_download_candidates(ep):
         return _ota_build_url_candidates(ep.get("url"), ep.get("fallback_urls"))
@@ -808,38 +930,38 @@ init -1 python:
         return pending
 
     def _ota_download_episode_sync(ep):
-        """同步下载、校验并安装单集（供后台自动追更队列顺序调用，复用完整安全解包与注册链路）。"""
+        """同步下载、校验并安装单集（供后台自动追更队列顺序调用，复用完整断点续传、进度上报与安全解包链路）。"""
         ep_id = ep.get("id")
         if not ep_id:
             return False
         ep_title = ep.get("title") or ep_id
         expected_sha = str(ep.get("sha256") or "").strip().lower()
+        expected_size = int(ep.get("size_bytes") or 0)
         candidates = ota_build_download_candidates(ep)
         tmp_zip = os.path.join(ota_episodes_root(), f"{ep_id}.auto.download.zip")
         try:
-            downloaded = False
-            last_err = ""
-            for url in candidates:
-                label = _ota_mirror_label(url)
-                try:
-                    resp = _ota_urlopen(url, timeout=18)
-                    try:
-                        with open(tmp_zip, "wb") as out_f:
-                            shutil.copyfileobj(resp, out_f, 32768)
-                    finally:
-                        resp.close()
-                    downloaded = True
-                    _ota_bump(active_mirror=label)
-                    break
-                except Exception as exc:
-                    last_err = f"{label}: {exc}"
-            if not downloaded:
-                raise RuntimeError(last_err or "自动下载未响应")
+            def _on_prog(done, total, label):
+                pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
+                _ota_bump(
+                    active_mirror=label,
+                    downloaded_bytes=done,
+                    total_bytes=total if total > 0 else done,
+                    progress=pct,
+                )
+
+            _done, label = _ota_stream_download_with_resume(
+                candidates,
+                tmp_zip,
+                expected_size=expected_size,
+                expect_zip=True,
+                timeout=25,
+                on_progress=_on_prog,
+            )
             dest_dir, ep_data, actual_sha, total_size = _ota_extract_zip_safely(
                 tmp_zip, ep_id, expected_sha256=expected_sha
             )
             _ota_register_installed(ep_id, ep, ep_data, dest_dir, actual_sha, total_size)
-            _ota_bump(save_persistent=True, status=f"已自动下载《{ep_title}》")
+            _ota_bump(save_persistent=True, active_mirror=label, status=f"已自动下载《{ep_title}》")
             return True
         finally:
             if os.path.exists(tmp_zip):
@@ -875,6 +997,8 @@ init -1 python:
                     downloading=True,
                     downloading_ep_id=pending[0].get("id"),
                     progress=0.05,
+                    downloaded_bytes=0,
+                    total_bytes=int(pending[0].get("size_bytes") or 0),
                     status=f"正在自动下载 {len(pending)} 集新剧情…",
                     error="",
                 )
@@ -885,6 +1009,8 @@ init -1 python:
                         break
                     _ota_bump(
                         downloading_ep_id=ep.get("id"),
+                        downloaded_bytes=0,
+                        total_bytes=int(ep.get("size_bytes") or 0),
                         progress=float(idx - 1) / float(max(1, len(pending))),
                         status=f"正在自动下载（{idx}/{len(pending)}）：《{ep.get('title') or ep.get('id')}》…",
                     )
@@ -936,33 +1062,35 @@ init -1 python:
 
         def _hp_auto_worker():
             tmp_zip = os.path.join(ota_episodes_root(), "ui_hotpatch.auto.zip")
+            hp_size = int(hp.get("size_bytes") or 0)
             try:
                 _ota_bump(
                     step=3,
                     downloading=True,
                     downloading_ep_id="__ui_hotpatch__",
-                    progress=0.1,
+                    progress=0.05,
+                    downloaded_bytes=0,
+                    total_bytes=hp_size,
                     status=f"正在后台自动下载热补丁 {hp_ver}…",
                     error="",
                 )
-                downloaded = False
-                last_err = ""
-                for url in candidates:
-                    label = _ota_mirror_label(url)
-                    try:
-                        resp = _ota_urlopen(url, timeout=20)
-                        try:
-                            with open(tmp_zip, "wb") as out_f:
-                                shutil.copyfileobj(resp, out_f, 32768)
-                        finally:
-                            resp.close()
-                        downloaded = True
-                        break
-                    except Exception as exc:
-                        _ota_note_mirror_failure(url, exc)
-                        last_err = f"{label}: {exc}"
-                if not downloaded:
-                    raise RuntimeError(last_err or "热补丁自动下载失败")
+                def _on_prog(done, total, label):
+                    pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
+                    _ota_bump(
+                        active_mirror=label,
+                        downloaded_bytes=done,
+                        total_bytes=total if total > 0 else done,
+                        progress=pct,
+                    )
+
+                _ota_stream_download_with_resume(
+                    candidates,
+                    tmp_zip,
+                    expected_size=hp_size,
+                    expect_zip=True,
+                    timeout=25,
+                    on_progress=_on_prog,
+                )
                 installed_files, applied_ver = ota_apply_hotpatch_zip(tmp_zip, hp, old_installed_files=old_installed)
                 _ota_bump(
                     save_persistent=True,
@@ -2171,24 +2299,25 @@ init -1 python:
 
         def _worker():
             tmp_zip = os.path.join(ota_episodes_root(), "ui_hotpatch.download.zip")
+            hp_size = int(hp.get("size_bytes") or 0)
             try:
-                downloaded = False
-                last_err = ""
-                for url in candidates:
-                    label = _ota_mirror_label(url)
-                    try:
-                        resp = _ota_urlopen(url, timeout=18)
-                        try:
-                            with open(tmp_zip, "wb") as out_f:
-                                shutil.copyfileobj(resp, out_f, 32768)
-                        finally:
-                            resp.close()
-                        downloaded = True
-                        break
-                    except Exception as exc:
-                        last_err = f"{label}：{exc}"
-                if not downloaded:
-                    raise RuntimeError(last_err or "热补丁下载失败")
+                def _on_prog(done, total, label):
+                    pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
+                    _ota_bump(
+                        active_mirror=label,
+                        downloaded_bytes=done,
+                        total_bytes=total if total > 0 else done,
+                        progress=pct,
+                    )
+
+                _ota_stream_download_with_resume(
+                    candidates,
+                    tmp_zip,
+                    expected_size=hp_size,
+                    expect_zip=True,
+                    timeout=25,
+                    on_progress=_on_prog,
+                )
                 installed_files, applied_ver = ota_apply_hotpatch_zip(tmp_zip, hp, old_installed_files=old_installed)
                 _ota_bump(
                     save_persistent=True,
@@ -2921,7 +3050,7 @@ init -1 python:
         return None
 
     def _ota_download_single_asset_pack_sync(target, batch_label="", base_progress=0.0, progress_span=1.0):
-        """同步下载、SHA-256 校验并安全解压单个共享美术扩展包（供单包与一键全量下载复用）。"""
+        """同步下载、SHA-256 校验并安全解压单个共享美术扩展包（支持 Range 206 断点续传与实时进度上报）。"""
         pack_id = str(target.get("id") or "").strip()
         title = target.get("title") or pack_id
         expected_sha = str(target.get("sha256") or "")
@@ -2932,88 +3061,83 @@ init -1 python:
         )
         prefix = f"{batch_label} " if batch_label else ""
         tmp_zip = os.path.join(ota_assets_root(), f".tmp_{pack_id}.zip")
-        last_err = ""
         try:
-            for url in url_candidates:
-                mirror_lbl = _ota_mirror_label(url)
+            _ota_bump(
+                downloading=True,
+                downloading_asset_id=pack_id,
+                step=3,
+                downloaded_bytes=0,
+                total_bytes=expected_size,
+                status=f"{prefix}正在下载「{title}」…",
+                error="",
+            )
+
+            def _on_prog(done, total, mirror_lbl):
+                eff_tot = total if total > 0 else (expected_size or done)
+                sub_pct = min(0.92, (done / float(eff_tot)) * 0.90) if eff_tot > 0 else 0.45
+                overall_pct = min(0.98, base_progress + sub_pct * progress_span)
                 _ota_bump(
-                    downloading=True,
-                    downloading_asset_id=pack_id,
                     active_mirror=mirror_lbl,
-                    step=3,
-                    status=f"{prefix}正在通过 {mirror_lbl} 下载「{title}」…",
-                    error="",
+                    downloaded_bytes=done,
+                    total_bytes=eff_tot,
+                    progress=overall_pct,
                 )
-                try:
-                    resp = _ota_urlopen(url, timeout=30)
-                    try:
-                        total = int(resp.headers.get("Content-Length") or expected_size or 0)
-                        done = 0
-                        with open(tmp_zip, "wb") as out_f:
-                            while True:
-                                chunk = resp.read(65536)
-                                if not chunk:
-                                    break
-                                out_f.write(chunk)
-                                done += len(chunk)
-                                sub_pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
-                                overall_pct = min(0.98, base_progress + sub_pct * progress_span)
-                                _ota_bump(
-                                    downloaded_bytes=done,
-                                    total_bytes=total if total > 0 else done,
-                                    progress=overall_pct,
-                                )
-                    finally:
-                        resp.close()
-                    _ota_bump(
-                        progress=min(0.98, base_progress + 0.94 * progress_span),
-                        status=f"{prefix}正在校验并解压「{title}」…",
-                    )
-                    h = hashlib.sha256()
-                    with open(tmp_zip, "rb") as rf:
-                        for chunk in iter(lambda: rf.read(65536), b""):
-                            h.update(chunk)
-                    actual_sha = h.hexdigest().lower()
-                    if expected_sha and actual_sha != expected_sha.strip().lower():
-                        raise ValueError("扩展包校验不通过")
-                    dest_dir = ota_asset_pack_dir(pack_id)
-                    tmp_dir = dest_dir + ".tmp_extract"
-                    if os.path.isdir(tmp_dir):
-                        shutil.rmtree(tmp_dir, ignore_errors=True)
-                    os.makedirs(tmp_dir, exist_ok=True)
-                    tmp_real = os.path.realpath(tmp_dir)
-                    allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
-                    with zipfile.ZipFile(tmp_zip, "r") as zf:
-                        for member in zf.infolist():
-                            if member.is_dir():
-                                continue
-                            norm = os.path.normpath(member.filename)
-                            if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
-                                continue
-                            dst = os.path.realpath(os.path.join(tmp_dir, norm))
-                            if not dst.startswith(tmp_real + os.sep):
-                                continue
-                            os.makedirs(os.path.dirname(dst), exist_ok=True)
-                            with zf.open(member, "r") as sf, open(dst, "wb") as df:
-                                shutil.copyfileobj(sf, df, 65536)
-                    if os.path.isdir(dest_dir):
-                        shutil.rmtree(dest_dir, ignore_errors=True)
-                    os.replace(tmp_dir, dest_dir)
-                    installed = dict(persistent.installed_asset_packs or {})
-                    installed[pack_id] = {
-                        "id": pack_id,
-                        "title": title,
-                        "sha256": actual_sha,
-                        "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
-                    }
-                    persistent.installed_asset_packs = installed
-                    _ota_invalidate_dir_size_cache(dest_dir)
-                    ota_refresh_shared_asset_index()
-                    return True, ""
-                except Exception as exc:
-                    _ota_note_mirror_failure(url, exc)
-                    last_err = f"{mirror_lbl}: {exc}"
-            return False, last_err or "所有镜像线路均未响应"
+
+            _done, _used_lbl = _ota_stream_download_with_resume(
+                url_candidates,
+                tmp_zip,
+                expected_size=expected_size,
+                expect_zip=True,
+                timeout=35,
+                on_progress=_on_prog,
+            )
+            _ota_bump(
+                progress=min(0.98, base_progress + 0.94 * progress_span),
+                status=f"{prefix}正在校验并解压「{title}」…",
+            )
+            h = hashlib.sha256()
+            with open(tmp_zip, "rb") as rf:
+                for chunk in iter(lambda: rf.read(65536), b""):
+                    h.update(chunk)
+            actual_sha = h.hexdigest().lower()
+            if expected_sha and actual_sha != expected_sha.strip().lower():
+                raise ValueError("扩展包校验不通过")
+            dest_dir = ota_asset_pack_dir(pack_id)
+            tmp_dir = dest_dir + ".tmp_extract"
+            if os.path.isdir(tmp_dir):
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+            os.makedirs(tmp_dir, exist_ok=True)
+            tmp_real = os.path.realpath(tmp_dir)
+            allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
+            with zipfile.ZipFile(tmp_zip, "r") as zf:
+                for member in zf.infolist():
+                    if member.is_dir():
+                        continue
+                    norm = os.path.normpath(member.filename)
+                    if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
+                        continue
+                    dst = os.path.realpath(os.path.join(tmp_dir, norm))
+                    if not dst.startswith(tmp_real + os.sep):
+                        continue
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with zf.open(member, "r") as sf, open(dst, "wb") as df:
+                        shutil.copyfileobj(sf, df, 65536)
+            if os.path.isdir(dest_dir):
+                shutil.rmtree(dest_dir, ignore_errors=True)
+            os.replace(tmp_dir, dest_dir)
+            installed = dict(persistent.installed_asset_packs or {})
+            installed[pack_id] = {
+                "id": pack_id,
+                "title": title,
+                "sha256": actual_sha,
+                "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
+            }
+            persistent.installed_asset_packs = installed
+            _ota_invalidate_dir_size_cache(dest_dir)
+            ota_refresh_shared_asset_index()
+            return True, ""
+        except Exception as exc:
+            return False, str(exc) or "所有下载线路均未响应"
         finally:
             if os.path.isfile(tmp_zip):
                 try:
