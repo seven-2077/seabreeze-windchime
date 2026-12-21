@@ -401,19 +401,42 @@ init -1 python:
         return None
 
     def set_music_sleep_timer(minutes):
-        """设置风铃音盒睡眠定时（0=关闭 / 15 / 30 分钟），返回 None。"""
+        """设置风铃音盒睡眠定时（0=关闭 / 15 / 30 分钟），保存截止时间戳由全局常驻叠层触发，切页不失效。"""
+        import time as _mst_time
         mins = int(minutes) if int(minutes or 0) in (0, 15, 30) else 0
         store.music_sleep_minutes = mins
         if mins > 0:
-            renpy.notify(f"已设定音乐盒睡眠定时：{mins} 分钟后温柔淡出停止")
+            store.music_sleep_deadline = _mst_time.time() + (mins * 60.0)
+            renpy.notify(f"已设定音乐盒睡眠定时：{mins} 分钟后温柔淡出停止（切换页面仍有效）")
         else:
+            store.music_sleep_deadline = 0.0
             renpy.notify("已关闭音乐盒睡眠定时")
         renpy.restart_interaction()
+        return None
+
+    def get_music_sleep_remaining_minutes():
+        """返回距离睡眠定时淡出的剩余分钟数（向上取整，未开启返回 0）。"""
+        import time as _mst_time
+        deadline = float(getattr(store, "music_sleep_deadline", 0.0) or 0.0)
+        if deadline <= 0.0:
+            return 0
+        rem_sec = deadline - _mst_time.time()
+        if rem_sec <= 0.0:
+            return 0
+        return max(1, int((rem_sec + 59.999) // 60))
+
+    def check_music_sleep_timer():
+        """由全局常驻叠层定时轮询：到点后自动淡出音乐并清零定时器，返回 None。"""
+        import time as _mst_time
+        deadline = float(getattr(store, "music_sleep_deadline", 0.0) or 0.0)
+        if deadline > 0.0 and _mst_time.time() >= deadline:
+            trigger_music_sleep_fadeout()
         return None
 
     def trigger_music_sleep_fadeout():
         """睡眠定时到点自动淡出音乐并清零定时器，返回 None。"""
         store.music_sleep_minutes = 0
+        store.music_sleep_deadline = 0.0
         renpy.music.stop(channel="music", fadeout=4.0)
         renpy.notify("睡眠定时已到，风铃旋律正在温柔淡出，晚安～")
         renpy.restart_interaction()
@@ -645,6 +668,23 @@ init 2 python:
             else:
                 renpy.image((cid, expr), Null(width=696, height=1044))
 
+    ## 自动注册本体已落盘的配角透明立绘（雾岛朔 / 神崎凪纱 / 日向美咲等），确保未下载扩展包也能原生显示
+    _SIDE_SPRITE_CONTRACT = {
+        "saku": ("default_gentle", ["default_gentle", "smile_warm", "surprised_mild", "thinking_glasses"]),
+        "nagisa": ("default_cool", ["default_cool", "off_glasses_fluster", "slight_nod", "strict_data", "surprised_blink"]),
+        "misaki": ("default_warm", ["default_warm", "teasing_smile", "thankful_gentle"]),
+    }
+    for _scid, (_sdef, _sexprs) in _SIDE_SPRITE_CONTRACT.items():
+        _sdef_p = _resolve_image_asset(f"images/sprites/{_scid}_{_sdef}", None)
+        for _sexpr in _sexprs:
+            _sp = _resolve_image_asset(f"images/sprites/{_scid}_{_sexpr}", None) or _sdef_p
+            if _sp:
+                renpy.image((_scid, _sexpr), Transform(_sp, zoom=0.68))
+        if _sdef_p and not renpy.has_image((_scid, "neutral"), exact=True):
+            renpy.image((_scid, "neutral"), Transform(_sdef_p, zoom=0.68))
+    if renpy.has_image(("nagisa", "off_glasses_fluster"), exact=True):
+        renpy.image(("nagisa", "off_glasses_reading"), "nagisa off_glasses_fluster")
+
 ## ---------------------------------------------------------------------------
 ## 6. 持久化偏好、通关旗标、好感度与场景状态变量
 ## ---------------------------------------------------------------------------
@@ -683,14 +723,19 @@ default persistent.show_kaoyan_note = True
 default persistent.ota_last_check = ""
 default persistent.ota_latest_manifest = None
 default persistent.ota_route_mode = "auto"
+default persistent.ota_auto_download_episodes = True
+default persistent.ota_wifi_only = True
 default persistent.installed_voice_packs = {}
 default persistent.installed_asset_packs = {}
 default persistent.night_eye_care = 0
 default persistent.favorite_quotes = []
+default persistent.unlocked_journal_stamps = None
+default persistent.unlocked_journal_bookmarks = None
 
 default music_sleep_minutes = 0
-default _last_say_who = ""
-default _last_say_what = ""
+default music_sleep_deadline = 0.0
+default shiomi_last_say_who = ""
+default shiomi_last_say_what = ""
 default ui_pref_tab = "text"
 default ui_journal_tab = "stamps"
 default ui_ota_tab = "episodes"

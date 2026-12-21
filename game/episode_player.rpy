@@ -6,6 +6,7 @@
 
 default ota_active_ep_id = ""
 default ota_resume_from_checkpoint = False
+default ota_in_episode = False
 
 init python:
     import builtins as _ep_builtins
@@ -103,6 +104,26 @@ init python:
                 return disp
         return None
 
+    ## 音频别名与优雅降级映射（优先使用本地/本体真实同名音频；未落盘时映射至最相近内置音效/BGM，杜绝安装回滚）
+    _OTA_SFX_GRACEFUL_FALLBACK = {
+        "sfx_cat_meow": "sfx_heart_warm",
+        "sfx_switch_click": "sfx_ui_click",
+        "sfx_window_creak": "sfx_door_chime",
+        "sfx_town_ambience": "sfx_ocean_breeze",
+        "sfx_school_bell": "sfx_windchime_soft",
+        "sfx_school_chime": "sfx_windchime_soft",
+        "sfx_rain_soft": "sfx_rain_glass",
+        "sfx_door_open_wood": "sfx_door_chime",
+        "sfx_floor_creak": "sfx_footsteps_wood",
+        "sfx_confetti_pop": "sfx_fireworks",
+    }
+
+    _OTA_BGM_GRACEFUL_FALLBACK = {
+        "bgm_cafe_afternoon": "bgm_warm_memory",
+        "bgm_school_morning": "bgm_morning_tram",
+        "bgm_campus_breeze": "bgm_summer_daily",
+    }
+
     def _ota_load_audio_source(ep_dir, kind, ref):
         if not ref:
             return None
@@ -139,6 +160,15 @@ init python:
         for path in base_candidates:
             if renpy.loadable(path):
                 return path
+
+        fb_map = _OTA_SFX_GRACEFUL_FALLBACK if kind == "sfx" else (_OTA_BGM_GRACEFUL_FALLBACK if kind == "bgm" else None)
+        if fb_map:
+            ref_key = os.path.splitext(os.path.basename(ref_s))[0]
+            fb_name = fb_map.get(ref_key)
+            if fb_name:
+                fb_path = f"audio/{kind}/{fb_name}.ogg"
+                if renpy.loadable(fb_path):
+                    return fb_path
         return None
 
     def _ota_load_shared_image(sub_candidates, scale_to_1080=False, sprite_zoom=None):
@@ -172,6 +202,7 @@ init python:
         "old_stairs_dusk": "corridor_dusk",
         "splash_windchime_dawn": "slope_day",
         "school_gate_morning": "slope_day",
+        "school_gate_day": "school_gate_morning",
         "corridor_sea_day": "corridor_dusk",
         "courtyard_fountain": "flower_terrace_day",
         "music_room_dusk": "classroom_day",
@@ -312,31 +343,51 @@ init python:
 
     _OTA_OPTIONAL_SPRITE_CHARS = frozenset(("saku", "saku_unknown", "nagisa", "misaki", "classmate_a", "classmate_b", "c_boy", "neighbor_girl_a", "neighbor_girl_b", "referee", "takumi", "kotoha", "sosuke", "ramune"))
 
+    _OTA_SIDE_CHAR_DEFAULT_EXPR = {
+        "saku": "default_gentle",
+        "misaki": "default_warm",
+        "nagisa": "default_cool",
+    }
+
+    _OTA_SIDE_CHAR_EXPR_ALIAS = {
+        ("nagisa", "off_glasses_reading"): "off_glasses_fluster",
+    }
+
+    def _ota_resolve_builtin_sprite(who, expr):
+        """优先返回已注册图像名；若本体 game/images/sprites/ 已有实图但未显式注册，直接按相对路径加载。"""
+        for p in (f"images/sprites/{who}_{expr}.webp", f"images/sprites/{who}_{expr}.png"):
+            if renpy.loadable(p):
+                if renpy.has_image((who, expr), exact=True):
+                    return ("image", (who, expr))
+                return ("local", Transform(p, zoom=0.68))
+        return None
+
     def _ota_resolve_sprite(ep_dir, who, expr):
         w = str(who or "").strip().lower()
         e = str(expr or "neutral").strip().lower()
         if not w:
             return None
+        alias_e = _OTA_SIDE_CHAR_EXPR_ALIAS.get((w, e))
+        default_side_e = _OTA_SIDE_CHAR_DEFAULT_EXPR.get(w)
         cands = [
             os.path.join("sprites", f"{w}_{e}.webp"),
             os.path.join("sprites", f"{w}_{e}.png"),
             f"{w}_{e}.webp",
             f"{w}_{e}.png",
         ]
-        ## 若新角色仅先出了一套基准立绘（如 saku_default_gentle），允许其他表情平滑回退
-        if w == "saku" and e != "default_gentle":
+        if alias_e and alias_e != e:
             cands.extend([
-                os.path.join("sprites", f"{w}_default_gentle.webp"),
-                os.path.join("sprites", f"{w}_default_gentle.png"),
-                f"{w}_default_gentle.webp",
-                f"{w}_default_gentle.png",
+                os.path.join("sprites", f"{w}_{alias_e}.webp"),
+                os.path.join("sprites", f"{w}_{alias_e}.png"),
+                f"{w}_{alias_e}.webp",
+                f"{w}_{alias_e}.png",
             ])
-        if w == "misaki" and e != "default_warm":
+        if default_side_e and default_side_e not in (e, alias_e):
             cands.extend([
-                os.path.join("sprites", f"{w}_default_warm.webp"),
-                os.path.join("sprites", f"{w}_default_warm.png"),
-                f"{w}_default_warm.webp",
-                f"{w}_default_warm.png",
+                os.path.join("sprites", f"{w}_{default_side_e}.webp"),
+                os.path.join("sprites", f"{w}_{default_side_e}.png"),
+                f"{w}_{default_side_e}.webp",
+                f"{w}_{default_side_e}.png",
             ])
         ## 1) 本集包内优先
         local = _ota_load_local_image(ep_dir, cands, sprite_zoom=0.68)
@@ -346,31 +397,36 @@ init python:
         shared = _ota_load_shared_image(cands, sprite_zoom=0.68)
         if shared is not None:
             return ("local", shared)
-        ## 3) 本体 game/images/sprites/（若实图文件已落盘则直接使用）
-        if any(
-            renpy.loadable(p)
-            for p in (
-                f"images/sprites/{w}_{e}.webp",
-                f"images/sprites/{w}_{e}.png",
-            )
-        ):
-            if renpy.has_image((w, e), exact=True):
-                return ("image", (w, e))
-        ## 4) 未下载 32 表情扩展包时按精确名/前缀优雅降级至本体基础表情
+        ## 3) 本体 game/images/sprites/（含配角内置实图与别名）
+        for try_e in (e, alias_e):
+            if try_e:
+                hit = _ota_resolve_builtin_sprite(w, try_e)
+                if hit is not None:
+                    return hit
+        ## 4) 未下载扩展包时按精确名/前缀优雅降级至本体基础表情
         fb_expr = _OTA_SPRITE_GRACEFUL_FALLBACK.get(e)
         if not fb_expr:
             for prefix, base_expr in _OTA_SPRITE_PREFIX_FALLBACK:
                 if e.startswith(prefix):
                     fb_expr = base_expr
                     break
-        if fb_expr and renpy.has_image((w, fb_expr), exact=True):
-            return ("image", (w, fb_expr))
+        if fb_expr:
+            hit = _ota_resolve_builtin_sprite(w, fb_expr)
+            if hit is not None:
+                return hit
+            if renpy.has_image((w, fb_expr), exact=True):
+                return ("image", (w, fb_expr))
         if renpy.has_image((w, e), exact=True):
             return ("image", (w, e))
-        if w == "saku" and renpy.has_image((w, "default_gentle"), exact=True):
-            return ("image", (w, "default_gentle"))
-        if w == "misaki" and renpy.has_image((w, "default_warm"), exact=True):
-            return ("image", (w, "default_warm"))
+        if default_side_e:
+            hit = _ota_resolve_builtin_sprite(w, default_side_e)
+            if hit is not None:
+                return hit
+            if renpy.has_image((w, default_side_e), exact=True):
+                return ("image", (w, default_side_e))
+        hit = _ota_resolve_builtin_sprite(w, "neutral")
+        if hit is not None:
+            return hit
         if renpy.has_image((w, "neutral"), exact=True):
             return ("image", (w, "neutral"))
         return None
@@ -460,9 +516,11 @@ init python:
         completed=False,
         affection_applied=None,
         applied_affection_ids=None,
+        choice_history=None,
+        branch_path=None,
         flush_disk=True,
     ):
-        """将 OTA 剧集进度与截至当前步的累计好感快照写入 persistent.ota_progress（精准基于稳定 step_id 续播）。"""
+        """将 OTA 剧集进度、已选分支路径、子步骤断点与累计好感快照写入 persistent.ota_progress。"""
         try:
             prog = dict(persistent.ota_progress or {})
             _, zh = split_bilingual(preview_text)
@@ -479,6 +537,8 @@ init python:
                 "completed": bool(completed),
                 "affection_applied": dict(affection_applied or {}),
                 "applied_affection_ids": list(applied_affection_ids or []),
+                "choice_history": dict(choice_history or {}),
+                "branch_path": [dict(frame) for frame in (branch_path or []) if isinstance(frame, _ep_builtins.dict)],
                 "updated_at": _ep_time.strftime("%Y-%m-%d %H:%M"),
                 "ts": _ep_time.time(),
             }
@@ -489,6 +549,81 @@ init python:
                 renpy.save_persistent()
         except Exception:
             pass
+
+    def _ota_locate_sub_pc(sub_steps, frame):
+        """按子步骤 ID 或 sub_pc 定位分支内部续播位置。"""
+        if not isinstance(frame, _ep_builtins.dict) or not isinstance(sub_steps, _ep_builtins.list):
+            return 0
+        sub_id = str(frame.get("sub_step_id") or "").strip()
+        if sub_id:
+            for idx, st in enumerate(sub_steps):
+                if isinstance(st, _ep_builtins.dict) and str(st.get("id") or "").strip() == sub_id:
+                    return idx
+        try:
+            sub_pc = int(frame.get("sub_pc", 0) or 0)
+        except Exception:
+            sub_pc = 0
+        return max(0, min(sub_pc, len(sub_steps)))
+
+    def _ota_collect_executed_prefix(steps, target_pc, choice_history=None, branch_path=None):
+        """按真实走过的顶层与分支路径（含嵌套分支前缀）展开已执行步骤，供画面/历史/好感恢复统一复用。"""
+        c_hist = choice_history if isinstance(choice_history, _ep_builtins.dict) else {}
+        out = []
+
+        def _expand_list(step_list, limit_pc, prefix_key=""):
+            for idx in range(0, min(limit_pc, len(step_list))):
+                st = step_list[idx]
+                if not isinstance(st, _ep_builtins.dict):
+                    continue
+                out.append(st)
+                if str(st.get("op") or "").strip().lower() == "choice":
+                    sid = str(st.get("id") or "").strip()
+                    ckey = sid or f"{prefix_key}choice@{idx}"
+                    if ckey in c_hist:
+                        opts = st.get("options") or []
+                        try:
+                            oidx = int(c_hist[ckey])
+                        except Exception:
+                            oidx = -1
+                        if 0 <= oidx < len(opts):
+                            sub_steps = opts[oidx].get("steps") or []
+                            if sub_steps:
+                                _expand_list(sub_steps, len(sub_steps), prefix_key=f"{ckey}:{oidx}/")
+
+        _expand_list(steps, target_pc)
+
+        # 若当前断点停在某个 choice 分支内部，继续展开该分支已执行到断点前的子步骤
+        b_path = list(branch_path or []) if isinstance(branch_path, _ep_builtins.list) else []
+        if b_path and 0 <= target_pc < len(steps):
+            cur_step = steps[target_pc]
+            cur_list = steps
+            cur_idx = target_pc
+            prefix_key = ""
+            for depth, frame in enumerate(b_path):
+                if not isinstance(frame, _ep_builtins.dict):
+                    break
+                if not isinstance(cur_step, _ep_builtins.dict) or str(cur_step.get("op") or "").strip().lower() != "choice":
+                    break
+                opts = cur_step.get("options") or []
+                try:
+                    oidx = int(frame.get("option_idx", -1))
+                except Exception:
+                    oidx = -1
+                if not (0 <= oidx < len(opts)):
+                    break
+                sub_steps = opts[oidx].get("steps") or []
+                sub_pc = _ota_locate_sub_pc(sub_steps, frame)
+                ckey = str(frame.get("choice_key") or cur_step.get("id") or f"{prefix_key}choice@{cur_idx}")
+                next_prefix = f"{ckey}:{oidx}/"
+                _expand_list(sub_steps, sub_pc, prefix_key=next_prefix)
+                if depth + 1 < len(b_path) and 0 <= sub_pc < len(sub_steps):
+                    cur_list = sub_steps
+                    cur_idx = sub_pc
+                    cur_step = sub_steps[sub_pc]
+                    prefix_key = next_prefix
+                else:
+                    break
+        return out
 
     def _ota_locate_resume_pc(steps, saved_rec):
         """按稳定 step_id 精确定位续播位置，兼容无 id 的旧剧集按台词序号定位。"""
@@ -509,16 +644,16 @@ init python:
                         return idx
         return 0
 
-    def _ota_restore_visual_state_until(ep_dir, steps, target_pc):
-        """续播追更剧集断点时，静默重放 0..target_pc-1 中的状态类指令（bg/cg/show/hide/bgm/meta，跳过 say/choice/pause/sfx）。"""
+    def _ota_restore_visual_state_until(ep_dir, steps, target_pc, choice_history=None, branch_path=None):
+        """续播追更剧集断点时，静默重放已走顶层与分支中的状态类指令（bg/cg/show/hide/bgm/meta）。"""
         last_meta = None
         last_bg = None
         last_cg = None
         last_bgm = None
         active_sprites = {}
 
-        for i in range(0, min(target_pc, len(steps))):
-            st = steps[i]
+        executed = _ota_collect_executed_prefix(steps, target_pc, choice_history=choice_history, branch_path=branch_path)
+        for st in executed:
             if not isinstance(st, _ep_builtins.dict):
                 continue
             op = str(st.get("op") or "").strip().lower()
@@ -618,17 +753,20 @@ init python:
             aff_state["applied"][hid] = aff_state["applied"].get(hid, 0) + delta
             aff_state["ids"].append(aff_key)
 
-    def _ota_restore_history_until(steps, target_pc):
-        """续播追更剧集断点时，回填 0..target_pc-1 已读对白至 _history_list，防止 OTA 更新/重启后阅读历史清空。"""
+    def _ota_restore_history_until(steps, target_pc, choice_history=None, branch_path=None, force_replace=False):
+        """续播追更剧集断点时，回填已走顶层与分支对白至 _history_list，确保阅读历史与退出前一致。"""
         if not getattr(store, "_history", True):
             return
         if not isinstance(getattr(store, "_history_list", None), _ep_builtins.list):
             store._history_list = []
-        if len(store._history_list) > 0:
+        if force_replace:
+            store._history_list = []
+        elif len(store._history_list) > 0:
             return
         max_items = int(getattr(config, "history_length", 250) or 250)
+        executed = _ota_collect_executed_prefix(steps, target_pc, choice_history=choice_history, branch_path=branch_path)
         say_steps = [
-            st for st in steps[:min(target_pc, len(steps))]
+            st for st in executed
             if isinstance(st, _ep_builtins.dict)
             and str(st.get("op") or "").strip().lower() == "say"
             and str(st.get("text") or "").strip()
@@ -650,23 +788,64 @@ init python:
         track_root=True,
         saved_rec=None,
         aff_state=None,
+        choice_history=None,
+        branch_ctx=None,
+        resume_branch_path=None,
     ):
-        """在 Ren'Py 游戏上下文中逐条执行 episode.json 指令，基于稳定 step_id 定期写入 persistent.ota_progress 与好感快照。"""
+        """在 Ren'Py 游戏上下文中逐条执行 episode.json 指令，完整跟踪顶层与分支内断点、选项路径与好感快照。"""
         ep_id = ep_data.get("id") or store.ota_active_ep_id
         total_says = max(1, sum(1 for s in steps if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice")))
         say_counter = 0
         pc = max(0, min(int(start_pc or 0), len(steps)))
         if aff_state is None:
             aff_state = {"applied": {}, "ids": []}
+        if choice_history is None:
+            if isinstance(saved_rec, _ep_builtins.dict) and isinstance(saved_rec.get("choice_history"), _ep_builtins.dict):
+                choice_history = dict(saved_rec["choice_history"])
+            else:
+                choice_history = {}
+        active_resume_branch = list(resume_branch_path or [])
         if track_root:
             store._history = True
-        if track_root and pc > 0:
+            if isinstance(saved_rec, _ep_builtins.dict) and isinstance(saved_rec.get("branch_path"), _ep_builtins.list) and not active_resume_branch:
+                active_resume_branch = [dict(f) for f in saved_rec["branch_path"] if isinstance(f, _ep_builtins.dict)]
+        if track_root and (pc > 0 or active_resume_branch):
             say_counter = sum(1 for s in steps[:pc] if isinstance(s, _ep_builtins.dict) and str(s.get("op") or "").strip().lower() in ("say", "choice"))
-            _ota_restore_visual_state_until(ep_dir, steps, pc)
+            _ota_restore_visual_state_until(ep_dir, steps, pc, choice_history=choice_history, branch_path=active_resume_branch)
             _ota_restore_affection_until(steps, pc, saved_rec, aff_state)
-            _ota_restore_history_until(steps, pc)
+            _ota_restore_history_until(steps, pc, choice_history=choice_history, branch_path=active_resume_branch, force_replace=True)
         endcard_info = None
         last_step_id = ""
+        prefix_key = branch_ctx.get("prefix_key", "") if isinstance(branch_ctx, _ep_builtins.dict) else ""
+
+        def _save_current_checkpoint(cur_step_id, cur_sub_pc, preview_text="", flush_disk=True):
+            if track_root:
+                _ota_save_episode_progress(
+                    ep_id, ep_data, cur_step_id, max(1, say_counter), total_says, preview_text,
+                    completed=False,
+                    affection_applied=aff_state["applied"],
+                    applied_affection_ids=aff_state["ids"],
+                    choice_history=choice_history,
+                    branch_path=[],
+                    flush_disk=flush_disk,
+                )
+            elif isinstance(branch_ctx, _ep_builtins.dict):
+                cur_frame = {
+                    "choice_key": branch_ctx["choice_key"],
+                    "option_idx": branch_ctx["option_idx"],
+                    "sub_pc": int(cur_sub_pc),
+                    "sub_step_id": str(cur_step_id or ""),
+                }
+                b_path = list(branch_ctx.get("parent_frames") or []) + [cur_frame]
+                _ota_save_episode_progress(
+                    ep_id, ep_data, branch_ctx["root_step_id"], branch_ctx["root_say_counter"], branch_ctx["root_total_says"], preview_text,
+                    completed=False,
+                    affection_applied=aff_state["applied"],
+                    applied_affection_ids=aff_state["ids"],
+                    choice_history=choice_history,
+                    branch_path=b_path,
+                    flush_disk=flush_disk,
+                )
 
         while pc < len(steps):
             cur_idx = pc
@@ -776,19 +955,17 @@ init python:
                 char_obj = _ota_get_character(step.get("who"))
                 text = str(step.get("text") or "")
                 say_counter += 1
-                # 每句实时更新内存断点，首句与每 5 句落盘，兼顾零丢步与低 IO
-                if track_root:
-                    _ota_save_episode_progress(
-                        ep_id, ep_data, step_id, say_counter, total_says, text,
-                        completed=False,
-                        affection_applied=aff_state["applied"],
-                        applied_affection_ids=aff_state["ids"],
-                        flush_disk=(say_counter == 1 or say_counter % 5 == 0),
-                    )
+                # 顶层每 5 句落盘、首句落盘；分支内逐句落盘，确保分支中途退出重进绝不退回选择题
+                _save_current_checkpoint(
+                    step_id,
+                    cur_idx,
+                    text,
+                    flush_disk=(True if not track_root else (say_counter == 1 or say_counter % 5 == 0)),
+                )
                 renpy.say(char_obj, text)
 
             elif op == "affection":
-                aff_key = str(step_id or f"aff@{cur_idx}")
+                aff_key = str(step_id or f"{prefix_key}aff@{cur_idx}")
                 if aff_key not in aff_state["ids"]:
                     _awho = str(step.get("who", "shiori")).strip().lower()
                     _adelta = int(step.get("delta", 1))
@@ -800,58 +977,117 @@ init python:
                     )
                     aff_state["applied"][_awho] = aff_state["applied"].get(_awho, 0) + _adelta
                     aff_state["ids"].append(aff_key)
-                    if track_root:
-                        _ota_save_episode_progress(
-                            ep_id, ep_data, last_step_id or step_id, max(1, say_counter), total_says, "",
-                            completed=False,
-                            affection_applied=aff_state["applied"],
-                            applied_affection_ids=aff_state["ids"],
-                        )
+                    _save_current_checkpoint(last_step_id or step_id, cur_idx, "", flush_disk=True)
 
             elif op == "choice":
                 opts = step.get("options") or []
                 if opts:
                     say_counter += 1
-                    # 每个 choice 步骤前强制落盘稳定 step_id 与好感快照
-                    if track_root:
-                        _ota_save_episode_progress(
-                            ep_id, ep_data, step_id, say_counter, total_says, "剧情分支选择",
-                            completed=False,
-                            affection_applied=aff_state["applied"],
-                            applied_affection_ids=aff_state["ids"],
-                        )
-                    menu_items = [(str(o.get("label", "继续")), idx) for idx, o in enumerate(opts)]
-                    picked_idx = renpy.display_menu(menu_items)
-                    chosen = opts[picked_idx] if 0 <= picked_idx < len(opts) else opts[0]
-                    aff = chosen.get("affection")
-                    c_aff_key = f"choice_aff@{step_id or cur_idx}:{picked_idx}"
-                    if aff and c_aff_key not in aff_state["ids"]:
-                        if isinstance(aff, _ep_builtins.list) and len(aff) >= 2:
-                            _cwho = str(aff[0]).strip().lower()
-                            _cdelta = int(aff[1])
-                            add_affection(
-                                _cwho,
-                                _cdelta,
-                                title=(aff[2] if len(aff) > 2 else None),
-                                subtitle=(aff[3] if len(aff) > 3 else None),
-                            )
-                            aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
-                            aff_state["ids"].append(c_aff_key)
-                        elif isinstance(aff, _ep_builtins.dict):
-                            _cwho = str(aff.get("who", "shiori")).strip().lower()
-                            _cdelta = int(aff.get("delta", 1))
-                            add_affection(
-                                _cwho,
-                                _cdelta,
-                                title=aff.get("title"),
-                                subtitle=aff.get("subtitle"),
-                            )
-                            aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
-                            aff_state["ids"].append(c_aff_key)
+                    choice_key = str(step_id or f"{prefix_key}choice@{cur_idx}")
+                    resuming_here = False
+                    resume_sub_pc = 0
+                    next_resume_tail = []
+
+                    if active_resume_branch:
+                        head = active_resume_branch[0]
+                        head_ckey = str(head.get("choice_key") or "")
+                        if not head_ckey or head_ckey == choice_key:
+                            try:
+                                picked_idx = int(head.get("option_idx", 0))
+                            except Exception:
+                                picked_idx = 0
+                            if 0 <= picked_idx < len(opts):
+                                resuming_here = True
+                                chosen = opts[picked_idx]
+                                resume_sub_pc = _ota_locate_sub_pc(chosen.get("steps") or [], head)
+                                next_resume_tail = active_resume_branch[1:]
+                            active_resume_branch = []
+
+                    if not resuming_here:
+                        # 每个 choice 步骤前强制落盘稳定 step_id 与好感快照
+                        _save_current_checkpoint(step_id, cur_idx, "剧情分支选择", flush_disk=True)
+                        menu_items = [(str(o.get("label", "继续")), idx) for idx, o in enumerate(opts)]
+                        picked_idx = renpy.display_menu(menu_items)
+                        chosen = opts[picked_idx] if 0 <= picked_idx < len(opts) else opts[0]
+                        choice_history[choice_key] = picked_idx
+
+                        aff = chosen.get("affection")
+                        c_aff_key = f"choice_aff@{choice_key}:{picked_idx}"
+                        if aff and c_aff_key not in aff_state["ids"]:
+                            if isinstance(aff, _ep_builtins.list) and len(aff) >= 2:
+                                _cwho = str(aff[0]).strip().lower()
+                                _cdelta = int(aff[1])
+                                add_affection(
+                                    _cwho,
+                                    _cdelta,
+                                    title=(aff[2] if len(aff) > 2 else None),
+                                    subtitle=(aff[3] if len(aff) > 3 else None),
+                                )
+                                aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
+                                aff_state["ids"].append(c_aff_key)
+                            elif isinstance(aff, _ep_builtins.dict):
+                                _cwho = str(aff.get("who", "shiori")).strip().lower()
+                                _cdelta = int(aff.get("delta", 1))
+                                add_affection(
+                                    _cwho,
+                                    _cdelta,
+                                    title=aff.get("title"),
+                                    subtitle=aff.get("subtitle"),
+                                )
+                                aff_state["applied"][_cwho] = aff_state["applied"].get(_cwho, 0) + _cdelta
+                                aff_state["ids"].append(c_aff_key)
+
                     if chosen.get("steps"):
+                        parent_frames = []
+                        root_sid = step_id or choice_key
+                        root_sc = max(1, say_counter)
+                        root_tot = total_says
+                        if isinstance(branch_ctx, _ep_builtins.dict):
+                            parent_frames = list(branch_ctx.get("parent_frames") or []) + [{
+                                "choice_key": branch_ctx["choice_key"],
+                                "option_idx": branch_ctx["option_idx"],
+                                "sub_pc": cur_idx,
+                                "sub_step_id": step_id,
+                            }]
+                            root_sid = branch_ctx["root_step_id"]
+                            root_sc = branch_ctx["root_say_counter"]
+                            root_tot = branch_ctx["root_total_says"]
+
+                        child_ctx = {
+                            "choice_key": choice_key,
+                            "option_idx": picked_idx,
+                            "parent_frames": parent_frames,
+                            "root_step_id": root_sid,
+                            "root_say_counter": root_sc,
+                            "root_total_says": root_tot,
+                            "prefix_key": f"{choice_key}:{picked_idx}/",
+                        }
+                        # 选完选项进入分支前立即持久化 choice_history + 已结算好感 + 子分支起点
+                        if not resuming_here:
+                            _ota_save_episode_progress(
+                                ep_id, ep_data, root_sid, root_sc, root_tot,
+                                str(chosen.get("label") or "剧情分支"),
+                                completed=False,
+                                affection_applied=aff_state["applied"],
+                                applied_affection_ids=aff_state["ids"],
+                                choice_history=choice_history,
+                                branch_path=parent_frames + [{
+                                    "choice_key": choice_key,
+                                    "option_idx": picked_idx,
+                                    "sub_pc": 0,
+                                    "sub_step_id": str((chosen["steps"][0].get("id") if isinstance(chosen["steps"][0], _ep_builtins.dict) else "") or ""),
+                                }],
+                                flush_disk=True,
+                            )
                         sub_end = _ota_execute_step_list(
                             ep_dir, ep_data, chosen["steps"],
-                            label_index=label_index, start_pc=0, track_root=False, aff_state=aff_state,
+                            label_index=label_index,
+                            start_pc=resume_sub_pc,
+                            track_root=False,
+                            aff_state=aff_state,
+                            choice_history=choice_history,
+                            branch_ctx=child_ctx,
+                            resume_branch_path=next_resume_tail,
                         )
                         if sub_end is not None:
                             endcard_info = sub_end
@@ -877,6 +1113,8 @@ init python:
                     completed=True,
                     affection_applied=aff_state["applied"],
                     applied_affection_ids=aff_state["ids"],
+                    choice_history=choice_history,
+                    branch_path=[],
                 )
                 endcard_info = {
                     "code": ota_format_episode_badge(ep_data),
@@ -943,52 +1181,57 @@ screen ota_episode_endcard(info):
 ## 连续剧剧场主播放入口 Label
 ## ---------------------------------------------------------------------------
 label play_ota_episode:
+    $ store.ota_in_episode = True
     stop music fadeout 0.9
     $ play_ui_sfx("magic")
     scene expression Solid("#FFF8EE") with sunlight_fade
     $ renpy.pause(0.2, hard=False)
 
     python:
-        _ep_id = store.ota_active_ep_id
-        _resume_flag = bool(getattr(store, "ota_resume_from_checkpoint", False))
-        store.ota_resume_from_checkpoint = False
-        _ep_dir, _ep_data = ota_load_episode_data(_ep_id)
-        _end_info = None
-        if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
-            store.current_chapter = _ep_data.get("title", _ep_id)
-            _recap_lines = _ep_data.get("recap_lines") if (not _resume_flag) else None
-            if isinstance(_recap_lines, _ep_builtins.list) and len(_recap_lines) > 0:
-                renpy.call_screen("ota_recap_card", title=_ep_data.get("title", _ep_id), recap_lines=_recap_lines[:3])
-            _steps = _ep_data["script"]
-            _lbl_idx = {}
-            for _i, _s in enumerate(_steps):
-                if isinstance(_s, _ep_builtins.dict) and _s.get("op") == "label" and _s.get("name"):
-                    _lbl_idx[_s["name"]] = _i
-            _start_pc = 0
-            _cp = None
-            if _resume_flag:
-                _cp = ota_get_episode_checkpoint(_ep_id)
-                if _cp:
-                    _start_pc = _ota_locate_resume_pc(_steps, _cp)
-            _end_info = _ota_execute_step_list(
-                _ep_dir, _ep_data, _steps,
-                label_index=_lbl_idx, start_pc=_start_pc, track_root=True, saved_rec=_cp,
-            )
-            if _end_info is None:
-                ota_mark_episode_watched(_ep_id)
-                _ota_save_episode_progress(_ep_id, _ep_data, "ending", 1, 1, "本集完", completed=True)
-                _end_info = {
-                    "code": ota_format_episode_badge(_ep_data),
-                    "title": _ep_data.get("title", "本集完"),
-                    "subtitle": "感谢观看汐见追更剧场",
-                    "teaser": "更多新剧集将通过在线更新自动推送，无需重新安装软件。",
-                }
-        else:
-            renpy.notify("未找到本地剧集文件，请先在「追更更新」中下载该集。")
+        try:
+            _ep_id = store.ota_active_ep_id
+            _resume_flag = bool(getattr(store, "ota_resume_from_checkpoint", False))
+            store.ota_resume_from_checkpoint = False
+            _ep_dir, _ep_data = ota_load_episode_data(_ep_id)
+            _end_info = None
+            if _ep_data and isinstance(_ep_data.get("script"), _ep_builtins.list):
+                store.current_chapter = _ep_data.get("title", _ep_id)
+                _recap_lines = _ep_data.get("recap_lines") if (not _resume_flag) else None
+                if isinstance(_recap_lines, _ep_builtins.list) and len(_recap_lines) > 0:
+                    renpy.call_screen("ota_recap_card", title=_ep_data.get("title", _ep_id), recap_lines=_recap_lines[:3])
+                _steps = _ep_data["script"]
+                _lbl_idx = {}
+                for _i, _s in enumerate(_steps):
+                    if isinstance(_s, _ep_builtins.dict) and _s.get("op") == "label" and _s.get("name"):
+                        _lbl_idx[_s["name"]] = _i
+                _start_pc = 0
+                _cp = None
+                if _resume_flag:
+                    _cp = ota_get_episode_checkpoint(_ep_id)
+                    if _cp:
+                        _start_pc = _ota_locate_resume_pc(_steps, _cp)
+                _end_info = _ota_execute_step_list(
+                    _ep_dir, _ep_data, _steps,
+                    label_index=_lbl_idx, start_pc=_start_pc, track_root=True, saved_rec=_cp,
+                )
+                if _end_info is None:
+                    ota_mark_episode_watched(_ep_id)
+                    _ota_save_episode_progress(_ep_id, _ep_data, "ending", 1, 1, "本集完", completed=True)
+                    _end_info = {
+                        "code": ota_format_episode_badge(_ep_data),
+                        "title": _ep_data.get("title", "本集完"),
+                        "subtitle": "感谢观看汐见追更剧场",
+                        "teaser": "更多新剧集将通过在线更新自动推送，无需重新安装软件。",
+                    }
+            else:
+                renpy.notify("未找到本地剧集文件，请先在「追更更新」中下载该集。")
+        finally:
+            store.ota_in_episode = False
 
     if _end_info is not None:
         $ play_ui_sfx("chime")
         call screen ota_episode_endcard(_end_info)
 
     stop music fadeout 0.8
+    $ store.ota_in_episode = False
     return

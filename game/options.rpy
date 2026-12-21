@@ -6,7 +6,7 @@
 define config.name = _("汐见风铃与盛夏微光")
 define config.language = "schinese"
 define gui.show_name = True
-define config.version = "1.0.5"
+define config.version = "1.0.6"
 
 define gui.about = _p("""
 《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光）
@@ -163,13 +163,21 @@ init 5 python:
         return None
 
     def save_latest_checkpoint(extra_info=None):
-        """静默将最新推进进度写入固定 1-1 检查点槽位。
+        """静默将最新推进进度写入固定 1-1 检查点槽位（追更剧集内严格隔离，绝不覆盖本篇 1-1 检查点）。
         ⚠️ 必须返回 None：该函数通过 Function(save_latest_checkpoint) 挂在按钮动作链中，
         若返回 True/False（非 None）会导致 Ren'Py 的 ui.interact() 提前结束并吞掉后续 MainMenu()/ShowMenu() 弹窗！"""
         try:
             if getattr(store, "main_menu", True):
                 return None
             if getattr(store, "_in_replay", False):
+                return None
+            # 追更剧集游玩期间由 persistent.ota_progress / ota_latest_checkpoint 独立承载断点，
+            # 严禁覆盖本篇 1-1 槽位或刷新 main_checkpoint_time，防止主菜单「继续」误导回错误进度。
+            if getattr(store, "ota_in_episode", False):
+                try:
+                    renpy.save_persistent()
+                except Exception:
+                    pass
                 return None
             ctx = renpy.context()
             if getattr(ctx, "_main_menu", False):

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repo": "seven-2077/seabreeze-windchime",
-  "latest_apk_version": "1.0.5",
-  "latest_apk_size_mb": 162.69,
-  "latest_apk_sha256": "b17a9d20c7dcbff2185dc1f597eb052d75d502e4c6b098b8ea71fb3440ed36f0",
-  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk",
+  "latest_apk_version": "1.0.6",
+  "latest_apk_size_mb": 162.64,
+  "latest_apk_sha256": "63973c45bb78db3bbeb0ba258efc6f63d757391803f8a5c86c90ae825e1e8a3a",
+  "latest_apk_url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk",
   "latest_apk_mirrors": [
-    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk",
-    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.5/seabreeze_windchime_v1.0.5.apk"
+    "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk",
+    "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk"
   ],
-  "latest_apk_notes": "v1.0.5 完整版：内置开机风铃动画与 60fps 动态主界面、精简版 3 页签系统设置、追更列表仅显示未下载新剧集、8 张新场景与 12 张新角色立绘、跨版本自动清理残留旧热补丁、真实版本号显示与历史记录保留。",
-  "updated_at": "2026-12-15T01:24:05Z",
+  "latest_apk_notes": "v1.0.6 完整版：修复桌面遗留热补丁冲突与全清单21集安装校验、存档备份预检实时同步、分支逐句续播与历史画面恢复、追更隔离本篇检查点、清缓存保进度、配角内置立绘显示、跨页睡眠定时；新增断网恢复/回前台自动重检与仅Wi-Fi自动下载新集，精简系统设置排版。",
+  "updated_at": "2026-12-21T09:38:00Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -44,6 +44,215 @@
         "盛夏琉璃风铃展圆满落幕，四枚失声古风铃与星汐主铃全部修复，旧玻璃花房获批永久保留。",
         "九月入秋后风铃安静休眠，宗介在泛黄档案册中留下「秋日书阁再会」的温柔引子。",
         "高二第二学期开学在即，晴真带着外公旧诗集《海风诗抄》，搭上了初秋第一班汐见线电车。"
+      ]
+    },
+    {
+      "id": "s2_ep02",
+      "season": 2,
+      "episode": 2,
+      "code": "W01 · EP.02",
+      "title": "海景走廊的奶冻风波与浅蓝钢笔之名",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 2 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月3日",
+      "synopsis": "初秋午后汐见书阁大扫除，波子扒出保冷袋引发海景走廊草莓白桃奶冻轻喜剧；黄昏时分宗介携乡土志造访，首度道出浅蓝钢笔字主人「朝雾澄子」之名。",
+      "version": "1.3.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 39640,
+      "sha256": "874c1edfdd5efb8195d0629dedaaa68ff95c6af7f96333b884ad9f453290ce3e",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
+      ],
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "白露栞",
+        "海原宗介"
+      ],
+      "recap_lines": [
+        "开学首日，琴叶带来旧校舍二楼「汐见书阁」面临学期末改建为电子终端室的危机消息。",
+        "众人在书阁重聚：穗花赠予秋樱押花书签，凛音借出贴满星形便利贴的复习笔记。",
+        "栞在《海风诗抄》封底发现三十年前借书卡与 1/7 记忆押花书签，五人立下秋日读书祭守护之约。"
+      ]
+    },
+    {
+      "id": "s2_ep03",
+      "season": 2,
+      "episode": 3,
+      "code": "W01 · EP.03",
+      "title": "星标书单与秘密茶会大作战",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 3 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月4日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "阳菜拉晴真加入 09.06 秘密行动组；书阁分享会与旧藏排查中发现朝雾澄子《初代手绘藏书索引》及星标失踪书单，放学后众人借机前往白帆咖啡屋订低糖抹茶蛋糕并挑选银蓝色星形发夹。",
+      "recap_lines": [
+        "放学后的汐见书阁迎来首次大扫除与斜阳自习，白猫波子从西窗白纱帘后扒出穗花藏匿的草莓白桃奶冻。",
+        "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
+        "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
+      ],
+      "version": "1.3.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 40264,
+      "sha256": "5d912c20b6a99eb4220922a9f03548885869ef5435f7ebc77a4e0b3b7b0c79fa",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
+      ]
+    },
+    {
+      "id": "s2_ep04",
+      "season": 2,
+      "episode": 4,
+      "code": "W01 · EP.04",
+      "title": "暮色拱窗下的微星与十七岁茶会",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 4 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月6日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞",
+        "橘琴叶"
+      ],
+      "synopsis": "九月六日周日，晴真与阳菜、白露栞、穗花身着初秋长袖校服在白帆咖啡屋取了低糖抹茶蛋糕，假借核查《初代手绘藏书索引》星标书单之名齐聚汐见书阁。当紧绷了一周的风纪委员星野凛音因害怕松懈便保不住书阁而独自硬撑时，众人将她轻轻带去海景走廊，以红茶、抹茶蛋糕与琴叶的手绘贺卡融化她的坚硬外壳。暮色拱窗下，晴真亲手递上银蓝色星形发夹，为她的十七岁定格下温柔而坚定的一瞬。",
+      "recap_lines": [
+        "周五放学后，五人在汐见书阁胡桃木卡盒最底层发现了三十年前朝雾澄子手绘的《初代藏书索引》与星号缺本清单。",
+        "晴真留意到星野凛音左刘海的银蓝星形发夹夹扣微松，趁她归还钥匙的空档与众人奔赴白帆咖啡屋筹备秘密庆生。",
+        "众人商定在周日九月六日为凛音举办十七岁秘密读书茶会，并合资挑好全新银蓝琉璃星形发夹礼盒，险些在藏礼时被折返的她抓包。"
+      ],
+      "version": "1.3.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 39384,
+      "sha256": "34962e9e1b260493360c840c17bc37724b2a3526f76ab006893f0894cd363f1b",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+      ]
+    },
+    {
+      "id": "s2_ep05",
+      "season": 2,
+      "episode": 5,
+      "code": "W01 · EP.05",
+      "title": "回执风波与九日摸底考赌约",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 5 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月7日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞",
+        "藤堂拓海"
+      ],
+      "synopsis": "九月七日周一，佩戴着银蓝色星形发夹的星野凛音恢复沉稳节奏，焦点转向阳菜、白露栞、穗花与藤堂拓海的校园日常。放学后五人赴教务处递交《临时活动备案》，险些因旧馆冷清无实绩被驳回，最终凭白露栞冷静陈词拿到受理回执并背下「十月底前三十人次外班到访」硬指标。面对走廊同学的随口泼冷水与拓海古文全灭的惨状，众人在书阁定下九日摸底考互助契约与白帆抹茶芭菲赌约，在汐见线暮色电车归途中重拾并肩底气。",
+      "recap_lines": [
+        "九月六日周日，众人与橘琴叶在汐见书阁及海景走廊为星野凛音举办了十七岁秘密读书茶会。",
+        "全员合送全新银蓝琉璃星形发夹，晴真在暮色独处时揭晓书阁斜阳胶片侧脸照，并亲手替凛音换戴新发夹。",
+        "周一放学后，五人将携齐心准备的企划书前往教导处递交「汐见书阁读书会」临时活动备案，并打响摸底考九天作战。"
+      ],
+      "version": "2.0.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 40844,
+      "sha256": "4d3ea41503394ade01203ba6be8f39b17d5d3b6ffa8a44f9b0f4b2a831913b29",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
+      ]
+    },
+    {
+      "id": "s2_ep06",
+      "season": 2,
+      "episode": 6,
+      "code": "W01 · EP.06",
+      "title": "炒面面包、牙印小抄与野花志回执",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 6 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月8日",
+      "tags": [
+        "浅羽穗花",
+        "日向阳菜",
+        "白露栞",
+        "藤堂拓海",
+        "星野凛音",
+        "波子"
+      ],
+      "synopsis": "九月八日周二，午休教室的炒面面包争抢与藤堂拓海古文助动词听写翻车拉开热闹序幕。放学后汐见书阁正式迎客，拓海签下第一号访客记录，白猫波子顽皮叼走白露栞手写的红绳古文小抄并啃出两个牙印，众人慌乱护梯时意外从高架深处找回首本星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执，更迎来高一园艺社同学成为第二位访客。傍晚大伙顺道逛站前商场买香草精与热可乐饼，在暮色站台定格初秋日常微光。",
+      "recap_lines": [
+        "九月七日周一，五人向教导处递交企划书获批《汐见书阁读书会临时活动备案受理回执》，领下十月底前攒够 30 人次外班打卡的硬考核指标。",
+        "众人清点普通书架并记挂着朝雾澄子手绘索引上的星标缺本清单，同时打响距离九月十六日秋季摸底小测的互助复习作战。",
+        "周二午休与放学后，浅羽穗花、日向阳菜与白露栞接过主场接力棒，一边督促藤堂拓海冲刺古文破零打卡，一边迎来意想不到的追猫与缺本奇遇。"
+      ],
+      "version": "2.1.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 38907,
+      "sha256": "67936f72801c1d2d166bcf211e957fafac95f966294aaa082b72746c02d644ae",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
+      ]
+    },
+    {
+      "id": "s2_ep07",
+      "season": 2,
+      "episode": 7,
+      "code": "W01 · EP.07",
+      "title": "雨中无人站、旧胶片光斑与周三抽查",
+      "subtitle": "《汐见书签与秋樱微光》第一周第 7 集",
+      "month": "2026-09",
+      "month_label": "2026年9月 · 初秋书阁",
+      "story_date": "9月12日",
+      "tags": [
+        "全员",
+        "白露栞",
+        "日向阳菜",
+        "浅羽穗花",
+        "星野凛音",
+        "藤堂拓海",
+        "雾岛朔"
+      ],
+      "synopsis": "九月十二日周六，五人着初秋长袖校服在汐见书阁归还穗花洗净熨平的手帕，藤堂拓海携两位外班同学前来复习打卡，令来访人数由二升至四。午后小雨突降，晴真与阳菜在临海无人站避雨偶遇神秘摄影少年雾岛朔，随后众人齐赴潮音老照相馆取回暑假胶片，惊觉底片中藏着下午四点一刻拱窗逆光斑与阳菜的逆光汽水瓶留影。傍晚白帆咖啡屋展开树状括号法摸底考冲刺特训，却传来下周三九月十六日高三学生会副会长神崎凪纱将突击抽查书阁台账的重磅悬念。",
+      "recap_lines": [
+        "九月八日周二，拓海与高一园艺社同学先后签下外班打卡（2/30），众人更在中庭旧木箱找回朝雾澄子星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执。",
+        "放学逛完站前商场并捧着热可乐饼走过暮色坡道后，四人在临海站台约好周六上午书阁自习，午后全员穿校服去白帆咖啡屋攻克英语长难句。",
+        "九月十二日周六，距秋季摸底小测仅剩四天，初秋阵雨将至，五人即将踏上临海无人站台，迎来意料之外的雨中奇遇。"
+      ],
+      "version": "1.1.0",
+      "release_date": "2026-12-13",
+      "size_bytes": 38722,
+      "sha256": "2163fce7f3a31d0e1f0783653be317262795813dbef99c8f88cf679679802c5d",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+      "fallback_urls": [
+        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
       ]
     },
     {
@@ -83,40 +292,6 @@
       ]
     },
     {
-      "id": "s2_ep02",
-      "season": 2,
-      "episode": 2,
-      "code": "W01 · EP.02",
-      "title": "海景走廊的奶冻风波与浅蓝钢笔之名",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 2 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月3日",
-      "synopsis": "初秋午后汐见书阁大扫除，波子扒出保冷袋引发海景走廊草莓白桃奶冻轻喜剧；黄昏时分宗介携乡土志造访，首度道出浅蓝钢笔字主人「朝雾澄子」之名。",
-      "version": "1.3.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 39640,
-      "sha256": "874c1edfdd5efb8195d0629dedaaa68ff95c6af7f96333b884ad9f453290ce3e",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
-      ],
-      "tags": [
-        "全员",
-        "浅羽穗花",
-        "星野凛音",
-        "白露栞",
-        "海原宗介"
-      ],
-      "recap_lines": [
-        "开学首日，琴叶带来旧校舍二楼「汐见书阁」面临学期末改建为电子终端室的危机消息。",
-        "众人在书阁重聚：穗花赠予秋樱押花书签，凛音借出贴满星形便利贴的复习笔记。",
-        "栞在《海风诗抄》封底发现三十年前借书卡与 1/7 记忆押花书签，五人立下秋日读书祭守护之约。"
-      ]
-    },
-    {
       "id": "w02_ep02",
       "season": 2,
       "episode": 2,
@@ -150,40 +325,6 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip"
-      ]
-    },
-    {
-      "id": "s2_ep03",
-      "season": 2,
-      "episode": 3,
-      "code": "W01 · EP.03",
-      "title": "星标书单与秘密茶会大作战",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 3 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月4日",
-      "tags": [
-        "全员",
-        "星野凛音",
-        "日向阳菜",
-        "浅羽穗花",
-        "白露栞"
-      ],
-      "synopsis": "阳菜拉晴真加入 09.06 秘密行动组；书阁分享会与旧藏排查中发现朝雾澄子《初代手绘藏书索引》及星标失踪书单，放学后众人借机前往白帆咖啡屋订低糖抹茶蛋糕并挑选银蓝色星形发夹。",
-      "recap_lines": [
-        "放学后的汐见书阁迎来首次大扫除与斜阳自习，白猫波子从西窗白纱帘后扒出穗花藏匿的草莓白桃奶冻。",
-        "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
-        "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
-      ],
-      "version": "1.3.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 40264,
-      "sha256": "5d912c20b6a99eb4220922a9f03548885869ef5435f7ebc77a4e0b3b7b0c79fa",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
       ]
     },
     {
@@ -223,41 +364,6 @@
       ]
     },
     {
-      "id": "s2_ep04",
-      "season": 2,
-      "episode": 4,
-      "code": "W01 · EP.04",
-      "title": "暮色拱窗下的微星与十七岁茶会",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 4 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月6日",
-      "tags": [
-        "全员",
-        "星野凛音",
-        "日向阳菜",
-        "浅羽穗花",
-        "白露栞",
-        "橘琴叶"
-      ],
-      "synopsis": "九月六日周日，晴真与阳菜、白露栞、穗花身着初秋长袖校服在白帆咖啡屋取了低糖抹茶蛋糕，假借核查《初代手绘藏书索引》星标书单之名齐聚汐见书阁。当紧绷了一周的风纪委员星野凛音因害怕松懈便保不住书阁而独自硬撑时，众人将她轻轻带去海景走廊，以红茶、抹茶蛋糕与琴叶的手绘贺卡融化她的坚硬外壳。暮色拱窗下，晴真亲手递上银蓝色星形发夹，为她的十七岁定格下温柔而坚定的一瞬。",
-      "recap_lines": [
-        "周五放学后，五人在汐见书阁胡桃木卡盒最底层发现了三十年前朝雾澄子手绘的《初代藏书索引》与星号缺本清单。",
-        "晴真留意到星野凛音左刘海的银蓝星形发夹夹扣微松，趁她归还钥匙的空档与众人奔赴白帆咖啡屋筹备秘密庆生。",
-        "众人商定在周日九月六日为凛音举办十七岁秘密读书茶会，并合资挑好全新银蓝琉璃星形发夹礼盒，险些在藏礼时被折返的她抓包。"
-      ],
-      "version": "1.3.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 39384,
-      "sha256": "34962e9e1b260493360c840c17bc37724b2a3526f76ab006893f0894cd363f1b",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
-      ]
-    },
-    {
       "id": "w02_ep04",
       "season": 2,
       "episode": 4,
@@ -294,41 +400,6 @@
       ]
     },
     {
-      "id": "s2_ep05",
-      "season": 2,
-      "episode": 5,
-      "code": "W01 · EP.05",
-      "title": "回执风波与九日摸底考赌约",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 5 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月7日",
-      "tags": [
-        "全员",
-        "星野凛音",
-        "日向阳菜",
-        "浅羽穗花",
-        "白露栞",
-        "藤堂拓海"
-      ],
-      "synopsis": "九月七日周一，佩戴着银蓝色星形发夹的星野凛音恢复沉稳节奏，焦点转向阳菜、白露栞、穗花与藤堂拓海的校园日常。放学后五人赴教务处递交《临时活动备案》，险些因旧馆冷清无实绩被驳回，最终凭白露栞冷静陈词拿到受理回执并背下「十月底前三十人次外班到访」硬指标。面对走廊同学的随口泼冷水与拓海古文全灭的惨状，众人在书阁定下九日摸底考互助契约与白帆抹茶芭菲赌约，在汐见线暮色电车归途中重拾并肩底气。",
-      "recap_lines": [
-        "九月六日周日，众人与橘琴叶在汐见书阁及海景走廊为星野凛音举办了十七岁秘密读书茶会。",
-        "全员合送全新银蓝琉璃星形发夹，晴真在暮色独处时揭晓书阁斜阳胶片侧脸照，并亲手替凛音换戴新发夹。",
-        "周一放学后，五人将携齐心准备的企划书前往教导处递交「汐见书阁读书会」临时活动备案，并打响摸底考九天作战。"
-      ],
-      "version": "2.0.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 40844,
-      "sha256": "4d3ea41503394ade01203ba6be8f39b17d5d3b6ffa8a44f9b0f4b2a831913b29",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
-      ]
-    },
-    {
       "id": "w02_ep05",
       "season": 2,
       "episode": 5,
@@ -351,41 +422,6 @@
       ]
     },
     {
-      "id": "s2_ep06",
-      "season": 2,
-      "episode": 6,
-      "code": "W01 · EP.06",
-      "title": "炒面面包、牙印小抄与野花志回执",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 6 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月8日",
-      "tags": [
-        "浅羽穗花",
-        "日向阳菜",
-        "白露栞",
-        "藤堂拓海",
-        "星野凛音",
-        "波子"
-      ],
-      "synopsis": "九月八日周二，午休教室的炒面面包争抢与藤堂拓海古文助动词听写翻车拉开热闹序幕。放学后汐见书阁正式迎客，拓海签下第一号访客记录，白猫波子顽皮叼走白露栞手写的红绳古文小抄并啃出两个牙印，众人慌乱护梯时意外从高架深处找回首本星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执，更迎来高一园艺社同学成为第二位访客。傍晚大伙顺道逛站前商场买香草精与热可乐饼，在暮色站台定格初秋日常微光。",
-      "recap_lines": [
-        "九月七日周一，五人向教导处递交企划书获批《汐见书阁读书会临时活动备案受理回执》，领下十月底前攒够 30 人次外班打卡的硬考核指标。",
-        "众人清点普通书架并记挂着朝雾澄子手绘索引上的星标缺本清单，同时打响距离九月十六日秋季摸底小测的互助复习作战。",
-        "周二午休与放学后，浅羽穗花、日向阳菜与白露栞接过主场接力棒，一边督促藤堂拓海冲刺古文破零打卡，一边迎来意想不到的追猫与缺本奇遇。"
-      ],
-      "version": "2.1.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 38907,
-      "sha256": "67936f72801c1d2d166bcf211e957fafac95f966294aaa082b72746c02d644ae",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
-      ]
-    },
-    {
       "id": "w02_ep06",
       "season": 2,
       "episode": 6,
@@ -405,42 +441,6 @@
       "fallback_urls": [
         "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
         "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip"
-      ]
-    },
-    {
-      "id": "s2_ep07",
-      "season": 2,
-      "episode": 7,
-      "code": "W01 · EP.07",
-      "title": "雨中无人站、旧胶片光斑与周三抽查",
-      "subtitle": "《汐见书签与秋樱微光》第一周第 7 集",
-      "month": "2026-09",
-      "month_label": "2026年9月 · 初秋书阁",
-      "story_date": "9月12日",
-      "tags": [
-        "全员",
-        "白露栞",
-        "日向阳菜",
-        "浅羽穗花",
-        "星野凛音",
-        "藤堂拓海",
-        "雾岛朔"
-      ],
-      "synopsis": "九月十二日周六，五人着初秋长袖校服在汐见书阁归还穗花洗净熨平的手帕，藤堂拓海携两位外班同学前来复习打卡，令来访人数由二升至四。午后小雨突降，晴真与阳菜在临海无人站避雨偶遇神秘摄影少年雾岛朔，随后众人齐赴潮音老照相馆取回暑假胶片，惊觉底片中藏着下午四点一刻拱窗逆光斑与阳菜的逆光汽水瓶留影。傍晚白帆咖啡屋展开树状括号法摸底考冲刺特训，却传来下周三九月十六日高三学生会副会长神崎凪纱将突击抽查书阁台账的重磅悬念。",
-      "recap_lines": [
-        "九月八日周二，拓海与高一园艺社同学先后签下外班打卡（2/30），众人更在中庭旧木箱找回朝雾澄子星标缺本《汐见海滨野花志》与「海猫旧书店」旧回执。",
-        "放学逛完站前商场并捧着热可乐饼走过暮色坡道后，四人在临海站台约好周六上午书阁自习，午后全员穿校服去白帆咖啡屋攻克英语长难句。",
-        "九月十二日周六，距秋季摸底小测仅剩四天，初秋阵雨将至，五人即将踏上临海无人站台，迎来意料之外的雨中奇遇。"
-      ],
-      "version": "1.1.0",
-      "release_date": "2026-12-13",
-      "size_bytes": 38722,
-      "sha256": "2163fce7f3a31d0e1f0783653be317262795813dbef99c8f88cf679679802c5d",
-      "revoked": false,
-      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
-      "fallback_urls": [
-        "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
-        "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
       ]
     },
     {
@@ -710,37 +710,5 @@
     }
   ],
   "month_indexes": [],
-  "ui_hotpatch": {
-    "version": "1.0.5.2",
-    "notes": "补全开屏图与动态主界面 live_menu 资源，修复手机端缺图报错",
-    "size_bytes": 920421,
-    "sha256": "4237b2b242886044a967021ca3f34c1e0a1ddcffc47615d989309a6b1bdc556b",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.2/ui_patch_1.0.5.2.zip",
-    "mirrors": [
-      "https://ghfast.top/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.2/ui_patch_1.0.5.2.zip",
-      "https://gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.5.2/ui_patch_1.0.5.2.zip"
-    ],
-    "files": [
-      "definitions.rpy",
-      "definitions.rpyc",
-      "gui/live_menu/bg_title_no_tram.webp",
-      "gui/live_menu/breeze_petals.webp",
-      "gui/live_menu/hill_foreground_mask.webp",
-      "gui/live_menu/prism_shimmer.webp",
-      "gui/live_menu/sea_shimmer_a.webp",
-      "gui/live_menu/sea_shimmer_b.webp",
-      "gui/live_menu/tram_sprite.webp",
-      "gui/live_menu/windchime_glint.webp",
-      "images/bg/bg_splash_windchime_dawn.webp",
-      "options.rpy",
-      "options.rpyc",
-      "ota_updater.rpy",
-      "ota_updater.rpyc",
-      "screens.rpy",
-      "screens.rpyc",
-      "script.rpy",
-      "script.rpyc"
-    ],
-    "updated_at": "2026-12-15T01:24:05Z"
-  }
+  "ui_hotpatch": null
 }
