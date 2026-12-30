@@ -362,7 +362,14 @@ def assign_immutable_step_ids(data: Dict[str, Any], prev_data: Optional[Dict[str
     """
     prev_say_ids: Dict[Tuple[str, str], deque] = defaultdict(deque)
     prev_choice_ids: Dict[Tuple[str, ...], deque] = defaultdict(deque)
-    prev_opt_say_ids: Dict[Tuple[str, int, str, str], deque] = defaultdict(deque)
+    prev_opt_say_ids: Dict[Tuple[str, str, str, str], deque] = defaultdict(deque)
+    previous_options = {}
+
+    def choice_key(step):
+        labels = tuple(str(o.get("label", "")).strip() for o in (step.get("options") or []) if isinstance(o, dict))
+        if not all(labels) or len(set(labels)) != len(labels):
+            raise ValueError("选项文字重复或为空，无法确定旧分支对应关系")
+        return tuple(sorted(labels))
     reserved_ids: set[str] = set()
     max_say = 0
     max_choice = 0
@@ -381,7 +388,7 @@ def assign_immutable_step_ids(data: Dict[str, Any], prev_data: Optional[Dict[str
                 if m:
                     max_say = max(max_say, int(m.group(1)))
             elif op == "choice" and sid:
-                opt_labels = tuple(str(o.get("label", "")) for o in (step.get("options") or []) if isinstance(o, dict))
+                opt_labels = choice_key(step)
                 prev_choice_ids[opt_labels].append(sid)
                 m = re.fullmatch(r"c(\d+)", sid)
                 if m:
@@ -389,12 +396,15 @@ def assign_immutable_step_ids(data: Dict[str, Any], prev_data: Optional[Dict[str
                 for oidx, opt in enumerate(step.get("options") or [], start=1):
                     if not isinstance(opt, dict):
                         continue
+                    label = str(opt.get("label", "")).strip()
+                    if opt.get("id"):
+                        previous_options[sid, label] = opt["id"]
                     for sub in opt.get("steps") or []:
                         if isinstance(sub, dict) and sub.get("op") == "say":
                             sub_id = str(sub.get("id") or "").strip()
                             if sub_id:
                                 reserved_ids.add(sub_id)
-                                prev_opt_say_ids[(sid, oidx, str(sub.get("who", "")), str(sub.get("text", "")))].append(
+                                prev_opt_say_ids[(sid, label, str(sub.get("who", "")), str(sub.get("text", "")))].append(
                                     sub_id
                                 )
 
@@ -425,7 +435,7 @@ def assign_immutable_step_ids(data: Dict[str, Any], prev_data: Optional[Dict[str
                 used_ids.add(cand)
                 created += 1
         elif op == "choice":
-            opt_labels = tuple(str(o.get("label", "")) for o in (step.get("options") or []) if isinstance(o, dict))
+            opt_labels = choice_key(step)
             if prev_choice_ids[opt_labels]:
                 cid = prev_choice_ids[opt_labels].popleft()
                 step["id"] = cid
@@ -444,10 +454,13 @@ def assign_immutable_step_ids(data: Dict[str, Any], prev_data: Optional[Dict[str
             for oidx, opt in enumerate(step.get("options") or [], start=1):
                 if not isinstance(opt, dict):
                     continue
+                label = str(opt.get("label", "")).strip()
+                if (cid, label) in previous_options:
+                    opt["id"] = previous_options[cid, label]
                 local_seq = 0
                 for sub in opt.get("steps") or []:
                     if isinstance(sub, dict) and sub.get("op") == "say":
-                        skey = (cid, oidx, str(sub.get("who", "")), str(sub.get("text", "")))
+                        skey = (cid, label, str(sub.get("who", "")), str(sub.get("text", "")))
                         if prev_opt_say_ids[skey]:
                             sub_id = prev_opt_say_ids[skey].popleft()
                             sub["id"] = sub_id

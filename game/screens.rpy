@@ -129,12 +129,14 @@ screen say(who, what):
     $ _primary_color = "#C9DFF5" if _is_narration else "#FFFFFF"
     $ _secondary_color = "#B2CDE8" if _is_narration else "#D6ECFF"
 
-    ## 左上角纯中文电影日历水签（留足挖孔屏安全边距 xpos 44）
+    ## 左上角纯中文电影日历水签（留足挖孔屏安全边距 xpos 44，长地名/长节气自适应单行字号防溢出）
     if show_hud_ribbon:
+        $ _hud_loc_sz = 21 if len(str(current_location or "")) > 12 else 25
+        $ _hud_wea_sz = 17 if len(str(current_date or "")) > 14 else 19
         fixed at location_ribbon_anim:
             xpos 44
             ypos 22
-            xsize 540
+            xsize 560
             ysize 100
             add "gui/hud_location_mist.png"
             hbox:
@@ -156,8 +158,8 @@ screen say(who, what):
                 vbox:
                     yoffset 4
                     spacing 2
-                    text "[current_location]" size 25 color "#FFF8EE" font gui.bold_text_font outlines [(2, "#0C1830CC", 0, 2)] xmaximum 350
-                    text "[current_date]" size 19 color "#FCEABCE6" outlines [(1, "#0C1830CC", 0, 1)] xmaximum 350
+                    text "[current_location]" size _hud_loc_sz color "#FFF8EE" font gui.bold_text_font outlines [(2, "#0C1830CC", 0, 2)] xmaximum 366
+                    text "[current_date]" size _hud_wea_sz color "#FCEABCE6" outlines [(1, "#0C1830CC", 0, 1)] xmaximum 366
 
     ## 底部核心对话框容器（1780×326 旧玻璃花房彩窗，旁白轻度提透 0.84 不跳框）
     window:
@@ -226,7 +228,7 @@ screen say(who, what):
                     ymaximum 256
                     yalign 0.46
                     spacing _bi_gap
-                    text _ja_line id "what":
+                    shiomi_line what _ja_line id "what":
                         font gui.text_font
                         size _ja_sz
                         color _primary_color
@@ -260,7 +262,7 @@ screen say(who, what):
                     yfit True
                     ymaximum 256
                     yalign 0.44
-                    text _mono_text id "what":
+                    shiomi_line what _mono_text id "what":
                         font gui.text_font
                         size _m_sz
                         color _primary_color
@@ -348,25 +350,36 @@ screen quick_menu():
     zorder 100
 
     if quick_menu:
+        $ _readonly = reader_previewing()
         frame:
-            xpos 688
+            xpos 664
+            xoffset (312 if _readonly else 0)
             ypos -68
-            xsize 980
+            xsize (700 if _readonly else 1012)
             ysize 78
-            background "gui/quick_mist_band.png"
-            padding (28, 4, 28, 4)
+            background Frame("gui/quick_mist_band.png", 36, 12, 36, 12)
+            padding (24, 4, 24, 4)
 
             hbox:
                 xalign 0.5
                 yalign 0.5
-                spacing 8
+                spacing 6
+
+                if not _readonly:
+                    button:
+                        style "quick_icon_button"
+                        idle_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.52, xalign=0.5, ypos=4)
+                        hover_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.56, xalign=0.5, ypos=3)
+                        action Function(save_favorite_quote, getattr(store, "shiomi_last_say_who", ""), getattr(store, "shiomi_last_say_what", ""))
+                        text _("摘录") style "quick_icon_label"
 
                 button:
                     style "quick_icon_button"
-                    idle_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.52, xalign=0.5, ypos=4)
-                    hover_foreground Transform("gui/textbox/windchime_charm_small.png", zoom=0.56, xalign=0.5, ypos=3)
-                    action Function(save_favorite_quote, getattr(store, "shiomi_last_say_who", ""), getattr(store, "shiomi_last_say_what", ""))
-                    text _("摘录") style "quick_icon_label"
+                    activate_sound gui.sfx_page
+                    idle_foreground Transform("gui/icons/quick_history_idle.png", xzoom=-1.0, zoom=0.50, xalign=0.5, ypos=4)
+                    hover_foreground Transform("gui/icons/quick_history_hover.png", xzoom=-1.0, zoom=0.50, xalign=0.5, ypos=4)
+                    action Rollback()
+                    text _("回退") style "quick_icon_label"
 
                 button:
                     style "quick_icon_button"
@@ -392,20 +405,22 @@ screen quick_menu():
                     action Preference("auto-forward", "toggle")
                     text _("自动") style "quick_icon_label"
 
-                button:
-                    style "quick_icon_button"
-                    activate_sound gui.sfx_save
-                    idle_foreground Transform("gui/icons/quick_qsave_idle.png", zoom=0.50, xalign=0.5, ypos=4)
-                    hover_foreground Transform("gui/icons/quick_qsave_hover.png", zoom=0.50, xalign=0.5, ypos=4)
-                    action [Function(save_latest_checkpoint), QuickSave()]
-                    text _("快存") style "quick_icon_label"
+                if not _readonly:
+                    button:
+                        id "reader_quicksave"
+                        style "quick_icon_button"
+                        activate_sound gui.sfx_save
+                        idle_foreground Transform("gui/icons/quick_qsave_idle.png", zoom=0.50, xalign=0.5, ypos=4)
+                        hover_foreground Transform("gui/icons/quick_qsave_hover.png", zoom=0.50, xalign=0.5, ypos=4)
+                        action [Function(save_latest_checkpoint), QuickSave()]
+                        text _("快存") style "quick_icon_label"
 
-                button:
-                    style "quick_icon_button"
-                    idle_foreground Transform("gui/icons/quick_save_idle.png", zoom=0.50, xalign=0.5, ypos=4)
-                    hover_foreground Transform("gui/icons/quick_save_hover.png", zoom=0.50, xalign=0.5, ypos=4)
-                    action [Function(save_latest_checkpoint), ShowMenu('save')]
-                    text _("存档") style "quick_icon_label"
+                    button:
+                        style "quick_icon_button"
+                        idle_foreground Transform("gui/icons/quick_save_idle.png", zoom=0.50, xalign=0.5, ypos=4)
+                        hover_foreground Transform("gui/icons/quick_save_hover.png", zoom=0.50, xalign=0.5, ypos=4)
+                        action [Function(save_latest_checkpoint), ShowMenu('save')]
+                        text _("存档") style "quick_icon_label"
 
                 button:
                     style "quick_icon_button"
@@ -425,7 +440,7 @@ screen quick_menu():
 default quick_menu = True
 
 style quick_icon_button is button:
-    xsize 106
+    xsize 98
     ysize 68
     background None
     hover_background Solid("#E9C88B2A")
@@ -434,7 +449,7 @@ style quick_icon_button is button:
 
 style quick_icon_label:
     font gui.bold_text_font
-    size 24
+    size 23
     xalign 0.5
     yalign 1.0
     yoffset -2
@@ -552,8 +567,15 @@ style choice_button_text:
 screen main_menu():
     tag menu
 
+    if _reading.blocked:
+        add "bg title_seabreeze"
+        use reading_records
+    else:
+        use reader_title_menu
+
+screen reader_title_menu():
     on "show" action [Function(_shiomi_sync_pillarbox_color), Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
-    timer 0.45 repeat True action Function(ota_poll_ui_tick)
+    timer 0.45 repeat True action Function(ota_poll_ui_tick, _update_screens=False)
 
     ## 60fps 动态主界面壁纸（通过 hp_resolve_asset 确保热补丁与内置资产均可安全加载，绝不报错）
     $ _lm_bg = hp_resolve_asset("gui/live_menu/bg_title_no_tram.webp")
@@ -601,6 +623,7 @@ screen main_menu():
         insensitive Transform("gui/menu_collage/btn_continue_idle.png", alpha=0.52)
         hover_sound gui.sfx_hover
         activate_sound gui.sfx_load
+        id "home_resume"
         action _cont_action
 
     ## 2号主角：开启盛夏（纯中文）
@@ -611,7 +634,8 @@ screen main_menu():
         hover "gui/menu_collage/btn_start_hover.png"
         hover_sound gui.sfx_hover
         activate_sound gui.sfx_confirm
-        action Start()
+        id "home_start"
+        action (Confirm("重新开始共通篇？这会替换共通篇位置，其他路线、收藏与连载不变。", Start()) if _reading.db and _reading.db.data["routes"].get("main") else Start())
 
     ## 3号实物：拾光记忆 · 明信片读档
     imagebutton at collage_item_anim(tilt=2.8, delay=0.30):
@@ -621,6 +645,7 @@ screen main_menu():
         hover "gui/menu_collage/btn_load_hover.png"
         hover_sound gui.sfx_hover
         activate_sound gui.sfx_click
+        id "home_load"
         action ShowMenu("load")
 
     ## 4号实物：夏日画册 · 珍藏画册
@@ -731,20 +756,20 @@ screen main_menu():
             text _("终章彩蛋 · 盛夏微光") font gui.name_text_font size 25 color ("#FCEABC" if _ep_unlocked else "#D2E6FA") outlines [(2, "#0C1830CC", 0, 1)]
             text (_("点击进入终章真结局") if _ep_unlocked else _("全通四位女主后点亮解锁")) font gui.interface_text_font size 19 color ("#FFC6DA" if _ep_unlocked else "#B6D2EE") outlines [(1, "#0C1830AA", 0, 1)]
 
-    ## 右下大字底栏：系统设置 / 关于汐见 / 告别盛夏（留足安全边距）
+    ## 右下大字底栏：系统设置 / 关于汐见 / 告别盛夏（留足安全边距，单行不折行）
     frame:
         xalign 1.0
         xoffset -40
         yalign 1.0
         yoffset -20
-        xsize 580
+        xsize 636
         ysize 68
-        background "gui/menu_collage/footer_mist.png"
-        padding (30, 4, 28, 4)
+        background Frame("gui/menu_collage/footer_mist.png", 36, 12, 36, 12)
+        padding (24, 4, 24, 4)
         hbox:
             xalign 0.5
             yalign 0.5
-            spacing 28
+            spacing 22
             textbutton _("◆ 系统设置"):
                 style "footer_star_btn"
                 action ShowMenu("preferences")
@@ -763,6 +788,7 @@ style footer_star_btn is button:
 style footer_star_btn_text:
     font gui.bold_text_font
     size 26
+    layout "nobreak"
     idle_color "#EEF6FF"
     hover_color "#FCEABC"
     outlines [(2, "#0C1830CC", 0, 2)]
@@ -780,9 +806,9 @@ screen navigation():
 
         if not main_menu:
             textbutton _("阅读历史") action ShowMenu("history")
-            textbutton _("保存进度") action ShowMenu("save")
+            textbutton _("保存进度") action ShowMenu("save") sensitive (not reader_previewing())
 
-        textbutton _("读取进度") action ShowMenu("load")
+        textbutton _("读取进度") action ShowMenu("load") sensitive (not reader_previewing())
         textbutton _("夏日画册") action ShowMenu("gallery")
         textbutton _("风铃音盒") action ShowMenu("music_room")
         textbutton _("汐见手账") action ShowMenu("shiomi_journal")
@@ -880,6 +906,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
+    key "K_AC_BACK" action Return()
 
 style game_menu_outer_frame is empty
 style game_menu_navigation_frame is empty
@@ -941,6 +968,25 @@ screen save():
 screen load():
     tag menu
     use file_slots(_("读取进度"), is_save=False)
+    if main_menu and _reading.db:
+        hbox:
+            xpos 1424
+            ypos 38
+            spacing 16
+            button:
+                id "reader_records_open"
+                style "prefs_flat_tab"
+                xsize 190
+                ysize 66
+                action Show("reading_records")
+                text _("续读记录") style "prefs_flat_tab_text" align (0.5, 0.5)
+            button:
+                id "reader_backup_open"
+                style "prefs_flat_tab"
+                xsize 190
+                ysize 66
+                action Show("prefs_maintenance_modal")
+                text _("存档备份") style "prefs_flat_tab_text" align (0.5, 0.5)
 
 screen file_slots(title, is_save=False):
     default page_name_value = FilePageNameInputValue(pattern=_("第 {} 页"), auto=_("自动存档"), quick=_("快速存档"))
@@ -975,9 +1021,9 @@ screen file_slots(title, is_save=False):
                         if _is_cp_slot and is_save:
                             action Notify(_("第 1 格为系统自动检查点，自动记录最新进度，无需且不可手动覆盖哦"))
                         elif _is_cp_slot and (not is_save):
-                            action (FileLoad(slot) if _cp_has_save else Notify(_("尚未生成自动检查点，进入故事后会自动记录最新进度")))
+                            action (reader_slot_action(slot, False) if _cp_has_save else Notify(_("尚未生成自动检查点，进入故事后会自动记录最新进度")))
                         else:
-                            action FileAction(slot)
+                            action reader_slot_action(slot, is_save)
 
                         fixed:
                             xfill True
@@ -1003,7 +1049,7 @@ screen file_slots(title, is_save=False):
                                         outlines [(1, "#0C1830CC", 0, 1)]
 
                         if not _is_cp_slot:
-                            key "save_delete" action FileDelete(slot)
+                            key "save_delete" action (FileDelete(slot) if not reader_previewing() and not _reading.blocked else None)
 
 style page_button is gui_button
 style page_button_text is gui_button_text
@@ -1102,17 +1148,17 @@ screen preferences():
                                 textbutton _("日文 + 中文"):
                                     style "prefs_flat_tab"
                                     xsize 434
-                                    action [SetField(persistent, "text_mode", "bilingual"), Function(reset_preview_pos)]
+                                    action [SetField(persistent, "text_mode", "bilingual"), Function(renpy.save_persistent), Function(reset_preview_pos)]
                                     selected (persistent.text_mode == "bilingual")
                                 textbutton _("仅中文"):
                                     style "prefs_flat_tab"
                                     xsize 434
-                                    action [SetField(persistent, "text_mode", "zh"), Function(reset_preview_pos)]
+                                    action [SetField(persistent, "text_mode", "zh"), Function(renpy.save_persistent), Function(reset_preview_pos)]
                                     selected (persistent.text_mode == "zh")
                                 textbutton _("仅日文"):
                                     style "prefs_flat_tab"
                                     xsize 434
-                                    action [SetField(persistent, "text_mode", "ja"), Function(reset_preview_pos)]
+                                    action [SetField(persistent, "text_mode", "ja"), Function(renpy.save_persistent), Function(reset_preview_pos)]
                                     selected (persistent.text_mode == "ja")
 
                         ## 2) 字号
@@ -1267,7 +1313,7 @@ screen preferences():
                                 style "prefs_flat_tab"
                                 xsize 260
                                 ysize 62
-                                action ToggleField(persistent, "fx_particles")
+                                action [ToggleField(persistent, "fx_particles"), Function(renpy.save_persistent)]
                                 selected persistent.fx_particles
                             textbutton _("跳过未读"):
                                 style "prefs_flat_tab"
@@ -1294,20 +1340,20 @@ screen preferences():
                                 style "prefs_flat_tab"
                                 xsize 260
                                 ysize 62
-                                action ToggleField(persistent, "show_kaoyan_note")
+                                action [ToggleField(persistent, "show_kaoyan_note"), Function(renpy.save_persistent)]
                                 selected persistent.show_kaoyan_note
 
                         ## 5) 自动追更
                         hbox:
                             spacing 24
                             text _("更新") style "prefs_item_label" xminimum 130 yalign 0.5
-                            textbutton _("自动下新集"):
+                            textbutton ("自动下载  开" if getattr(persistent, "ota_auto_download_episodes", True) else "自动下载  关"):
                                 style "prefs_flat_tab"
                                 xsize 260
                                 ysize 62
                                 action Function(ota_toggle_auto_download)
                                 selected bool(getattr(persistent, "ota_auto_download_episodes", True))
-                            textbutton _("仅 Wi-Fi"):
+                            textbutton ("仅 Wi-Fi  开" if getattr(persistent, "ota_wifi_only", True) else "仅 Wi-Fi  关"):
                                 style "prefs_flat_tab"
                                 xsize 260
                                 ysize 62
@@ -1333,9 +1379,16 @@ screen preferences():
 
 screen prefs_maintenance_modal():
     modal True
-    zorder 200
+    zorder 185
+    key "game_menu" action Hide("prefs_maintenance_modal")
+    key "K_AC_BACK" action Hide("prefs_maintenance_modal")
     add Solid("#060D1ACC")
-
+    $ _backup_date = reader_backup_time()
+    $ _export = Function(ota_export_saves_backup)
+    $ _can_restore = bool(main_menu and _backup_date and not ota_is_busy() and not _reading.pending)
+    $ _button_h = 84 if renpy.mobile else 66
+    if renpy.android and _reading.document_pending:
+        timer 0.3 repeat True action Function(reader_finish_file, _update_screens=False)
     frame:
         background Frame("gui/prefs_card.png", 36, 36, 36, 36)
         xalign 0.5
@@ -1353,30 +1406,43 @@ screen prefs_maintenance_modal():
                 textbutton _("关闭"):
                     style "prefs_flat_tab"
                     xsize 140
-                    ysize 52
+                    ysize (74 if renpy.mobile else 52)
                     xalign 1.0
                     action Hide("prefs_maintenance_modal")
 
+            if _backup_date:
+                text ("上次备份  " + _backup_date) size 24 color "#CDE6FF" xalign 0.5 substitute False
             hbox:
                 spacing 20
-                textbutton _("导出备份"):
+                button:
+                    id "backup_export"
                     style "prefs_flat_tab"
                     xsize 376
-                    ysize 66
-                    action Function(ota_export_saves_backup)
-                textbutton _("导入恢复"):
+                    ysize _button_h
+                    action (Confirm("将替换上次导出的备份文件。游戏内进度保持不变，继续吗？", _export) if _backup_date else _export)
+                    sensitive not _reading.document_pending
+                    text ("备份到本机" if renpy.android else "导出备份") style "prefs_flat_tab_text" align (0.5, 0.5)
+                button:
+                    id "backup_restore"
                     style "prefs_flat_tab"
                     xsize 376
-                    ysize 66
-                    action Confirm(
-                        _("导入将覆盖当前本地存档，确定继续？"),
-                        Function(ota_import_saves_backup),
-                    )
+                    ysize _button_h
+                    sensitive _can_restore and not _reading.document_pending
+                    action Function(reader_request_restore)
+                    text ("恢复本机备份" if renpy.android else "导入恢复") style "prefs_flat_tab_text" align (0.5, 0.5)
+            if renpy.android:
+                text "换机前可另存阅读记录。手动档、设置和摘录只留在本机。" size 24 color "#CDE6FF" xalign 0.5
+                hbox:
+                    spacing 20
+                    textbutton "另存到文件" style "prefs_flat_tab" xsize 376 ysize _button_h sensitive reader_file_ready() action Function(reader_open_file, True)
+                    textbutton "从文件取回" style "prefs_flat_tab" xsize 376 ysize _button_h sensitive reader_file_ready() action Function(reader_open_file, False)
+            if not main_menu or ota_is_busy():
+                text "回到主界面并等待下载结束后，可恢复备份。" size 24 color "#CDE6FF" xalign 0.5
 
             textbutton _("诊断日志"):
                 style "prefs_flat_tab"
                 xsize 772
-                ysize 66
+                ysize _button_h
                 action Function(ota_export_diagnostics)
 
 style prefs_top_tab is button:
@@ -1676,7 +1742,19 @@ screen music_room():
 
 screen night_eye_care_overlay():
     zorder 900
-    timer 5.0 repeat True action [Function(check_music_sleep_timer), Function(ota_lifecycle_tick)]
+    modal bool(_reading.pending and not renpy.get_screen("reader_retry"))
+    # 从游戏菜单保存失败时，没有正在等待的 call_screen，也必须先处理失败的那一次。
+    if _reading.pending and not renpy.get_screen("reader_retry"):
+        use reader_retry(overlay=True)
+    if not _reading.db and not _reading.blocked:
+        timer 5.0 repeat True action Function(check_music_sleep_timer, _update_screens=False)
+    if not _reading.pending and reader_previewing() and store.ota_in_episode and not main_menu and not renpy.get_screen("ota_recap_card") and not renpy.get_screen("ota_episode_endcard"):
+        $ _return_name = reader_replay_back()
+        $ _preview_title = reader_preview_name()[:-1] + reader_number(store.ota_active_ep_id)
+        textbutton "[_preview_title]   ·   [_return_name]":
+            style "reader_return"
+            align (0.5, 0.035)
+            action reader_go_back()
     $ _nec = int(getattr(persistent, "night_eye_care", 0) or 0)
     if _nec == 1:
         add Solid("#FFB85C24")
@@ -1687,36 +1765,65 @@ screen ota_recap_card(title="", recap_lines=None):
     modal True
     zorder 195
 
+    if reader_previewing():
+        key "K_AC_BACK" action reader_go_back()
     $ _rlines = list(recap_lines or [])[:3]
+    $ _episode_label = reader_number(store.ota_active_ep_id)
+    $ _entry_verb = reader_preview_name()[:-1] if reader_previewing() else "阅读"
+    $ _begin_label = _entry_verb + _episode_label
 
-    button:
-        xfill True
-        yfill True
-        background Solid("#071122E8")
-        activate_sound gui.sfx_page
-        action Return(True)
+    if reader_previewing():
+        add Solid("#071122E8")
+    else:
+        button:
+            id "reader_enter_action"
+            xfill True
+            yfill True
+            background Solid("#071122E8")
+            activate_sound gui.sfx_page
+            action Return(True)
 
-        frame:
-            xalign 0.5
-            yalign 0.5
-            xsize 1180
-            background Frame("gui/prefs_card.png", 36, 36, 36, 36)
-            padding (56, 44, 56, 44)
-            vbox:
-                spacing 22
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 1180
+        background Frame("gui/prefs_card.png", 36, 36, 36, 36)
+        padding (56, 44, 56, 44)
+        vbox:
+            spacing 22
+            xfill True
+            text _("上集前情提要 · 汐见手账速览") font gui.bold_text_font size 24 color "#A8DAFF" xalign 0.5
+            text title substitute False font gui.title_text_font size 42 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
+
+            frame:
+                background Solid("#0D1E38CC")
+                padding (36, 26, 36, 26)
                 xfill True
-                text _("上集前情提要 · 汐见手账速览") font gui.bold_text_font size 24 color "#A8DAFF" xalign 0.5
-                text "[title]" font gui.title_text_font size 42 color "#FCEABC" xalign 0.5 outlines [(2, "#0B162CD8", 0, 2)]
+                vbox:
+                    spacing 16
+                    for _idx, _line in enumerate(_rlines):
+                        text ("◆  " + _line) substitute False font gui.text_font size 28 color "#FFF8EE" xmaximum 990 line_spacing 7
 
-                frame:
-                    background Solid("#0D1E38CC")
-                    padding (36, 26, 36, 26)
-                    xfill True
-                    vbox:
-                        spacing 16
-                        for _idx, _line in enumerate(_rlines):
-                            text "◆  [_line]" font gui.text_font size 28 color "#FFF8EE" xmaximum 990 line_spacing 7
-
+            if reader_previewing():
+                text "可以放心试选。这里的选择不会改变你的正式记录。" font gui.text_font size 25 color "#D0E5FA" xalign 0.5
+                hbox:
+                    xalign 0.5
+                    spacing 28
+                    button:
+                        id "reader_return_action"
+                        style "prefs_flat_tab"
+                        xsize 382
+                        ysize (108 if renpy.mobile else 86)
+                        action reader_go_back()
+                        text reader_replay_back() style "prefs_flat_tab_text" align (0.5, 0.5)
+                    button:
+                        id "reader_enter_action"
+                        style "ota_watch_btn"
+                        xsize 468
+                        ysize (108 if renpy.mobile else 86)
+                        action Return(True)
+                        text _begin_label style "ota_watch_btn_text" align (0.5, 0.5)
+            else:
                 text _("轻点屏幕任意处，立即进入本集正片") font gui.bold_text_font size 26 color "#FFD6E8" xalign 0.5
 
 ## ---------------------------------------------------------------------------
@@ -1870,7 +1977,7 @@ screen shiomi_journal():
                                                     background (Solid("#6C3B6EE8") if _bm_sp else Solid("#1B3F70E6"))
                                                     padding (12, 4, 12, 4)
                                                     text "[_bm_num]" font gui.bold_text_font size 20 color ("#FFD6EB" if _bm_sp else "#A8DAFF")
-                                                text (_("✦ 已收藏") if _bm_on else _("☆ 星光预告")) font gui.bold_text_font size 20 color ("#FCEABC" if _bm_on else "#8AA6C8") xalign 1.0 yalign 0.5
+                                                text (_("★ 已收藏") if _bm_on else _("☆ 星光预告")) font gui.bold_text_font size 20 color ("#FCEABC" if _bm_on else "#8AA6C8") xalign 1.0 yalign 0.5
 
                                             if _bm_on:
                                                 text "[_bm_title]" font gui.bold_text_font size 28 color "#FFF8EE"
@@ -2108,14 +2215,20 @@ screen ota_theater():
     tag menu
 
     on "show" action [Function(ota_hotpatch_mark_verified), Function(ota_maybe_auto_check)]
-    timer 0.15 repeat True action Function(ota_poll_ui_tick)
+    timer 0.15 repeat True action Function(ota_poll_ui_tick, _update_screens=False)
 
     $ _snap = ota_snapshot()
     $ _months = ota_get_months()
     $ _valid_mkeys = [m["key"] for m in _months]
     $ _active_month = ui_ota_month if ui_ota_month in _valid_mkeys else "all"
     $ _raw_catalog = ota_get_filtered_catalog(_active_month)
-    $ _catalog = [ep for ep in _raw_catalog if ui_ota_show_installed or (not ep.get("is_installed") and not ep.get("is_watched")) or ep.get("has_update")]
+    $ _next_id = reader_home(True).get("id", "") if _reading.db and not _reading.blocked else ""
+    $ _catalog = reader_filter(_raw_catalog, ui_ota_show_installed)
+    default _month_page = None
+    default _shelf_position = ui.adjustment()
+    $ _page_total = max(1, (len(_months) + 1) // 3)
+    $ _initial_page = max(0, (_valid_mkeys.index(_active_month) - 1) // 3)
+    $ _show_page = min(_page_total - 1, _initial_page if _month_page is None else _month_page)
     $ _asset_packs = ota_get_asset_packs()
     $ _ap_inst_cnt = sum(1 for ap in _asset_packs if ap.get("is_installed"))
     $ _ap_pending_cnt = ota_count_pending_asset_packs()
@@ -2142,7 +2255,7 @@ screen ota_theater():
 
     use game_menu(_("追更剧场 · 在线更新")):
         vbox:
-            spacing 14
+            spacing (10 if renpy.mobile else 14)
             xsize 1424
 
             ## 安全证书缺失警示横幅
@@ -2156,7 +2269,7 @@ screen ota_theater():
                         size 24
                         color "#FFF8EE"
 
-            ## 顶部 4 大等宽纯中文切换页签：追更剧集 / 美术扩展包 / 可选语音包 / 本体与热补丁
+            ## 顶部 4 大等宽纯中文切换页签：追更剧集 / 美术扩展包 / 可选语音包 / 版本与空间
             hbox:
                 spacing 14
                 textbutton _("追更剧集"):
@@ -2171,7 +2284,7 @@ screen ota_theater():
                     style "ota_top_tab"
                     action SetVariable("ui_ota_tab", "voice")
                     selected (ui_ota_tab == "voice")
-                textbutton (_("本体与热补丁 ★") if (_apk_info["has_update"] or _hp_info["has_update"] or _hp_info["ready_restart"]) else _("本体与热补丁")):
+                textbutton (_("版本与空间 ★") if (_apk_info["has_update"] or _hp_info["has_update"] or _hp_info["ready_restart"]) else _("版本与空间")):
                     style "ota_top_tab"
                     action SetVariable("ui_ota_tab", "system")
                     selected (ui_ota_tab == "system")
@@ -2196,6 +2309,11 @@ screen ota_theater():
                                 text "正在连接下载线路…" font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5 xmaximum 920
                         elif _snap_error:
                             text "[_snap_error]" font gui.bold_text_font size 21 color "#FFB2C6" yalign 0.5 xmaximum 960
+                        elif _reading.catalog and not _busy and (_snap.get("offline") or not _reading.last_synced):
+                            $ _offline_count = sum(1 for e in _raw_catalog if e["is_installed"] and not e.get("requires_upgrade") and not e.get("missing_assets"))
+                            $ _availability = "当前离线" if _snap.get("offline") else "本地剧集"
+                            $ _sync_info = reader_sync_text()
+                            text "[_availability]    [_offline_count] 集可直接阅读     ·     [_sync_info]" font gui.bold_text_font size 22 color "#E1EEFF" yalign 0.5
                         elif _snap_status:
                             text "[_snap_status]" font gui.bold_text_font size 22 color "#EEF6FF" yalign 0.5 xmaximum 960
                         else:
@@ -2210,7 +2328,7 @@ screen ota_theater():
                             textbutton (_("检查中…") if _snap.get("checking") else _("检查更新")):
                                 style "ota_play_btn"
                                 xsize 184
-                                ysize 48
+                                ysize (86 if renpy.mobile else 48)
                                 sensitive (not _busy)
                                 activate_sound gui.sfx_confirm
                                 action Function(ota_check_updates_async, False)
@@ -2232,35 +2350,42 @@ screen ota_theater():
                     hbox:
                         spacing 12
                         yalign 0.5
-                        text _("按月筛选：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
-                        viewport:
-                            xsize 1020
-                            ysize 54
-                            draggable True
-                            mousewheel "horizontal"
-                            hbox:
-                                spacing 12
-                                yalign 0.5
-                                for _m in _months:
-                                    $ _mk = _m["key"]
-                                    $ _ml = _m["label"]
-                                    $ _mc = _m["count"]
-                                    textbutton "[_ml]（[_mc]）":
-                                        style "ota_route_btn"
-                                        ysize 50
-                                        action SetVariable("ui_ota_month", _mk)
-                                        selected (_active_month == _mk)
-                        textbutton (_("仅看未下") if ui_ota_show_installed else _("显示全部")):
+                        if _page_total == 1:
+                            text _("按月筛选：") font gui.bold_text_font size 23 color "#FCEABC" yalign 0.5
+                        $ _all_count = len(_catalog) if not _months else _months[0]["count"]
+                        textbutton "全部（[_all_count]）":
                             style "ota_route_btn"
-                            xsize 184
-                            ysize 50
-                            yalign 0.5
-                            action ToggleVariable("ui_ota_show_installed")
-                            selected ui_ota_show_installed
+                            xsize 144
+                            ysize (86 if renpy.mobile else 50)
+                            action [SetVariable("ui_ota_month", "all"), Function(_shelf_position.change, 0)]
+                            selected (_active_month == "all")
+                        if _page_total > 1:
+                            textbutton "上页" style "ota_route_btn" xsize 100 ysize (86 if renpy.mobile else 50) sensitive (_show_page > 0) action SetScreenVariable("_month_page", _show_page - 1)
+                        for _m in _months[1 + _show_page * 3:4 + _show_page * 3]:
+                            $ _mk = _m["key"]
+                            $ _ml = _m["label"] if _page_total == 1 and len(_m["label"]) <= 16 else reader_month_name(_m)
+                            $ _mc = _m["count"]
+                            textbutton "[_ml]（[_mc]）":
+                                style "ota_route_btn"
+                                xsize (240 if _page_total > 1 else 300)
+                                padding (7, 6)
+                                text_size (18 if len(_ml) > 13 else 21)
+                                ysize (86 if renpy.mobile else 50)
+                                action [SetVariable("ui_ota_month", _mk), Function(_shelf_position.change, 0)]
+                                selected (_active_month == _mk)
+                        if _page_total > 1:
+                            textbutton "下页" style "ota_route_btn" xsize 100 ysize (86 if renpy.mobile else 50) sensitive (_show_page + 1 < _page_total) action SetScreenVariable("_month_page", _show_page + 1)
+                        textbutton "只看未读":
+                            style "ota_route_btn"
+                            xsize 148
+                            ysize (86 if renpy.mobile else 50)
+                            action [ToggleVariable("ui_ota_show_installed"), Function(_shelf_position.change, 0)]
+                            selected (not ui_ota_show_installed)
 
                 viewport:
                     xsize 1420
-                    ysize 640
+                    ysize (530 if renpy.mobile else 640)
+                    yadjustment _shelf_position
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2281,11 +2406,11 @@ screen ota_theater():
                                 background Frame("gui/history_card.png", 28, 22, 28, 22)
                                 padding (36, 28, 36, 28)
                                 xsize 1384
-                                text _("✓ 当前筛选范围内暂无未下载剧集") font gui.bold_text_font size 26 color "#98E6C4"
+                                text _("这里已经读完了。关掉「只看未读」就可以回顾。") font gui.bold_text_font size 26 color "#98E6C4"
                         else:
                             for ep in _catalog:
                                 $ _eid = ep.get("id", "")
-                                $ _ebadge = ota_format_episode_badge(ep)
+                                $ _ebadge = reader_shelf_number(ep)
                                 $ _estory_date = ota_format_story_date(ep)
                                 $ _etitle = ep.get("title", _eid)
                                 $ _esyn = ep.get("synopsis", "")
@@ -2295,7 +2420,8 @@ screen ota_theater():
                                 $ _inst = bool(ep.get("is_installed"))
                                 $ _has_upd = bool(ep.get("has_update"))
                                 $ _watched = bool(ep.get("is_watched"))
-                                $ _size_str = ota_format_size(ep.get("size_bytes", 0))
+                                $ _size_str = "随包内置" if ep.get("builtin") else ota_format_size(ep.get("size_bytes", 0))
+                                $ _open_text = reader_shelf_action(ep, _next_id)
                                 $ _cp = ota_get_episode_checkpoint(_eid) if _inst else None
 
                                 frame:
@@ -2323,19 +2449,26 @@ screen ota_theater():
                                                     background Solid("#2A3B5CE6")
                                                     padding (12, 4, 12, 4)
                                                     text "[_estory_date]" font gui.bold_text_font size 20 color "#FCEABC"
-                                                text "[_etitle]" font gui.bold_text_font size 30 color "#FFF8EE" xmaximum 440
                                                 if _has_upd:
                                                     text _("★ 可更新") font gui.bold_text_font size 21 color "#FF9EC0" yalign 0.5
                                                 elif _cp is not None:
                                                     text _("● 观看中") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                elif ep.get("missing_assets"):
+                                                    text "尚缺美术包" font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
+                                                elif _eid == _next_id and _inst:
+                                                    text "下一集  ·  可离线阅读" font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 elif _inst and _watched:
                                                     text _("✓ 已看完") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
                                                 elif _watched:
-                                                    text _("✓ 已看完") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                    text _("已看完 · 已释放空间") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
+                                                elif ep.get("builtin"):
+                                                    text "试读不影响进度"  font gui.bold_text_font size 21 color "#B4E3FA" yalign 0.5
                                                 elif _inst:
                                                     text _("● 已下载") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 else:
                                                     text _("☁ 未下载") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
+
+                                            text "[_etitle]" font gui.bold_text_font size 30 color "#FFF8EE" xmaximum 910
 
                                             if _esyn:
                                                 text "[_esyn]" size 23 color "#D4E8FF" xmaximum 910 line_spacing 5
@@ -2347,67 +2480,63 @@ screen ota_theater():
                                             yalign 0.5
                                             spacing 10
 
-                                            if _inst:
+                                            if ep.get("requires_upgrade"):
+                                                textbutton "更新应用后继续" style "ota_route_btn" xsize 320 ysize (110 if renpy.mobile else 66) action SetVariable("ui_ota_tab", "system")
+                                            elif ep.get("missing_assets"):
+                                                textbutton "下载所需美术包" style "ota_route_btn" xsize 320 ysize (110 if renpy.mobile else 76) action SetVariable("ui_ota_tab", "assets")
+                                            elif _inst:
                                                 if _cp is not None:
                                                     $ _cp_cur = int(_cp.get("idx", _cp.get("scene_idx", 1)))
                                                     $ _cp_tot = int(_cp.get("total", _cp.get("scene_total", 1)))
-                                                    textbutton _("▶ 继续观看（[_cp_cur]/[_cp_tot]）"):
+                                                    textbutton "继续阅读  [_cp_cur]/[_cp_tot]":
                                                         style "ota_watch_btn"
                                                         xsize 320
-                                                        ysize 66
+                                                        ysize (110 if renpy.mobile else 66)
                                                         sensitive (not _is_dl)
                                                         activate_sound gui.sfx_confirm
-                                                        action (
-                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")]
-                                                            if main_menu
-                                                            else Confirm(
-                                                                _("将离开当前本篇进度进入追更剧场续看本集，本篇最新进度已自动保存，是否继续？"),
-                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", True), Start("play_ota_episode")],
-                                                            )
-                                                        )
+                                                        action ota_play_action(_eid, resume=True)
                                                 else:
-                                                    textbutton _("▶ 立即观看"):
+                                                    textbutton _open_text:
                                                         style "ota_watch_btn"
                                                         xsize 320
-                                                        ysize 66
+                                                        ysize (110 if renpy.mobile else 66)
                                                         sensitive (not _is_dl)
                                                         activate_sound gui.sfx_confirm
-                                                        action (
-                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
-                                                            if main_menu
-                                                            else Confirm(
-                                                                _("将离开当前本篇进度进入追更剧场播放本集，本篇最新进度已自动保存，是否继续？"),
-                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
-                                                            )
-                                                        )
+                                                        action ota_play_action(_eid, resume=ep.get("legacy_replay", False), restart=_watched)
 
                                                 hbox:
                                                     spacing 8
-                                                    textbutton _("从头观看"):
-                                                        style "ota_route_btn"
-                                                        xsize 156
-                                                        ysize 48
-                                                        sensitive (not _is_dl)
-                                                        action (
-                                                            [SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")]
-                                                            if main_menu
-                                                            else Confirm(
-                                                                _("确定从头开始观看本集吗？"),
-                                                                [Function(save_latest_checkpoint), SetField(store, "ota_active_ep_id", _eid), SetField(store, "ota_resume_from_checkpoint", False), Start("play_ota_episode")],
+                                                    if _cp is not None:
+                                                        textbutton "从头试读":
+                                                            style "ota_route_btn"
+                                                            xsize 156
+                                                            ysize (86 if renpy.mobile else 48)
+                                                            sensitive (not _is_dl)
+                                                            action ota_play_action(_eid, restart=True)
+                                                    elif ep.get("legacy_replay"):
+                                                        textbutton "从头回顾" style "ota_route_btn" xsize 156 ysize (102 if renpy.mobile else 64) sensitive (not _busy) action ota_play_action(_eid, restart=True)
+                                                    elif _watched and not ep.get("builtin"):
+                                                        textbutton _("释放缓存"):
+                                                            style "ota_route_btn"
+                                                            xsize 156
+                                                            ysize (86 if renpy.mobile else 48)
+                                                            sensitive (not _busy)
+                                                            action Confirm(
+                                                                _("仅删除本集本地文件以释放空间（观看记录、好感与手账进度永久保留，随时可重新下载），确定吗？"),
+                                                                Function(ota_delete_episode_files, _eid),
                                                             )
-                                                        )
                                                     if _has_upd:
                                                         textbutton _("更新本集"):
                                                             style "ota_route_btn"
                                                             xsize 156
-                                                            ysize 48
+                                                            ysize (86 if renpy.mobile else 48)
                                                             sensitive (not _busy)
                                                             action Function(ota_download_episode_async, ep)
-                                                    else:
+                                                    elif not ep.get("builtin"):
                                                         textbutton _("重新下载"):
                                                             style "ota_route_btn"
                                                             xsize 156
-                                                            ysize 48
+                                                            ysize (86 if renpy.mobile else 48)
                                                             sensitive (not _busy)
                                                             action Confirm(
                                                                 _("将重新下载并校验本集完整资源（观看记录与进度保留），确定吗？"),
@@ -2417,7 +2546,7 @@ screen ota_theater():
                                                 textbutton (_("下载中…") if _is_dl else (_("↓ 重新下载") if _watched else _("↓ 立即下载"))):
                                                     style "ota_play_btn"
                                                     xsize 320
-                                                    ysize 74
+                                                    ysize (110 if renpy.mobile else 74)
                                                     sensitive (not _busy)
                                                     activate_sound gui.sfx_confirm
                                                     action Function(ota_download_episode_async, ep)
@@ -2437,7 +2566,7 @@ screen ota_theater():
                             textbutton _("↓ 一键下载全部（[_ap_pending_cnt]）"):
                                 style "ota_watch_btn"
                                 xsize 300
-                                ysize 54
+                                ysize (86 if renpy.mobile else 54)
                                 xalign 1.0
                                 sensitive (not _busy)
                                 activate_sound gui.sfx_confirm
@@ -2446,13 +2575,13 @@ screen ota_theater():
                             textbutton _("✓ 均已安装"):
                                 style "prefs_flat_tab"
                                 xsize 200
-                                ysize 54
+                                ysize (86 if renpy.mobile else 54)
                                 xalign 1.0
                                 sensitive False
 
                 viewport:
                     xsize 1420
-                    ysize 632
+                    ysize (530 if renpy.mobile else 632)
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2493,13 +2622,13 @@ screen ota_theater():
                                             hbox:
                                                 spacing 14
                                                 yalign 0.5
-                                                text "[_aptitle]" font gui.bold_text_font size 28 color "#FFF8EE" xmaximum 680
+                                                text "[_aptitle]" font gui.bold_text_font size 28 color "#FFF8EE" xmaximum 790
                                                 if _apinst:
                                                     text _("✓ 已安装") font gui.bold_text_font size 21 color "#98E6C4" yalign 0.5
                                                 elif _apstatus == "ready" and _ap.get("url"):
                                                     text _("★ 可下载") font gui.bold_text_font size 21 color "#FCEABC" yalign 0.5
                                                 else:
-                                                    text _("⏳ 制作中") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
+                                                    text _("◇ 制作中") font gui.bold_text_font size 21 color "#A8C8EC" yalign 0.5
                                             text "[_apdesc]" size 22 color "#D4E8FF" xmaximum 920 line_spacing 5
                                             if _apinst:
                                                 text "已占用 [_ap_lsz]" size 19 color "#FCEABC"
@@ -2512,11 +2641,13 @@ screen ota_theater():
                                             xalign 1.0
                                             yalign 0.5
                                             spacing 10
-                                            if _apinst:
+                                            if _ap.get("builtin"):
+                                                text "已随应用安装" size 24 color "#9BE7CB" xalign 0.5
+                                            elif _apinst:
                                                 textbutton _("删除释放空间"):
                                                     style "prefs_flat_tab"
                                                     xsize 280
-                                                    ysize 66
+                                                    ysize (110 if renpy.mobile else 66)
                                                     sensitive (not _busy)
                                                     action Confirm(
                                                         _("确定删除美术扩展包「[_aptitle]」以释放空间吗？（不影响剧集进度与存档，随时可重新下载）"),
@@ -2526,7 +2657,7 @@ screen ota_theater():
                                                 textbutton (_("下载中…") if _ap_dl else _("↓ 立即下载")):
                                                     style "ota_play_btn"
                                                     xsize 280
-                                                    ysize 66
+                                                    ysize (110 if renpy.mobile else 66)
                                                     sensitive (not _busy)
                                                     activate_sound gui.sfx_confirm
                                                     action Function(ota_download_asset_pack_async, _apid)
@@ -2534,7 +2665,7 @@ screen ota_theater():
                                                 textbutton _("敬请期待"):
                                                     style "prefs_flat_tab"
                                                     xsize 280
-                                                    ysize 66
+                                                    ysize (110 if renpy.mobile else 66)
                                                     sensitive False
 
             ## 页签 3：可选语音包（精简单行提示）
@@ -2547,7 +2678,7 @@ screen ota_theater():
 
                 viewport:
                     xsize 1420
-                    ysize 644
+                    ysize (584 if renpy.mobile else 644)
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -2606,7 +2737,7 @@ screen ota_theater():
                                                 textbutton _("删除释放空间"):
                                                     style "prefs_flat_tab"
                                                     xsize 280
-                                                    ysize 66
+                                                    ysize (110 if renpy.mobile else 66)
                                                     sensitive (not _busy)
                                                     action Confirm(
                                                         _("确定删除该可选日语语音包以释放手机空间吗？删除后随时可重新按需下载。"),
@@ -2616,23 +2747,23 @@ screen ota_theater():
                                                 textbutton (_("下载中…") if _vp_dl else _("↓ 按需下载语音包")):
                                                     style "ota_play_btn"
                                                     xsize 280
-                                                    ysize 66
+                                                    ysize (110 if renpy.mobile else 66)
                                                     sensitive (not _busy and _vp["has_download_url"])
                                                     action Function(ota_download_voice_pack_async, _vpid)
 
-            ## 页签 3：本体与热补丁（软件本体版本 + 轻量热补丁 + 下载线路 + 空间清理）
+            ## 页签 4：版本与空间（软件本体版本 + 自动连播 + 下载线路 + 空间清理）
             else:
                 frame:
                     background Frame("gui/prefs_card.png", 36, 36, 36, 36)
                     padding (32, 22, 32, 22)
                     xsize 1420
-                    ysize 644
+                    ysize (584 if renpy.mobile else 644)
                     vbox:
                         spacing 20
                         xfill True
 
                         ## 1) 软件本体版本卡片
-                        if _apk_info["has_update"]:
+                        if _apk_info.get("check_state") == "has_update":
                             $ _new_ver = _apk_info["version"]
                             $ _new_mb = _apk_info["size_mb"]
                             $ _new_notes = _apk_info["notes"]
@@ -2653,19 +2784,19 @@ screen ota_theater():
                                             textbutton _("立即安装 v[_new_ver]"):
                                                 style "ota_play_btn"
                                                 xsize 320
-                                                ysize 62
-                                                action Function(ota_launch_apk_installer, _apk_info.get("downloaded_path"))
+                                                ysize (98 if renpy.mobile else 62)
+                                                action Function(ota_ui_call, ota_launch_apk_installer, _apk_info.get("downloaded_path"))
                                         else:
                                             textbutton _("应用内下载更新"):
                                                 style "ota_play_btn"
                                                 xsize 300
-                                                ysize 62
+                                                ysize (98 if renpy.mobile else 62)
                                                 sensitive (not _busy)
-                                                action Function(ota_download_apk_async, False)
+                                                action Function(ota_ui_call, ota_download_apk_async, False)
                                         textbutton _("浏览器下载"):
                                             style "prefs_flat_tab"
                                             xsize 220
-                                            ysize 62
+                                            ysize (98 if renpy.mobile else 62)
                                             action OpenURL(ota_get_apk_download_url(prefer_mirror=True))
                         elif _apk_info.get("check_state") == "up_to_date":
                             frame:
@@ -2678,6 +2809,18 @@ screen ota_theater():
                                     if _apk_info.get("last_check"):
                                         $ _cache_note = " · 缓存" if _apk_info.get("is_cached") else ""
                                         text "同步：[_apk_info['last_check']][_cache_note]" size 21 color "#A8D0F4" yalign 0.5
+                        elif _apk_info.get("check_state") in ("no_release", "other_channel"):
+                            frame:
+                                background Solid("#122A4CD8")
+                                padding (24, 16, 24, 16)
+                                xfill True
+                                text ("应用 v[config.version]    剧情目录已同步，请通过原渠道更新应用" if _apk_info["check_state"] == "other_channel" else "应用 v[config.version]    剧情目录已同步，本次未提供新版安装包") font gui.name_text_font size 26 color "#D6EAFF"
+                        elif _apk_info.get("check_state") == "offline":
+                            frame:
+                                background Solid("#122A4CD8")
+                                padding (24, 16, 24, 16)
+                                xfill True
+                                text "当前版本 v[config.version]    离线中，联网后检查更新" font gui.name_text_font size 26 color "#D6EAFF"
                         elif _apk_info.get("check_state") == "error":
                             frame:
                                 background Solid("#3A1E2ED8")
@@ -2691,82 +2834,60 @@ screen ota_theater():
                                 xfill True
                                 text _("尚未检查更新（v[config.version]）") font gui.name_text_font size 26 color "#D6EAFF"
 
-                        ## 2) 轻量界面热补丁卡片
-                        if not _hp_info.get("supported"):
-                            frame:
-                                background Solid("#0E203AC8")
-                                padding (24, 14, 24, 14)
+                        frame:
+                            background Solid("#0E203AC8")
+                            padding (24, 14)
+                            xfill True
+                            hbox:
                                 xfill True
-                                text _("界面热补丁：仅 Android 端启用（桌面端请直接更新安装包）") font gui.bold_text_font size 22 color "#B8D6F4"
-                        elif _hp_info["ready_restart"] or _hp_info["has_update"]:
-                            $ _hp_ver = _hp_info["version"]
-                            $ _hp_notes = _hp_info["notes"]
-                            frame:
-                                background Solid("#1B385CE0")
-                                padding (24, 16, 24, 16)
-                                xfill True
-                                hbox:
-                                    xfill True
-                                    yalign 0.5
-                                    spacing 16
-                                    vbox:
-                                        spacing 4
-                                        xmaximum 940
-                                        if _hp_info["ready_restart"]:
-                                            text _("★ 热补丁 [_hp_ver] 已就绪，重启生效") font gui.bold_text_font size 24 color "#98E6C4"
-                                        else:
-                                            text _("★ 发现热补丁 [_hp_ver]：[_hp_notes]") font gui.bold_text_font size 24 color "#FCEABC" xmaximum 930
-                                    if _hp_info["ready_restart"]:
-                                        textbutton _("一键重启"):
-                                            style "ota_play_btn"
-                                            xsize 220
-                                            ysize 56
-                                            xalign 1.0
-                                            action Function(ota_restart_for_hotpatch)
-                                    else:
-                                        textbutton _("下载补丁"):
-                                            style "ota_play_btn"
-                                            xsize 220
-                                            ysize 56
-                                            xalign 1.0
-                                            sensitive (not _busy)
-                                            action Function(ota_download_hotpatch_async)
-                        elif _hp_info.get("check_state") == "up_to_date":
-                            frame:
-                                background Solid("#0E203AC8")
-                                padding (24, 14, 24, 14)
-                                xfill True
-                                text _("界面热补丁：已是最新") font gui.bold_text_font size 22 color "#98E6C4"
-                        elif _hp_info.get("check_state") == "error":
-                            frame:
-                                background Solid("#2E1A28C8")
-                                padding (24, 14, 24, 14)
-                                xfill True
-                                text _("界面热补丁：暂未获取到信息") font gui.bold_text_font size 22 color "#FFB8CC"
-                        else:
-                            frame:
-                                background Solid("#0E203AC8")
-                                padding (24, 14, 24, 14)
-                                xfill True
-                                text _("界面热补丁：尚未检查") font gui.bold_text_font size 22 color "#A8C8EC"
+                                if _reading.channel.endswith("-preview"):
+                                    text "试读版  ·  单独保存进度，可同步新集。升级请使用新版试读包。" size 24 color "#CDE6FF" yalign 0.5
+                                else:
+                                    text "新集会单独更新。升级应用时请直接覆盖安装，保留阅读记录。" size 24 color "#CDE6FF" yalign 0.5
+                                textbutton ("自动连播  开" if persistent.reader_autoplay else "自动连播  关"):
+                                    style "prefs_flat_tab"
+                                    xsize 228
+                                    ysize (102 if renpy.mobile else 64)
+                                    xalign 1.0
+                                    action ToggleField(persistent, "reader_autoplay")
+                                    selected persistent.reader_autoplay
 
-                        ## 2.5) 自动更新开关
+                        ## 2.5) 自动更新开关 + 已看完剧集缓存一键清理
                         hbox:
-                            spacing 16
+                            xfill True
                             yalign 0.5
-                            text _("自动拉取") style "prefs_section_title" yalign 0.5
-                            textbutton _("自动下新集"):
-                                style "prefs_flat_tab"
-                                xsize 240
-                                ysize 56
-                                action Function(ota_toggle_auto_download)
-                                selected bool(getattr(persistent, "ota_auto_download_episodes", True))
-                            textbutton _("仅 Wi-Fi"):
-                                style "prefs_flat_tab"
-                                xsize 220
-                                ysize 56
-                                action Function(ota_toggle_wifi_only)
-                                selected bool(getattr(persistent, "ota_wifi_only", True))
+                            hbox:
+                                spacing 14
+                                yalign 0.5
+                                text _("自动拉取") style "prefs_section_title" yalign 0.5
+                                textbutton ("自动下载  开" if getattr(persistent, "ota_auto_download_episodes", True) else "自动下载  关"):
+                                    style "prefs_flat_tab"
+                                    xsize 216
+                                    ysize (98 if renpy.mobile else 56)
+                                    action Function(ota_toggle_auto_download)
+                                    selected bool(getattr(persistent, "ota_auto_download_episodes", True))
+                                textbutton ("仅 Wi-Fi  开" if getattr(persistent, "ota_wifi_only", True) else "仅 Wi-Fi  关"):
+                                    style "prefs_flat_tab"
+                                    xsize 196
+                                    ysize (98 if renpy.mobile else 56)
+                                    action Function(ota_toggle_wifi_only)
+                                    selected bool(getattr(persistent, "ota_wifi_only", True))
+                            hbox:
+                                xalign 1.0
+                                yalign 0.5
+                                spacing 14
+                                text "已下 [_storage_cnt] 集（[_storage_str]）" size 21 color "#A8D0F4" yalign 0.5
+                                $ _clean_cnt = int(_storage.get("completed_count") or 0)
+                                $ _clean_str = _storage.get("completed_str", "0 B")
+                                textbutton (_("清理已看缓存（[_clean_cnt] 集 · [_clean_str]）") if _clean_cnt > 0 else _("暂无已看缓存可清")):
+                                    style "prefs_flat_tab"
+                                    xsize 360
+                                    ysize (98 if renpy.mobile else 56)
+                                    sensitive (_clean_cnt > 0 and not _busy)
+                                    action Confirm(
+                                        _("将清理所有已看完且无续看断点剧集的本地缓存（观看记录、选项好感与手账收集 100% 保留，随时可重下），确定吗？"),
+                                        Function(ota_clean_completed_episodes),
+                                    )
 
                         ## 3) 4 档纯中文下载线路切换
                         vbox:
@@ -2778,7 +2899,7 @@ screen ota_theater():
                                     textbutton _rlbl:
                                         style "prefs_flat_tab"
                                         xsize 316
-                                        ysize 60
+                                        ysize (100 if renpy.mobile else 60)
                                         action Function(ota_set_route_mode, _rk)
                                         selected (str(persistent.ota_route_mode or "auto") == _rk)
 
@@ -2801,9 +2922,9 @@ style ota_play_btn_text:
     insensitive_color "#88A4C488"
 
 style ota_watch_btn is button:
-    background Solid("#C85C88E6")
-    idle_background Solid("#C85C88E6")
-    hover_background Solid("#E074A0F2")
+    background Frame("gui/pref_tab_hover.png", 24, 14, 24, 14)
+    idle_background Frame("gui/pref_tab_hover.png", 24, 14, 24, 14)
+    hover_background Frame("gui/prefs_card.png", 28, 22, 28, 22)
     insensitive_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
     hover_sound gui.sfx_hover
     activate_sound gui.sfx_confirm
@@ -2811,7 +2932,7 @@ style ota_watch_btn is button:
 
 style ota_watch_btn_text:
     font gui.bold_text_font
-    size 27
+    size 26
     xalign 0.5
     yalign 0.5
     idle_color "#FFFDF8"
@@ -2820,7 +2941,7 @@ style ota_watch_btn_text:
 
 style ota_top_tab is prefs_top_tab:
     xsize 345
-    ysize 68
+    ysize (96 if renpy.mobile else 68)
     padding (10, 8, 10, 8)
 
 style ota_top_tab_text is prefs_top_tab_text:
@@ -2839,6 +2960,7 @@ style ota_route_btn is button:
 style ota_route_btn_text:
     font gui.bold_text_font
     size 21
+    layout "nobreak"
     xalign 0.5
     yalign 0.5
     idle_color "#CFE4FA"
@@ -2884,8 +3006,12 @@ screen help():
                     text _("推进剧情对话与确认当前选项") color "#FFF8EE" size 28
                 hbox:
                     spacing 36
+                    text _("点「回退」或左滑屏幕") xsize 340 color "#FCE8BA" font gui.bold_text_font size 28
+                    text _("逐句回退对白，或跨选项回退重新选择（本篇与追更均支持）") color "#FFF8EE" size 28
+                hbox:
+                    spacing 36
                     text _("对话框上方快捷栏") xsize 340 color "#FCE8BA" font gui.bold_text_font size 28
-                    text _("一键打开历史、快进、自动阅读、快存、存档、隐藏与设置") color "#FFF8EE" size 28
+                    text _("一键摘录金句、回退、历史、快进、自动、快存、存档、隐藏与设置") color "#FFF8EE" size 28
                 hbox:
                     spacing 36
                     text _("系统返回键 / 双指轻点") xsize 340 color "#FCE8BA" font gui.bold_text_font size 28
@@ -2893,11 +3019,11 @@ screen help():
                 hbox:
                     spacing 36
                     text _("自动保存检查点") xsize 340 color "#FCE8BA" font gui.bold_text_font size 28
-                    text _("进度自动存入第 1 页第 1 格且不可覆盖，随时一键续看") color "#FFF8EE" size 28
+                    text _("本篇使用第 1 页第 1 格，追更按集自动记录续看位置") color "#FFF8EE" size 28
                 hbox:
                     spacing 36
                     text _("在线追更与字体调节") xsize 340 color "#FCE8BA" font gui.bold_text_font size 28
-                    text _("可在「系统设置」调节四档字体大小，在「追更更新」同步最新剧集") color "#FFF8EE" size 28
+                    text _("可在「系统设置」调节四档字体大小，在「追更剧场」同步最新剧集") color "#FFF8EE" size 28
 
 screen confirm(message, yes_action, no_action):
     modal True
@@ -2924,6 +3050,7 @@ screen confirm(message, yes_action, no_action):
                 textbutton _("取消") action no_action style "confirm_btn" activate_sound gui.sfx_cancel
 
     key "game_menu" action no_action
+    key "K_AC_BACK" action no_action
 
 style confirm_prompt_text:
     font gui.bold_text_font
@@ -2934,7 +3061,7 @@ style confirm_prompt_text:
 
 style confirm_btn is button:
     xsize 250
-    ysize 72
+    ysize (112 if renpy.mobile else 72)
     background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
     idle_background Frame("gui/pref_tab_idle.png", 18, 10, 18, 10)
     hover_background Frame("gui/pref_tab_selected.png", 18, 10, 18, 10)
@@ -2960,9 +3087,9 @@ screen skip_indicator():
         hbox:
             spacing 10
             text _("正在快进") size 28 color "#FCE8BA" font gui.bold_text_font
-            text "▸" at delayed_blink(0.0, 1.0) size 28 color "#FFF8EE"
-            text "▸" at delayed_blink(0.2, 1.0) size 28 color "#9BD4FF"
-            text "▸" at delayed_blink(0.4, 1.0) size 28 color "#F29AB8"
+            text "▸" font "DejaVuSans.ttf" at delayed_blink(0.0, 1.0) size 28 color "#FFF8EE" yalign 0.5
+            text "▸" font "DejaVuSans.ttf" at delayed_blink(0.2, 1.0) size 28 color "#9BD4FF" yalign 0.5
+            text "▸" font "DejaVuSans.ttf" at delayed_blink(0.4, 1.0) size 28 color "#F29AB8" yalign 0.5
 
 transform delayed_blink(delay, cycle):
     alpha .5
@@ -2975,15 +3102,20 @@ transform delayed_blink(delay, cycle):
         repeat
 
 screen notify(message):
-    zorder 100
+    # 备份层位于 185，文件操作反馈要显示在其上方，同时避开确认弹窗。
+    zorder (195 if renpy.get_screen("prefs_maintenance_modal") else 100)
     style_prefix "notify"
 
     frame at notify_appear:
-        xpos 54
-        ypos 132
+        if renpy.get_screen("prefs_maintenance_modal"):
+            xalign 0.5
+            ypos 32
+        else:
+            xpos 54
+            ypos 132
         background Frame("gui/notify.png", 44, 10, 56, 10)
         padding (50, 14, 66, 14)
-        text "[message!tq]" size 28 color "#FFF8EE" font gui.bold_text_font
+        text "[message!tq]" size 28 color "#FFF8EE" font gui.bold_text_font xmaximum 1680
 
     timer 3.25 action Hide('notify')
 

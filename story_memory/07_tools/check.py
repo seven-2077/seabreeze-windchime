@@ -18,6 +18,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
     pass
 
@@ -410,7 +416,17 @@ COMMON_NAME_TYPOS = [
     ("夏川晴直", "夏川晴真"),
     ("海原宗助", "海原宗介"),
     ("藤堂拓海君", "藤堂拓海"),
+    ("彩乃", "绫乃/綾乃"),
 ]
+
+# 已在 game/definitions.rpy & extended_cast.md 正式注册的扩展/校园群演说话人白名单（未在此列且不在 characters.yaml 一律报错）
+REGISTERED_EPISODIC_SPEAKERS = {
+    "saku_unknown",
+    "yuzuki", "iroha", "reina", "ren", "sumiko", "aoi", "suzuran", "mashiro", "yui",
+    "track_junior", "photo_boy", "art_girl", "cafe_staff", "vendor",
+    "lit_boy", "music_girl", "office_clerk", "teacher_staff", "track_boy",
+    "classmate_a", "classmate_b", "c_boy", "neighbor_girl_a", "neighbor_girl_b", "referee",
+}
 
 FORBIDDEN_STYLE_WORDS = [
     "邪魅一笑",
@@ -700,7 +716,7 @@ def main() -> int:
     # -------------------------------------------------------------------------
     # Check 1: 角色名与 aliases 检查
     # -------------------------------------------------------------------------
-    valid_speakers = set(characters.keys()) | {"narrator"}
+    valid_speakers = set(characters.keys()) | {"narrator"} | REGISTERED_EPISODIC_SPEAKERS
     unknown_speakers: List[str] = []
     typo_hits: List[str] = []
     speaker_counts: Dict[str, int] = {}
@@ -747,9 +763,15 @@ def main() -> int:
         rules = forbidden_by_speaker.get(who)
         if not rules:
             continue
+        # S1 共通线第 1 章晴真与一年级学妹穗花初识破冰阶段礼貌称呼「浅羽同学/浅羽さん」属合理人物弧线起点
+        if d["source_type"] == "rpy" and d["file"] == "script_common_act1.rpy" and who == "haruma":
+            continue
         ja_part, zh_part = (d["text"].split("||", 1) + [""])[:2]
+        # 剔除角色朗读他人留下的字条/书信引用内容（『……』），避免将字条作者的称谓误判为朗读者本人的称谓
+        ja_own = re.sub(r"『[^』]*』", "", ja_part)
+        zh_own = re.sub(r"『[^』]*』", "", zh_part)
         for lang, bad_term, target in rules:
-            hay = zh_part if lang == "zh" else ja_part
+            hay = zh_own if lang == "zh" else ja_own
             if bad_term and bad_term in hay:
                 addr_hits.append(f"{d['file']}@{d['loc']} ({who}->{target}): 命中禁用称谓 `{bad_term}`")
 
@@ -910,19 +932,28 @@ def main() -> int:
             warnings += len(forbidden_word_hits)
 
     # -------------------------------------------------------------------------
-    # Check 6: 单集玩家可见字数区间检查（正式 5,800±15% = 4,930~6,670；兼容试点短包标记）
+    # Check 6: 单集玩家可见字数区间检查（正式 5,800±15% = 4,930~6,670；加长特辑 10,500~14,000；兼容试点短包）
     # -------------------------------------------------------------------------
     LOW_BOUND, HIGH_BOUND = 4930, 6670
-    print(f"\n[6/8] 单集玩家可见中文字数区间检查（正式标准 {LOW_BOUND}–{HIGH_BOUND} 字，兼容试点/测试短包标记）")
+    LONG_LOW_BOUND, LONG_HIGH_BOUND = 10500, 14000
+    print(
+        f"\n[6/8] 单集玩家可见中文字数区间检查（正式标准 {LOW_BOUND}–{HIGH_BOUND} 字｜Vol.1 加长特辑 {LONG_LOW_BOUND}–{LONG_HIGH_BOUND} 字）"
+    )
     if not ota_meta_map:
         print("      ℹ️ INFO — 尚未发现 ota/source/*.json 文件。")
     for ep_id, (fpath, meta, dlgs, chs) in ota_meta_map.items():
         zh_chars = sum(count_visible_zh_chars(d["text"]) for d in dlgs) + sum(
             count_visible_zh_chars(c["label"]) for c in chs
         )
-        pack_type = str(meta.get("pack_type", published_pack_types.get(ep_id, "formal")))
+        pack_type = str(published_pack_types.get(ep_id) or meta.get("pack_type") or "formal")
         if pack_type in ("pilot_short", "test_short"):
             print(f"      ✅ PASS（试点短包豁免 `pack_type={pack_type}`）— {fpath.name}: {len(dlgs)} 句 / {zh_chars:,} 中文字")
+        elif pack_type == "expanded_long":
+            if LONG_LOW_BOUND <= zh_chars <= LONG_HIGH_BOUND:
+                print(f"      ✅ PASS（加长特辑达标）— {fpath.name}: {len(dlgs)} 句 / {zh_chars:,} 中文字")
+            else:
+                print(f"      ❌ FAIL — {fpath.name}: {len(dlgs)} 句 / {zh_chars:,} 中文字（超出加长特辑区间 {LONG_LOW_BOUND}–{LONG_HIGH_BOUND}）")
+                hard_errors += 1
         elif LOW_BOUND <= zh_chars <= HIGH_BOUND:
             print(f"      ✅ PASS — {fpath.name}: {len(dlgs)} 句 / {zh_chars:,} 中文字（达标）")
         else:

@@ -36,8 +36,8 @@ init -1 python:
 
     OTA_ROUTE_OPTIONS = [
         ("auto", "自动优选"),
-        ("mirror1", "极速加速一"),
-        ("mirror2", "国内加速二"),
+        ("mirror1", "加速线路一"),
+        ("mirror2", "加速线路二"),
         ("direct", "官方直连"),
     ]
 
@@ -57,6 +57,11 @@ init -1 python:
         is_m1 = ("gh-proxy.org" in u)
         is_m2 = ("v6.gh-proxy.com" in u) or ("cdn.gh-proxy.com" in u) or ("wget.la" in u) or ("gh-proxy.com" in u)
         is_direct = not (is_cdn or is_m1 or is_m2)
+        if _reading.catalog and "/ota/v2/" in u:
+            # v2 只有两条固定 CDN 和项目直连，不能沿用旧转发站的排序。
+            host = "gcore" if "gcore.jsdelivr.net" in u else ("fastly" if "fastly.jsdelivr.net" in u else "raw")
+            preferences = {"mirror2": ("fastly", "gcore", "raw"), "direct": ("raw", "gcore", "fastly")}
+            return preferences.get(mode, ("gcore", "fastly", "raw")).index(host)
         if mode == "mirror1":
             return 0 if is_cdn else (1 if is_m1 else (2 if is_m2 else 3))
         if mode == "mirror2":
@@ -91,6 +96,10 @@ init -1 python:
                     _ota_bad_mirror_hosts.add(host)
 
     def ota_get_manifest_urls():
+        if _reading.catalog:
+            return sorted([u.replace("/ota/manifest.json", "/ota/v2/manifest.json") for u in OTA_MANIFEST_URLS
+                           if u.startswith(("https://raw.githubusercontent.com/", "https://gcore.jsdelivr.net/", "https://fastly.jsdelivr.net/"))],
+                          key=_ota_route_priority)
         return sorted(OTA_MANIFEST_URLS, key=_ota_route_priority)
 
     def ota_set_route_mode(mode):
@@ -103,13 +112,18 @@ init -1 python:
         renpy.notify(f"已切换下载线路：{lbl}")
         renpy.restart_interaction()
 
-    OTA_USER_AGENT = "ShiomiWindchime-OTA/1.0.6 (RenPy)"
+    OTA_USER_AGENT = "ShiomiWindchime-OTA/2 (RenPy)"
 
+    _OTA_MAIN_THREAD_ID = threading.get_ident()
     _ota_lock = threading.Lock()
     _ota_auto_check_started = False
     _ota_last_ui_rev = -1
     _ota_pending_persist_save = False
     _ota_pending_hotpatch_meta = None
+    _ota_pending_persist_fields = {}
+    _ota_pending_ep_records = {}
+    _ota_pending_voice_records = {}
+    _ota_pending_asset_records = {}
     _ota_hotpatch_installed_this_session = False
     _ota_last_check_ok_ts = 0.0
     _ota_last_check_fail_ts = 0.0
@@ -126,6 +140,7 @@ init -1 python:
     ota_state = {
         "rev": 0,
         "step": 0,
+        "auto_next": None,
         "checking": False,
         "downloading": False,
         "downloading_ep_id": None,
@@ -157,6 +172,159 @@ init -1 python:
         "hotpatch_ready_restart": False,
     }
 
+    def _ota_is_main_thread():
+        return threading.get_ident() == _OTA_MAIN_THREAD_ID
+
+    def _ota_queue_or_apply_persistent(fields=None, ep_rec=None, voice_rec=None, asset_rec=None):
+        """主线程直接写入 persistent；后台线程仅入队受锁保护的待提交变更，杜绝跨线程修改 Ren'Py Persistent 对象。"""
+        global _ota_pending_persist_save
+        if _ota_is_main_thread():
+            if fields:
+                for fk, fv in fields.items():
+                    setattr(persistent, fk, fv)
+            if ep_rec:
+                eid, rec = ep_rec
+                inst = dict(persistent.installed_episodes or {})
+                prev = inst.get(eid) or {}
+                merged = dict(rec)
+                if "watched" not in merged:
+                    merged["watched"] = bool(prev.get("watched", False))
+                inst[eid] = merged
+                persistent.installed_episodes = inst
+            if voice_rec:
+                pid, rec = voice_rec
+                inst = dict(persistent.installed_voice_packs or {})
+                inst[pid] = dict(rec)
+                persistent.installed_voice_packs = inst
+            if asset_rec:
+                pid, rec = asset_rec
+                inst = dict(persistent.installed_asset_packs or {})
+                inst[pid] = dict(rec)
+                persistent.installed_asset_packs = inst
+            return
+
+        with _ota_lock:
+            if fields:
+                _ota_pending_persist_fields.update(fields)
+            if ep_rec:
+                eid, rec = ep_rec
+                _ota_pending_ep_records[eid] = dict(rec)
+            if voice_rec:
+                pid, rec = voice_rec
+                _ota_pending_voice_records[pid] = dict(rec)
+            if asset_rec:
+                pid, rec = asset_rec
+                _ota_pending_asset_records[pid] = dict(rec)
+            _ota_pending_persist_save = True
+
+    def _ota_effective_installed_episodes():
+        base = dict(persistent.installed_episodes or {}) if isinstance(persistent.installed_episodes, _py_builtins.dict) else {}
+        with _ota_lock:
+            pending = dict(_ota_pending_ep_records)
+        for eid, rec in pending.items():
+            prev = base.get(eid) or {}
+            merged = dict(rec)
+            if "watched" not in merged:
+                merged["watched"] = bool(prev.get("watched", False))
+            base[eid] = merged
+        return base
+
+    def _ota_effective_installed_voice_packs():
+        base = dict(persistent.installed_voice_packs or {}) if isinstance(persistent.installed_voice_packs, _py_builtins.dict) else {}
+        with _ota_lock:
+            pending = dict(_ota_pending_voice_records)
+        base.update(pending)
+        return base
+
+    def _ota_effective_installed_asset_packs():
+        base = dict(persistent.installed_asset_packs or {}) if isinstance(persistent.installed_asset_packs, _py_builtins.dict) else {}
+        with _ota_lock:
+            pending = dict(_ota_pending_asset_records)
+        base.update(pending)
+        return base
+
+    def _ota_effective_cached_manifest():
+        if _reading.catalog:
+            return _reading.catalog
+        with _ota_lock:
+            queued_mf = _ota_pending_persist_fields.get("ota_latest_manifest")
+        if isinstance(queued_mf, _py_builtins.dict):
+            return queued_mf
+        return persistent.ota_latest_manifest if isinstance(persistent.ota_latest_manifest, _py_builtins.dict) else None
+
+    def ota_flush_pending_persistent():
+        """在主线程安全落盘所有后台线程提交的 persistent 变更与热补丁防变砖校验标记（不触发 restart_interaction，阅读中零打断）。"""
+        global _ota_pending_persist_save, _ota_pending_hotpatch_meta, _ota_hotpatch_installed_this_session
+        if not _ota_is_main_thread():
+            return False
+        need_save = False
+        pending_hp = None
+        fields = None
+        ep_recs = None
+        vp_recs = None
+        ap_recs = None
+        with _ota_lock:
+            if _ota_pending_hotpatch_meta is not None:
+                pending_hp = _ota_pending_hotpatch_meta
+                _ota_pending_hotpatch_meta = None
+                need_save = True
+            if _ota_pending_persist_fields:
+                fields = dict(_ota_pending_persist_fields)
+                _ota_pending_persist_fields.clear()
+                need_save = True
+            if _ota_pending_ep_records:
+                ep_recs = dict(_ota_pending_ep_records)
+                _ota_pending_ep_records.clear()
+                need_save = True
+            if _ota_pending_voice_records:
+                vp_recs = dict(_ota_pending_voice_records)
+                _ota_pending_voice_records.clear()
+                need_save = True
+            if _ota_pending_asset_records:
+                ap_recs = dict(_ota_pending_asset_records)
+                _ota_pending_asset_records.clear()
+                need_save = True
+            if _ota_pending_persist_save:
+                _ota_pending_persist_save = False
+                need_save = True
+
+        if fields:
+            for fk, fv in fields.items():
+                setattr(persistent, fk, fv)
+        if ep_recs:
+            inst = dict(persistent.installed_episodes or {})
+            for eid, rec in ep_recs.items():
+                prev = inst.get(eid) or {}
+                merged = dict(rec)
+                if "watched" not in merged:
+                    merged["watched"] = bool(prev.get("watched", False))
+                inst[eid] = merged
+            persistent.installed_episodes = inst
+        if vp_recs:
+            inst_v = dict(persistent.installed_voice_packs or {})
+            inst_v.update(vp_recs)
+            persistent.installed_voice_packs = inst_v
+        if ap_recs:
+            inst_a = dict(persistent.installed_asset_packs or {})
+            inst_a.update(ap_recs)
+            persistent.installed_asset_packs = inst_a
+        if pending_hp is not None:
+            hp_files, hp_ver_applied = pending_hp
+            persistent.hotpatch_installed_files = list(hp_files)
+            persistent.hotpatch_version = str(hp_ver_applied or "")
+            persistent.hotpatch_pending_verify = True
+            persistent.hotpatch_boot_attempts = 0
+            _ota_hotpatch_installed_this_session = True
+        if need_save:
+            try:
+                renpy.save_persistent()
+            except Exception:
+                pass
+        return need_save
+
+    if ota_flush_pending_persistent not in config.quit_callbacks:
+        config.quit_callbacks.append(ota_flush_pending_persistent)
+        global _ota_pending_persist_save, _ota_pending_hotpatch_meta
     def _ota_bump(save_persistent=False, hotpatch_persist=None, **updates):
         global _ota_pending_persist_save, _ota_pending_hotpatch_meta
         with _ota_lock:
@@ -168,6 +336,8 @@ init -1 python:
                 _ota_pending_persist_save = True
             if save_persistent:
                 _ota_pending_persist_save = True
+        if (save_persistent or hotpatch_persist is not None) and _ota_is_main_thread():
+            ota_flush_pending_persistent()
 
     def ota_snapshot():
         with _ota_lock:
@@ -175,7 +345,7 @@ init -1 python:
 
     def ota_is_busy():
         with _ota_lock:
-            return bool(ota_state["checking"] or ota_state["downloading"])
+            return bool(ota_state["checking"] or ota_state["downloading"] or _ota_auto_download_running)
 
     def ota_episodes_root():
         root = os.path.join(config.savedir, "ota_episodes")
@@ -186,6 +356,8 @@ init -1 python:
         return root
 
     def ota_episode_dir(ep_id):
+        if _reading.shelf is not None and ep_id:
+            return str(_reading.shelf.folder(ep_id))
         safe_id = "".join(c for c in str(ep_id) if c.isalnum() or c in ("_", "-"))
         return os.path.join(ota_episodes_root(), safe_id)
 
@@ -296,12 +468,19 @@ init -1 python:
             headers.update(extra_headers)
         req = urllib.request.Request(url, headers=headers)
         ctx, _unverified = _ota_build_ssl_context()
+        if _reading.catalog and (_unverified or not str(url).startswith("https://")):
+            raise ValueError("暂时无法验证更新来源")
         if ctx is not None:
             return urllib.request.urlopen(req, timeout=timeout, context=ctx)
         return urllib.request.urlopen(req, timeout=timeout)
 
     def _ota_mirror_label(url):
         u = str(url or "")
+        if _reading.catalog and "/ota/v2/" in u:
+            if "gcore.jsdelivr.net" in u:
+                return "加速线路一"
+            if "fastly.jsdelivr.net" in u:
+                return "加速线路二"
         if "gcore.jsdelivr.net" in u or "fastly.jsdelivr.net" in u or "testingcf.jsdelivr.net" in u:
             return "极速 CDN"
         if "gh-proxy.org" in u:
@@ -312,33 +491,54 @@ init -1 python:
             return "极速 CDN"
         return "官方直连"
 
+    def ota_apk_channel_matches():
+        return not _reading.catalog or _reading.channel == "android"
+
     def ota_has_apk_update():
+        if not ota_apk_channel_matches():
+            return False
         snap = ota_snapshot()
         if snap.get("apk_update_available"):
             return True
-        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
+        manifest = snap.get("manifest") or _ota_effective_cached_manifest() or {}
         latest_apk = str(snap.get("latest_apk_version") or manifest.get("latest_apk_version") or "").strip()
         return bool(latest_apk and ota_version_gt(latest_apk, config.version))
 
     def ota_get_apk_info():
         snap = ota_snapshot()
         live_manifest = snap.get("manifest") if isinstance(snap.get("manifest"), _py_builtins.dict) else None
-        cached_manifest = persistent.ota_latest_manifest if isinstance(persistent.ota_latest_manifest, _py_builtins.dict) else None
-        manifest = live_manifest or cached_manifest or {}
+        cached_manifest = _ota_effective_cached_manifest()
+        manifest = _reading.catalog or live_manifest or cached_manifest or {}
         raw_latest = str(snap.get("latest_apk_version") or manifest.get("latest_apk_version") or "").strip()
         latest_ver = raw_latest or config.version
-        size_mb = int(snap.get("latest_apk_size_mb") or manifest.get("latest_apk_size_mb") or 240)
+        size_bytes = int(manifest.get("latest_apk_size_bytes") or 0) if _reading.catalog else 0
+        size_mb = (size_bytes + 1048575) // 1048576 if size_bytes else int(snap.get("latest_apk_size_mb") or manifest.get("latest_apk_size_mb") or 240)
         notes = str(snap.get("latest_apk_notes") or manifest.get("latest_apk_notes") or "包含最新体验优化与功能升级").strip()
         direct_url = str(snap.get("latest_apk_url") or manifest.get("latest_apk_url") or OTA_RELEASES_WEB_URL).strip()
         mirrors = list(snap.get("latest_apk_mirrors") or manifest.get("latest_apk_mirrors") or [])
+        if _reading.catalog:
+            direct_url = manifest.get("latest_apk_url") or OTA_RELEASES_WEB_URL
+            mirrors = []
         has_upd = ota_has_apk_update()
         err_msg = str(snap.get("error") or "").strip()
         last_check = str(getattr(persistent, "ota_last_check", "") or "").strip()
         is_cached = bool(live_manifest is None and cached_manifest is not None and raw_latest)
-        if has_upd:
+        if _reading.catalog and not _reading.last_synced:
+            is_cached = bool(last_check)
+            if snap.get("offline"):
+                check_state = "offline"
+            elif err_msg:
+                check_state = "error"
+            else:
+                check_state = "unchecked"
+        elif not ota_apk_channel_matches() and raw_latest:
+            check_state = "other_channel"
+        elif has_upd:
             check_state = "has_update"
         elif raw_latest:
             check_state = "up_to_date"
+        elif _reading.catalog and _reading.last_synced:
+            check_state = "no_release"
         elif err_msg:
             check_state = "error"
         else:
@@ -351,11 +551,12 @@ init -1 python:
             "error": err_msg,
             "version": latest_ver,
             "size_mb": size_mb,
+            "size_bytes": size_bytes,
             "sha256": str(manifest.get("latest_apk_sha256") or "").strip().lower(),
             "notes": notes,
             "direct_url": direct_url,
             "mirrors": mirrors,
-            "ready_install": bool(snap.get("apk_ready_install") and snap.get("apk_downloaded_path") and os.path.isfile(str(snap.get("apk_downloaded_path") or ""))),
+            "ready_install": bool(snap.get("apk_ready_install") and snap.get("apk_downloaded_version") == raw_latest and snap.get("apk_downloaded_path") and os.path.isfile(str(snap.get("apk_downloaded_path") or ""))),
             "downloaded_path": str(snap.get("apk_downloaded_path") or ""),
             "downloaded_version": str(snap.get("apk_downloaded_version") or ""),
         }
@@ -365,7 +566,7 @@ init -1 python:
         direct_url = info["direct_url"] or OTA_RELEASES_WEB_URL
         mirrors = [str(u).strip() for u in (info.get("mirrors") or []) if str(u).strip()]
         mode = str(getattr(persistent, "ota_route_mode", "auto") or "auto")
-        if not prefer_mirror or mode == "direct":
+        if _reading.catalog or not prefer_mirror or mode == "direct":
             return direct_url
         if mode == "mirror2":
             for u in mirrors:
@@ -442,6 +643,36 @@ init -1 python:
             return None
         return cp
 
+    def ota_latest_playable_checkpoint():
+        """每集断点才是进度来源。另一集完结、撤回或被清理后，继续寻找可读的断点。"""
+        progress = persistent.ota_progress or {}
+        legacy = persistent.ota_latest_checkpoint or {}
+        candidates = dict(progress)
+        if legacy.get("id") and legacy["id"] not in candidates:
+            candidates[legacy["id"]] = legacy
+        manifest = ota_snapshot().get("manifest") or persistent.ota_latest_manifest or {}
+        revoked = {ep.get("id") for ep in manifest.get("episodes", []) if ep.get("revoked")}
+        pending = [(eid, rec) for eid, rec in candidates.items()
+                   if isinstance(rec, _py_builtins.dict) and not rec.get("completed")
+                   and eid not in revoked and (rec.get("step_id") or rec.get("idx") or rec.get("step"))]
+        for eid, rec in sorted(pending, key=lambda item: float(item[1].get("ts") or 0), reverse=True):
+            if ota_get_installed_info(eid):
+                return dict(rec, id=eid)
+        return None
+
+    def _ota_episode_is_active(eid):
+        return getattr(store, "ota_in_episode", False) and eid == getattr(store, "ota_active_ep_id", "")
+
+    def _ota_has_local_files(eid):
+        ep_dir = ota_episode_dir(eid)
+        return os.path.isfile(os.path.join(ep_dir, "versions.json" if _reading.shelf else "episode.json"))
+
+    def _ota_can_clean_episode(eid):
+        # 已经看过和正在重看可以同时成立。
+        if _ota_episode_is_active(eid):
+            return False
+        return ota_is_episode_watched(eid) and ota_get_episode_checkpoint(eid) is None
+
     def _ota_invalidate_dir_size_cache(path=None):
         """清理目录体积缓存，避免 104 集时每次重绘都递归 os.walk。"""
         with _ota_lock:
@@ -473,23 +704,19 @@ init -1 python:
 
     def ota_get_storage_summary():
         """统计已下载追更剧集的手机磁盘占用与可清理的已看完剧集空间。"""
-        root = ota_episodes_root()
-        installed = persistent.installed_episodes if isinstance(persistent.installed_episodes, _py_builtins.dict) else {}
-        prog = persistent.ota_progress if isinstance(persistent.ota_progress, _py_builtins.dict) else {}
+        installed = _ota_effective_installed_episodes()
         total_bytes = 0
         installed_count = 0
         completed_count = 0
         completed_bytes = 0
-        for eid, info in installed.items():
+        for eid in installed:
             ep_dir = ota_episode_dir(eid)
-            if not os.path.isfile(os.path.join(ep_dir, "episode.json")):
+            if not _ota_has_local_files(eid):
                 continue
             sz = _ota_dir_size_bytes(ep_dir)
             total_bytes += sz
             installed_count += 1
-            p_rec = prog.get(eid) if isinstance(prog.get(eid), _py_builtins.dict) else {}
-            is_done = bool((info and info.get("watched")) or p_rec.get("completed"))
-            if is_done:
+            if _ota_can_clean_episode(eid):
                 completed_count += 1
                 completed_bytes += sz
         return {
@@ -503,11 +730,20 @@ init -1 python:
 
     def ota_delete_episode_files(ep_id, notify=True):
         """仅删除指定剧集的本地磁盘包体，永久保留 persistent.ota_progress 进度与已看完记录。"""
+        ota_flush_pending_persistent()
+        if _reading.shelf and (not _ota_can_clean_episode(ep_id) or ota_is_busy()):
+            if notify:
+                renpy.notify("正在阅读或等待续读的剧集会保留。")
+            return None
         ep_dir = ota_episode_dir(ep_id)
         freed = _ota_dir_size_bytes(ep_dir)
         if os.path.isdir(ep_dir):
             shutil.rmtree(ep_dir, ignore_errors=True)
         _ota_invalidate_dir_size_cache(ep_dir)
+        if _reading.shelf:
+            _reading.shelf.invalidate(ep_id)
+        if "ota_invalidate_episode_data_cache" in globals():
+            ota_invalidate_episode_data_cache(ep_id)
         if notify:
             renpy.notify(f"已释放本地空间 {ota_format_size(freed)}（通关记录与进度已保留，随时可重下）")
         _ota_bump(status=f"已释放本集空间 {ota_format_size(freed)}，观看记录完整保留")
@@ -516,19 +752,22 @@ init -1 python:
 
     def ota_clean_completed_episodes():
         """一键清理所有已看完剧集的本地磁盘文件，保留 persistent.ota_progress 与通关标记。"""
+        ota_flush_pending_persistent()
         installed = persistent.installed_episodes if isinstance(persistent.installed_episodes, _py_builtins.dict) else {}
-        prog = persistent.ota_progress if isinstance(persistent.ota_progress, _py_builtins.dict) else {}
         freed = 0
         cleaned = 0
-        for eid, info in list(installed.items()):
+        for eid in list(installed):
             ep_dir = ota_episode_dir(eid)
-            if not os.path.isfile(os.path.join(ep_dir, "episode.json")):
+            if not _ota_has_local_files(eid):
                 continue
-            p_rec = prog.get(eid) if isinstance(prog.get(eid), _py_builtins.dict) else {}
-            if bool((info and info.get("watched")) or p_rec.get("completed")):
+            if _ota_can_clean_episode(eid):
                 freed += _ota_dir_size_bytes(ep_dir)
                 shutil.rmtree(ep_dir, ignore_errors=True)
                 _ota_invalidate_dir_size_cache(ep_dir)
+                if _reading.shelf:
+                    _reading.shelf.invalidate(eid)
+                if "ota_invalidate_episode_data_cache" in globals():
+                    ota_invalidate_episode_data_cache(eid)
                 cleaned += 1
         if cleaned > 0:
             renpy.notify(f"已清理 {cleaned} 集已看完内容，释放 {ota_format_size(freed)}（进度与通关记录均已保留）")
@@ -563,13 +802,26 @@ init -1 python:
                 ordered.append(u)
         return sorted(ordered, key=_ota_route_priority)
 
-    def _ota_stream_download_with_resume(url_list, out_path, expected_size=0, expect_zip=False, timeout=30, on_progress=None):
-        """通用可靠流式下载器：支持 HTTP Range 206 断点续传（单线路最多重试 3 次）、ZIP 魔数校验与实时字节回调。"""
+    class _OtaAutoPaused(Exception):
+        pass
+
+    def _ota_guard_auto_network():
+        if not persistent.ota_auto_download_episodes:
+            raise _OtaAutoPaused("自动下载已暂停")
+        if persistent.ota_wifi_only and not ota_is_on_wifi():
+            _ota_bump(auto_next="wifi")
+            raise _OtaAutoPaused("恢复 Wi-Fi 后继续下载")
+
+    def _ota_stream_download_with_resume(url_list, out_path, expected_size=0, expect_zip=False, expected_sha256="", timeout=30, on_progress=None, auto=False):
+        """通用可靠流式下载器：支持 HTTP Range 206 断点续传（单线路最多重试 3 次）、ZIP 魔数校验、可选 SHA-256 校验自动切线与实时字节回调。"""
         last_err = ""
         exp_sz = int(expected_size or 0)
+        exp_sha = str(expected_sha256 or "").strip().lower()
         for url in (url_list or []):
             label = _ota_mirror_label(url)
             for attempt in range(3):
+                if auto:
+                    _ota_guard_auto_network()
                 existing = 0
                 if os.path.isfile(out_path):
                     try:
@@ -599,6 +851,8 @@ init -1 python:
                     try:
                         with open(out_path, open_mode) as out_f:
                             while True:
+                                if auto:
+                                    _ota_guard_auto_network()
                                 chunk = resp.read(32768)
                                 if not chunk:
                                     break
@@ -606,6 +860,8 @@ init -1 python:
                                     checked_magic = True
                                     if not chunk.startswith(b"PK\x03\x04"):
                                         raise ValueError("线路返回了非 ZIP 响应内容")
+                                if exp_sz and done + len(chunk) > exp_sz:
+                                    raise ValueError("下载内容超过目录声明的大小")
                                 out_f.write(chunk)
                                 done += len(chunk)
                                 if eff_total < done and exp_sz <= 0:
@@ -622,9 +878,26 @@ init -1 python:
                         # 断流未下完，进入下一次 attempt 使用 Range 206 续传
                         last_err = f"{label}: 连接中断（{ota_format_size(done)}/{ota_format_size(exp_sz)}）"
                         continue
+                    if exp_sha:
+                        _vh = hashlib.sha256()
+                        with open(out_path, "rb") as _vf:
+                            for _vc in iter(lambda: _vf.read(65536), b""):
+                                _vh.update(_vc)
+                        if _vh.hexdigest().lower() != exp_sha:
+                            try:
+                                os.remove(out_path)
+                            except Exception:
+                                pass
+                            if resumed and attempt < 2:
+                                last_err = f"{label}: 断点残片版本不一致，正在重新完整拉取"
+                                continue
+                            last_err = f"{label}: 缓存版本校验不一致，已自动切换下一线路"
+                            break
                     if on_progress is not None:
                         on_progress(done, eff_total or done, label)
                     return done, label
+                except _OtaAutoPaused:
+                    raise
                 except urllib.error.HTTPError as herr:
                     if herr.code == 416 and existing > 0:
                         try:
@@ -655,9 +928,28 @@ init -1 python:
         raise RuntimeError(last_err or "所有下载线路均未响应")
 
     def ota_build_download_candidates(ep):
+        if _reading.catalog:
+            name = ep.get("url") or ""
+            if "/ota/v2/episodes/" in name and name.startswith("https://raw.githubusercontent.com/"):
+                suffix = "episodes/" + name.rsplit("/", 1)[-1]
+                return [url.rsplit("/", 1)[0] + "/" + suffix for url in ota_get_manifest_urls()]
+            return [name]
         return _ota_build_url_candidates(ep.get("url"), ep.get("fallback_urls"))
 
     def _ota_extract_zip_safely(zip_path, ep_id, expected_sha256=""):
+        if _reading.shelf:
+            meta = _reading.listings.get(ep_id)
+            if (_reading.blocked or not meta or ep_id in _reading.retired or
+                    expected_sha256 != meta.get("sha256") or _ota_episode_is_active(ep_id)):
+                raise ValueError("本集正在阅读或目录已经变动，稍后请重新检查。")
+            with open(zip_path, "rb") as source:
+                payload = source.read(meta["size_bytes"] + 1)
+            def preflight(data):
+                ota_validate_episode_runtime(ep_id, candidate=data)
+                if _reading.listings.get(ep_id) != meta or ep_id in _reading.retired:
+                    raise ValueError("内容版本已变化，稍后重试。")
+            ep_data = _reading.shelf.install(meta, payload, preflight)
+            return ota_episode_dir(ep_id), ep_data, expected_sha256, len(payload)
         # 1. SHA-256 完整性校验
         hasher = hashlib.sha256()
         total_size = 0
@@ -724,9 +1016,9 @@ init -1 python:
         return dest_dir, ep_data, actual_sha, total_size
 
     def _ota_register_installed(ep_id, ep_meta, ep_data, dest_dir, actual_sha, total_size):
-        installed = dict(persistent.installed_episodes or {})
-        prev = installed.get(ep_id) or {}
-        installed[ep_id] = {
+        existing_all = _ota_effective_installed_episodes()
+        prev = existing_all.get(ep_id) or {}
+        rec = {
             "id": ep_id,
             "season": ep_meta.get("season", ep_data.get("season", 2)),
             "episode": ep_meta.get("episode", ep_data.get("episode", 1)),
@@ -736,14 +1028,22 @@ init -1 python:
             "synopsis": ep_meta.get("synopsis", ep_data.get("synopsis", "")),
             "version": str(ep_meta.get("version", ep_data.get("version", "1.0.0"))),
             "release_date": ep_meta.get("release_date", ep_data.get("release_date", "")),
+            "month": ep_meta.get("month") or ep_data.get("month", ""),
+            "month_label": ep_meta.get("month_label") or ep_data.get("month_label", ""),
+            "story_date": ep_meta.get("story_date") or ep_data.get("story_date", ""),
+            "recap_lines": list(ep_meta.get("recap_lines") or ep_data.get("recap_lines") or []),
             "sha256": actual_sha,
             "size_bytes": total_size,
             "path": dest_dir,
             "watched": bool(prev.get("watched", False)),
             "installed_at": time.strftime("%Y-%m-%d %H:%M"),
         }
-        persistent.installed_episodes = installed
+        if _reading.shelf:
+            rec["script_sha256"] = _reading.listings[ep_id]["script_sha256"]
+        _ota_queue_or_apply_persistent(ep_rec=(ep_id, rec))
         _ota_invalidate_dir_size_cache(dest_dir)
+        if "ota_invalidate_episode_data_cache" in globals():
+            ota_invalidate_episode_data_cache(ep_id)
 
     def ota_install_local_zip(zip_path, ep_meta=None):
         """本地校验并安装剧集 .zip（供冒烟测试或离线包导入复用完整 OTA 安装链路）。"""
@@ -923,7 +1223,7 @@ init -1 python:
         """返回需要后台自动下载的新剧集或有更新剧集列表（跳过已看完且已清缓存的剧集）。"""
         pending = []
         for ep in ota_get_catalog():
-            if not ep.get("url"):
+            if ep.get("requires_upgrade") or ep.get("missing_assets") or not ep.get("url") or _ota_episode_is_active(ep.get("id")):
                 continue
             if (not ep.get("is_installed") and not ep.get("is_watched")) or ep.get("has_update"):
                 pending.append(ep)
@@ -939,6 +1239,7 @@ init -1 python:
         expected_size = int(ep.get("size_bytes") or 0)
         candidates = ota_build_download_candidates(ep)
         tmp_zip = os.path.join(ota_episodes_root(), f"{ep_id}.auto.download.zip")
+        paused = False
         try:
             def _on_prog(done, total, label):
                 pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
@@ -954,32 +1255,41 @@ init -1 python:
                 tmp_zip,
                 expected_size=expected_size,
                 expect_zip=True,
+                expected_sha256=expected_sha,
                 timeout=25,
                 on_progress=_on_prog,
+                auto=bool(_reading.catalog),
             )
+            if _ota_episode_is_active(ep_id):
+                return False
             dest_dir, ep_data, actual_sha, total_size = _ota_extract_zip_safely(
                 tmp_zip, ep_id, expected_sha256=expected_sha
             )
             _ota_register_installed(ep_id, ep, ep_data, dest_dir, actual_sha, total_size)
             _ota_bump(save_persistent=True, active_mirror=label, status=f"已自动下载《{ep_title}》")
             return True
+        except _OtaAutoPaused:
+            paused = True
+            raise
         finally:
-            if os.path.exists(tmp_zip):
+            if not paused and os.path.exists(tmp_zip):
                 try:
                     os.remove(tmp_zip)
                 except Exception:
                     pass
 
-    def ota_maybe_auto_download_episodes(sync_for_test=False):
+    def ota_maybe_auto_download_episodes(sync_for_test=False, only=None):
         """在满足开关与 Wi-Fi 条件时，后台静默按序自动下载待更新的新剧集。"""
         global _ota_auto_download_running
         if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
             return "disabled"
         pending = ota_get_pending_auto_download_episodes()
+        if only:
+            pending = [ep for ep in pending if ep.get("id") == only]
         if not pending:
             return "none"
         if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
-            _ota_bump(status=f"发现 {len(pending)} 集新剧情（连接 Wi-Fi 后将自动下载）")
+            _ota_bump(auto_next="wifi", status=f"发现 {len(pending)} 集新剧情（连接 Wi-Fi 后将自动下载）")
             return "waiting_wifi"
         if not ota_is_network_connected():
             return "offline"
@@ -1006,7 +1316,15 @@ init -1 python:
                     if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
                         break
                     if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
-                        break
+                        _ota_bump(
+                            save_persistent=True, downloading=False, downloading_ep_id=None,
+                            auto_next="wifi", step=0, progress=ok_cnt / float(len(pending)),
+                            status=f"已下载 {ok_cnt} 集，恢复 Wi-Fi 后继续下载",
+                        )
+                        return
+                    # 排队期间玩家可能已从别集连播到这一集。
+                    if _ota_episode_is_active(ep.get("id")):
+                        continue
                     _ota_bump(
                         downloading_ep_id=ep.get("id"),
                         downloaded_bytes=0,
@@ -1017,6 +1335,10 @@ init -1 python:
                     try:
                         if _ota_download_episode_sync(ep):
                             ok_cnt += 1
+                    except _OtaAutoPaused as exc:
+                        _ota_bump(save_persistent=True, downloading=False, downloading_ep_id=None,
+                                  step=0, progress=ok_cnt / float(len(pending)), status=str(exc))
+                        return
                     except Exception:
                         continue
                 _ota_bump(
@@ -1128,10 +1450,30 @@ init -1 python:
 
     def ota_launch_apk_installer(apk_path=None):
         """在 Android 上拉起系统安装器安装已下载校验的新版 APK（桌面端或拉起失败时安全提示路径）。"""
+        if not ota_apk_channel_matches():
+            renpy.notify("请通过原下载渠道更新，保留此版本的记录。")
+            return False
         path = str(apk_path or ota_snapshot().get("apk_downloaded_path") or "").strip()
         if not path or not os.path.isfile(path):
             renpy.notify("尚未找到已下载的新版安装包")
             return False
+        if _reading.catalog:
+            info = ota_get_apk_info()
+            try:
+                valid = (info["ready_install"] and info["has_update"] and path == info["downloaded_path"]
+                         and os.path.getsize(path) == info["size_bytes"])
+                if valid:
+                    check = hashlib.sha256()
+                    with open(path, "rb") as inp:
+                        for chunk in iter(lambda: inp.read(262144), b""):
+                            check.update(chunk)
+                    valid = check.hexdigest() == info["sha256"]
+            except OSError:
+                valid = False
+            if not valid:
+                _ota_bump(apk_ready_install=False)
+                renpy.notify("安装包已变动，请重新下载")
+                return False
         if not getattr(renpy, "android", False):
             renpy.notify(f"新版安装包已就绪：{path}")
             return True
@@ -1166,6 +1508,11 @@ init -1 python:
 
     def ota_download_apk_async(auto_triggered=False, sync_for_test=False):
         """在应用内后台下载新版 APK 并完成 SHA-256 校验，就绪后可一键拉起系统安装升级。"""
+        # 所有新版渠道都禁止自动下载程序。仅用户主动操作时再核对安装渠道。
+        if _reading.catalog and auto_triggered:
+            return "disabled"
+        if not ota_apk_channel_matches():
+            return "unsupported"
         info = ota_get_apk_info()
         if not info.get("has_update"):
             if not auto_triggered:
@@ -1186,7 +1533,7 @@ init -1 python:
         if ota_is_busy():
             return "busy"
 
-        candidates = _ota_build_url_candidates(info.get("direct_url"), info.get("mirrors"))
+        candidates = [info["direct_url"]] if _reading.catalog else _ota_build_url_candidates(info.get("direct_url"), info.get("mirrors"))
         if not candidates:
             return "no_url"
         expected_sha = str(info.get("sha256") or "").strip().lower()
@@ -1196,6 +1543,7 @@ init -1 python:
         tmp_apk = final_apk + ".downloading"
 
         def _apk_worker():
+            expected_bytes = int(float(info.get("size_mb") or 0) * 1024 * 1024)
             try:
                 _ota_bump(
                     step=3,
@@ -1203,53 +1551,44 @@ init -1 python:
                     downloading_ep_id="__apk_update__",
                     progress=0.05,
                     downloaded_bytes=0,
-                    total_bytes=int(info.get("size_mb") or 0) * 1024 * 1024,
+                    total_bytes=expected_bytes,
                     status=f"正在下载新版安装包 v{apk_ver}…",
                     error="",
                 )
-                downloaded = False
-                last_err = ""
-                for url in candidates:
-                    label = _ota_mirror_label(url)
+
+                def _on_apk_prog(done, total, label):
+                    eff_tot = total if total > 0 else (expected_bytes or done)
+                    pct = min(0.95, float(done) / float(eff_tot)) if eff_tot > 0 else 0.5
+                    _ota_bump(
+                        active_mirror=label,
+                        downloaded_bytes=done,
+                        total_bytes=eff_tot,
+                        progress=pct,
+                        status=f"正在下载新版安装包 v{apk_ver}：{int(pct * 100)}%（{label}）",
+                    )
+
+                # APK 本质为 ZIP 容器（PK\x03\x04 头），直接复用支持 HTTP Range 206 断点续传与 HTML 拦截的流式下载器
+                _done, _used_lbl = _ota_stream_download_with_resume(
+                    candidates,
+                    tmp_apk,
+                    expected_size=info.get("size_bytes", 0),
+                    expect_zip=True,
+                    expected_sha256=expected_sha,
+                    timeout=35,
+                    on_progress=_on_apk_prog,
+                )
+                h = hashlib.sha256()
+                with open(tmp_apk, "rb") as vf:
+                    for chunk in iter(lambda: vf.read(65536), b""):
+                        h.update(chunk)
+                actual_sha = h.hexdigest().lower()
+                if expected_sha and actual_sha != expected_sha:
                     try:
-                        resp = _ota_urlopen(url, timeout=30)
-                        try:
-                            total = int(resp.headers.get("Content-Length") or 0)
-                            done = 0
-                            h = hashlib.sha256()
-                            last_rep = 0.0
-                            with open(tmp_apk, "wb") as out_f:
-                                while True:
-                                    chunk = resp.read(65536)
-                                    if not chunk:
-                                        break
-                                    out_f.write(chunk)
-                                    h.update(chunk)
-                                    done += len(chunk)
-                                    now = time.time()
-                                    if now - last_rep >= 0.15 or (total > 0 and done >= total):
-                                        last_rep = now
-                                        pct = min(0.95, float(done) / float(total)) if total > 0 else 0.5
-                                        _ota_bump(
-                                            active_mirror=label,
-                                            downloaded_bytes=done,
-                                            total_bytes=total if total > 0 else done,
-                                            progress=pct,
-                                            status=f"正在下载新版安装包 v{apk_ver}：{int(pct * 100)}%（{label}）",
-                                        )
-                        finally:
-                            resp.close()
-                        actual_sha = h.hexdigest().lower()
-                        if expected_sha and actual_sha != expected_sha:
-                            raise ValueError("新版安装包完整性校验未通过")
-                        os.replace(tmp_apk, final_apk)
-                        downloaded = True
-                        break
-                    except Exception as exc:
-                        _ota_note_mirror_failure(url, exc)
-                        last_err = f"{label}: {exc}"
-                if not downloaded:
-                    raise RuntimeError(last_err or "新版安装包下载失败")
+                        os.remove(tmp_apk)
+                    except Exception:
+                        pass
+                    raise ValueError("新版安装包完整性校验未通过")
+                os.replace(tmp_apk, final_apk)
                 _ota_bump(
                     step=4,
                     downloading=False,
@@ -1267,11 +1606,11 @@ init -1 python:
                     downloading=False,
                     downloading_ep_id=None,
                     progress=0.0,
-                    status="新版安装包下载未完成，可重试或使用浏览器下载",
+                    status="新版安装包下载未完成，已保留断点可重试或使用浏览器下载",
                     error=str(exc),
                 )
             finally:
-                if os.path.exists(tmp_apk):
+                if os.path.isfile(final_apk) and os.path.exists(tmp_apk):
                     try:
                         os.remove(tmp_apk)
                     except Exception:
@@ -1283,26 +1622,46 @@ init -1 python:
         threading.Thread(target=_apk_worker, name="shiomi-ota-apkdl", daemon=True).start()
         return f"started:{apk_ver}"
 
-    def ota_maybe_auto_sync_all():
-        """清单同步后统一自动拉取调度：热补丁优先（免重装）→ 新剧集 → 新版 APK，全程受自动更新与仅 Wi-Fi 开关约束。"""
+    def ota_maybe_auto_sync_all(start_at="hotpatch"):
+        """一次只启动一项。任务结束后由主线程定时器接续，避免下载互相抢占。"""
+        with _ota_lock:
+            ota_state["auto_next"] = None
         if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
             return "disabled"
-        hp_res = ota_maybe_auto_download_hotpatch()
-        if str(hp_res).startswith("started"):
-            return f"hotpatch:{hp_res}"
-        ep_res = ota_maybe_auto_download_episodes()
-        if str(ep_res).startswith("started"):
-            return f"episodes:{ep_res}"
-        apk_res = ota_download_apk_async(auto_triggered=True)
-        if str(apk_res).startswith("started"):
-            return f"apk:{apk_res}"
-        return f"idle:{hp_res}/{ep_res}/{apk_res}"
+        tasks = (
+            ("hotpatch", ota_maybe_auto_download_hotpatch, "episodes"),
+            ("episodes", ota_maybe_auto_download_episodes, "apk"),
+            ("apk", lambda: ota_download_apk_async(auto_triggered=True), None),
+        )
+        if _reading.catalog:
+            # 新版只静默补全阅读内容。应用更新须由读者主动发起。
+            tasks = (("episodes", ota_maybe_auto_download_episodes, None),)
+            start_at = "episodes"
+        results = []
+        for name, run_task, next_task in tasks:
+            if not results and name != start_at:
+                continue
+            result = str(run_task())
+            results.append(result)
+            if result.startswith("started"):
+                with _ota_lock:
+                    # 子线程可能已在两集之间失去 Wi-Fi，应先补完剩余剧集。
+                    if ota_state.get("auto_next") != "wifi":
+                        ota_state["auto_next"] = next_task
+                return f"{name}:{result}"
+        if "waiting_wifi" in results:
+            with _ota_lock:
+                ota_state["auto_next"] = "wifi"
+        return "idle:" + "/".join(results)
 
     def _ota_apply_manifest(manifest, mirror_label):
         global _ota_last_check_ok_ts, _ota_fail_backoff_sec
+        if _reading.catalog:
+            _reading.accept_catalog(renpy, manifest)
+        else:
+            manifest = _ota_merge_month_indexes(manifest)
         _ota_last_check_ok_ts = time.time()
         _ota_fail_backoff_sec = 15.0
-        manifest = _ota_merge_month_indexes(manifest)
         latest_apk = str(manifest.get("latest_apk_version") or "").strip()
         apk_newer = bool(latest_apk and ota_version_gt(latest_apk, config.version))
         apk_size_mb = int(manifest.get("latest_apk_size_mb") or 240)
@@ -1315,8 +1674,11 @@ init -1 python:
         hp_base = cur_hp_ver if (cur_hp_ver and ota_version_gt(cur_hp_ver, config.version)) else config.version
         is_blacklisted = bool(failed_hp_ver and hp_ver and not ota_version_gt(hp_ver, failed_hp_ver))
         hp_avail = bool(ota_hotpatch_supported() and hp_info and hp_ver and hp_info.get("url") and ota_version_gt(hp_ver, hp_base) and not is_blacklisted)
-        persistent.ota_latest_manifest = manifest
-        persistent.ota_last_check = time.strftime("%Y-%m-%d %H:%M")
+        sync_time = time.strftime("%Y-%m-%d %H:%M")
+        sync_fields = {"ota_latest_manifest": manifest, "ota_last_check": sync_time}
+        if _reading.catalog:
+            sync_fields["reader_last_sync"] = sync_time
+        _ota_queue_or_apply_persistent(fields=sync_fields)
         _ota_invalidate_dir_size_cache()
         eps = [e for e in (manifest.get("episodes") or []) if isinstance(e, _py_builtins.dict) and not e.get("revoked")]
         _ota_bump(
@@ -1326,6 +1688,7 @@ init -1 python:
             progress=1.0,
             manifest=manifest,
             source_mirror=mirror_label,
+            offline=False,
             active_mirror=mirror_label,
             apk_update_available=apk_newer,
             latest_apk_version=latest_apk,
@@ -1348,6 +1711,12 @@ init -1 python:
                 pass
 
     def ota_check_updates_async(silent=False):
+        if _reading.blocked:
+            return
+        if _reading.catalog and not ota_is_network_connected():
+            _reading.last_synced = False
+            _ota_bump(offline=True, status="当前离线，已保留上次可用的内容", checking=False)
+            return
         if ota_is_busy():
             return
         _ota_bump(
@@ -1389,10 +1758,11 @@ init -1 python:
                     _ota_apply_manifest(manifest, label)
                     return
                 except Exception as exc:
-                    errors.append(f"{label}连接超时")
+                    errors.append(f"{label}目录不可用" if isinstance(exc, ValueError) else f"{label}连接失败")
                     continue
 
             global _ota_last_check_fail_ts, _ota_fail_backoff_sec
+            _reading.last_synced = False
             _ota_last_check_fail_ts = time.time()
             _ota_fail_backoff_sec = min(120.0, max(15.0, float(_ota_fail_backoff_sec or 15.0) * 2.0))
             if silent:
@@ -1400,8 +1770,8 @@ init -1 python:
                     step=0,
                     checking=False,
                     progress=0.0,
-                    status="离线模式：已加载本地剧集目录（恢复联网后自动重试）",
-                    error="",
+                    status="本次未能同步。仍可阅读已保存在本机的故事。",
+                    error="未能取得新版目录" if _reading.catalog else "",
                 )
             else:
                 _ota_bump(
@@ -1425,9 +1795,28 @@ init -1 python:
             return
         ota_check_updates_async(silent=True)
 
+    def ota_ui_call(callback, *args):
+        # Ren’Py 会把非空返回值当作本次阅读交互的结果。后台状态只供内部调度使用。
+        callback(*args)
+
+    def ota_progress_clock():
+        # 主菜单会抑制普通叠层。使用引擎主线程的定期回调，切页和连续点击不会重置等待。
+        if not _reading.db or _reading.blocked:
+            return
+        now = time.monotonic()
+        if now < _reading.next_tick:
+            return
+        _reading.next_tick = now + 5.0
+        check_music_sleep_timer()
+        ota_lifecycle_tick(now_mono=now)
+
+    if ota_progress_clock not in config.periodic_callbacks:
+        config.periodic_callbacks.append(ota_progress_clock)
+
     def ota_lifecycle_tick(now_mono=None, now_wall=None):
-        """由全局常驻叠层每 5 秒调用：检测断网恢复、应用从后台返回前台及失败退避重检，自动拉取最新更新。"""
+        """由主线程每 5 秒调用：安全落盘后台 persistent 队列，并检测断网恢复、回前台及失败退避重检。"""
         global _ota_last_tick_mono, _ota_last_net_online
+        ota_flush_pending_persistent()
         if os.environ.get("SHIOMI_SKIP_AUTO_OTA") == "1":
             return None
         cur_mono = float(now_mono) if now_mono is not None else time.monotonic()
@@ -1438,6 +1827,10 @@ init -1 python:
         online = ota_is_network_connected()
         prev_online = _ota_last_net_online
         _ota_last_net_online = online
+        if _reading.catalog and prev_online != online:
+            _ota_bump(offline=not online)
+            if not online:
+                _reading.last_synced = False
 
         if not online or ota_is_busy():
             return None
@@ -1459,9 +1852,32 @@ init -1 python:
                 ota_check_updates_async(silent=True)
                 return "retry_after_fail"
 
+        # 手机从蜂窝网络切换到 Wi-Fi 时，连接状态可能始终为在线。
+        with _ota_lock:
+            pending = ota_state.get("auto_next")
+        if pending:
+            if not persistent.ota_auto_download_episodes:
+                with _ota_lock:
+                    ota_state["auto_next"] = None
+            elif pending != "wifi" or not persistent.ota_wifi_only or ota_is_on_wifi():
+                ota_maybe_auto_sync_all("hotpatch" if pending == "wifi" else pending)
+                return "auto_resume"
+        # 长时间停在书架或阅读中也能发现新集，失败时沿用上面的重试冷却。
+        if (_reading.catalog and _ota_last_check_ok_ts > 0
+                and _ota_last_check_fail_ts <= _ota_last_check_ok_ts
+                and cur_wall - _ota_last_check_ok_ts >= 1800.0):
+            ota_check_updates_async(silent=True)
+            return "refresh"
         return None
 
     def ota_download_episode_async(ep):
+        if _reading.blocked or (ep and (_ota_episode_is_active(ep.get("id")) or ep.get("requires_upgrade") or ep.get("revoked"))):
+            return
+        if _reading.shelf and ep:
+            latest = _reading.listings.get(ep.get("id"))
+            if not latest or latest.get("sha256") != ep.get("sha256") or latest.get("revoked"):
+                renpy.notify("剧集目录已更新，请重新选择。")
+                return
         if ota_is_busy():
             return
         ep_id = ep.get("id")
@@ -1488,94 +1904,44 @@ init -1 python:
             status=f"准备下载《{ep_title}》…",
         )
 
-        def _download_single_stream(url_list, out_path, base_done, grand_total, part_sha="", part_tag=""):
-            """支持弱网 HTTP Range 206 断点续传（响应 206 追加续传，响应 200 从头重写，响应 416 重置后重试）。"""
-            last_errs = []
-            for url in url_list:
-                label = _ota_mirror_label(url)
-                for _attempt in range(2):
-                    existing = 0
-                    if os.path.isfile(out_path):
-                        try:
-                            existing = os.path.getsize(out_path)
-                        except Exception:
-                            existing = 0
-                    extra_headers = {"Range": f"bytes={existing}-"} if existing > 0 else None
-                    try:
-                        resp = _ota_urlopen(url, timeout=18, extra_headers=extra_headers)
-                        status_code = getattr(resp, "status", None)
-                        if status_code is None and hasattr(resp, "getcode"):
-                            status_code = resp.getcode()
-                        status_code = int(status_code or 200)
+        def _download_single_stream(url_list, out_path, base_done, grand_total, part_sha="", part_tag="", expect_zip_head=False):
+            """统一复用可靠流式断点续传下载器（支持 HTTP Range 206、ZIP 头拦截与失效镜像降权）。"""
+            def _on_stream_prog(part_done, part_total, label):
+                cur_done = base_done + part_done
+                eff_total = grand_total or (base_done + part_total) or cur_done
+                pct = min(0.95, float(cur_done) / float(eff_total)) if eff_total > 0 else 0.5
+                pct_int = int(pct * 100)
+                _ota_bump(
+                    step=3,
+                    progress=pct,
+                    downloaded_bytes=cur_done,
+                    total_bytes=eff_total,
+                    active_mirror=label,
+                    status=f"正在下载{part_tag}：{pct_int}% · {ota_format_size(cur_done)} / {ota_format_size(eff_total)} · 线路：{label}",
+                )
 
-                        resumed = (status_code == 206 and existing > 0)
-                        part_hasher = hashlib.sha256()
-                        part_done = 0
-                        if resumed:
-                            with open(out_path, "rb") as prev_f:
-                                while True:
-                                    b = prev_f.read(65536)
-                                    if not b:
-                                        break
-                                    part_hasher.update(b)
-                            part_done = existing
-                        open_mode = "ab" if resumed else "wb"
-                        last_report = 0.0
+            part_done, label = _ota_stream_download_with_resume(
+                url_list,
+                out_path,
+                expected_size=(grand_total if not part_tag else 0),
+                expect_zip=expect_zip_head,
+                expected_sha256=(expected_sha if not part_tag else part_sha),
+                timeout=22,
+                on_progress=_on_stream_prog,
+            )
+            if part_sha:
+                part_hasher = hashlib.sha256()
+                with open(out_path, "rb") as vf:
+                    for b in iter(lambda: vf.read(65536), b""):
+                        part_hasher.update(b)
+                if part_hasher.hexdigest().lower() != str(part_sha).strip().lower():
+                    if os.path.exists(out_path):
                         try:
-                            hdr_len = resp.headers.get("Content-Length")
-                            stream_rem = int(hdr_len) if (hdr_len and hdr_len.isdigit()) else 0
-                            stream_total = (existing + stream_rem) if resumed else stream_rem
-                            eff_total = grand_total or (base_done + stream_total)
-                            with open(out_path, open_mode) as out_f:
-                                while True:
-                                    chunk = resp.read(16384)
-                                    if not chunk:
-                                        break
-                                    out_f.write(chunk)
-                                    part_hasher.update(chunk)
-                                    part_done += len(chunk)
-                                    cur_done = base_done + part_done
-                                    now = time.time()
-                                    if now - last_report >= 0.08 or (eff_total > 0 and cur_done >= eff_total):
-                                        last_report = now
-                                        pct = min(0.95, float(cur_done) / float(eff_total)) if eff_total > 0 else 0.5
-                                        pct_int = int(pct * 100)
-                                        resume_hint = "（断点续传）" if resumed else ""
-                                        _ota_bump(
-                                            step=3,
-                                            progress=pct,
-                                            downloaded_bytes=cur_done,
-                                            total_bytes=eff_total or cur_done,
-                                            active_mirror=label,
-                                            status=f"正在下载{part_tag}{resume_hint}：{pct_int}% · {ota_format_size(cur_done)} / {ota_format_size(eff_total or cur_done)} · 线路：{label}",
-                                        )
-                        finally:
-                            resp.close()
-                        if part_sha and part_hasher.hexdigest().lower() != str(part_sha).strip().lower():
-                            if os.path.exists(out_path):
-                                try:
-                                    os.remove(out_path)
-                                except Exception:
-                                    pass
-                            raise ValueError("分卷完整性校验未通过")
-                        return part_done, label
-                    except urllib.error.HTTPError as herr:
-                        if herr.code == 416 and existing > 0 and _attempt == 0:
-                            try:
-                                os.remove(out_path)
-                            except Exception:
-                                pass
-                            continue
-                        last_errs.append(f"{label} HTTP {herr.code}")
-                        break
-                    except ValueError as verr:
-                        last_errs.append(str(verr))
-                        break
-                    except Exception:
-                        # 保留已有部分文件，供下一条线路通过 Range 206 续传
-                        last_errs.append(f"{label}未响应")
-                        break
-            raise RuntimeError(" | ".join(last_errs[:2]) or "下载线路均未响应")
+                            os.remove(out_path)
+                        except Exception:
+                            pass
+                    raise ValueError("分卷完整性校验未通过")
+            return part_done, label
 
         def _worker():
             tmp_zip = os.path.join(ota_episodes_root(), f"{ep_id}.download.zip")
@@ -1600,7 +1966,7 @@ init -1 python:
                             with open(p_path, "rb") as pf:
                                 shutil.copyfileobj(pf, merged_f, 65536)
                 else:
-                    _, used_label = _download_single_stream(candidates, tmp_zip, 0, declared_size)
+                    _, used_label = _download_single_stream(candidates, tmp_zip, 0, declared_size, expect_zip_head=True)
 
                 _ota_bump(
                     step=3,
@@ -1661,41 +2027,25 @@ init -1 python:
         t.start()
 
     def ota_poll_ui_tick():
-        """由 Screen timer 在主线程高频轮询，状态变更或正在传输时保证进度条丝滑刷新。"""
-        global _ota_last_ui_rev, _ota_pending_persist_save, _ota_pending_hotpatch_meta, _ota_hotpatch_installed_this_session
-        need_save = False
+        """由 Screen timer 在主线程高频轮询，状态变更或正在传输时保证进度条丝滑刷新并安全落盘队列。"""
+        global _ota_last_ui_rev
+        ota_flush_pending_persistent()
         changed = False
         busy = False
-        pending_hp = None
         with _ota_lock:
             busy = bool(ota_state["checking"] or ota_state["downloading"])
             if ota_state["rev"] != _ota_last_ui_rev:
                 _ota_last_ui_rev = ota_state["rev"]
                 changed = True
-            if _ota_pending_hotpatch_meta is not None:
-                pending_hp = _ota_pending_hotpatch_meta
-                _ota_pending_hotpatch_meta = None
-                need_save = True
-            if _ota_pending_persist_save:
-                _ota_pending_persist_save = False
-                need_save = True
-        if pending_hp is not None:
-            hp_files, hp_ver_applied = pending_hp
-            persistent.hotpatch_installed_files = list(hp_files)
-            persistent.hotpatch_version = str(hp_ver_applied or "")
-            persistent.hotpatch_pending_verify = True
-            persistent.hotpatch_boot_attempts = 0
-            _ota_hotpatch_installed_this_session = True
-        if need_save:
-            try:
-                renpy.save_persistent()
-            except Exception:
-                pass
         if changed or busy:
             renpy.restart_interaction()
 
     def ota_get_installed_info(ep_id):
-        installed = persistent.installed_episodes or {}
+        if _reading.shelf:
+            return _reading.installed(ep_id)
+        if ep_id in _reading.retired:
+            return None
+        installed = _ota_effective_installed_episodes()
         info = installed.get(ep_id)
         if not info:
             return None
@@ -1706,8 +2056,9 @@ init -1 python:
 
     def ota_is_episode_watched(ep_id):
         """判断剧集是否已看完（与本地磁盘缓存文件彻底解耦，清理已看缓存后永久保持已看）。"""
-        installed = persistent.installed_episodes if isinstance(persistent.installed_episodes, _py_builtins.dict) else {}
-        rec = installed.get(ep_id)
+        if _reading.db:
+            return bool(_reading.db.data["episodes"].get(ep_id, {}).get("completed"))
+        rec = _ota_effective_installed_episodes().get(ep_id)
         if isinstance(rec, _py_builtins.dict) and rec.get("watched"):
             return True
         prog = persistent.ota_progress if isinstance(persistent.ota_progress, _py_builtins.dict) else {}
@@ -1716,10 +2067,12 @@ init -1 python:
             return True
         return False
 
-    def ota_get_catalog():
+    def ota_get_catalog(include_retired=False):
         """合并云端目录、离线缓存目录与本地已安装剧集，自动隐藏已撤回（revoked）剧集并按周次/集号递增排序。"""
         snap = ota_snapshot()
-        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
+        manifest = snap.get("manifest") or _ota_effective_cached_manifest() or {}
+        if _reading.catalog:
+            manifest = _reading.catalog
         by_id = {}
         order = []
         revoked_ids = set()
@@ -1730,14 +2083,19 @@ init -1 python:
             eid = ep.get("id")
             if not eid:
                 continue
-            if ep.get("revoked"):
+            if ep.get("revoked") or eid in _reading.retired:
                 revoked_ids.add(eid)
-                continue
+                if not include_retired:
+                    continue
+                ep = dict(ep, revoked=True)
             by_id[eid] = dict(ep)
             order.append(eid)
 
-        for eid, info in (persistent.installed_episodes or {}).items():
-            if eid in revoked_ids:
+        legacy_local = {} if _reading.catalog else _ota_effective_installed_episodes()
+        for eid, info in legacy_local.items():
+            if eid in revoked_ids or eid in _reading.retired:
+                continue
+            if _reading.catalog and eid not in by_id:
                 continue
             if not isinstance(info, _py_builtins.dict):
                 continue
@@ -1756,13 +2114,27 @@ init -1 python:
             is_inst = bool(inst)
             is_watched = ota_is_episode_watched(eid)
             ep["is_installed"] = is_inst
+            if _reading.shelf:
+                ep["missing_assets"] = [key for key in ep.get("depends", ()) if key not in _reading.media["art"]]
             ep["is_watched"] = is_watched
+            if _reading.db:
+                ep["legacy_replay"] = bool(_reading.db.data["episodes"].get(eid, {}).get("legacy_replay"))
             ep["was_cleaned"] = bool(is_watched and not is_inst)
+            ep["builtin"] = bool(inst and inst.get("builtin"))
+            ep["requires_upgrade"] = int(ep.get("min_reader", 1)) > _reader_content.READER
             ep["installed_version"] = inst.get("version", "") if inst else ""
             remote_ver = str(ep.get("version") or "1.0.0")
-            ep["has_update"] = bool(inst and ota_version_gt(remote_ver, inst.get("version", "0.0.0")))
+            if _reading.shelf:
+                ep["has_update"] = bool(inst and not ep["requires_upgrade"] and
+                                        ep.get("script_sha256") != inst.get("script_sha256"))
+            else:
+                ep["has_update"] = bool(inst and ota_version_gt(remote_ver, inst.get("version", "0.0.0")))
             items.append(ep)
-        items.sort(key=_ota_episode_sort_key)
+        if manifest.get("story_order"):
+            ranks = {key:n for n,key in enumerate(manifest["story_order"])}
+            items.sort(key=lambda item: ranks.get(item["id"], len(ranks)))
+        else:
+            items.sort(key=_ota_episode_sort_key)
         return items
 
     def ota_get_next_episode(ep_id):
@@ -1770,11 +2142,15 @@ init -1 python:
         cur_id = str(ep_id or "").strip()
         if not cur_id:
             return None
-        cat = ota_get_catalog()
+        cat = [e for e in ota_get_catalog(include_retired=True) if e.get("kind", "story") == "story"]
         for idx, ep in enumerate(cat):
             if ep.get("id") == cur_id:
                 if idx + 1 < len(cat):
-                    return cat[idx + 1]
+                    nxt = cat[idx + 1]
+                    if nxt.get("revoked") or nxt.get("requires_upgrade"):
+                        return None
+                    nxt["has_checkpoint"] = ota_get_episode_checkpoint(nxt["id"]) is not None
+                    return nxt
                 return None
         return None
 
@@ -1784,9 +2160,13 @@ init -1 python:
             return "skipped"
         if not bool(getattr(persistent, "ota_auto_download_episodes", True)):
             return "disabled"
+        if reader_previewing():
+            return "skipped"
         nxt = ota_get_next_episode(ep_id)
-        if not nxt or nxt.get("is_installed") or not nxt.get("url"):
+        if not nxt or nxt.get("is_installed") or not nxt.get("url") or nxt.get("missing_assets"):
             return "none"
+        if _reading.shelf:
+            return ota_maybe_auto_download_episodes(only=nxt["id"])
         if bool(getattr(persistent, "ota_wifi_only", True)) and not ota_is_on_wifi():
             return "waiting_wifi"
         if not ota_is_network_connected() or ota_is_busy():
@@ -1796,23 +2176,28 @@ init -1 python:
 
     def ota_update_badge_count():
         snap = ota_snapshot()
-        count = 1 if snap.get("apk_update_available") else 0
+        count = 1 if ota_apk_channel_matches() and snap.get("apk_update_available") else 0
         for ep in ota_get_catalog():
+            if ep.get("requires_upgrade") or ep.get("revoked"):
+                continue
             if (not ep.get("is_installed") and not ep.get("is_watched")) or ep.get("has_update"):
                 count += 1
         return count
 
     def ota_mark_episode_watched(ep_id):
+        if _reading.db and not _reading.db.data["episodes"].get(ep_id, {}).get("completed"):
+            return
+        if not ep_id or reader_previewing() or _reading.blocked:
+            return
         installed = dict(persistent.installed_episodes or {})
-        if ep_id in installed:
-            rec = dict(installed[ep_id])
-            rec["watched"] = True
-            installed[ep_id] = rec
-            persistent.installed_episodes = installed
-            try:
-                renpy.save_persistent()
-            except Exception:
-                pass
+        rec = dict(installed.get(ep_id) or {"id": ep_id})
+        rec["watched"] = True
+        installed[ep_id] = rec
+        persistent.installed_episodes = installed
+        try:
+            renpy.save_persistent()
+        except Exception:
+            pass
 
     ## -----------------------------------------------------------------------
     ## 汐见书阁 · 考研陪伴日签（温柔克制、不内卷、一键开关）
@@ -1921,7 +2306,9 @@ init -1 python:
 
     def ota_hotpatch_supported():
         """仅在 Android 且 ANDROID_PUBLIC 可用时启用脚本/界面热补丁；桌面端禁用以避免 game/ 子目录双份脚本扫描冲突。"""
-        return bool(getattr(renpy, "android", False) and os.environ.get("ANDROID_PUBLIC"))
+        # 1.1 起只接受内容包。旧分支仅保留给历史构建的兼容回归。
+        return bool(str(config.version or "").startswith("1.0.") and getattr(renpy, "android", False)
+                    and os.environ.get("ANDROID_PUBLIC"))
 
     def ota_get_hotpatch_dir():
         """返回第 2 层热补丁覆盖目录：Android 为 ANDROID_PUBLIC/game/；桌面端不再写入 game/_hotpatch/。"""
@@ -2090,12 +2477,10 @@ init -1 python:
         return None
 
     def ota_hotpatch_boot_guard():
-        """防变砖与跨版本清理保险：桌面端自动清理遗留 _hotpatch；包体版本高于残留补丁时清理；连续启动失败则回滚。"""
+        """防变砖与跨版本清理保险：桌面端自动隔离遗留 _hotpatch；包体版本高于残留补丁时清理；连续启动失败则回滚。"""
         try:
             if not ota_hotpatch_supported():
-                legacy_desktop_hp = os.path.join(config.basedir, "game", "_hotpatch")
-                if os.path.isdir(legacy_desktop_hp):
-                    shutil.rmtree(legacy_desktop_hp, ignore_errors=True)
+                _shiomi_quarantine_desktop_patch()
                 if getattr(persistent, "hotpatch_version", "") or getattr(persistent, "hotpatch_pending_verify", False):
                     persistent.hotpatch_version = ""
                     persistent.hotpatch_installed_files = []
@@ -2417,31 +2802,103 @@ init -1 python:
         return None
 
     def ota_export_saves_backup():
-        """将 config.savedir 中的 *.save 与 persistent 打包为 shiomi_saves_backup.zip 便于换机迁移。"""
+        """先验证临时包，再整体替换导出文件。失败时保留旧备份。"""
+        import tempfile
+        if _reading.blocked or _reading.pending:
+            renpy.notify("原记录正在保护中，请先处理进度提示。")
+            return
         try:
-            try:
-                renpy.save_persistent()
-            except Exception:
-                pass
+            renpy.save_persistent()
             out_dir = ota_get_public_dir()
             zip_path = os.path.join(out_dir, "shiomi_saves_backup.zip")
-            savedir = config.savedir
-            count = 0
-            with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-                if os.path.isdir(savedir):
-                    for fn in sorted(os.listdir(savedir)):
-                        if fn == "persistent" or fn.endswith(".save"):
-                            full = os.path.join(savedir, fn)
-                            if os.path.isfile(full):
-                                zf.write(full, arcname=fn)
-                                count += 1
-            renpy.notify(f"存档已备份至：{zip_path}（共 {count} 个文件）")
+            if _reading.db and _reader_book.Ledger(config.savedir).data != _reading.db.data:
+                raise ValueError("阅读记录未写完")
+            files = [f for f in _reader_book.player_files(config.savedir)
+                     if f.name not in ("persistent.new", "_reload-1-LT1.save")]
+            with tempfile.TemporaryDirectory(dir=out_dir, prefix=".export-") as tmp:
+                draft = os.path.join(tmp, "reader.zip")
+                with zipfile.ZipFile(draft, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                    for path in files:
+                        zf.write(path, arcname=path.name)
+                with zipfile.ZipFile(draft) as zf:
+                    if zf.testzip() or "persistent" not in zf.namelist():
+                        raise ValueError("未取得完整存档")
+                with open(draft, "rb+") as pending:
+                    os.fsync(pending.fileno())
+                os.replace(draft, zip_path)
+            renpy.notify("备份已导出，已包含阅读位置、收藏和存档。")
         except Exception as exc:
             renpy.notify(f"导出存档备份失败：{exc}")
         return None
 
+    def reader_backup_time():
+        path = os.path.join(ota_get_public_dir(), "shiomi_saves_backup.zip")
+        try:
+            if not os.path.getsize(path):
+                return ""
+            return time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(path)))
+        except OSError:
+            return ""
+
+    def reader_request_restore():
+        # 只在玩家按下恢复时读取压缩包，避免渲染设置页时反复读档。
+        if not reader_backup_time():
+            renpy.notify("尚未找到备份。")
+            return
+        summary = reader_backup_message()
+        if not summary:
+            renpy.notify("无法验证这份备份。请检查文件是否完整、应用版本是否匹配，当前记录已保留。")
+            return
+        renpy.run(Confirm(summary, Function(ota_import_saves_backup)))
+
+    def reader_backup_position(book, catalog):
+        plan = _reader_book.decide(book, catalog)
+        item = plan.get("checkpoint") or {}
+        if plan.get("id"):
+            at = reader_number(plan["id"])
+            if item.get("branch_path"):
+                detail = None
+                eid = plan["id"]
+                pin = item.get("content_revision")
+                if eid not in _reading.retired and (not pin or pin == reader_content_id(eid)):
+                    _, episode = _ota_get_cached_episode(eid)
+                    detail = _reader_content.branch_sentence(episode, item["branch_path"])
+                at += ("  ·  分支 %s  ·  第 %d 句" % detail) if detail else "  ·  分支位置待核对"
+            elif item.get("idx") and item.get("total"):
+                at += "   %d / %d" % (int(item["idx"]), int(item["total"]))
+        elif plan.get("main"):
+            at = reader_short(plan["main"].get("chapter") or reader_caption(plan)[0], 17)
+        else:
+            at = reader_caption(plan)[0]
+        return at.replace("[", "［").replace("{", "｛")
+
+    def reader_backup_message():
+        try:
+            with zipfile.ZipFile(os.path.join(ota_get_public_dir(), "shiomi_saves_backup.zip")) as zf:
+                names = zf.namelist()
+                if "persistent" not in names or len(names) != len(set(names)) or zf.testzip():
+                    return None
+                rows = [_reader_book.parse(zf.read(n)) for n in _reader_book.FILES if n in names]
+                if rows:
+                    data = max(rows, key=lambda r:r["revision"])
+                    catalog = ota_get_catalog(include_retired=True)
+                    current = reader_backup_position(_reading.db.data, catalog)
+                    incoming = reader_backup_position(data, catalog)
+                    if current == incoming:
+                        compare = "本机和备份指向同一段故事\n" + current
+                    else:
+                        compare = "本机　%s\n备份　%s" % (current, incoming)
+                    return compare + "\n\n要恢复这份备份吗？\n会先保留本机副本，已有收藏不变。"
+        except Exception:
+            return None
+        return "这份旧备份未记录可预览的位置。导入前会先校验并备份当前进度。继续吗？"
+
     def ota_import_saves_backup():
         """从 shiomi_saves_backup.zip 预检并安全恢复 *.save 与 persistent，验证通过后原子替换并同步内存状态。"""
+        import tempfile
+        if _reading.blocked or _reading.pending or (_reading.db and (not store.main_menu or ota_is_busy())):
+            renpy.notify("请在主界面等待下载完成后再恢复进度。")
+            return
         staging_dir = None
         try:
             out_dir = ota_get_public_dir()
@@ -2452,9 +2909,7 @@ init -1 python:
             savedir = config.savedir
             os.makedirs(savedir, exist_ok=True)
             savedir_real = os.path.realpath(savedir)
-            staging_dir = os.path.join(savedir, ".ota_backup_restore_staging")
-            shutil.rmtree(staging_dir, ignore_errors=True)
-            os.makedirs(staging_dir, exist_ok=True)
+            staging_dir = tempfile.mkdtemp(dir=savedir, prefix=".reader-import-")
             staging_real = os.path.realpath(staging_dir)
 
             staged_files = []
@@ -2463,8 +2918,10 @@ init -1 python:
                     if member.is_dir():
                         continue
                     bn = os.path.basename(member.filename)
-                    if not (bn == "persistent" or bn.endswith(".save")):
+                    if not (bn == "persistent" or bn in _reader_book.FILES or bn.endswith(".save")):
                         continue
+                    if bn != member.filename or "\\" in bn or any(n == bn for n, _, _ in staged_files):
+                        raise ValueError("备份中有重复或非法文件名")
                     norm = os.path.normpath(bn)
                     if norm.startswith("..") or os.path.isabs(norm):
                         continue
@@ -2496,16 +2953,33 @@ init -1 python:
                 elif norm.endswith(".save"):
                     if not zipfile.is_zipfile(staged_target):
                         errors.append(f"{norm} 不是有效的存档文件")
+                    else:
+                        with zipfile.ZipFile(staged_target) as slot:
+                            if "log" not in slot.namelist() or slot.testzip():
+                                errors.append(f"{norm} 缺少可用现场")
 
             if errors:
                 renpy.notify("备份预检失败，已保留原存档：" + "；".join(errors[:2]))
                 return None
 
-            # 2) 预检全部通过后再原子替换磁盘文件
-            restored = 0
-            for norm, staged_target, dest_target in staged_files:
-                os.replace(staged_target, dest_target)
-                restored += 1
+            if loaded_p is not None and int(getattr(loaded_p, "save_schema", 0) or 0) > CURRENT_SAVE_SCHEMA:
+                raise ValueError("备份来自更新版本，请先更新应用。")
+            if _reading.db and loaded_p is None:
+                raise ValueError("备份缺少玩家设置和收藏，已保留当前进度。")
+            incoming = _reader_book.Ledger(staging_dir)
+            if _reading.db and incoming.index is None:
+                if loaded_p is None:
+                    raise ValueError("备份缺少阅读记录")
+                history = dict(getattr(loaded_p, "ota_checkpoints", None) or {})
+                history.update(getattr(loaded_p, "ota_progress", None) or {})
+                seen = [k for k,v in (getattr(loaded_p, "installed_episodes", None) or {}).items() if v.get("watched")]
+                main = {}
+                if any(name.startswith("1-1") for name, _, _ in staged_files):
+                    main = {"slot":"1-1", "chapter":"旧版记录", "legacy":True}
+                incoming.commit(**_reader_book.from_legacy(history, main, watched=seen))
+            if _reading.db:
+                _reading.prepare_restore(incoming, persistent, loaded_p)
+            restored = _reader_book.install_backup(config.savedir, staging_dir)
 
             # 3) 同步内存 persistent 与最新磁盘备份保持 100% 一致，防止后续保存时旧内存覆盖新备份
             if loaded_p is not None:
@@ -2521,6 +2995,11 @@ init -1 python:
                 migrator = globals().get("migrate_persistent_schema")
                 if callable(migrator):
                     migrator()
+                if _reading.db:
+                    _reading.db = _reader_book.Ledger(config.savedir)
+                    _reading.sync_progress(persistent)
+                    _reading.finish_restore(_reader_engine, persistent)
+                    reader_set_mode(False)
                 renpy.save_persistent()
 
             try:
@@ -2545,8 +3024,8 @@ init -1 python:
     _OTA_MONTH_LABELS = {
         "2026-08": "2026年8月 · 盛夏风铃",
         "2026-09": "2026年9月 · 初秋书阁",
-        "2026-10": "2026年10月 · 红叶微光",
-        "2026-11": "2026年11月 · 晚秋斜阳",
+        "2026-10": "2026年10月 · 秋风读书祭",
+        "2026-11": "2026年11月 · 晚秋暖灯",
         "2026-12": "2026年12月 · 初雪暖灯",
         "2027-01": "2027年1月 · 新年参拜",
         "2027-02": "2027年2月 · 冬末茶香",
@@ -2587,7 +3066,11 @@ init -1 python:
         """返回每张剧集卡片的故事内日期标签（如「故事内 9月3日」）。"""
         sd = str(ep.get("story_date") or "").strip()
         if sd:
-            return sd if sd.startswith("故事内") else f"故事内 {sd}"
+            raw_sd = sd[3:].strip() if sd.startswith("故事内") else sd
+            m_dot = _ota_re.match(r"^(0?[1-9]|1[0-2])\.(0?[1-9]|[12]\d|3[01])$", raw_sd)
+            if m_dot:
+                raw_sd = f"{int(m_dot.group(1))}月{int(m_dot.group(2))}日"
+            return f"故事内 {raw_sd}"
         eid = str(ep.get("id") or "")
         preset = {
             "s2_ep01": "故事内 9月2日",
@@ -2643,6 +3126,8 @@ init -1 python:
         return root
 
     def ota_voice_pack_dir(pack_id):
+        if _reading.shelf:
+            return str(_reading.media_dir("voice", pack_id))
         safe_id = "".join(c for c in str(pack_id) if c.isalnum() or c in ("_", "-"))
         return os.path.join(ota_voice_root(), safe_id)
 
@@ -2659,8 +3144,8 @@ init -1 python:
     def ota_get_voice_packs():
         """合并云端可选语音包清单与本地已下载语音包。语音包为纯可选扩展，默认绝不自动下载。"""
         snap = ota_snapshot()
-        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
-        installed_map = dict(persistent.installed_voice_packs or {})
+        manifest = _reading.catalog or snap.get("manifest") or _ota_effective_cached_manifest() or {}
+        installed_map = {} if _reading.shelf else _ota_effective_installed_voice_packs()
         by_id = {}
         order = []
 
@@ -2687,6 +3172,8 @@ init -1 python:
             f_cnt = _ota_count_audio_files(pdir)
             d_bytes = _ota_dir_size_bytes(pdir) if os.path.isdir(pdir) else 0
             is_inst = (pid in installed_map and os.path.isdir(pdir) and (f_cnt > 0 or d_bytes > 0))
+            if _reading.shelf:
+                is_inst = pid in _reading.media["voice"]
             vp["id"] = pid
             vp["title"] = vp.get("title") or f"日语语音扩展包（{pid}）"
             vp["description"] = vp.get("description") or "纯原创日语角色语音扩展包，安装后自动生效，随时可删除释放空间。"
@@ -2700,6 +3187,8 @@ init -1 python:
         return items
 
     def _ota_extract_voice_zip_safely(zip_path, pack_id, expected_sha256=""):
+        if _reading.shelf:
+            return _reading.install_media(pack_id, zip_path, expected_sha256, "voice")
         h = hashlib.sha256()
         with open(zip_path, "rb") as f:
             while True:
@@ -2787,83 +3276,93 @@ init -1 python:
 
         def _worker():
             tmp_zip = os.path.join(ota_voice_root(), f".tmp_{pack_id}.zip")
-            last_err = ""
             try:
-                for url in url_candidates:
-                    mirror_lbl = _ota_mirror_label(url)
-                    try:
-                        _ota_bump(active_mirror=mirror_lbl, status=f"正在通过 {mirror_lbl} 下载语音包「{title}」…")
-                        resp = _ota_urlopen(url, timeout=30)
-                        try:
-                            total = int(resp.headers.get("Content-Length") or expected_size or 0)
-                            done = 0
-                            with open(tmp_zip, "wb") as out_f:
-                                while True:
-                                    chunk = resp.read(65536)
-                                    if not chunk:
-                                        break
-                                    out_f.write(chunk)
-                                    done += len(chunk)
-                                    pct = min(0.92, (done / float(total)) * 0.90) if total > 0 else 0.45
-                                    _ota_bump(
-                                        downloaded_bytes=done,
-                                        total_bytes=total if total > 0 else done,
-                                        progress=pct,
-                                    )
-                        finally:
-                            resp.close()
+                def _on_vp_prog(done, total, mirror_lbl):
+                    eff_tot = total if total > 0 else (expected_size or done)
+                    pct = min(0.92, (done / float(eff_tot)) * 0.90) if eff_tot > 0 else 0.45
+                    _ota_bump(
+                        active_mirror=mirror_lbl,
+                        downloaded_bytes=done,
+                        total_bytes=eff_tot,
+                        progress=pct,
+                        status=f"正在通过 {mirror_lbl} 下载语音包「{title}」…",
+                    )
 
-                        _ota_bump(progress=0.95, status=f"正在校验并解压语音包「{title}」…")
-                        dest_dir, actual_sha, extracted = _ota_extract_voice_zip_safely(tmp_zip, pack_id, expected_sha)
-                        installed = dict(persistent.installed_voice_packs or {})
-                        installed[pack_id] = {
-                            "id": pack_id,
-                            "title": title,
-                            "description": target_vp.get("description", ""),
-                            "version": target_vp.get("version", "1.0.0"),
-                            "sha256": actual_sha,
-                            "file_count": extracted,
-                            "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
-                        }
-                        persistent.installed_voice_packs = installed
-                        _ota_invalidate_dir_size_cache(dest_dir)
-                        _ota_bump(
-                            save_persistent=True,
-                            downloading=False,
-                            downloading_voice_id=None,
-                            step=4,
-                            progress=1.0,
-                            status=f"可选语音包「{title}」已就绪（共 {extracted} 条语音）！",
-                            error="",
-                        )
-                        return
-                    except Exception as exc:
-                        _ota_note_mirror_failure(url, exc)
-                        last_err = f"{mirror_lbl}: {exc}"
+                _done, _used_lbl = _ota_stream_download_with_resume(
+                    url_candidates,
+                    tmp_zip,
+                    expected_size=expected_size,
+                    expect_zip=True,
+                    expected_sha256=expected_sha,
+                    timeout=35,
+                    on_progress=_on_vp_prog,
+                )
+                _ota_bump(progress=0.95, status=f"正在校验并解压语音包「{title}」…")
+                dest_dir, actual_sha, extracted = _ota_extract_voice_zip_safely(tmp_zip, pack_id, expected_sha)
+                v_rec = {
+                    "id": pack_id,
+                    "title": title,
+                    "description": target_vp.get("description", ""),
+                    "version": target_vp.get("version", "1.0.0"),
+                    "sha256": actual_sha,
+                    "file_count": extracted,
+                    "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
+                }
+                _ota_queue_or_apply_persistent(voice_rec=(pack_id, v_rec))
+                _ota_invalidate_dir_size_cache(dest_dir)
+                if os.path.isfile(tmp_zip):
+                    try:
+                        os.remove(tmp_zip)
+                    except Exception:
+                        pass
+                _ota_bump(
+                    save_persistent=True,
+                    downloading=False,
+                    downloading_voice_id=None,
+                    step=4,
+                    progress=1.0,
+                    status=f"可选语音包「{title}」已就绪（共 {extracted} 条语音）！",
+                    error="",
+                )
+            except ValueError as verr:
+                if os.path.isfile(tmp_zip):
+                    try:
+                        os.remove(tmp_zip)
+                    except Exception:
+                        pass
                 _ota_bump(
                     downloading=False,
                     downloading_voice_id=None,
                     step=2,
                     progress=0.0,
-                    status=f"语音包「{title}」下载未完成，可切换线路重试",
-                    error=last_err,
+                    status=f"语音包「{title}」校验未通过，请重试",
+                    error=str(verr),
                 )
-            finally:
-                try:
-                    if os.path.isfile(tmp_zip):
-                        os.remove(tmp_zip)
-                except Exception:
-                    pass
+            except Exception as exc:
+                _ota_bump(
+                    downloading=False,
+                    downloading_voice_id=None,
+                    step=2,
+                    progress=0.0,
+                    status=f"语音包「{title}」下载中断，已保留断点可切换线路续传",
+                    error=str(exc),
+                )
 
         threading.Thread(target=_worker, daemon=True).start()
         return None
 
     def ota_delete_voice_pack(pack_id):
         """删除已下载的可选日语语音包以释放手机空间，不影响剧情与存档。"""
+        ota_flush_pending_persistent()
+        if _reading.shelf and (ota_is_busy() or store.ota_in_episode or pack_id not in _reading.media["voice"]):
+            renpy.notify("请先结束阅读或下载，再清理扩展包。")
+            return None
         pdir = ota_voice_pack_dir(pack_id)
         try:
             if os.path.isdir(pdir):
                 shutil.rmtree(pdir, ignore_errors=True)
+            if _reading.shelf:
+                _reading.media["voice"].pop(pack_id, None)
             _ota_invalidate_dir_size_cache(pdir)
             installed = dict(persistent.installed_voice_packs or {})
             if pack_id in installed:
@@ -2884,7 +3383,7 @@ init -1 python:
         if not filename:
             return None
         vroot = os.path.join(config.savedir, "ota_voice")
-        if not os.path.isdir(vroot):
+        if not _reading.shelf and not os.path.isdir(vroot):
             return None
         raw_name = str(filename).strip().replace("\\", "/")
         bn = os.path.basename(raw_name)
@@ -2897,6 +3396,20 @@ init -1 python:
             for ext in (".ogg", ".mp3", ".wav", ".opus"):
                 rel_candidates.append(raw_name + ext)
                 rel_candidates.append(bn + ext)
+
+        if _reading.shelf:
+            idx = _reading.active_media.get("voice") if store.ota_in_episode else None
+            if idx is None:
+                idx = _reading.media_index("voice")
+            for rel in rel_candidates:
+                path = idx.get(rel.casefold())
+                if path:
+                    try:
+                        with open(path, "rb") as fp:
+                            return AudioData(fp.read(), os.path.basename(path))
+                    except OSError:
+                        continue
+            return None
 
         try:
             pack_dirs = [
@@ -2931,14 +3444,16 @@ init -1 python:
         return root
 
     def ota_asset_pack_dir(pack_id):
+        if _reading.shelf:
+            return str(_reading.media_dir("art", pack_id))
         safe_id = "".join(c for c in str(pack_id) if c.isalnum() or c in ("_", "-"))
         return os.path.join(ota_assets_root(), safe_id)
 
     def ota_get_asset_packs():
         """合并云端可选共享素材季包（场景/多表情/换装）与本地已安装季包。"""
         snap = ota_snapshot()
-        manifest = snap.get("manifest") or persistent.ota_latest_manifest or {}
-        installed_map = dict(persistent.installed_asset_packs or {})
+        manifest = _reading.catalog or snap.get("manifest") or _ota_effective_cached_manifest() or {}
+        installed_map = {} if _reading.shelf else _ota_effective_installed_asset_packs()
         items = []
         seen = set()
         for ap in manifest.get("asset_packs") or []:
@@ -2950,7 +3465,8 @@ init -1 python:
             seen.add(pid)
             rec = dict(ap)
             pdir = ota_asset_pack_dir(pid)
-            is_inst = bool(pid in installed_map and os.path.isdir(pdir))
+            rec["builtin"] = pid in _reading.assets
+            is_inst = pid in _reading.media["art"] if _reading.shelf else bool(pid in installed_map and os.path.isdir(pdir))
             rec["is_installed"] = is_inst
             sz_remote = int(ap.get("size_bytes") or 0)
             rec["remote_size_str"] = ota_format_size(sz_remote) if sz_remote > 0 else "敬请期待"
@@ -2971,6 +3487,10 @@ init -1 python:
     def ota_refresh_shared_asset_index():
         """扫描 savedir/ota_assets/ 一次性构建 O(1) 内存路径索引，消除逐句台词的磁盘 I/O。"""
         global _OTA_SHARED_ASSET_INDEX
+        if _reading.shelf:
+            with _ota_lock:
+                _OTA_SHARED_ASSET_INDEX = _reading.media_index("art")
+                return _OTA_SHARED_ASSET_INDEX
         aroot = os.path.join(config.savedir, "ota_assets")
         new_index = {}
         if os.path.isdir(aroot):
@@ -2995,6 +3515,9 @@ init -1 python:
                                 new_index[rel] = full_path
                 except Exception:
                     pass
+        for group in _reading.assets.values():
+            for key, logical in group.items():
+                new_index.setdefault(key, logical)
         with _ota_lock:
             _OTA_SHARED_ASSET_INDEX = new_index
         return new_index
@@ -3006,6 +3529,8 @@ init -1 python:
             return None
         with _ota_lock:
             idx = _OTA_SHARED_ASSET_INDEX
+            if _reading.shelf and store.ota_in_episode:
+                idx = _reading.active_media.get("art", idx)
         if idx is None:
             idx = ota_refresh_shared_asset_index()
         if not idx:
@@ -3023,14 +3548,20 @@ init -1 python:
 
     def ota_delete_asset_pack(pack_id):
         """删除已下载的美术扩展包以释放手机空间，刷新内存索引与缓存，不影响剧情与存档。"""
+        ota_flush_pending_persistent()
         if ota_is_busy():
             renpy.notify("正在同步或下载其他资源，请稍候…")
+            return None
+        if _reading.shelf and (store.ota_in_episode or pack_id in _reading.assets or pack_id not in _reading.media["art"]):
+            renpy.notify("内置资源或阅读中的素材将保留。")
             return None
         pdir = ota_asset_pack_dir(pack_id)
         try:
             freed = _ota_dir_size_bytes(pdir, use_cache=False) if os.path.isdir(pdir) else 0
             if os.path.isdir(pdir):
                 shutil.rmtree(pdir, ignore_errors=True)
+            if _reading.shelf:
+                _reading.media["art"].pop(pack_id, None)
             installed = dict(persistent.installed_asset_packs or {})
             info = installed.pop(pack_id, None)
             persistent.installed_asset_packs = installed
@@ -3088,6 +3619,7 @@ init -1 python:
                 tmp_zip,
                 expected_size=expected_size,
                 expect_zip=True,
+                expected_sha256=expected_sha,
                 timeout=35,
                 on_progress=_on_prog,
             )
@@ -3095,44 +3627,46 @@ init -1 python:
                 progress=min(0.98, base_progress + 0.94 * progress_span),
                 status=f"{prefix}正在校验并解压「{title}」…",
             )
-            h = hashlib.sha256()
-            with open(tmp_zip, "rb") as rf:
-                for chunk in iter(lambda: rf.read(65536), b""):
-                    h.update(chunk)
-            actual_sha = h.hexdigest().lower()
-            if expected_sha and actual_sha != expected_sha.strip().lower():
-                raise ValueError("扩展包校验不通过")
-            dest_dir = ota_asset_pack_dir(pack_id)
-            tmp_dir = dest_dir + ".tmp_extract"
-            if os.path.isdir(tmp_dir):
-                shutil.rmtree(tmp_dir, ignore_errors=True)
-            os.makedirs(tmp_dir, exist_ok=True)
-            tmp_real = os.path.realpath(tmp_dir)
-            allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
-            with zipfile.ZipFile(tmp_zip, "r") as zf:
-                for member in zf.infolist():
-                    if member.is_dir():
-                        continue
-                    norm = os.path.normpath(member.filename)
-                    if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
-                        continue
-                    dst = os.path.realpath(os.path.join(tmp_dir, norm))
-                    if not dst.startswith(tmp_real + os.sep):
-                        continue
-                    os.makedirs(os.path.dirname(dst), exist_ok=True)
-                    with zf.open(member, "r") as sf, open(dst, "wb") as df:
-                        shutil.copyfileobj(sf, df, 65536)
-            if os.path.isdir(dest_dir):
-                shutil.rmtree(dest_dir, ignore_errors=True)
-            os.replace(tmp_dir, dest_dir)
-            installed = dict(persistent.installed_asset_packs or {})
-            installed[pack_id] = {
+            if _reading.shelf:
+                dest_dir, actual_sha, _ = _reading.install_media(pack_id, tmp_zip, expected_sha, "art")
+            else:
+                h = hashlib.sha256()
+                with open(tmp_zip, "rb") as rf:
+                    for chunk in iter(lambda: rf.read(65536), b""):
+                        h.update(chunk)
+                actual_sha = h.hexdigest().lower()
+                if expected_sha and actual_sha != expected_sha.strip().lower():
+                    raise ValueError("扩展包校验不通过")
+                dest_dir = ota_asset_pack_dir(pack_id)
+                tmp_dir = dest_dir + ".tmp_extract"
+                if os.path.isdir(tmp_dir):
+                    shutil.rmtree(tmp_dir, ignore_errors=True)
+                os.makedirs(tmp_dir, exist_ok=True)
+                tmp_real = os.path.realpath(tmp_dir)
+                allowed_ext = (".webp", ".png", ".jpg", ".jpeg", ".json", ".ogg", ".mp3", ".wav")
+                with zipfile.ZipFile(tmp_zip, "r") as zf:
+                    for member in zf.infolist():
+                        if member.is_dir():
+                            continue
+                        norm = os.path.normpath(member.filename)
+                        if norm.startswith("..") or os.path.isabs(norm) or not norm.lower().endswith(allowed_ext):
+                            continue
+                        dst = os.path.realpath(os.path.join(tmp_dir, norm))
+                        if not dst.startswith(tmp_real + os.sep):
+                            continue
+                        os.makedirs(os.path.dirname(dst), exist_ok=True)
+                        with zf.open(member, "r") as sf, open(dst, "wb") as df:
+                            shutil.copyfileobj(sf, df, 65536)
+                if os.path.isdir(dest_dir):
+                    shutil.rmtree(dest_dir, ignore_errors=True)
+                os.replace(tmp_dir, dest_dir)
+            a_rec = {
                 "id": pack_id,
                 "title": title,
                 "sha256": actual_sha,
                 "size_bytes": _ota_dir_size_bytes(dest_dir, use_cache=False),
             }
-            persistent.installed_asset_packs = installed
+            _ota_queue_or_apply_persistent(asset_rec=(pack_id, a_rec))
             _ota_invalidate_dir_size_cache(dest_dir)
             ota_refresh_shared_asset_index()
             return True, ""
@@ -3272,11 +3806,45 @@ init -1 python:
     ## -----------------------------------------------------------------------
     ## 「汐见手账」陪伴收集页数据聚合（四季印章 / 7+1 押花书签 / 角色与书单 / 汐见日历）
     ## -----------------------------------------------------------------------
+    def ota_reading_affection(catalog, ep_id, include_current=False):
+        """好感只按本季当前集之前的已完成记录累计。续播时本集快照由播放器单独恢复。"""
+        values = {who: 0 for who in HEROINE_META}
+        if _reading.catalog:
+            catalog = [item for item in ota_get_catalog(include_retired=True) if item.get("kind", "story") == "story"]
+        current = next((item for item in catalog if item["id"] == ep_id), None)
+        if not current:
+            return values
+        progress = persistent.ota_progress or {}
+        for item in catalog:
+            eid = item["id"]
+            if eid == ep_id and not include_current:
+                break
+            rec = progress.get(eid) or {}
+            if item.get("season") == current.get("season") and (rec.get("completed") or eid == ep_id):
+                for who, delta in (rec.get("affection_applied") or {}).items():
+                    if who in values:
+                        values[who] += int(delta)
+            if eid == ep_id:
+                break
+        return values
+
     def get_shiomi_journal_data():
         catalog = ota_get_catalog()
-        installed_eps = persistent.installed_episodes or {}
         unlocked_cgs = persistent.unlocked_cgs or set()
         aff = getattr(store, "affection", {}) or {}
+
+        # 连载下载完成不代表玩家已读。主菜单优先最近阅读记录，旧版只有已读标志时取最后已读集。
+        progress = persistent.ota_progress or {}
+        in_menu = getattr(store, "main_menu", True)
+        current_ep = None
+        if in_menu:
+            current_ep = max(
+                (ep for ep in reversed(catalog) if ep.get("is_watched") or ep["id"] in progress),
+                key=lambda ep: float((progress.get(ep["id"]) or {}).get("ts") or 0), default=None)
+            if current_ep:
+                aff = ota_reading_affection(catalog, current_ep["id"], include_current=True)
+        elif getattr(store, "ota_in_episode", False):
+            current_ep = next((ep for ep in catalog if ep["id"] == store.ota_active_ep_id), None)
 
         cleared_count = sum(
             1 for flag in (
@@ -3287,10 +3855,14 @@ init -1 python:
             ) if flag
         )
         watched_eps = [ep for ep in catalog if ep.get("is_watched")]
-        installed_ep_list = [ep for ep in catalog if ep.get("is_installed")]
-        has_s2 = bool(watched_eps or installed_ep_list)
+        has_s2 = bool(watched_eps or any(ep["id"] in progress for ep in catalog))
         ep01_done = ota_is_episode_watched("s2_ep01")
         ep02_done = ota_is_episode_watched("s2_ep02")
+        w03_ep05_done = ota_is_episode_watched("w03_ep05")
+        w04_ep06_done = ota_is_episode_watched("w04_ep06")
+        w05_ep02_done = ota_is_episode_watched("w05_ep02")
+        w05_ep05_done = ota_is_episode_watched("w05_ep05")
+        w05_ep06_done = ota_is_episode_watched("w05_ep06")
         has_winter_ep = any(
             ota_get_episode_month(ep)[0][5:7] in ("12", "01", "02")
             for ep in watched_eps
@@ -3317,7 +3889,7 @@ init -1 python:
                 "station": "汐见旧书阁 · 初秋藏书站",
                 "desc": "秋樱押花夹进三十年前的《海风诗抄》，斜阳下的书页泛起暖金微光。",
                 "unlocked": bool(has_s2 or ("autumn" in saved_stamps)),
-                "unlock_hint": "在「追更更新」下载或观看任意初秋书阁连载点亮",
+                "unlock_hint": "在「追更剧场」开始阅读任意一集后点亮",
                 "accent": "#FFB070",
             },
             {
@@ -3364,47 +3936,47 @@ init -1 python:
             },
             {
                 "num": "第 3 枚",
-                "title": "向日葵信 · 碧海坡道",
-                "poem": "「拧开柠檬汽水的瞬间，盛夏的阳光就顺着坡道一路滚进了海面。」",
-                "origin": "向日葵坡道 · 8月盛夏",
-                "unlocked": bool(getattr(persistent, "clear_hina", False) or ("cg_hina_sunflower" in unlocked_cgs)),
-                "hint": "解锁日向阳菜坡道回忆或通关阳菜线后收藏",
+                "title": "向日葵信 · 旧胶片与碧海坡道",
+                "poem": "「拧开柠檬汽水的瞬间，三十年前向日葵胶片里的阳光也顺着坡道滚进了海面。」",
+                "origin": "向日葵坡道 · 8月盛夏 / 海猫旧书店 · 10月20日（W03·EP.05）",
+                "unlocked": bool(w03_ep05_done or getattr(persistent, "clear_hina", False) or ("cg_hina_sunflower" in unlocked_cgs) or ("bm_3" in saved_bookmarks)),
+                "hint": "观看连载 W03·EP.05 抢救向日葵胶片书签，或通关日向阳菜线后收藏",
                 "special": False,
             },
             {
                 "num": "第 4 枚",
-                "title": "汐砂琉璃 · 指尖微光",
-                "poem": "「把碎掉的琉璃重新拼回原样，听见的不只是风声，还有藏了很久的心事。」",
-                "origin": "旧玻璃花房 · 8月星夜",
-                "unlocked": bool(getattr(persistent, "clear_shiori", False) or ("cg_shiori_repair" in unlocked_cgs)),
-                "hint": "解锁白露栞修复回忆或通关栞线后收藏",
+                "title": "雨燕蓝花 · 旧账本与汐砂微光",
+                "poem": "「晚秋细雨敲打旧书店屋檐时，蓝布账本夹层里的雨燕蓝花再度苏醒。」",
+                "origin": "旧玻璃花房 · 8月星夜 / 海猫旧书店 · 11月4日（W05·EP.02）",
+                "unlocked": bool(w05_ep02_done or getattr(persistent, "clear_shiori", False) or ("cg_shiori_repair" in unlocked_cgs) or ("bm_4" in saved_bookmarks)),
+                "hint": "观看连载 W05·EP.02 寻获雨燕蓝花书签，或通关白露栞线后收藏",
                 "special": False,
             },
             {
                 "num": "第 5 枚",
-                "title": "樱瓣押花 · 阶梯花圃",
-                "poem": "「把今天最温柔的一阵风压进书页里，等下次疲惫时再轻轻翻出来。」",
-                "origin": "阶梯花圃 · 8月午后",
-                "unlocked": bool(getattr(persistent, "clear_honoka", False) or ("cg_honoka_flowers" in unlocked_cgs)),
-                "hint": "解锁浅羽穗花花圃告白或通关穗花线后收藏",
+                "title": "红枫与樱瓣 · 第114页花笺",
+                "poem": "「暖灯映出焦糖红枫叶背的十月落款，我们把新压的花瓣夹进第一百一十四页。」",
+                "origin": "阶梯花圃 · 8月午后 / 暖灯书阁 · 11月14日（W05·EP.05）",
+                "unlocked": bool(w05_ep05_done or getattr(persistent, "clear_honoka", False) or ("cg_honoka_flowers" in unlocked_cgs) or ("bm_5" in saved_bookmarks)),
+                "hint": "观看连载 W05·EP.05 第114页红枫约定，或通关浅羽穗花线后收藏",
                 "special": False,
             },
             {
                 "num": "第 6 枚",
-                "title": "星海竖笛 · 白灯塔夜风",
-                "poem": "「海浪替我们打着拍子，连平时最嘴硬的旋律也悄悄放轻了声音。」",
-                "origin": "白灯塔海角 · 8月夏夜",
-                "unlocked": bool(getattr(persistent, "clear_rion", False) or ("cg_rion_flute" in unlocked_cgs)),
-                "hint": "解锁星野凛音合奏回忆或通关凛音线后收藏",
+                "title": "夜星紫罗兰 · 观星架与白灯塔夜风",
+                "poem": "「翻开四季观星入门的封底，深紫花瓣与海湾星海一同替嘴硬的旋律打着拍子。」",
+                "origin": "白灯塔海角 · 8月夏夜 / 汐见书阁 · 11月17日（W05·EP.06）",
+                "unlocked": bool(w05_ep06_done or getattr(persistent, "clear_rion", False) or ("cg_rion_flute" in unlocked_cgs) or ("bm_6" in saved_bookmarks)),
+                "hint": "观看连载 W05·EP.06 寻获夜星紫罗兰书签，或通关星野凛音线后收藏",
                 "special": False,
             },
             {
                 "num": "第 7 枚",
-                "title": "花火余韵 · 汐见夏祭",
-                "poem": "「烟火散落在海面上的那几秒，所有人都在心里许下了同一个愿望。」",
-                "origin": "汐见海岸 · 夏祭之夜",
-                "unlocked": bool(("cg_common_festival" in unlocked_cgs) or cleared_count >= 1),
-                "hint": "经历汐见花火夏祭夜或通关任意一条路线后收藏",
+                "title": "花火与书祭 · 汐见守望之夜",
+                "poem": "「无论是夏祭海面的璀璨烟火，还是蓝色透光帘下的秋风读书祭，心愿都留了下来。」",
+                "origin": "汐见海岸夏祭 / 海风秋日读书祭 · 10月31日（W04·EP.06）",
+                "unlocked": bool(w04_ep06_done or ("cg_common_festival" in unlocked_cgs) or cleared_count >= 1 or ("bm_7" in saved_bookmarks)),
+                "hint": "观看连载 W04·EP.06 赢下汐见书阁永久保留，或经历夏祭/通关任一路线后收藏",
                 "special": False,
             },
             {
@@ -3480,17 +4052,20 @@ init -1 python:
         ]
 
         ## ④ 汐见日历：故事内世界日期季节天气 + 现实考研陪伴日签
-        if has_s2:
-            latest_ep = watched_eps[-1] if watched_eps else installed_ep_list[-1]
-            _, world_month_lbl = ota_get_episode_month(latest_ep)
-            world_date = ota_format_story_date(latest_ep)
-            world_weather = "初秋晴朗 · 桂花海风微凉"
-            world_place = "旧校舍二楼 · 汐见书阁"
+        if current_ep:
+            _, world_month_lbl = ota_get_episode_month(current_ep)
         else:
-            world_month_lbl = "2026年8月 · 盛夏风铃"
+            month = str(getattr(store, "current_date_num", "") or "").split(".")[0]
+            world_month_lbl = "2026年7月 · 盛夏风铃" if month in ("7", "07") else "2026年8月 · 盛夏风铃"
+        if in_menu and current_ep:
+            record = progress.get(current_ep["id"]) or {}
+            world_date = "故事内 " + record["scene_date"] if record.get("scene_date") else ota_format_story_date(current_ep)
+            world_weather = record.get("scene_weather") or "未记录"
+            world_place = record.get("scene_location") or "未记录"
+        else:
             world_date = f"故事内 {getattr(store, 'current_date_num', '08.15')}"
-            world_weather = f"{getattr(store, 'current_weather', '晴')} · {getattr(store, 'current_date', '海风微暖')}"
-            world_place = str(getattr(store, "current_location", "汐见町 · 临海电车坡道") or "汐见町 · 临海电车坡道")
+            world_weather = str(getattr(store, "current_weather", "晴") or "晴")
+            world_place = str(getattr(store, "current_raw_location", "") or getattr(store, "current_location", "汐见町 · 临海电车坡道") or "汐见町 · 临海电车坡道")
 
         ky_today = get_kaoyan_daily_note()
         # 为 4 位女主各取一句今日暖心鼓励
@@ -3510,7 +4085,7 @@ init -1 python:
         # 持久化记录已解锁的印章与书签，确保老玩家已取得的收藏永久保留
         new_stamps = saved_stamps | {s["id"] for s in stamps if s.get("unlocked")}
         new_bookmarks = saved_bookmarks | {f"bm_{idx + 1}" for idx, b in enumerate(bookmarks) if b.get("unlocked")}
-        if new_stamps != saved_stamps or new_bookmarks != saved_bookmarks:
+        if not (_reading.blocked or reader_previewing()) and (new_stamps != saved_stamps or new_bookmarks != saved_bookmarks):
             persistent.unlocked_journal_stamps = new_stamps
             persistent.unlocked_journal_bookmarks = new_bookmarks
             try:
@@ -3533,5 +4108,6 @@ init -1 python:
         }
 
 init 1 python:
-    ota_hotpatch_boot_guard()
-    ota_mount_hotpatch_searchpath()
+    if not _reading.blocked:
+        ota_hotpatch_boot_guard()
+        ota_mount_hotpatch_searchpath()

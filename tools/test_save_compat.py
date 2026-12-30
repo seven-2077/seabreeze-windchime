@@ -35,12 +35,24 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GAME_DIR = PROJECT_ROOT / "game"
 FIXTURES_DIR = PROJECT_ROOT / "tests" / "fixtures"
 
-DEFAULT_RENPY_SDK = Path(
-    os.environ.get(
-        "RENPY_SDK",
-        r"C:\Users\Seven\.gemini\antigravity\brain\ed72ecd7-1bc2-4409-a103-5dad68cb8250\scratch\renpy_clean\renpy-8.5.3-sdk",
-    )
-)
+def _resolve_intact_sdk(candidate_str: str | None = None) -> Path:
+    candidates: list[Path] = []
+    if candidate_str:
+        candidates.append(Path(candidate_str))
+    if os.environ.get("RENPY_SDK"):
+        candidates.append(Path(os.environ["RENPY_SDK"]))
+    candidates.extend([
+        Path(r"C:\Users\Seven\.gemini\antigravity\brain\ed72ecd7-1bc2-4409-a103-5dad68cb8250\scratch\renpy_clean\renpy-8.5.3-sdk"),
+        Path(r"D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk"),
+    ])
+    for c in candidates:
+        enc = c / "lib" / "python3.12" / "encodings"
+        if (c / "renpy.exe").is_file() and (not enc.exists() or (enc / "utf_8.pyc").is_file() or (enc / "__init__.py").is_file()):
+            return c
+    return Path(candidate_str or candidates[0])
+
+
+DEFAULT_RENPY_SDK = _resolve_intact_sdk()
 
 
 HARNESS_RPY = r'''
@@ -416,7 +428,7 @@ def main() -> int:
     ap.add_argument("--generate-baseline", action="store_true", help="重新生成并封存 tests/fixtures/v1.0.4_baseline.persistent")
     args = ap.parse_args()
 
-    renpy_sdk = Path(args.renpy_sdk)
+    renpy_sdk = _resolve_intact_sdk(args.renpy_sdk)
     renpy_exe = renpy_sdk / "renpy.exe"
     if not renpy_exe.is_file():
         raise SystemExit(f"[ERROR] 找不到 Ren'Py 8.5.3 可执行文件：{renpy_exe}")
@@ -434,6 +446,7 @@ def main() -> int:
             shutil.copy2(rpy, stage_game / rpy.name)
             copied += 1
 
+        shutil.copytree(GAME_DIR / "python-packages", stage_game / "python-packages")
         (stage_game / "zz_save_compat_harness.rpy").write_text(HARNESS_RPY, encoding="utf-8")
         result_json = tmp_root / "result.json"
 
@@ -459,6 +472,7 @@ def main() -> int:
         proc = subprocess.run(
             cmd,
             cwd=str(renpy_sdk),
+            env=dict(os.environ, RENPY_PATH_TO_SAVES=str(tmp_root / "saves"), SHIOMI_SKIP_AUTO_OTA="1"),
             capture_output=True,
             text=True,
             encoding="utf-8",

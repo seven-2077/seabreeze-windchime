@@ -5,7 +5,23 @@
 
 python early:
     import os as _hp_early_os
-    import shutil as _hp_early_shutil
+    import tempfile as _hp_early_temp
+
+    def _shiomi_quarantine_desktop_patch():
+        if getattr(renpy, "android", False):
+            return
+        # 原件移至引擎搜索路径之外。只读安装目录下仍有下方的加载过滤器兜底。
+        try:
+            gamedir = getattr(renpy.config, "gamedir", "") or _hp_early_os.path.join(renpy.config.basedir, "game")
+            source = _hp_early_os.path.join(gamedir, "_hotpatch")
+            if not _hp_early_os.path.isdir(source) or _hp_early_os.path.islink(source):
+                return
+            root = _hp_early_os.path.join(renpy.config.basedir, "disabled-patches")
+            _hp_early_os.makedirs(root, exist_ok=True)
+            dest = _hp_early_temp.mkdtemp(prefix="legacy-", dir=root)
+            _hp_early_os.rename(source, _hp_early_os.path.join(dest, "_hotpatch"))
+        except OSError:
+            return
 
     def _shiomi_early_guard_desktop_hotpatch():
         # 仅拦截桌面端；Android 端热补丁位于 ANDROID_PUBLIC/game/，不走 game/_hotpatch/
@@ -26,13 +42,6 @@ python early:
             _sc.script_filter = _wrapped_script_filter
             _sc._shiomi_hotpatch_filter_wrapped = True
 
-        # 2) 同步清理磁盘上遗留的 game/_hotpatch 目录，防止后续启动再被扫描
-        try:
-            gamedir = getattr(renpy.config, "gamedir", "") or _hp_early_os.path.join(renpy.config.basedir, "game")
-            legacy_hp = _hp_early_os.path.join(gamedir, "_hotpatch")
-            if _hp_early_os.path.isdir(legacy_hp):
-                _hp_early_shutil.rmtree(legacy_hp, ignore_errors=True)
-        except Exception:
-            pass
+        _shiomi_quarantine_desktop_patch()
 
     _shiomi_early_guard_desktop_hotpatch()

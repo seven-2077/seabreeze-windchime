@@ -14,6 +14,10 @@ secrets/
 
 # 2. Ren'Py 运行时编译缓存、存档与日志
 game/cache/
+game/reading_base/
+disabled-patches/
+output/*-windows-preview.zip
+output/*-windows-stable.zip
 game/saves/
 *.rpyc
 *.rpyb

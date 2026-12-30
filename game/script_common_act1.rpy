@@ -5,6 +5,7 @@
 
 label common_ch01:
     $ current_chapter = "第1章 · 单节电车与蝉鸣初夏"
+    $ reader_anchor("common_ch01")
     $ set_scene_meta("07.18", "汐见町 · 汐见线临海电车", "晴")
     $ show_hud_ribbon = True
 
@@ -198,6 +199,7 @@ label common_ch01:
 
 label common_ch02:
     $ current_chapter = "第2章 · 玻璃花房复兴委员会！"
+    $ reader_anchor("common_ch02")
     $ set_scene_meta("07.19", "海角山丘 · 旧玻璃花房", "晴")
 
     scene bg conservatory_day with sunlight_fade
@@ -365,6 +367,7 @@ label common_ch02:
 
 label common_ch03:
     $ current_chapter = "第3章 · 第一声清越的回响"
+    $ reader_anchor("common_ch03")
     $ set_scene_meta("07.20", "私立海风学园 · 海景天台", "晴")
 
     scene bg rooftop_day with sunlight_fade

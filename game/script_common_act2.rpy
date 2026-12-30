@@ -5,6 +5,7 @@
 
 label common_ch04:
     $ current_chapter = "第4章 · 潮风商店街与刨冰大作战"
+    $ reader_anchor("common_ch04")
     $ set_scene_meta("07.25", "汐见町 · 潮风商店街", "晴")
 
     scene bg shopping_street_day with sunlight_fade
@@ -126,6 +127,7 @@ label common_ch04:
 
 label common_ch05:
     $ current_chapter = "第5章 · 阶梯海滨花圃的夏日特训"
+    $ reader_anchor("common_ch05")
     $ set_scene_meta("07.29", "海角山丘 · 阶梯海滨花圃", "晴")
 
     scene bg flower_terrace_day with sunlight_fade
@@ -248,6 +250,7 @@ label common_ch05:
 
 label common_ch06:
     $ current_chapter = "第6章 · 汐见线单节电车·一日海滨合宿"
+    $ reader_anchor("common_ch06")
     $ set_scene_meta("08.03", "汐见町 · 汐见线临海电车", "晴")
 
     scene bg tram_interior with tram_wipe
@@ -363,6 +366,7 @@ label common_ch06:
 
 label common_ch07:
     $ current_chapter = "第7章 · 暴雨之夜，玻璃穹顶下的守望"
+    $ reader_anchor("common_ch07")
     $ set_scene_meta("08.08", "汐见町 · 临海避雨小站", "骤雨")
 
     scene bg station_rain with ocean_dissolve

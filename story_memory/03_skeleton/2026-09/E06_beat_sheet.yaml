@@ -1,0 +1,175 @@
+# S2 · EP.06 重制升级版 · 完整 5 幕 12-Beat 大章施工骨架
+episode_id: "s2_ep06"
+volume: 1
+episode_num: 6
+status: "draft_ready"
+pack_type: "formal"
+month: "2026-09"
+month_label: "2026年9月 · 初秋书阁"
+title_zh: "追猫大作战、失踪植物志与站前商场的初秋黄昏"
+title_ja: "猫追い大作戦、消えた植物誌と駅前モールの初秋夕暮れ"
+in_story_date: "09.08"
+story_date: "9月8日"
+in_story_day_note: "2026-09-08（星期二 · 距 09.16 秋季摸底小测 8 天 · 浅羽穗花绝对主场 · 找回朝雾澄子星标缺本第一本《汐见海滨野花志》+ 站前商场初秋黄昏日常）"
+weather: "初秋秋老虎微热转多云，傍晚海风微凉"
+season_outfit: "全员初秋长袖海风学园校服（白衬衫/长袖水手服 + 薄针织开衫或白色亚麻披肩），严禁描写私服款式"
+target_zh_chars: 13000
+target_zh_range: "12000-14000"
+target_lines_est: "360-410"
+
+focus_chars:
+  - "honoka"
+  - "hina"
+  - "shiori"
+supporting_chars:
+  - "takumi"
+  - "ramune"
+  - "rion"
+  - "gardening_classmate"
+  - "shop_clerk"
+
+anchor_object: "红绳古文小抄书签 + 浅樱色方正棉手帕 + 盖着汐见书阁红印与浅蓝小星星的《汐见海滨野花志》+ 「海猫旧书店」蓝色橡皮章旧购书回执废纸 + 站前商场小瓶香草精与押花夹子 + 纸袋热土豆可乐饼"
+sweet_recipes_used:
+  - "浅羽穗花绝对主场（~35-40%）：木梯轻晃时晴真左手稳撑侧框、右手单手托住两本厚图鉴的克制护扶，隔着浮尘对视半秒，下梯递浅樱棉手帕擦手背灰（指尖一触即离）"
+  - "浅羽穗花高光：中庭喷泉边用狗尾草轻晃三秒和平换回带猫牙印的小抄；旧木箱底翻出《汐见海滨野花志》；站前商场烘焙杂货角聊阳台迷迭香与周末熬糊秋栗布丁焦糖的软萌糗事"
+  - "临海站台傍晚等车：穗花翻点心手账贴秋樱贴纸，海风吹翻末页露出一片刚泛焦糖红的小枫叶，晴真轻夸秋天真来了（严守 F04 绝不翻背面、绝无白色字迹或发光）"
+  - "喜剧与活力担当（~30%）：阳菜与拓海抢炒面面包、古文听写「けり」「き」全写反喜提个位数、英语长难句卡壳、16:10 踩点冲线军令状、站前商场挑荧光笔与老妈催收漫画山吐槽"
+  - "白露栞冷静补位与旧书核对（~20%）：精准点破波子叼走红绳小抄；主动带高一园艺社女同学回书阁登记借书避免空屋漏洞；核对《汐见海滨野花志》与「海猫旧书店」旧回执；特价花车买极细钢笔替芯并顺手买猫咪小鱼干被阳菜打趣最宠波子"
+
+threads_advanced:
+  - "M01（外班打卡 0/30 -> 2/30，书签仍严格锁定 1/7）：拓海 16:09:45 踩点签下破零第一人（1/30），高一园艺社女同学由白露栞主动带回书阁登记签名并借出绝版植物画册（2/30）。"
+  - "M02（朝雾澄子星标缺本清单第 1 本回归）：在中庭园艺社旧储物木箱底旧报纸下找回盖着「汐见书阁」红印、书脊内侧画浅蓝小星星的《汐见海滨野花志》，书末掉出模糊蓝章「海猫旧书店」旧购书回执废纸（严守知情边界：绝不让拓海听见朝雾澄子或书签微光）。"
+  - "校园季节事件预热：走廊公告栏出现九月下旬「秋季球技大会（排球/羽毛球班际赛）」与十月底「海风学园文化/读书祭」预热招募海报。"
+  - "09.16 秋季摸底小测备战（距考 8 天）：拓海在书阁背完第一组古文助动词经凛音抽查放行；阳菜约好周六上午返校自习/社团后全员穿校服去白帆咖啡屋躲雨攻克英语长难句。"
+  - "F04（穗花手账末页焦糖红小枫叶）：站台轻扫一笔，严守绝不翻背面、绝不出现白色字迹或发光。"
+
+continuity_guardrails:
+  - "体量红线：玩家可见中文字数严格落在 12,000-14,000 字（约 360-410 句双语 say 对白，含 c001/c002/c003 三处软分支选择）。"
+  - "双语防超框：去外引号后单句日文 <= 42 字、中文 <= 38 字、选项 <= 26 字（0 超长句）。"
+  - "高频禁用词 0 出现：暖金、琥珀、耳尖、耳根、心头一软、微微一顿、轻咳一声。"
+  - "地道日文 0 中式词：地名一律『汐見』（0 潮見）；日文 0 次出现 破零/小抄/木梯/花圃/炸毛/礼盒/違禁品/海景廊下/海見え廊下/暗号メール/風紀委員長；阳菜日文自称严格固定为『私』（0 あたし）。"
+  - "饮食校规红线：炒面面包只在教室与走廊吃，书阁室内 0 饮食。"
+  - "凛音配比：客串督学（<= 10%），仅在第一幕走廊与第四幕书阁抽查简短出场，全集傲娇口癖 <= 1 次，本集绝不喊「晴真」。"
+  - "称谓红线：穗花一律喊前辈/晴真前辈/XX前辈；阳菜喊栞一律叫『栞』；凛音喊『夏川』。"
+  - "立绘与资产红线：takumi/ramune/园艺社同学/店员绝不 @show；所有 BG/BGM/SFX/Sprite 100% 校验 game/definitions.rpy 0 缺失；禁用 sfx_cicada_summer。"
+
+beats:
+  - beat: 1
+    act: 1
+    segment: "第一幕 · 2 年 B 班教室（午休炒面面包与听写爆雷）"
+    location: "2 年 B 班教室 · 午休"
+    bg_asset: "classroom_day"
+    bgm_asset: "bgm_classroom_noon"
+    est_zh_chars: 1350
+    actors: ["haruma", "hina", "takumi"]
+    goal: "秋老虎微热午休，抢到小卖部最后两个炒面面包（教室吃完不带进书阁）；阳菜卡英语长难句，拓海古文听写把「けり」「き」全写反喜提个位数。"
+
+  - beat: 2
+    act: 1
+    segment: "第一幕 · 教学楼临海走廊（公告栏海报、军令状与凛音客串）"
+    location: "教学楼二楼 · 临海走廊"
+    bg_asset: "corridor_sea_day"
+    bgm_asset: "bgm_comedy"
+    est_zh_chars: 1350
+    actors: ["haruma", "hina", "takumi", "rion"]
+    goal: "走廊广播室放轻音乐，路过公告栏看到九月下旬秋季球技大会与十月底海风学园文化/读书祭招募海报；拓海想翘课拍旧涂装电车被阳菜揪书包带立下 16:10 热玉米汤军令状；凛音路过提醒外班打卡 0/30 点名拓海破零第一号后干脆离开。"
+
+  - beat: 3
+    act: 2
+    segment: "第二幕 · 汐见书阁（16:09:45 踩点冲线 1/30）"
+    location: "旧校舍二楼 · 汐见书阁"
+    bg_asset: "library_day"
+    bgm_asset: "bgm_summer_daily"
+    est_zh_chars: 900
+    actors: ["haruma", "honoka", "shiori", "hina", "takumi"]
+    goal: "16:09:45 阳菜押送拓海冲线签《外班来访记录簿》完成 1/30；分工：阳菜按拓海背古文，晴真/穗花/栞整理高架旧植物图鉴。"
+
+  - beat: 4
+    act: 2
+    segment: "第二幕 · 汐见书阁高架旁（克制心动脚立护扶与浅樱手帕）"
+    location: "旧校舍二楼 · 汐见书阁"
+    bg_asset: "library_day"
+    bgm_asset: "bgm_honoka_theme"
+    est_zh_chars: 1000
+    actors: ["haruma", "honoka", "shiori", "ramune"]
+    goal: "波子窜过脚立蹭裤腿致轻晃，晴真左手稳撑侧框、右手单手托住两本滑落厚图鉴（克制不油腻），隔浮尘对视半秒，穗花小声道谢低头抱紧书，下梯递叠得方正的浅樱棉手帕擦手背灰（指尖一触即离）。"
+
+  - beat: 5
+    act: 2
+    segment: "第二幕 · 汐见书阁（波子叼走红绳小抄 + 分支 c001）"
+    location: "旧校舍二楼 · 汐见书阁"
+    bg_asset: "library_day"
+    bgm_asset: "bgm_comedy"
+    est_zh_chars: 950
+    actors: ["haruma", "honoka", "shiori", "hina", "takumi", "ramune"]
+    goal: "栞冷吐槽点破波子叼走绑有《古文助动词救命小抄》的红绳书签溜出门；触发分支 c001（1 跟穗花抄后楼梯去中庭堵猫 honoka+1 / 2 陪拓海阳菜顺主走廊包抄 hina+1）。"
+
+  - beat: 6
+    act: 3
+    segment: "第三幕 · 中庭喷泉花坛（穗花狗尾草哄猫 + 栞带园艺社同学打卡 2/30）"
+    location: "教学楼中庭 · 喷泉花坛"
+    bg_asset: "courtyard_fountain"
+    bgm_asset: "bgm_flower_terrace"
+    est_zh_chars: 1400
+    actors: ["haruma", "honoka", "shiori", "hina", "takumi", "ramune", "gardening_classmate"]
+    goal: "喷泉水雾、湿润泥土香、波斯菊丛；阳菜拓海扑空险踩花坛，穗花噤声用狗尾草晃三秒和平换回带猫牙印的小抄；高一园艺社女同学浇水路过好奇绝版植物画册，由白露栞主动笑着先带她回书阁登记签名并借出画册，打卡稳稳推进至 2/30。"
+
+  - beat: 7
+    act: 3
+    segment: "第三幕 · 中庭园艺社旧储物木箱（找回《汐见海滨野花志》与旧回执）"
+    location: "教学楼中庭 · 园艺社旧储物箱"
+    bg_asset: "courtyard_fountain"
+    bgm_asset: "bgm_shiori_theme"
+    est_zh_chars: 1350
+    actors: ["haruma", "honoka", "shiori", "hina", "takumi"]
+    goal: "拓海阳菜在长椅压平小抄，晴真、穗花与刚回来的栞在旧储物木箱底旧报纸下找到深蓝布面精装旧书《汐见海滨野花志》（汐见书阁红印 + 书脊内侧浅蓝小星星，EP.03 第一本星标缺本）；绝不让拓海听见朝雾澄子或书签微光；书末掉出模糊蓝章「海猫旧书店」旧购书回执废纸，栞记进手账（书签仍 1/7）。"
+
+  - beat: 8
+    act: 4
+    segment: "第四幕 · 暮色汐见书阁（缺本归架与凛音抽查放行）"
+    location: "旧校舍二楼 · 暮色汐见书阁"
+    bg_asset: "library_dusk"
+    bgm_asset: "bgm_dusk_tender"
+    est_zh_chars: 950
+    actors: ["haruma", "honoka", "shiori", "hina", "takumi", "rion"]
+    goal: "《汐见海滨野花志》归架核对目录；凛音顺路抽查拓海背完第一组古文助动词后放行，拓海奔去追拍夕阳电车，凛音回学生会室锁门。"
+
+  - beat: 9
+    act: 4
+    segment: "第四幕 · 汐见站前商场（文具胶片、烘焙杂货、花车小鱼干 + 分支 c002）"
+    location: "汐见站前商场 · 初秋黄昏"
+    bg_asset: "shopping_street_day"
+    bgm_asset: "bgm_hina_theme"
+    est_zh_chars: 1650
+    actors: ["haruma", "honoka", "shiori", "hina"]
+    goal: "离电车还有 40 分钟，四人逛站前商场：文具胶片区（阳菜挑荧光笔、看 36 张秋日胶卷、吐槽老妈催收漫画山）；烘焙杂货角（穗花买香草精和押花夹子，聊阳台迷迭香和周末熬糊秋栗布丁焦糖的糗事）；栞在特价花车挑极细钢笔替芯并顺手买猫咪小鱼干被阳菜打趣最宠波子；触发分支 c002（3 选 1：穗花 / 阳菜 / 栞）。"
+
+  - beat: 10
+    act: 4
+    segment: "第四幕 · 车站老肉铺与暮色坡道（热土豆可乐饼、晚饭闲聊 + 分支 c003）"
+    location: "汐见站前老肉铺 · 暮色坡道"
+    bg_asset: "cafe_dusk"
+    bgm_asset: "bgm_honoka_theme"
+    est_zh_chars: 1100
+    actors: ["haruma", "honoka", "shiori", "hina", "shop_clerk"]
+    goal: "拐过老肉铺买刚出锅的纸袋土豆可乐饼，转上暮色坡道（slope_dusk）边吹海风边吃，聊外公今晚煮海带味噌汤和各自家里的晚饭味道；触发分支 c003（2 选 1：帮穗花分担商场纸袋 honoka+1 / 帮阳菜拿热可乐饼纸袋 hina+1）。"
+
+  - beat: 11
+    act: 5
+    segment: "第五幕 · 临海站台（手账秋樱贴纸与焦糖红小枫叶）"
+    location: "汐见线 · 临海站台"
+    bg_asset: "station_platform_dusk"
+    bgm_asset: "bgm_dusk_tender"
+    est_zh_chars: 850
+    actors: ["haruma", "honoka", "shiori", "hina"]
+    goal: "微凉海风、灰白云层；穗花掏点心手账贴秋樱贴纸纪念缺本回家，海风吹翻末页露出刚泛焦糖红小枫叶，晴真夸秋天真来了，穗花笑称墙根捡的像焦糖布丁（严禁翻背面、严禁白色字迹或发光）。"
+
+  - beat: 12
+    act: 5
+    segment: "第五幕 · 临海站台（周六阵雨预报、白帆咖啡屋之约与电车进站）"
+    location: "汐见线 · 临海站台"
+    bg_asset: "station_platform_dusk"
+    bgm_asset: "bgm_starry_promise"
+    est_zh_chars: 800
+    actors: ["haruma", "honoka", "shiori", "hina"]
+    goal: "阳菜看天气预报惊呼周六海滨午后有短时阵雨，约好周六上午返校自习/社团后全员穿校服去白帆咖啡屋躲雨攻克英语长难句；橘色电车带风压缓缓进站轻快收尾。"

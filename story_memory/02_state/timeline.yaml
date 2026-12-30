@@ -2,20 +2,20 @@
 # 说明：07_tools/check.py 会自动校验本文件并据此刷新 04_scripts/_recap/latest_recap.md
 
 series_title: "《汐见风铃与盛夏微光》一年长线连载（S2–S4）"
-last_updated: "2026-12-21"
+last_updated: "2026-12-30"
 current_volume: 2
-current_ep: 35
-current_ep_id: "w05_ep07"
-current_ep_code: "W05 · EP.07"
-next_ep: 36
-next_ep_id: "w06_ep01"
-next_ep_title: "晚秋期末冲刺！书阁暖灯自习与十一月下旬的微霜"
+current_ep: 42
+current_ep_id: "w06_ep07"
+current_ep_code: "W06 · EP.07"
+next_ep: 43
+next_ep_id: "w07_ep01"
+next_ep_title: "十二月初雪序曲！二学期期末考与漂流借书卡"
 
 story_year: 2026
 story_month: "2026-11"
 month_label: "2026年11月 · 晚秋暖灯"
-in_story_date: "11.18"
-in_story_day_note: "十一月十八日星期三（白露栞 17 岁生日大回 + 两周连更压轴圆满收官！放学后橘琴叶以暖灯专题采访将毫无防备的白露栞请入汐见书阁，全员拉响迷你星形纸花筒惊喜庆生。阳菜献精选胶片相册、穗花献蓝白银杏押花诗签、凛音献绀银暖手包；全员严守室内零饮食校规在门外海景走廊长椅点亮十七岁蜡烛、享用白帆低糖白巧牛奶蛋糕与温牛奶茶歇。傍晚众人默契退场留白，暖灯映窗下晴真亲手送上水蓝琉璃海浪玻璃镇纸与手写秋日短诗，白露栞轻声致谢并许下『往后的冬天与春天，也请继续与我一同翻开下一页』之约（仍严守『夏川同学 / 夏川さん』礼貌敬称）；记忆书签静守 4/7）"
+in_story_date: "11.30"
+in_story_day_note: "十一月三十日星期一（W06 十一月压轴收官大回！放学后五人在暖灯汐见书阁拆开暗格硫酸纸小笺包，由穗花平口镊子护膜封装第 5/7 枚『海雾白铃书签』，五人指尖同触瞬间泛起两秒银白微光与三十年前二重合奏竖笛残响；白露栞念出朝雾澄子末页温柔寄语，星野凛音约好考完午后亲吹给大家听；半格废片之谜 F05 圆满 4/4，记忆书签推进至 5/7，全员于海景走廊碰杯热麦茶迈向十二月初雪新篇章）"
 season: "late_autumn"
 weather: "十一月初清寒秋晴 · 晚风转凉"
 weather_recent: "十一月初清寒秋晴 · 晚风转凉"
@@ -33,7 +33,7 @@ archive_convention:
     - "story_memory/04_scripts/vol1/"
 
 # 全年核心进度指标
-bookmarks_found: 4
+bookmarks_found: 5
 bookmarks_total: 7
 ticket_stamps_lit:
   - "summer_windchime"
@@ -61,7 +61,7 @@ published_episodes:
     in_story_date: "09.02"
     release_date: "2026-12-08"
     file: "ota/source/s2_ep01.json"
-    pack_type: "pilot_short"
+    pack_type: "expanded_long"
     focus_chars:
       - "honoka"
       - "rion"
@@ -79,7 +79,7 @@ published_episodes:
     in_story_date: "09.03"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep02.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "honoka"
       - "rion"
@@ -97,7 +97,7 @@ published_episodes:
     in_story_date: "09.04"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep03.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
       - "hina"
@@ -115,7 +115,7 @@ published_episodes:
     in_story_date: "09.06"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep04.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
       - "hina"
@@ -134,7 +134,7 @@ published_episodes:
     in_story_date: "09.07"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep05.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
       - "hina"
@@ -154,7 +154,7 @@ published_episodes:
     in_story_date: "09.08"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep06.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "honoka"
@@ -172,7 +172,7 @@ published_episodes:
     in_story_date: "09.12"
     release_date: "2026-12-09"
     file: "ota/source/s2_ep07.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "shiori"
       - "honoka"
@@ -190,7 +190,7 @@ published_episodes:
     in_story_date: "09.16"
     release_date: "2026-12-09"
     file: "ota/source/w02_ep01.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "rion"
@@ -207,7 +207,7 @@ published_episodes:
     in_story_date: "09.22"
     release_date: "2026-12-09"
     file: "ota/source/w02_ep02.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "rion"
@@ -225,7 +225,7 @@ published_episodes:
     in_story_date: "09.25"
     release_date: "2026-12-09"
     file: "ota/source/w02_ep03.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "rion"
@@ -244,7 +244,7 @@ published_episodes:
     in_story_date: "10.01"
     release_date: "2026-12-09"
     file: "ota/source/w02_ep04.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "kotoha"
@@ -263,7 +263,7 @@ published_episodes:
     in_story_date: "10.04"
     release_date: "2026-12-10"
     file: "ota/source/w02_ep05.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "shiori"
     summary: "十月四日周日受南海秋台风外围影响刮起阵风细雨，晴真与白露栞按约返校护书，用穗花备好的无香吸湿纸与棉纸合力加固《海风诗抄》书脊。傍晚夕光裂云、两人轻声共读诗行时，木盒中沉寂的秋樱书签古铃骤然轻颤一响，荡开两秒淡粉微光与旧日海风残响；外班打卡静守 11/30，记忆书签静守 1/7。"
@@ -278,7 +278,7 @@ published_episodes:
     in_story_date: "10.12"
     release_date: "2026-12-10"
     file: "ota/source/w02_ep06.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "honoka"
       - "rion"
@@ -294,7 +294,7 @@ published_episodes:
     in_story_date: "10.14"
     release_date: "2026-12-10"
     file: "ota/source/w02_ep07.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
       - "honoka"
@@ -310,7 +310,7 @@ published_episodes:
     in_story_date: "10.16"
     release_date: "2026-12-10"
     file: "ota/source/w03_ep01.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
     summary: "十月十六日周五放学后，凛音因学生会退回读书祭预算砍半通知单独自硬扛；晴真陪凛音赴海猫旧书店取回雾岛朔修好的三册古籍，经引荐拜访白帆咖啡屋老板娘望月绫乃，获赠八只航海纹样咖啡豆麻袋并听闻白帆旧日热可可暗号往事。随后两人在百元店精打细算补齐材料，傍晚归途敲定了周末邻镇海滨水族馆采风之约。"
@@ -325,7 +325,7 @@ published_episodes:
     in_story_date: "10.17"
     release_date: "2026-12-10"
     file: "ota/source/w03_ep02.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "shiori"
       - "honoka"
@@ -341,7 +341,7 @@ published_episodes:
     in_story_date: "10.18"
     release_date: "2026-12-10"
     file: "ota/source/w03_ep03.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "hina"
     summary: "十月十八日周日下午，波子戴上浅蓝小水母领巾亮相窗台；晴真以六十五度温水在走廊通风处成功开封六年前的「十年愿望玻璃瓶」（F07），三条童年纸条依次揭晓。随后田径部高一学妹偶遇波子并借书登记，外班打卡稳步跃升至 21/30；傍晚晴真陪阳菜漫步站前商业街，撞见下周六「秋日跳蚤市集」红枫布旗并定下旧书换书签推广大计。"
@@ -356,7 +356,7 @@ published_episodes:
     in_story_date: "10.19"
     release_date: "2026-12-13"
     file: "ota/source/w03_ep04.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
     summary: "十月十九日周一清晨，阳菜带涂鸦市集海报草图冲进教室，拓海题字误写成『秋风读薯祭』遭凛音红笔敲头。午休凛音独自持满页雨天预案赴教导处盖章，却因指导老师外县出差无法副署被退件，更遭神崎凪纱提醒『单点赌博与雨天零收益』。凛音独自咽下退件消息，放学赴商店街才知缺章无法受理且免费摊位仅剩最后一名额。雨中书阁内晴真与凛音爆发克制却刺痛的争执，凛音含泪离去。走廊上栞奉热焙茶点破凛音害怕再次搞砸大家心血的不安；阳菜与穗花冒雨请『白帆』绫乃姐出面将名额宽限至明晚五点，拓海护纸箱救场，晴真亦在《汐见町海景摄影集》夹页发现枯叶与『海风旧胶片·No.04』便条。暮色细雨中晴真撑伞在汐见站长椅找到抱膝的凛音，递上热可可与延期纸条真诚道歉并肩共伞归途。"
@@ -371,7 +371,7 @@ published_episodes:
     in_story_date: "10.20"
     release_date: "2026-12-13"
     file: "ota/source/w03_ep05.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "honoka"
       - "rion"
@@ -389,7 +389,7 @@ published_episodes:
     in_story_date: "10.22"
     release_date: "2026-12-13"
     file: "ota/source/w03_ep06.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "rion"
       - "hina"
@@ -407,7 +407,7 @@ published_episodes:
     in_story_date: "10.24"
     release_date: "2026-12-13"
     file: "ota/source/w03_ep07.json"
-    pack_type: "formal"
+    pack_type: "expanded_long"
     focus_chars:
       - "honoka"
       - "rion"
@@ -666,6 +666,133 @@ published_episodes:
       - "honoka"
       - "rion"
     summary: "十一月十八日周三白露栞十七岁生日大回！橘琴叶以暖灯采访将寿星请入汐见书阁，全员拉响迷你星形纸花筒惊喜庆生并依次献礼；严守室内零饮食在门外海景走廊享用白帆低糖白巧牛奶蛋糕与温牛奶。傍晚众人默契留白，暖灯下晴真送上水蓝玻璃海浪镇纸与手写秋日短诗，与白露栞许下四季共读之约。"
+  - id: "w06_ep01"
+    volume: 2
+    ep_num: 36
+    code: "W06 · EP.01"
+    title: "晚秋期末冲刺！书阁暖灯自习与十一月下旬的微霜"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月20日"
+    in_story_date: "11.20"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep01.json"
+    pack_type: "formal"
+    focus_chars:
+      - "shiori"
+      - "rion"
+      - "hina"
+      - "honoka"
+    summary: "十一月二十日周五微霜初现，期末考倒计时十天。凛音贴出十日互助自习排班表并悄悄把数学提纲推给晴真；白露栞用水蓝玻璃海浪镇纸压住笔记本第十四页防住波子推书；16:12 西窗斜阳落在老书架下方，距半格废片光斑已差不到两掌宽。"
+  - id: "w06_ep02"
+    volume: 2
+    ep_num: 37
+    code: "W06 · EP.02"
+    title: "暗房微光与半格废片！阳菜的胶片手账与斜阳之谜"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月21日"
+    in_story_date: "11.21"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep02.json"
+    pack_type: "formal"
+    focus_chars:
+      - "hina"
+      - "shiori"
+      - "rion"
+      - "honoka"
+    summary: "十一月二十一日周六阳菜主场甜回！潮音老照相馆取回白露栞生日胶片并确认半格废片叠进晚秋低角度斜阳；午后白露栞用透明直尺测算出下周六 11.28 下午 16:15 晴天将严丝合缝重合（F05 2/4）；傍晚暮色防波堤吹风聊起十年愿望瓶四季海风之约。"
+  - id: "w06_ep03"
+    volume: 2
+    ep_num: 38
+    code: "W06 · EP.03"
+    title: "勤劳感谢日的玻璃花房！热焙茶、护手霜与穗花的押花书签"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月23日"
+    in_story_date: "11.23"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep03.json"
+    pack_type: "formal"
+    focus_chars:
+      - "honoka"
+      - "sosuke"
+      - "shiori"
+      - "hina"
+      - "rion"
+    summary: "十一月二十三日勤劳感谢日公休穗花主场治愈回！众人在海角旧玻璃花房帮宗介搬盆栽、享用热焙茶与穗花烤制的低糖红薯苹果小曲奇，宗介点出老木书架晒透晚秋暖阳会松扣的经验；午后回书阁修补四册旧诗集，穗花递上无香蜂蜜护手霜与『十一月也要慢慢加油』金黄银杏书签。"
+  - id: "w06_ep04"
+    volume: 2
+    ep_num: 39
+    code: "W06 · EP.04"
+    title: "黄昏音乐室的清冽笛音！凛音的红笔秘籍与一闪而过的旧便签"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月25日"
+    in_story_date: "11.25"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep04.json"
+    pack_type: "formal"
+    focus_chars:
+      - "rion"
+      - "hina"
+      - "shiori"
+      - "honoka"
+    summary: "十一月二十五日周三凛音主场高光回！黄昏音乐室里凛音试吹八小节清冽秋日竖笛旋律，合上乐谱夹时扉页泛黄铅笔便签一角一闪而过（F06 轻闪绝未点破）；回书阁后凛音亮出银蓝星形便利贴数列秘籍，晴真算对含参数列题获赠留待走廊品尝的抹茶硬糖。"
+  - id: "w06_ep05"
+    volume: 2
+    ep_num: 40
+    code: "W06 · EP.05"
+    title: "白帆咖啡屋的考前热可可！拓海的临时抱佛脚与明日四点一刻之约"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月27日"
+    in_story_date: "11.27"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep05.json"
+    pack_type: "formal"
+    focus_chars:
+      - "hina"
+      - "rion"
+      - "honoka"
+      - "shiori"
+    summary: "十一月二十七日周五考前模拟小测连拓海古文都压线过关，波子一爪救回险些掀翻的木椅；傍晚赴白帆咖啡屋享用望月绫乃半价海盐热可可与肉桂苹果饼干；窗外云散星现，白露栞确认明日周六 11.28 万里无云，约定四点一刻见证光影重合。"
+  - id: "w06_ep06"
+    volume: 2
+    ep_num: 41
+    code: "W06 · EP.06"
+    title: "下午四点一刻的金色光柱！半格废片重合与旧书架背板暗格"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月28日"
+    in_story_date: "11.28"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep06.json"
+    pack_type: "formal"
+    focus_chars:
+      - "shiori"
+      - "hina"
+      - "rion"
+      - "honoka"
+    summary: "十一月二十八日周六 F05 核心主线大回！下午 16:15 西窗金色光柱与暑假半格废片严丝合缝重合，波子轻拍光斑中央发出空心木响；晴真顺浅蓝小星记号推开尘封三十年书架暗格，取出朝雾澄子手抄《汐见海风 · 二重合奏竖笛谱》与透出白铃影的硫酸纸小笺包。"
+  - id: "w06_ep07"
+    volume: 2
+    ep_num: 42
+    code: "W06 · EP.07"
+    title: "海雾白铃的清澈余韵！第五枚记忆书签苏醒与初冬序曲"
+    month: "2026-11"
+    month_label: "2026年11月 · 晚秋暖灯"
+    story_date: "11月30日"
+    in_story_date: "11.30"
+    release_date: "2026-12-30"
+    file: "ota/source/w06_ep07.json"
+    pack_type: "formal"
+    focus_chars:
+      - "rion"
+      - "shiori"
+      - "honoka"
+      - "hina"
+    summary: "十一月三十日周一 W06 十一月压轴收官大回！穗花以平口镊子启封并共同护膜第 5/7 枚『海雾白铃书签』（M01 5/7，F05 圆满 4/4），指尖同触泛起两秒银白微光与三十年前竖笛合鸣残响；白露栞念出澄子末页寄语，凛音约好考完亲吹给大家听，全员于海景走廊碰杯热麦茶迈向十二月初雪。"
 
 # 近期关键事件流（自动拼装 latest_recap.md 的真值源）
 recent_events:
@@ -819,8 +946,16 @@ recent_events:
     ep: "W05 · EP.07"
     location: "海景走廊 → 汐见书阁 → 碧海坡道"
     summary: "白露栞十七岁生日大回！全员拉响星形纸花筒惊喜庆生并献上胶片相册、蓝白银杏押花诗签、绀银暖手包；门外走廊享用白巧牛奶蛋糕与温牛奶；暖灯独处晴真献上水蓝玻璃海浪镇纸与手写短诗，与栞许下十七岁四季共读之约（书签守 4/7）。"
+  - date: "11.20–11.27"
+    ep: "W06 · EP.01–05"
+    location: "碧海坡道 → 潮音老照相馆 → 旧玻璃花房 → 音乐室 → 白帆咖啡屋"
+    summary: "十一月下旬初霜期末冲刺周：凛音十日排班表与黄昏音乐室竖笛独奏（F06 扉页旧便签轻闪未点破）、阳菜潮音照相馆胶片手账与白露栞直尺测算 11.28 16:15 斜阳重合窗口、穗花勤劳感谢日玻璃花房热焙茶曲奇与银杏加油书签、白帆望月绫乃海盐热可可考前打气夜。"
+  - date: "11.28–11.30"
+    ep: "W06 · EP.06–07"
+    location: "汐见书阁 → 海景走廊 → 碧海坡道"
+    summary: "F05 核心主线大捷 & 十一月收官！11.28 16:15 拱窗金色光柱与半格废片毫厘不差重合，波子拍响空心木板按开三十年暗格取出《汐见海风 · 二重合奏竖笛谱》；11.30 护封苏醒第 5/7 枚『海雾白铃书签』（两秒银白微光与双笛合鸣残响），F05 圆满 4/4，全员满怀底气迈入十二月初雪篇！"
 
-# 下集衔接硬钩子（W06 · EP.01 待续）
+# 下集衔接硬钩子（W07 · EP.01 待续）
 pending_hooks:
-  - "11.20 起进入十一月下旬晚秋期末考冲刺：汐见书阁已永久保留、添置暖光台灯/暖毯/坐垫/小暖灯串，白露栞已收下水蓝玻璃海浪镇纸，记忆押花书签收集进度 4/7（秋樱、向日葵、雨燕蓝花、夜星紫罗兰）。"
-  - "后续主线预埋：F05 晴真半格旧书架拱窗废片将在下午 16:15 与西窗斜阳重合按开书架背板暗格寻获 5/7 海雾白铃书签（E41–E42）；波子在老暖气片旁轻嗅的松香木盒留待 Vol.3 初雪日揭晓（F03）。"
+  - "12 月初进入二学期期末考与初雪暖炉篇（2026-12）：记忆押花书签已集齐 5/7（秋樱、向日葵、雨燕蓝花、夜星紫罗兰、海雾白铃），F05 半格废片暗格已圆满 4/4，凛音约好考完午后亲吹《汐见海风 · 二重合奏竖笛谱》。"
+  - "后续主线预埋：全校漂流借书卡活动苏醒 6/7 金木犀书签（Vol.2 中后段）；十二月初雪日波子在老暖气片下扒出三十年松香木盒留待 Vol.3 揭晓（F03）；凛音中学匿名铅笔便签留待 Vol.3 E67 核弹回收（F06）。"

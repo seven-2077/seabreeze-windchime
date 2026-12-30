@@ -138,6 +138,7 @@ label splashscreen_finish:
 ## 2. 点击「开始旅途」暖金日光推镜转场 → 自动衔接正式共通线第 1 章 (`common_ch01`)
 ## ---------------------------------------------------------------------------
 label start:
+    $ reader_new_main()
     stop music fadeout 1.2
     $ play_ui_sfx("magic")
 

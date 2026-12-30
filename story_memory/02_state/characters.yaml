@@ -382,3 +382,145 @@ characters:
       - "白露栞的笔记本第 14 页注释（亲屁股认证）"
     sweet_milestones:
       - "S2E01 趴在栞的笔记本第 14 页注释上触发小鱼干减半警告"
+
+  nagisa:
+    name: "神崎凪纱"
+    jp_name: "神崎凪紗"
+    role: "supporting"
+    status: "active"
+    location: "海风学园学生会室（已完成 10.31 海风秋日读书祭巡视核准，见证汐见书阁永久保留）"
+    outfit_season: "晚秋初寒装（海风学园高三标准长袖西装校服 + 银边眼镜）"
+    relationship_stage: "公正严谨的护短高三学姐（表面公事公办，实则暗助漂流书盲盒与保留复核）"
+    aliases:
+      - "凪纱"
+      - "神崎"
+      - "神崎凪纱"
+      - "神崎凪紗"
+      - "神崎学姐"
+      - "神崎副会长"
+      - "神崎先輩"
+    knows:
+      - "汐见书阁已达成 30/30 外班打卡并在 10.31 读书祭获教导主任当众宣布永久保留"
+      - "白帆咖啡屋菜单背面热可可半价暗号与自己爱读古典推理小说的小秘密"
+    unaware_of:
+      - fact: "记忆押花书签的轻奇幻微光与星汐主铃底座夹层"
+        keywords:
+          - "底座夹层"
+          - "手抄尾页"
+    inventory:
+      - "学生会评估夹板与银边眼镜"
+      - "古典推理小说文库本"
+    books_shared:
+      - "『A-13』匿名盲盒古典推理小说"
+    sweet_milestones: []
+
+  saku:
+    name: "雾岛朔"
+    jp_name: "霧島朔"
+    role: "supporting"
+    status: "active"
+    location: "汐见商店街 · 海猫旧书店"
+    outfit_season: "深绿粗针毛衣 + 复古工装围裙"
+    relationship_stage: "温厚可靠的古书修复师前辈与书阁校外引路人"
+    aliases:
+      - "朔"
+      - "雾岛"
+      - "雾岛朔"
+      - "霧島朔"
+      - "雾岛先生"
+      - "霧島さん"
+    knows:
+      - "海猫旧书店曾收存三十年前常客寄放的旧籍与蓝布收书账本"
+      - "传授主角团四眼麻线装帧，并出借复古黄铜阅读台灯支持读书祭"
+    unaware_of:
+      - fact: "星汐主铃底座夹层与手抄尾页全貌"
+        keywords:
+          - "底座夹层"
+          - "手抄尾页"
+    inventory:
+      - "古书修复骨刀与四眼麻线工具包"
+      - "三十年前蓝布旧收书账本"
+    books_shared:
+      - "《潮风花木手记》线索与三册修复古籍"
+    sweet_milestones: []
+
+  misaki:
+    name: "日向美咲"
+    jp_name: "日向美咲"
+    role: "supporting"
+    status: "active"
+    location: "日向家"
+    outfit_season: "温和居家针织开衫与围裙"
+    relationship_stage: "把晴真当自家半个儿子的温柔邻家阿姨（阳菜母亲）"
+    aliases:
+      - "美咲"
+      - "日向美咲"
+      - "美咲阿姨"
+      - "美咲さん"
+    knows:
+      - "晴真与阳菜从小一起长大的青梅点滴"
+    unaware_of:
+      - fact: "记忆押花书签七枚轻奇幻秘密与底座夹层"
+        keywords:
+          - "底座夹层"
+          - "手抄尾页"
+    inventory:
+      - "拿手家常菜食谱"
+    books_shared: []
+    sweet_milestones: []
+
+  ayano:
+    name: "望月绫乃"
+    jp_name: "望月綾乃"
+    role: "supporting"
+    status: "active"
+    location: "汐见站前 · 白帆咖啡屋"
+    outfit_season: "白帆复古深棕咖啡师围裙 + 浅米针织衫"
+    relationship_stage: "爽朗温暖的白帆咖啡屋老板娘（主角团秘密庆生与雨天自习据点守护者）"
+    aliases:
+      - "绫乃"
+      - "綾乃"
+      - "望月绫乃"
+      - "望月綾乃"
+      - "绫乃姐"
+      - "綾乃さん"
+      - "望月老板"
+    knows:
+      - "白帆咖啡屋菜单背面秋日带书热可可半价的旧日传统"
+      - "协助主角团筹备凛音与白露栞的十七岁低糖生日蛋糕，并在市集借出航海麻袋与防风绳"
+    unaware_of:
+      - fact: "记忆押花书签的轻奇幻微光与星汐主铃底座夹层"
+        keywords:
+          - "底座夹层"
+          - "手抄尾页"
+    inventory:
+      - "手冲铜壶与白帆牛皮纸手绘菜单"
+    books_shared: []
+    sweet_milestones: []
+
+  mei:
+    name: "黑川芽衣"
+    jp_name: "黒川芽衣"
+    role: "supporting"
+    status: "active"
+    location: "邻镇海滨水族馆 / 美术工作坊"
+    outfit_season: "海蓝工装衬衫外搭水族馆解说员挂牌"
+    relationship_stage: "潇洒通透的美术系学姐与透光布展点拨人"
+    aliases:
+      - "芽衣"
+      - "黑川"
+      - "黑川芽衣"
+      - "黒川芽衣"
+      - "芽衣姐"
+      - "黒川さん"
+    knows:
+      - "点拨主角团用双层海蓝硫酸描图纸叠印透光营造水族馆波影"
+    unaware_of:
+      - fact: "记忆押花书签秘密与星汐主铃底座夹层"
+        keywords:
+          - "底座夹层"
+          - "手抄尾页"
+    inventory:
+      - "淡海蓝水彩描图纸样册"
+    books_shared: []
+    sweet_milestones: []

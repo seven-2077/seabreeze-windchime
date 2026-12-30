@@ -8,8 +8,15 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "ota" / "source"
@@ -32,7 +39,25 @@ SPEAKER_NAMES = {
     "misaki": "日向美咲",
     "ayano": "望月绫乃",
     "mei": "黑川芽衣",
+    "yuzuki": "朝仓柚希",
+    "iroha": "白川彩叶",
+    "reina": "相泽玲奈",
+    "ren": "黑木莲",
+    "sumiko": "朝雾澄子",
+    "aoi": "水濑葵",
+    "suzuran": "风见铃兰",
+    "mashiro": "月岛真白",
+    "yui": "樱庭结衣",
     "track_junior": "田径部学妹",
+    "track_boy": "田径部男生",
+    "photo_boy": "摄影部男生",
+    "art_girl": "美术部女生",
+    "cafe_staff": "咖啡店店员",
+    "vendor": "商店街摊主",
+    "lit_boy": "文学社男生",
+    "music_girl": "吹奏乐部女生",
+    "office_clerk": "窗口职员",
+    "teacher_staff": "教务处老师",
     "classmate_a": "邻座男生",
     "classmate_b": "隔壁班女生",
     "c_boy": "C班排球男生",
@@ -158,6 +183,17 @@ def export_one(json_path: Path, done: bool = False) -> Path:
     return out_path
 
 
+def _ep_sort_key(p: Path) -> tuple[int, int, str]:
+    stem = p.stem.lower()
+    m_s = re.match(r"^s2_ep0*(\d+)$", stem)
+    if m_s:
+        return (1, int(m_s.group(1)), stem)
+    m_w = re.match(r"^w0*(\d+)_ep0*(\d+)$", stem)
+    if m_w:
+        return (int(m_w.group(1)), int(m_w.group(2)), stem)
+    return (999, 999, stem)
+
+
 def main() -> int:
     raw_args = sys.argv[1:]
     done = "--done" in raw_args
@@ -165,7 +201,7 @@ def main() -> int:
     if targets:
         paths = [SOURCE_DIR / f"{t.removesuffix('.json')}.json" for t in targets]
     else:
-        paths = sorted(SOURCE_DIR.glob("s2_ep*.json"))
+        paths = sorted(SOURCE_DIR.glob("*.json"), key=_ep_sort_key)
     for p in paths:
         if not p.exists():
             print(f"[SKIP] 不存在: {p}")

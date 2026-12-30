@@ -6,10 +6,10 @@
 define config.name = _("汐见风铃与盛夏微光")
 define config.language = "schinese"
 define gui.show_name = True
-define config.version = "1.0.6"
+define config.version = "1.1.0"
 
 define gui.about = _p("""
-《汐见风铃与盛夏微光》（潮見風鈴と真夏の微光）
+《汐见风铃与盛夏微光》（汐見風鈴と真夏の微光）
 
 在临海电车穿过夏色坡道、旧玻璃花房的琉璃风铃随潮风轻响的小镇——
 倾听风铃映出的心愿微光，以轻松高甜的夏日日常与专一纯爱，共赴只属于两个人的盛夏之约。
@@ -58,6 +58,48 @@ init 5 python:
                     return _orig_store_voice(filename, tag=tag, **kwargs)
             return None
         store.voice = _safe_shiomi_voice
+
+    ## 可选外挂日语语音包（voice_s1_jp）静态 Lint 契约校验：
+    ## 当可选语音包尚未随轻量本体落盘时，校验路径是否符合 audio/voice/{hina|shiori|honoka|rion}/{line_id}.ogg 契约；
+    ## 既杜绝 80 条可选包假阳性报错干扰门禁，又对非法目录/扩展名/拼写错误继续严格报错。
+    import builtins as _opt_builtins
+    import re as _opt_voice_re
+    _OPT_VOICE_CONTRACT_RE = _opt_voice_re.compile(r"^audio/voice/(?:hina|shiori|honoka|rion)/[a-z0-9_]+\.ogg$")
+    _voice_stmt_rec = renpy.statements.registry.get(("voice",))
+    if isinstance(_voice_stmt_rec, _opt_builtins.dict) and callable(_voice_stmt_rec.get("lint")):
+        _orig_voice_lint = _voice_stmt_rec["lint"]
+        def _shiomi_optional_voice_lint(parsed):
+            try:
+                fn = renpy.python.py_eval(parsed)
+            except Exception:
+                return _orig_voice_lint(parsed)
+            if isinstance(fn, _opt_builtins.str) and _OPT_VOICE_CONTRACT_RE.fullmatch(fn):
+                if hasattr(store, "_voice"):
+                    store._voice.seen_in_lint = True
+                if renpy.loadable(fn):
+                    return _orig_voice_lint(parsed)
+                return None
+            return _orig_voice_lint(parsed)
+        _voice_stmt_rec["lint"] = _shiomi_optional_voice_lint
+
+    def _shiomi_auto_unlock_playing_bgm():
+        try:
+            playing = renpy.music.get_playing(channel="music")
+            if not playing or not hasattr(store, "MUSIC_ROOM_TRACKS"):
+                return
+            if isinstance(playing, str):
+                for tid, _tn, _td, tfile in store.MUSIC_ROOM_TRACKS:
+                    if tfile and (playing == tfile or playing.endswith(tfile)):
+                        if persistent.unlocked_bgm is None:
+                            persistent.unlocked_bgm = set()
+                        if tid not in persistent.unlocked_bgm:
+                            persistent.unlocked_bgm.add(tid)
+                        break
+        except Exception:
+            pass
+
+    if _shiomi_auto_unlock_playing_bgm not in config.interact_callbacks:
+        config.interact_callbacks.append(_shiomi_auto_unlock_playing_bgm)
 
     def _safe_play_ui_sfx(path):
         if path and renpy.loadable(path):
@@ -185,11 +227,17 @@ init 5 python:
             if getattr(renpy.game.log, "current", None) is None:
                 return None
             info = str(extra_info or getattr(store, "current_chapter", "") or getattr(store, "current_location", "") or "自动检查点 · 最新进度")
-            renpy.save("1-1", extra_info=info)
-            persistent.main_checkpoint_time = _opt_time.time()
-            persistent.main_checkpoint_label = info
-        except Exception:
-            pass
+            if _reading.blocked or reader_previewing() or (_reading.restoring_main and extra_info is not None):
+                return None
+            if _reading.db:
+                reader_track_main(info=info)
+            else:
+                renpy.save("1-1", extra_info=info)
+                persistent.main_checkpoint_time = _opt_time.time()
+                persistent.main_checkpoint_label = info
+        except Exception as exc:
+            renpy.log("未能保存快捷进度 " + repr(exc))
+            renpy.notify("本次保存没有完成，上一次进度仍然保留。")
         return None
 
     ## 100% 纯中文覆盖引擎内置确认提示与升级用户的语言偏好，杜绝英文弹窗蹦出

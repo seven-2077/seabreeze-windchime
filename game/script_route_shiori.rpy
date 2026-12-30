@@ -7,6 +7,7 @@
 label route_shiori_start:
     $ active_route = "shiori"
     $ current_chapter = "栞线 Ch.1 · 半步距离的消融"
+    $ reader_anchor("route_shiori_start")
     $ set_scene_meta("08.21", "海角山丘 · 旧玻璃花房", "晴")
     $ show_hud_ribbon = True
 
@@ -82,7 +83,9 @@ label route_shiori_start:
     ## 第 2 章：最后的失声主铃
     ## ------------------------------------------------------------------------
 
+label reader_shiori_2:
     $ current_chapter = "栞线 Ch.2 · 最后的失声主铃"
+    $ reader_anchor("reader_shiori_2")
     $ set_scene_meta("08.23", "海角山丘 · 旧玻璃花房", "午后")
     scene bg conservatory_day with sunlight_fade
     play music "audio/bgm/bgm_shiori_theme.ogg" fadein 1.2
@@ -160,7 +163,9 @@ label route_shiori_start:
     ## 第 3 章：千铃共振之夜
     ## ------------------------------------------------------------------------
 
+label reader_shiori_3:
     $ current_chapter = "栞线 Ch.3 · 千铃共振之夜"
+    $ reader_anchor("reader_shiori_3")
     $ set_scene_meta("08.27", "旧玻璃花房 · 盛夏琉璃风铃展", "星夜")
     stop music fadeout 1.0
     scene bg conservatory_night with dream_fade
@@ -201,7 +206,9 @@ label route_shiori_start:
     ## 终章：《从今往后的每一阵海风》
     ## ------------------------------------------------------------------------
 
+label reader_shiori_4:
     $ current_chapter = "栞线 Epilogue · 从今往后的每一阵海风"
+    $ reader_anchor("reader_shiori_4")
     $ set_scene_meta("07.18", "海角山丘 · 旧玻璃花房", "来年清晨")
     scene bg conservatory_day with sunlight_fade
     play sound "audio/sfx/sfx_windchime_soft.ogg"
@@ -246,4 +253,5 @@ label route_shiori_start:
         narrator "タイトル画面にTrue Epilogueが解放されました！||主界面已解锁 True Epilogue《盛夏微光的彼端》！"
 
     stop music fadeout 1.5
+    $ reader_finish()
     return

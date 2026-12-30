@@ -88,7 +88,7 @@ def main() -> int:
         ep_id = str(meta.get("id", of.stem))
         tmeta = ep_meta_index.get(ep_id, {})
         vol = int(tmeta.get("volume", 1))
-        pack_type = str(meta.get("pack_type", tmeta.get("pack_type", "formal")))
+        pack_type = str(tmeta.get("pack_type") or meta.get("pack_type") or "formal")
         zh_chars = sum(checker.count_visible_zh_chars(d["text"]) for d in dlgs)
         choice_zh = sum(checker.count_visible_zh_chars(c["label"]) for c in chs)
         total_zh = zh_chars + choice_zh
@@ -96,6 +96,8 @@ def main() -> int:
 
         if pack_type in ("pilot_short", "test_short"):
             status = f"试点短包 ({pack_type})"
+        elif pack_type == "expanded_long" and 10_500 <= total_zh <= 14_000:
+            status = "达标 (加长特辑)"
         elif EP_LOW <= total_zh <= EP_HIGH:
             status = "达标 (5,800±15%)"
         elif total_zh < EP_LOW:

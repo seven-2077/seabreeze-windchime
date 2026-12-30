@@ -190,35 +190,64 @@ def validate_episode_json(data: dict, src_path: Path) -> None:
 def write_deterministic_zip(ep_id: str, src_json: Path, out_zip: Path) -> tuple[str, int, int]:
     EPISODES_DIR.mkdir(parents=True, exist_ok=True)
     assets_dir = SOURCE_DIR / f"{ep_id}_assets"
-    file_count = 0
+    parsed_src = json.loads(src_json.read_text(encoding="utf-8"))
+    raw_json = json.dumps(parsed_src, ensure_ascii=False, indent=2).encode("utf-8")
+
+    expected_assets: dict[str, bytes] = {}
+    if assets_dir.is_dir():
+        for sub in ASSET_SUBDIRS:
+            sub_dir = assets_dir / sub
+            if not sub_dir.is_dir():
+                continue
+            for fpath in sorted(sub_dir.rglob("*")):
+                if fpath.is_file():
+                    arc = fpath.relative_to(assets_dir).as_posix()
+                    expected_assets[arc] = fpath.read_bytes()
+
+    file_count = 1 + len(expected_assets)
+    if out_zip.is_file():
+        try:
+            with zipfile.ZipFile(out_zip, "r") as ezf:
+                names = [n for n in ezf.namelist() if not n.endswith("/")]
+                if set(names) == {"episode.json", *expected_assets.keys()}:
+                    existing_json = json.loads(ezf.read("episode.json").decode("utf-8"))
+                    if existing_json == parsed_src and all(ezf.read(k) == v for k, v in expected_assets.items()):
+                        existing_bytes = out_zip.read_bytes()
+                        return hashlib.sha256(existing_bytes).hexdigest(), len(existing_bytes), file_count
+        except Exception:
+            pass
 
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        raw_json = json.dumps(
-            json.loads(src_json.read_text(encoding="utf-8")),
-            ensure_ascii=False,
-            indent=2,
-        ).encode("utf-8")
         zi = zipfile.ZipInfo("episode.json", date_time=(2026, 9, 2, 16, 0, 0))
         zi.compress_type = zipfile.ZIP_DEFLATED
         zf.writestr(zi, raw_json)
-        file_count += 1
 
-        if assets_dir.is_dir():
-            for sub in ASSET_SUBDIRS:
-                sub_dir = assets_dir / sub
-                if not sub_dir.is_dir():
-                    continue
-                for fpath in sorted(sub_dir.rglob("*")):
-                    if fpath.is_file():
-                        arc = fpath.relative_to(assets_dir).as_posix()
-                        zi = zipfile.ZipInfo(arc, date_time=(2026, 9, 2, 16, 0, 0))
-                        zi.compress_type = zipfile.ZIP_DEFLATED
-                        zf.writestr(zi, fpath.read_bytes())
-                        file_count += 1
+        for arc, payload in sorted(expected_assets.items()):
+            zi = zipfile.ZipInfo(arc, date_time=(2026, 9, 2, 16, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, payload)
 
     data_bytes = out_zip.read_bytes()
     sha256 = hashlib.sha256(data_bytes).hexdigest()
     return sha256, len(data_bytes), file_count
+
+
+def _episode_sort_key(e: dict) -> tuple:
+    code = str(e.get("code") or "").strip()
+    m = re.search(r"[Ww]\s*0*(\d+)\D+[Ee][Pp]\.?\s*0*(\d+)", code)
+    if m:
+        wk, ep_in_wk = int(m.group(1)), int(m.group(2))
+    else:
+        eid = str(e.get("id") or "").strip().lower()
+        m_w = re.match(r"^w0*(\d+)_ep0*(\d+)$", eid)
+        m_s = re.match(r"^s2_ep0*(\d+)$", eid)
+        if m_w:
+            wk, ep_in_wk = int(m_w.group(1)), int(m_w.group(2))
+        elif m_s:
+            wk, ep_in_wk = 1, int(m_s.group(1))
+        else:
+            wk, ep_in_wk = 999, int(e.get("episode", 0) or 0)
+    return (int(e.get("season", 2) or 2), wk, ep_in_wk, int(e.get("episode", 0) or 0), str(e.get("id", "")))
 
 
 def update_manifest(entries_by_id: dict[str, dict]) -> None:
@@ -235,34 +264,15 @@ def update_manifest(entries_by_id: dict[str, dict]) -> None:
             if not merged.get(passthrough_key) and prev.get(passthrough_key) is not None:
                 merged[passthrough_key] = prev[passthrough_key]
         existing[ep_id] = merged
-    sorted_eps = sorted(
-        existing.values(),
-        key=lambda e: (int(e.get("season", 0)), int(e.get("episode", 0)), str(e.get("id", ""))),
-    )
+    sorted_eps = sorted(existing.values(), key=_episode_sort_key)
 
-    apk_ver = read_apk_version()
-    default_apk_url = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/v{apk_ver}/seabreeze_windchime_v{apk_ver}.apk"
-    default_mirrors = [
-        f"https://ghfast.top/{default_apk_url}",
-        f"https://gh-proxy.com/{default_apk_url}",
-    ]
-    new_manifest = {
-        "schema_version": int(manifest.get("schema_version") or 1),
-        "repo": f"{REPO_OWNER}/{REPO_NAME}",
-        "latest_apk_version": apk_ver,
-        "latest_apk_size_mb": manifest.get("latest_apk_size_mb") if manifest.get("latest_apk_size_mb") is not None else 150.43,
-        "latest_apk_sha256": manifest.get("latest_apk_sha256") or "",
-        "latest_apk_url": manifest.get("latest_apk_url") or default_apk_url,
-        "latest_apk_mirrors": manifest.get("latest_apk_mirrors") or default_mirrors,
-        "latest_apk_notes": manifest.get("latest_apk_notes") or "全面屏适配、4档字体可调、纯中文界面、可视化进度更新、自动检查点保护与本体升级支持",
-        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "episodes": sorted_eps,
-        "voice_packs": manifest.get("voice_packs") if isinstance(manifest.get("voice_packs"), list) else [],
-        "asset_packs": manifest.get("asset_packs") if isinstance(manifest.get("asset_packs"), list) else [],
-        "month_indexes": manifest.get("month_indexes") if isinstance(manifest.get("month_indexes"), list) else [],
-        "ui_hotpatch": manifest.get("ui_hotpatch") if "ui_hotpatch" in manifest else None,
-    }
-    MANIFEST_PATH.write_text(json.dumps(new_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # 发布正文只更新目录，不将开发中的版本号与旧安装包的地址、摘要错误搭配。
+    new_manifest = dict(manifest)
+    new_manifest.setdefault("schema_version", 1)
+    new_manifest.setdefault("repo", f"{REPO_OWNER}/{REPO_NAME}")
+    new_manifest.update(episodes=sorted_eps, updated_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    from build_reading_content import atomic
+    atomic(MANIFEST_PATH, (json.dumps(new_manifest, ensure_ascii=False, indent=2) + "\n").encode("utf8"))
 
 
 def publish_one(ep_id: str) -> dict:
@@ -280,12 +290,16 @@ def publish_one(ep_id: str) -> dict:
     out_zip = EPISODES_DIR / f"{real_id}.zip"
     sha256, size_bytes, file_count = write_deterministic_zip(real_id, src_json, out_zip)
 
-    # 剧集包分发主线固定走 GitHub Release Assets，仅配合支持 Release 加速的镜像，不走 jsDelivr
+    # 剧集包同时配置 GitHub Release 加速镜像与 main 分支静态包 CDN 镜像（客户端逐线路校验 SHA-256，陈旧缓存自动切线）
     tag_slug = f"ota-{real_id.replace('_', '-')}"
     primary_url = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/download/{tag_slug}/{real_id}.zip"
+    raw_main_url = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/{REPO_BRANCH}/ota/episodes/{real_id}.zip"
     fallback_urls = [
-        f"https://ghfast.top/{primary_url}",
-        f"https://gh-proxy.com/{primary_url}",
+        f"https://gh-proxy.org/{primary_url}",
+        f"https://v6.gh-proxy.com/{primary_url}",
+        f"https://gcore.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@{REPO_BRANCH}/ota/episodes/{real_id}.zip",
+        f"https://fastly.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@{REPO_BRANCH}/ota/episodes/{real_id}.zip",
+        f"https://gh-proxy.org/{raw_main_url}",
     ]
 
     entry = {
@@ -322,7 +336,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Package Ren'Py OTA episode zip and refresh ota/manifest.json")
     ap.add_argument("episodes", nargs="*", help="Episode IDs matching ota/source/<id>.json (e.g. s2_ep01)")
     ap.add_argument("--all", action="store_true", help="Package all ota/source/*.json files")
+    ap.add_argument("--reader", action="store_true", help="仅准备 1.1 起的本地 v2 静态目录")
+    ap.add_argument("--dry-run", action="store_true", help="配合 --reader 验证发布，不写入")
+    ap.add_argument("--extra", action="store_true", help="配合 --reader 新增番外")
+    ap.add_argument("--withdraw", action="store_true", help="配合 --reader 撤回指定剧集")
     args = ap.parse_args()
+    if (args.dry_run or args.extra or args.withdraw) and not args.reader:
+        ap.error("这些参数需要 --reader")
 
     targets = list(args.episodes)
     if args.all:
@@ -331,6 +351,12 @@ def main() -> None:
         raise SystemExit("请指定剧集 ID（例如：python tools/publish_episode.py s2_ep01）或传入 --all")
 
     run_story_memory_gate()
+    if args.reader:
+        from build_reading_content import prepare
+        data = prepare(targets, PROJECT_ROOT / "ota/v2", extra=args.extra,
+                       withdraw=args.withdraw, dry_run=args.dry_run)
+        print("仅校验" if args.dry_run else "已在本地准备", "v2 修订", data["revision"], "未上传")
+        return
 
     updated: dict[str, dict] = {}
     for ep_id in targets:

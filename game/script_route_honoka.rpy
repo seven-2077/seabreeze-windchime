@@ -7,6 +7,7 @@
 label route_honoka_start:
     $ active_route = "honoka"
     $ current_chapter = "穗花线 Ch.1 · 梨涡里的草莓奶冻"
+    $ reader_anchor("route_honoka_start")
     $ set_scene_meta("08.21", "海角山丘 · 阶梯海滨花圃", "午后")
     $ show_hud_ribbon = True
 
@@ -75,7 +76,9 @@ label route_honoka_start:
     ## 第 2 章：初恋百分百糖度与玻璃花瓣
     ## ------------------------------------------------------------------------
 
+label reader_honoka_2:
     $ current_chapter = "穗花线 Ch.2 · 初恋百分百糖度与玻璃花瓣"
+    $ reader_anchor("reader_honoka_2")
     $ set_scene_meta("08.23", "海角山丘 · 阶梯海滨花圃", "晴")
     scene bg flower_terrace_day with sunlight_fade
     play music "audio/bgm/bgm_honoka_theme.ogg" fadein 1.2
@@ -140,7 +143,9 @@ label route_honoka_start:
     ## 第 3 章：并肩盛放的透明花书签
     ## ------------------------------------------------------------------------
 
+label reader_honoka_3:
     $ current_chapter = "穗花线 Ch.3 · 并肩盛放的透明花书签"
+    $ reader_anchor("reader_honoka_3")
     $ set_scene_meta("08.25", "海角山丘 · 旧玻璃花房", "晴")
     scene bg conservatory_day with sunlight_fade
     play music "audio/bgm/bgm_conservatory.ogg" fadein 1.2
@@ -191,7 +196,9 @@ label route_honoka_start:
     ## 终章：《夹在明年盛夏里的书签》
     ## ------------------------------------------------------------------------
 
+label reader_honoka_4:
     $ current_chapter = "穗花线 Epilogue · 夹在明年盛夏里的书签"
+    $ reader_anchor("reader_honoka_4")
     $ set_scene_meta("07.20", "海角山丘 · 阶梯海滨花圃", "来年盛夏")
     scene bg flower_terrace_day with sunlight_fade
     play sound "audio/sfx/sfx_ocean_breeze.ogg"
@@ -235,4 +242,5 @@ label route_honoka_start:
         narrator "タイトル画面にTrue Epilogueが解放されました！||主界面已解锁 True Epilogue《盛夏微光的彼端》！"
 
     stop music fadeout 1.5
+    $ reader_finish()
     return

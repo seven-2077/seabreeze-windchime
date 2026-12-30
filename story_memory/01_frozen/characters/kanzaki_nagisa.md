@@ -111,3 +111,28 @@
   - 分辨率：`832 × 1216`（半身立绘 2:3，后期抠图缩放对齐 `zoom=0.68`）
   - 采样器：`Euler a` 或 `DPM++ 2M Karras`｜步数：`28`｜CFG：`5.5–6.5`
   - 抠图与封装：RMBG 去底 → 统一头身比与底部安全区对齐 → `tools/convert_assets_webp.py` 转 `.webp`
+
+### 7.3 W02 · EP.04 摘镜反差扩充差分备存（`nagisa_off_glasses_reading` & `nagisa_off_glasses_fluster`）
+
+> **美术与纯 CPU 红线**：以下两套差分对应 W02 · EP.04（`w02_ep04`）第三幕白帆咖啡屋角落卡座「高冷学姐破功名场面」，**仅作规格与提示词文档备存，当前纯 CPU 阶段绝对禁止调用显卡或启动 ComfyUI**。剧本中已可安全预留 `@show nagisa off_glasses_reading` 与 `@show nagisa off_glasses_fluster` 挂点（引擎无图时静默跳过）；待后续开放显卡生图落盘至 `game/images/sprites/nagisa_off_glasses_reading.webp` 与 `game/images/sprites/nagisa_off_glasses_fluster.webp` 并注册进 `game/definitions.rpy` 后即自动生效。
+
+| 差分 ID | 场景用途 | 造型与反差锚点 | 首次启用集数 |
+|---|---|---|---|
+| `nagisa_off_glasses_reading` | 角落卡座摘镜静读偷闲态 | 平日束起的墨蓝长发解开松弛垂肩，摘下细黑半框眼镜，穿高三初秋长袖校服（白衬衫 + 深藏青西装外套 + 深酒红领结），怀抱翻黄古典推理口袋文库本与堆满融化棉花糖的热可可马克杯，神情安静惬意、唇角带极浅满足笑意 | `w02_ep04` |
+| `nagisa_off_glasses_fluster` | 被撞破慌乱倒戴眼镜破功态 | 墨蓝长发垂肩、高三初秋长袖校服不变；四目相对瞬间石化慌神，手忙脚乱把细黑半框眼镜**上下颠倒戴反**在鼻梁上，上唇边还沾着一小点雪白奶泡，双眸微睁窘迫、双颊染上明显淡红，反差萌拉满 | `w02_ep04` |
+
+- **`nagisa_off_glasses_reading` 完整 Positive Prompt（备存）**：
+  ```text
+  masterpiece, best quality, visual novel character sprite, anime cel shading, clean delicate lineart, 1girl, solo, 18 years old Japanese high school senior girl, sleek dark ink-blue long straight hair worn loose flowing over shoulders, tidy bangs with subtle side strands, calm steel-blue eyes, no glasses, relaxed gentle squinting eyes, soft content peaceful smile, wearing Japanese autumn high school uniform, crisp white long-sleeve shirt, dark navy tailored blazer, deep burgundy ribbon tie, holding a vintage yellowed classic mystery paperback novel in one hand and a warm ceramic mug of hot cocoa topped with melted white marshmallows in the other hand, cozy relaxed off-duty aura, upper body portrait, centered, pure white background, no text, no watermark
+  ```
+- **`nagisa_off_glasses_fluster` 完整 Positive Prompt（备存）**：
+  ```text
+  masterpiece, best quality, visual novel character sprite, anime cel shading, clean delicate lineart, 1girl, solo, 18 years old Japanese high school senior girl, sleek dark ink-blue long straight hair worn loose flowing over shoulders, tidy bangs with subtle side strands, wide flustered steel-blue eyes, wearing thin black half-rim glasses upside down crookedly on nose bridge in panic, tiny dot of white milk foam on edge of upper lip, embarrassed blush on cheeks, flustered stiff posture, holding a closed yellowed classic mystery paperback book nervously against chest, wearing Japanese autumn high school uniform, crisp white long-sleeve shirt, dark navy tailored blazer, deep burgundy ribbon tie, adorable comedic gap moe, upper body portrait, centered, pure white background, no text, no watermark
+  ```
+- **两套摘镜反差版通用 Negative Prompt（备存）**：
+  ```text
+  lowres, bad anatomy, bad hands, extra fingers, missing fingers, deformed glasses, text, error, watermark, signature, jpeg artifacts, blurry, 3d, photorealistic, harsh shadows, evil smirk, villainous, overly revealing, casual clothes, sweater only, summer short sleeves, ponytail, tied hair, metal clipboard, complex background, cafe background, scenery, multiple people, cropped head, messy frizzy hair
+  ```
+- **生图对齐备注（备存）**：
+  - 与常规 5 套共用底模、色调、头身比及 `832 × 1216` 分辨率（`Euler a` / `DPM++ 2M Karras`，28 步，CFG `5.8`）；
+  - 生成 `off_glasses_fluster` 时重点复核“半框眼镜上下颠倒弧度”与“唇边一小点白色奶泡”两个喜剧锚点，避免 AI 自动把眼镜修成正戴或抹掉奶泡。

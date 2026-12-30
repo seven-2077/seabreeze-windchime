@@ -7,6 +7,7 @@
 label route_rion_start:
     $ active_route = "rion"
     $ current_chapter = "凛音线 Ch.1 · 才不是特地等你的！"
+    $ reader_anchor("route_rion_start")
     $ set_scene_meta("08.21", "汐见町 · 临海木质小站", "骤雨")
     $ show_hud_ribbon = True
 
@@ -66,7 +67,9 @@ label route_rion_start:
     ## 第 2 章：傲娇女友与不敢寄出的合奏
     ## ------------------------------------------------------------------------
 
+label reader_rion_2:
     $ current_chapter = "凛音线 Ch.2 · 傲娇女友与不敢寄出的合奏"
+    $ reader_anchor("reader_rion_2")
     $ set_scene_meta("08.23", "海风学园 · 黄昏长廊", "放学后")
     scene bg classroom_day with sunlight_fade
     play music "audio/bgm/bgm_rion_theme.ogg" fadein 1.2
@@ -139,7 +142,9 @@ label route_rion_start:
     ## 第 3 章：星海下的单人合奏
     ## ------------------------------------------------------------------------
 
+label reader_rion_3:
     $ current_chapter = "凛音线 Ch.3 · 星海下的单人合奏"
+    $ reader_anchor("reader_rion_3")
     $ set_scene_meta("08.27", "旧玻璃花房 · 盛夏琉璃风铃展", "星夜")
     scene bg conservatory_night with dream_fade
     play music "audio/bgm/bgm_festival.ogg" fadein 1.5
@@ -186,7 +191,9 @@ label route_rion_start:
     ## 终章：《只对你生效的优待券》
     ## ------------------------------------------------------------------------
 
+label reader_rion_4:
     $ current_chapter = "凛音线 Epilogue · 只对你生效的优待券"
+    $ reader_anchor("reader_rion_4")
     $ set_scene_meta("07.22", "汐见町 · 碧海坡道", "来年盛夏")
     scene bg slope_day with sunlight_fade
     play sound "audio/sfx/sfx_ocean_breeze.ogg"
@@ -229,4 +236,5 @@ label route_rion_start:
         narrator "タイトル画面にTrue Epilogueが解放されました！||主界面已解锁 True Epilogue《盛夏微光的彼端》！"
 
     stop music fadeout 1.5
+    $ reader_finish()
     return

@@ -4,6 +4,7 @@
 ## ============================================================================
 
 init -1 python:
+    import builtins as _def_builtins
     ## -----------------------------------------------------------------------
     ## 1. 双语显示核心解析引擎（按 "||" 拆分：前日文、后中文，无分隔符安全回退）
     ## -----------------------------------------------------------------------
@@ -119,28 +120,6 @@ init -1 python:
         },
     }
 
-    SPEAKER_ID_LOOKUP = {
-        "日向 阳菜": "hina", "日向 陽菜": "hina", "日向阳菜": "hina", "日向陽菜": "hina",
-        "白露 栞": "shiori", "白露栞": "shiori",
-        "浅羽 穗花": "honoka", "浅羽 穂花": "honoka", "浅羽穗花": "honoka", "浅羽穂花": "honoka",
-        "星野 凛音": "rion", "星野凛音": "rion",
-        "夏川 晴真": "haruma", "夏川晴真": "haruma",
-        "藤堂 拓海": "takumi",
-        "橘 琴叶": "kotoha", "橘 琴葉": "kotoha",
-        "海原 宗介": "sosuke",
-        "波子（白猫）": "ramune", "ラムネ": "ramune",
-        "雾岛朔": "saku", "雾岛 朔": "saku", "霧島朔": "saku", "霧島 朔": "saku",
-        "青年": "saku_unknown",
-        "神崎凪纱": "nagisa", "神崎 凪纱": "nagisa", "神崎凪紗": "nagisa", "神崎 凪紗": "nagisa",
-        "日向美咲": "misaki", "日向 美咲": "misaki",
-        "邻座男生": "classmate_a", "隣の席の男子": "classmate_a",
-        "隔壁班女生": "classmate_b", "隣クラスの女子": "classmate_b",
-        "C班排球男生": "c_boy", "C組バレー部男子": "c_boy", "Ｃ組バレー部男子": "c_boy",
-        "隔壁班女生甲": "neighbor_girl_a", "隣クラスの女子A": "neighbor_girl_a", "隣クラスの女子Ａ": "neighbor_girl_a",
-        "隔壁班女生乙": "neighbor_girl_b", "隣クラスの女子B": "neighbor_girl_b", "隣クラスの女子Ｂ": "neighbor_girl_b",
-        "体育老师裁判": "referee", "体育教師": "referee",
-    }
-
     SPEAKER_BILINGUAL_TEXT = {
         "hina": ("日向 陽菜", "日向 阳菜"),
         "shiori": ("白露 栞", "白露 栞"),
@@ -151,10 +130,31 @@ init -1 python:
         "kotoha": ("橘 琴葉", "橘 琴叶"),
         "sosuke": ("海原 宗介", "海原 宗介"),
         "ramune": ("ラムネ", "波子（白猫）"),
-        "saku": ("霧島 朔", "雾岛朔"),
+        "saku": ("霧島 朔", "雾岛 朔"),
         "saku_unknown": ("青年", "青年"),
-        "nagisa": ("神崎凪紗", "神崎凪纱"),
-        "misaki": ("日向美咲", "日向美咲"),
+        "nagisa": ("神崎 凪紗", "神崎 凪纱"),
+        "misaki": ("日向 美咲", "日向 美咲"),
+        "ayano": ("望月 綾乃", "望月 绫乃"),
+        "mei": ("黒川 芽衣", "黑川 芽衣"),
+        "yuzuki": ("朝倉 柚希", "朝仓 柚希"),
+        "iroha": ("白川 彩葉", "白川 彩叶"),
+        "reina": ("相沢 玲奈", "相泽 玲奈"),
+        "ren": ("黒木 蓮", "黑木 莲"),
+        "sumiko": ("朝霧 澄子", "朝雾 澄子"),
+        "aoi": ("水瀬 葵", "水濑 葵"),
+        "suzuran": ("風見 鈴蘭", "风见 铃兰"),
+        "mashiro": ("月島 真白", "月岛 真白"),
+        "yui": ("桜庭 結衣", "樱庭 结衣"),
+        "track_junior": ("陸上部の後輩女子", "田径部学妹"),
+        "photo_boy": ("写真部の男子", "摄影部男生"),
+        "art_girl": ("美術部の女子", "美术部女生"),
+        "cafe_staff": ("カフェ店員", "咖啡店店员"),
+        "vendor": ("商店街の店主", "商店街摊主"),
+        "lit_boy": ("文芸部の男子", "文学社男生"),
+        "music_girl": ("吹奏楽部の女子", "吹奏乐部女生"),
+        "office_clerk": ("窓口の事務員", "窗口职员"),
+        "teacher_staff": ("教務室の先生", "教务处老师"),
+        "track_boy": ("陸上部の男子", "田径部男生"),
         "classmate_a": ("隣の席の男子", "邻座男生"),
         "classmate_b": ("隣クラスの女子", "隔壁班女生"),
         "c_boy": ("C組バレー部男子", "C班排球男生"),
@@ -163,12 +163,64 @@ init -1 python:
         "referee": ("体育教師", "体育老师裁判"),
     }
 
+    SPEAKER_ID_LOOKUP = {
+        "日向 阳菜": "hina", "日向 陽菜": "hina", "日向阳菜": "hina", "日向陽菜": "hina",
+        "白露 栞": "shiori", "白露栞": "shiori",
+        "浅羽 穗花": "honoka", "浅羽 穂花": "honoka", "浅羽穗花": "honoka", "浅羽穂花": "honoka",
+        "星野 凛音": "rion", "星野凛音": "rion",
+        "夏川 晴真": "haruma", "夏川晴真": "haruma",
+        "藤堂 拓海": "takumi", "藤堂拓海": "takumi",
+        "橘 琴叶": "kotoha", "橘 琴葉": "kotoha", "橘琴叶": "kotoha", "橘琴葉": "kotoha",
+        "海原 宗介": "sosuke", "海原宗介": "sosuke",
+        "波子（白猫）": "ramune", "波子": "ramune", "ラムネ": "ramune",
+        "雾岛朔": "saku", "雾岛 朔": "saku", "霧島朔": "saku", "霧島 朔": "saku",
+        "青年": "saku_unknown",
+        "神崎凪纱": "nagisa", "神崎 凪纱": "nagisa", "神崎凪紗": "nagisa", "神崎 凪紗": "nagisa",
+        "日向美咲": "misaki", "日向 美咲": "misaki",
+        "望月绫乃": "ayano", "望月 绫乃": "ayano", "望月綾乃": "ayano", "望月 綾乃": "ayano",
+        "黑川芽衣": "mei", "黑川 芽衣": "mei", "黒川芽衣": "mei", "黒川 芽衣": "mei",
+        "朝仓柚希": "yuzuki", "朝仓 柚希": "yuzuki", "朝倉柚希": "yuzuki", "朝倉 柚希": "yuzuki",
+        "白川彩叶": "iroha", "白川 彩叶": "iroha", "白川彩葉": "iroha", "白川 彩葉": "iroha",
+        "相泽玲奈": "reina", "相泽 玲奈": "reina", "相沢玲奈": "reina", "相沢 玲奈": "reina",
+        "黑木莲": "ren", "黑木 莲": "ren", "黒木蓮": "ren", "黒木 蓮": "ren",
+        "朝雾澄子": "sumiko", "朝雾 澄子": "sumiko", "朝霧澄子": "sumiko", "朝霧 澄子": "sumiko",
+        "水濑葵": "aoi", "水濑 葵": "aoi", "水瀬葵": "aoi", "水瀬 葵": "aoi",
+        "风见铃兰": "suzuran", "风见 铃兰": "suzuran", "風見鈴蘭": "suzuran", "風見 鈴蘭": "suzuran",
+        "月岛真白": "mashiro", "月岛 真白": "mashiro", "月島真白": "mashiro", "月島 真白": "mashiro",
+        "樱庭结衣": "yui", "樱庭 结衣": "yui", "桜庭結衣": "yui", "桜庭 結衣": "yui",
+        "田径部学妹": "track_junior", "陸上部の後輩女子": "track_junior",
+        "摄影部男生": "photo_boy", "写真部の男子": "photo_boy",
+        "美术部女生": "art_girl", "美術部の女子": "art_girl",
+        "咖啡店店员": "cafe_staff", "カフェ店員": "cafe_staff",
+        "商店街摊主": "vendor", "商店街の店主": "vendor",
+        "文学社男生": "lit_boy", "文芸部の男子": "lit_boy",
+        "吹奏乐部女生": "music_girl", "吹奏楽部の女子": "music_girl",
+        "窗口职员": "office_clerk", "窓口の事務員": "office_clerk",
+        "教务处老师": "teacher_staff", "教務室の先生": "teacher_staff",
+        "田径部男生": "track_boy", "陸上部の男子": "track_boy",
+        "邻座男生": "classmate_a", "隣の席の男子": "classmate_a",
+        "隔壁班女生": "classmate_b", "隣クラスの女子": "classmate_b",
+        "C班排球男生": "c_boy", "C組バレー部男子": "c_boy", "Ｃ組バレー部男子": "c_boy",
+        "隔壁班女生甲": "neighbor_girl_a", "隣クラスの女子A": "neighbor_girl_a", "隣クラスの女子Ａ": "neighbor_girl_a",
+        "隔壁班女生乙": "neighbor_girl_b", "隣クラスの女子B": "neighbor_girl_b", "隣クラスの女子Ｂ": "neighbor_girl_b",
+        "体育老师裁判": "referee", "体育教師": "referee",
+    }
+    for _sid_k, (_sja_v, _szh_v) in SPEAKER_BILINGUAL_TEXT.items():
+        SPEAKER_ID_LOOKUP.setdefault(_sid_k, _sid_k)
+        SPEAKER_ID_LOOKUP.setdefault(_sja_v, _sid_k)
+        SPEAKER_ID_LOOKUP.setdefault(_szh_v, _sid_k)
+        SPEAKER_ID_LOOKUP.setdefault(_sja_v.replace(" ", ""), _sid_k)
+        SPEAKER_ID_LOOKUP.setdefault(_szh_v.replace(" ", ""), _sid_k)
+
     def _resolve_speaker_id(who):
         if not who:
             return None
         w = str(who).strip()
         if w in SPEAKER_ID_LOOKUP:
             return SPEAKER_ID_LOOKUP[w]
+        wl = w.lower()
+        if wl in SPEAKER_ID_LOOKUP:
+            return SPEAKER_ID_LOOKUP[wl]
         if "||" in w:
             ja, zh = split_bilingual(w)
             return SPEAKER_ID_LOOKUP.get(ja) or SPEAKER_ID_LOOKUP.get(zh)
@@ -216,10 +268,25 @@ init -1 python:
         "honoka": "#FFB3C6",  # 温柔樱粉
         "rion": "#8E9BFF",    # 银蓝星紫
         "haruma": "#7ED6DF",  # 海风晴青
+        "takumi": "#7CC49E",  # 清爽薄荷绿
+        "kotoha": "#F5B971",  # 暖杏琥珀
+        "sosuke": "#C8B89E",  # 亚麻茶褐
+        "ramune": "#E8F4FF",  # 雪白冰蓝
         "saku": "#6B8E78",    # 橄榄书卷绿
         "saku_unknown": "#6B8E78",  # 橄榄书卷绿
         "nagisa": "#5B7399",  # 冷靛蓝
         "misaki": "#F2B880",  # 暖栗蜜柑色
+        "ayano": "#D99B66",   # 烘焙焦糖暖棕
+        "mei": "#6FB7D6",     # 水族馆海蓝
+        "yuzuki": "#F4C27A",  # 蜜茶浅金
+        "iroha": "#B8A4E3",   # 薰衣草淡紫
+        "reina": "#E3A87B",   # 水彩杏棕
+        "ren": "#88A4BE",     # 银黑旁轴灰蓝
+        "sumiko": "#A8C6DF",  # 初代浅蓝墨色
+        "aoi": "#5CA4D6",     # 晴海运动蓝
+        "suzuran": "#9CC8E8", # 清透风铃银蓝
+        "mashiro": "#E8C396", # 奶油热可可金
+        "yui": "#F2B6C6",     # 茶道淡樱粉
     }
 
     def get_speaker_accent_color(who):
@@ -271,17 +338,46 @@ init -1 python:
         "夏夜": "夏夜 · 祭典灯火",
     }
 
+    def format_hud_weather(weather):
+        w_zh = str(weather or "晴").strip() or "晴"
+        if w_zh in _WEATHER_MAP:
+            return _WEATHER_MAP[w_zh]
+        if "·" in w_zh or len(w_zh) >= 8:
+            return w_zh
+        return f"{w_zh} · 汐见海风"
+
+    def format_hud_location(location):
+        loc = str(location or "汐见町").strip() or "汐见町"
+        if len(loc) <= 15:
+            return loc
+        for sep in ("→", "·"):
+            if sep in loc:
+                parts = [p.strip() for p in loc.split(sep) if p.strip()]
+                if len(parts) >= 2:
+                    two = f"{parts[0]} · {parts[1]}"
+                    if len(two) <= 15:
+                        return two
+                    return parts[0][:15]
+        return loc[:15] + "…"
+
     def set_scene_meta(date_num, location, weather="晴"):
         store.current_date_num = str(date_num)
-        store.current_location = str(location)
+        raw_loc = str(location)
+        store.current_raw_location = raw_loc
+        store.current_location = format_hud_location(raw_loc)
         w_zh = str(weather)
         store.current_weather = w_zh
-        store.current_date = _WEATHER_MAP.get(w_zh, f"{w_zh} · 汐见海风")
+        store.current_date = format_hud_weather(w_zh)
         store.show_hud_ribbon = True
         if "save_latest_checkpoint" in globals():
             save_latest_checkpoint(f"{store.current_date_num} · {store.current_location}")
 
     def add_affection(heroine_id, delta=1, title=None, subtitle=None):
+        # 旧档和引擎初始化阶段可能尚未执行 default，不能把缺失字段视为已结算。
+        credited = getattr(store, "reader_credited_chapter", "")
+        if (credited and not getattr(store, "ota_in_episode", False)
+                and credited == getattr(store, "reader_anchor_id", "")):
+            return
         if heroine_id in store.affection:
             store.affection[heroine_id] += delta
         meta = HEROINE_META.get(heroine_id, {})
@@ -302,11 +398,15 @@ init -1 python:
             save_latest_checkpoint(store._toast_title)
 
     def unlock_cg(cg_id):
+        if reader_previewing() or _reading.blocked:
+            return
         if persistent.unlocked_cgs is None:
             persistent.unlocked_cgs = set()
         persistent.unlocked_cgs.add(cg_id)
 
     def unlock_bgm(bgm_id):
+        if reader_previewing() or _reading.blocked:
+            return
         if persistent.unlocked_bgm is None:
             persistent.unlocked_bgm = set()
         persistent.unlocked_bgm.add(bgm_id)
@@ -360,22 +460,53 @@ init -1 python:
             return
         renpy.notify("风铃试听音将在音频资产入库后自动生效")
 
+    def _shiomi_save_metadata(data):
+        # 引擎的自动档和快存会在本篇、追更间轮换。归属写在槽位自身，换机后也能识别。
+        episode = bool(getattr(store, "ota_in_episode", False))
+        data["shiomi_kind"] = "episode" if episode else "main"
+        if _reading.db:
+            data.update(reader_slot_metadata())
+        if data.get("_save_name"):
+            return
+        if episode:
+            eid = getattr(store, "ota_active_ep_id", "")
+            name = ota_format_episode_badge({"id": eid})
+            cp = getattr(store, "ota_slot_checkpoint", None) or {}
+            if cp.get("id") == eid and cp.get("total"):
+                name += f"  {cp.get('idx', 1)}/{cp['total']}"
+        else:
+            chapter = str(getattr(store, "current_chapter", "") or "本篇").split("·", 1)[0].strip()
+            name = f"{chapter[:12]} · {getattr(store, 'current_date_num', '')}".strip(" ·")
+        data["_save_name"] = name
+
+    if _shiomi_save_metadata not in config.save_json_callbacks:
+        config.save_json_callbacks.append(_shiomi_save_metadata)
+
     def get_main_menu_continue_action():
-        """续写夏风：优先直达最新自动检查点（1-1 槽位或更近的追更剧集断点），兜底回退官方 Continue()。"""
-        latest_ota = persistent.ota_latest_checkpoint if isinstance(persistent.ota_latest_checkpoint, dict) else None
-        ota_ts = float(latest_ota.get("ts", 0.0)) if latest_ota else 0.0
-        main_ts = float(persistent.main_checkpoint_time or 0.0)
-        if latest_ota and latest_ota.get("id") and not latest_ota.get("completed"):
-            ep_id = latest_ota["id"]
-            if "ota_get_installed_info" in globals() and ota_get_installed_info(ep_id):
-                if ota_ts >= main_ts or not renpy.can_load("1-1"):
-                    return [
-                        SetField(store, "ota_active_ep_id", ep_id),
-                        SetField(store, "ota_resume_from_checkpoint", True),
-                        Start("play_ota_episode"),
-                    ]
-        if renpy.can_load("1-1"):
-            return FileLoad(1, page="1", confirm=False)
+        """比较本篇检查点、带归属的引擎自动档和快存，以及可播放的追更断点。"""
+        if _reading.db or _reading.blocked:
+            plan = reader_home()
+            # 原版车票只写“续写夏风”。只有确实能接着读时才直达，重看或下载前先显示去向。
+            if plan["action"] == "start":
+                return None
+            if plan["action"] in ("main", "play"):
+                return reader_action(plan)
+            return Show("reading_records")
+        main_slot = "1-1" if renpy.can_load("1-1") else None
+        main_ts = float(persistent.main_checkpoint_time or 0) if main_slot else 0
+        for slot in renpy.list_slots(r"^(?:auto|quick)-[0-9]+$"):
+            data = renpy.slot_json(slot) or {}
+            if data.get("shiomi_kind") != "main":
+                continue
+            ts = float(data.get("_ctime") or 0)
+            if ts > main_ts and renpy.can_load(slot):
+                main_slot, main_ts = slot, ts
+        latest_ota = ota_latest_playable_checkpoint()
+        if latest_ota and (not main_slot or float(latest_ota.get("ts") or 0) >= main_ts):
+            return ota_play_action(latest_ota["id"], resume=True)
+        if main_slot:
+            page, index = main_slot.split("-", 1)
+            return FileLoad(int(index), page=page, confirm=False)
         return Continue()
 
     def get_now_playing_bgm_title():
@@ -426,7 +557,7 @@ init -1 python:
         return max(1, int((rem_sec + 59.999) // 60))
 
     def check_music_sleep_timer():
-        """由全局常驻叠层定时轮询：到点后自动淡出音乐并清零定时器，返回 None。"""
+        """由主线程定时轮询：到点后自动淡出音乐并清零定时器，返回 None。"""
         import time as _mst_time
         deadline = float(getattr(store, "music_sleep_deadline", 0.0) or 0.0)
         if deadline > 0.0 and _mst_time.time() >= deadline:
@@ -452,7 +583,7 @@ init -1 python:
         ja_part, zh_part = split_bilingual(raw)
         items = list(persistent.favorite_quotes or [])
         for rec in items:
-            if isinstance(rec, dict) and rec.get("raw") == raw and rec.get("who") == who_s:
+            if isinstance(rec, _def_builtins.dict) and rec.get("raw") == raw and rec.get("who") == who_s:
                 renpy.notify("这句心动台词已在「汐见手账 · 心动摘录」里啦")
                 return None
         import time as _fq_time
@@ -512,7 +643,7 @@ init 2 python:
         if renpy.loadable(norm_rel):
             return norm_rel
         if fallback:
-            if isinstance(fallback, _mig_builtins.str):
+            if isinstance(fallback, _def_builtins.str):
                 norm_fb = fallback.replace("\\", "/").lstrip("/")
                 if renpy.loadable(norm_fb):
                     return norm_fb
@@ -527,14 +658,14 @@ init 2 python:
             resolved = hp_resolve_asset(cand)
             if resolved:
                 return resolved
-        if fallback and not fallback.endswith((".webp", ".png", ".jpg", ".jpeg")):
+        if fallback and isinstance(fallback, _def_builtins.str) and not fallback.endswith((".webp", ".png", ".jpg", ".jpeg")):
             for ext in (".webp", ".png"):
                 cand = fallback + ext
                 resolved = hp_resolve_asset(cand)
                 if resolved:
                     return resolved
             return hp_resolve_asset("gui/main_menu_bg.png") or Solid("#000000")
-        if fallback and isinstance(fallback, _mig_builtins.str):
+        if fallback and isinstance(fallback, _def_builtins.str):
             return hp_resolve_asset(fallback) or Solid("#000000")
         return fallback or Solid("#000000")
 
@@ -581,6 +712,11 @@ init 2 python:
         ("shrine_autumn_dusk", "images/bg/bg_shrine_autumn_dusk", "images/bg/bg_slope_dusk"),
         ("station_platform_dusk", "images/bg/bg_station_platform_dusk", "images/bg/bg_station_rain"),
         ("gymnasium_day", "images/bg/bg_gymnasium_day", "images/bg/bg_classroom_day"),
+        ("school_gate_day", "images/bg/bg_school_gate_day", "images/bg/bg_school_gate_morning"),
+        ("flower_terrace", "images/bg/bg_flower_terrace", "images/bg/bg_flower_terrace_day"),
+        ("slope_frost_morning", "images/bg/bg_slope_frost_morning", "images/bg/bg_slope_day"),
+        ("library_sunbeam_1615", "images/bg/bg_library_sunbeam_1615", "images/bg/bg_library_dusk"),
+        ("library_late_autumn_warm", "images/bg/bg_library_late_autumn_warm", "images/bg/bg_library_night_lamp"),
     ]
     for tag, base_p, fb_p in _BG_CONTRACT:
         src = _resolve_image_asset(base_p, fb_p)
@@ -725,6 +861,7 @@ default persistent.main_checkpoint_time = 0.0
 default persistent.main_checkpoint_label = ""
 default persistent.show_kaoyan_note = True
 default persistent.ota_last_check = ""
+default persistent.reader_last_sync = ""
 default persistent.ota_latest_manifest = None
 default persistent.ota_route_mode = "auto"
 default persistent.ota_auto_download_episodes = True
@@ -744,7 +881,7 @@ default ui_pref_tab = "text"
 default ui_journal_tab = "stamps"
 default ui_ota_tab = "episodes"
 default ui_ota_month = "all"
-default ui_ota_show_installed = False
+default ui_ota_show_installed = True
 
 default affection = {
     "hina": 0,
@@ -755,6 +892,7 @@ default affection = {
 
 default active_route = None
 default current_chapter = "序章 · 汐见海风"
+default current_raw_location = "汐见町 · 临海电车坡道"
 default current_location = "汐见町 · 临海电车坡道"
 default current_date_num = "08.15"
 default current_weather = "晴"
@@ -820,10 +958,31 @@ define takumi = Character("藤堂 拓海", color="#7CC49E", ctc="ctc_chime_anim"
 define kotoha = Character("橘 琴叶", color="#F5B971", ctc="ctc_chime_anim", ctc_position="nestled")
 define sosuke = Character("海原 宗介", color="#C8B89E", ctc="ctc_chime_anim", ctc_position="nestled")
 define ramune = Character("波子（白猫）", color="#E8F4FF", ctc="ctc_chime_anim", ctc_position="nestled")
-define saku = Character("雾岛朔", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
+define saku = Character("雾岛 朔", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
 define saku_unknown = Character("青年", color="#6B8E78", ctc="ctc_chime_anim", ctc_position="nestled")
-define nagisa = Character("神崎凪纱", color="#5B7399", ctc="ctc_chime_anim", ctc_position="nestled")
-define misaki = Character("日向美咲", color="#F2B880", ctc="ctc_chime_anim", ctc_position="nestled")
+define nagisa = Character("神崎 凪纱", color="#5B7399", ctc="ctc_chime_anim", ctc_position="nestled")
+define misaki = Character("日向 美咲", color="#F2B880", ctc="ctc_chime_anim", ctc_position="nestled")
+define ayano = Character("望月 绫乃", color="#D99B66", ctc="ctc_chime_anim", ctc_position="nestled")
+define mei = Character("黑川 芽衣", color="#6FB7D6", ctc="ctc_chime_anim", ctc_position="nestled")
+define yuzuki = Character("朝仓 柚希", color="#F4C27A", ctc="ctc_chime_anim", ctc_position="nestled")
+define iroha = Character("白川 彩叶", color="#B8A4E3", ctc="ctc_chime_anim", ctc_position="nestled")
+define reina = Character("相泽 玲奈", color="#E3A87B", ctc="ctc_chime_anim", ctc_position="nestled")
+define ren = Character("黑木 莲", color="#88A4BE", ctc="ctc_chime_anim", ctc_position="nestled")
+define sumiko = Character("朝雾 澄子", color="#A8C6DF", ctc="ctc_chime_anim", ctc_position="nestled")
+define aoi = Character("水濑 葵", color="#5CA4D6", ctc="ctc_chime_anim", ctc_position="nestled")
+define suzuran = Character("风见 铃兰", color="#9CC8E8", ctc="ctc_chime_anim", ctc_position="nestled")
+define mashiro = Character("月岛 真白", color="#E8C396", ctc="ctc_chime_anim", ctc_position="nestled")
+define yui = Character("樱庭 结衣", color="#F2B6C6", ctc="ctc_chime_anim", ctc_position="nestled")
+define track_junior = Character("田径部学妹", color="#C4D8B8", ctc="ctc_chime_anim", ctc_position="nestled")
+define photo_boy = Character("摄影部男生", color="#B8C9DB", ctc="ctc_chime_anim", ctc_position="nestled")
+define art_girl = Character("美术部女生", color="#E2C2B0", ctc="ctc_chime_anim", ctc_position="nestled")
+define cafe_staff = Character("咖啡店店员", color="#D8C3A8", ctc="ctc_chime_anim", ctc_position="nestled")
+define vendor = Character("商店街摊主", color="#CEBFA8", ctc="ctc_chime_anim", ctc_position="nestled")
+define lit_boy = Character("文学社男生", color="#B8C8D8", ctc="ctc_chime_anim", ctc_position="nestled")
+define music_girl = Character("吹奏乐部女生", color="#C6C0E2", ctc="ctc_chime_anim", ctc_position="nestled")
+define office_clerk = Character("窗口职员", color="#C4CCD4", ctc="ctc_chime_anim", ctc_position="nestled")
+define teacher_staff = Character("教务处老师", color="#BFCBD2", ctc="ctc_chime_anim", ctc_position="nestled")
+define track_boy = Character("田径部男生", color="#B4CCE0", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_a = Character("邻座男生", color="#B8C9DB", ctc="ctc_chime_anim", ctc_position="nestled")
 define classmate_b = Character("隔壁班女生", color="#D8B8C8", ctc="ctc_chime_anim", ctc_position="nestled")
 define c_boy = Character("C班排球男生", color="#A8C6DC", ctc="ctc_chime_anim", ctc_position="nestled")
@@ -843,6 +1002,9 @@ init 10 python:
             ver = int(getattr(persistent, "save_schema", 0) or 0)
         except Exception:
             ver = 0
+
+        if ver > CURRENT_SAVE_SCHEMA or _reading.blocked:
+            return ver
 
         # v0 -> v1: 基础偏好、解锁集合与字号边界校验
         if ver < 1:

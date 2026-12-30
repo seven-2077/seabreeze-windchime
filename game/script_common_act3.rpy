@@ -5,6 +5,7 @@
 
 label common_ch08:
     $ current_chapter = "第8章 · 镇公所中期审核与小镇的应援"
+    $ reader_anchor("common_ch08")
     $ set_scene_meta("08.13", "海角山丘 · 旧玻璃花房", "晴")
 
     scene bg conservatory_day with sunlight_fade
@@ -89,6 +90,7 @@ label common_ch08:
 
 label common_ch09:
     $ current_chapter = "第9章 · 汐见花火夏祭·盛夏浴衣之夜"
+    $ reader_anchor("common_ch09")
     $ set_scene_meta("08.16", "汐见町 · 汐见海堤花火夏祭", "晴夜")
 
     scene bg festival_night with dream_fade
@@ -203,6 +205,7 @@ label common_ch09:
 
 label common_ch10:
     $ current_chapter = "第10章 · 风铃展前夜的微光与心意确认"
+    $ reader_anchor("common_ch10")
     $ set_scene_meta("08.20", "夏川家 · 金缮书桌工坊", "星夜")
 
     scene bg workshop_night with dream_fade

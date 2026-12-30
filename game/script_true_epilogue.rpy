@@ -7,6 +7,7 @@
 label true_epilogue_start:
     $ active_route = "true_epilogue"
     $ current_chapter = "True Epilogue · 盛夏微光的彼端"
+    $ reader_anchor("true_epilogue_start")
     $ set_scene_meta("08.29", "海角山丘 · 旧玻璃花房", "晴昼微光")
     $ show_hud_ribbon = True
 
@@ -121,4 +122,5 @@ label true_epilogue_start:
     narrator "また来年の夏、汐見町の青い海と風鈴の音色でお会いしましょう。||愿来年盛夏海风再起时，我们于汐见町的碧海晴空与风铃清音中再度重逢。"
 
     stop music fadeout 2.0
+    $ reader_finish()
     return

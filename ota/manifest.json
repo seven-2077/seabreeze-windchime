@@ -10,7 +10,7 @@
     "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/v1.0.6/seabreeze_windchime_v1.0.6.apk"
   ],
   "latest_apk_notes": "v1.0.6 完整版：修复桌面遗留热补丁冲突与全清单21集安装校验、存档备份预检实时同步、分支逐句续播与历史画面恢复、追更隔离本篇检查点、清缓存保进度、配角内置立绘显示、跨页睡眠定时；新增断网恢复/回前台自动重检与仅Wi-Fi自动下载新集，精简系统设置排版。",
-  "updated_at": "2026-12-21T12:08:17Z",
+  "updated_at": "2026-12-27T03:17:09Z",
   "episodes": [
     {
       "id": "s2_ep01",
@@ -31,7 +31,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep01/s2_ep01.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep01.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep01.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep01.zip"
       ],
       "tags": [
         "全员",
@@ -65,7 +68,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep02/s2_ep02.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep02.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep02.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep02.zip"
       ],
       "tags": [
         "全员",
@@ -103,15 +109,18 @@
         "众人守规移步海景走廊长椅歇息，星野凛音借口检查违禁品连吃大半杯，被白露栞冷吐槽拆穿。",
         "暮色中送书到访的宗介首次揭晓，旧借书卡上的浅蓝钢笔字出自三十年前初代图书委员「朝雾澄子」。"
       ],
-      "version": "1.3.0",
+      "version": "1.3.1",
       "release_date": "2026-12-13",
-      "size_bytes": 40264,
-      "sha256": "5d912c20b6a99eb4220922a9f03548885869ef5435f7ebc77a4e0b3b7b0c79fa",
+      "size_bytes": 40279,
+      "sha256": "97f8ff7e395e4da91ffb16285324fa05a32ff12341a8434e381385624231cfac",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep03/s2_ep03.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep03.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep03.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep03.zip"
       ]
     },
     {
@@ -138,15 +147,18 @@
         "晴真留意到星野凛音左刘海的银蓝星形发夹夹扣微松，趁她归还钥匙的空档与众人奔赴白帆咖啡屋筹备秘密庆生。",
         "众人商定在周日九月六日为凛音举办十七岁秘密读书茶会，并合资挑好全新银蓝琉璃星形发夹礼盒，险些在藏礼时被折返的她抓包。"
       ],
-      "version": "1.3.0",
+      "version": "1.3.1",
       "release_date": "2026-12-13",
-      "size_bytes": 39384,
-      "sha256": "34962e9e1b260493360c840c17bc37724b2a3526f76ab006893f0894cd363f1b",
+      "size_bytes": 39388,
+      "sha256": "a2280c3372850068a4a8e99728897f66b18af6a4e6cfa54d1fce134151402d38",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep04/s2_ep04.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep04.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep04.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep04.zip"
       ]
     },
     {
@@ -181,7 +193,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep05/s2_ep05.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep05.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep05.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep05.zip"
       ]
     },
     {
@@ -216,7 +231,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep06/s2_ep06.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep06.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep06.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep06.zip"
       ]
     },
     {
@@ -244,15 +262,18 @@
         "放学逛完站前商场并捧着热可乐饼走过暮色坡道后，四人在临海站台约好周六上午书阁自习，午后全员穿校服去白帆咖啡屋攻克英语长难句。",
         "九月十二日周六，距秋季摸底小测仅剩四天，初秋阵雨将至，五人即将踏上临海无人站台，迎来意料之外的雨中奇遇。"
       ],
-      "version": "1.1.0",
+      "version": "1.1.1",
       "release_date": "2026-12-13",
-      "size_bytes": 38722,
-      "sha256": "2163fce7f3a31d0e1f0783653be317262795813dbef99c8f88cf679679802c5d",
+      "size_bytes": 38727,
+      "sha256": "db0dfdb1abdb50d5578ca0f24a61909891af775d6de60af208dc6a1181efe125",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-s2-ep07/s2_ep07.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep07.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/s2_ep07.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/s2_ep07.zip"
       ]
     },
     {
@@ -281,14 +302,17 @@
         "九月十六日周三既是摸底考发卷日，也是学生会高三副会长神崎凪纱亲临旧校舍抽查台账的日子，W02 第二周正式拉开序幕。"
       ],
       "version": "1.0.1",
-      "release_date": "2026-12-10",
+      "release_date": "2026-12-09",
       "size_bytes": 43892,
       "sha256": "ac49156400a4f6a28e784bd4be860348befb50283017a64848a9d75d0c95d296",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep01/w02_ep01.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep01.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep01.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep01.zip"
       ]
     },
     {
@@ -324,7 +348,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep02/w02_ep02.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep02.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep02.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep02.zip"
       ]
     },
     {
@@ -353,14 +380,17 @@
         "午后六人在家庭餐厅海风亭敲定赛后邀外班同学来书阁看抓拍照并签打卡本的计划，当前打卡稳守六人次（6/30），九月二十五日球技大会正赛正式鸣哨。"
       ],
       "version": "1.0.1",
-      "release_date": "2026-12-10",
+      "release_date": "2026-12-09",
       "size_bytes": 45353,
       "sha256": "83510734c4af6795a35a7c333e23b69361068d9ecdddec6a57880b43b474315e",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep03/w02_ep03.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep03.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep03.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep03.zip"
       ]
     },
     {
@@ -396,7 +426,10 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep04/w02_ep04.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep04.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep04.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep04.zip"
       ]
     },
     {
@@ -418,7 +451,18 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep05/w02_ep05.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep05.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep05.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep05.zip"
+      ],
+      "recap_lines": [
+        "换季首日球技大会特刊引来外班同学慕名打卡，汐见书阁来访进度跃升至 11/30。",
+        "众人在白帆咖啡屋激活菜单背面的热可可半价暗号，并偶遇偷读古典推理的高三副会长神崎凪纱。",
+        "神崎学姐献出复古海报与「匿名盲盒漂流书」破圈妙招；台风外围将至，晴真与白露栞约好周日返校护书。"
+      ],
+      "tags": [
+        "白露栞"
       ]
     },
     {
@@ -440,7 +484,19 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep06/w02_ep06.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep06.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep06.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep06.zip"
+      ],
+      "recap_lines": [
+        "秋台风外围阵风细雨中，晴真与白露栞返校铺设无香吸湿纸，合力用棉纸加固《海风诗抄》书脊。",
+        "傍晚夕光裂云、两人并肩共读诗行时，木盒中秋樱书签古铃骤然轻颤一响，荡开两秒淡粉微光。",
+        "台风过境后周一晴空万里，「匿名盲盒漂流书」与复古海报正式在海风学园上线。"
+      ],
+      "tags": [
+        "浅羽穗花",
+        "星野凛音"
       ]
     },
     {
@@ -462,7 +518,19 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w02-ep07/w02_ep07.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep07.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w02_ep07.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w02_ep07.zip"
+      ],
+      "recap_lines": [
+        "「匿名盲盒漂流书」一经推出迅速爆红，六名外班同学拆盲盒打卡使来访跃升至 17/30。",
+        "放学后五人赴海猫旧书店向雾岛朔学习四眼麻线装帧，并获得第二本星标缺本《潮风花木手记》线索。",
+        "傍晚修剪旧校舍窗下花坛时，穗花的小铁铲意外磕到泥土深处一只封口锈死的厚玻璃瓶肩。"
+      ],
+      "tags": [
+        "日向阳菜",
+        "浅羽穗花"
       ]
     },
     {
@@ -484,7 +552,18 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep01/w03_ep01.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep01.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep01.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep01.zip"
+      ],
+      "recap_lines": [
+        "神崎学姐暗塞的古典推理盲盒被借走，书阁打卡升至 20/30，花坛下出土了小学共埋的「十年愿望玻璃瓶」。",
+        "因铁盖锈死，众人约定周末用温水法安全开封玻璃瓶。",
+        "周三午后斜阳穿透穗花手账末页的焦糖红枫叶，叶背在逆光中隐约浮现出白色墨水手写字迹。"
+      ],
+      "tags": [
+        "星野凛音"
       ]
     },
     {
@@ -506,7 +585,19 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep02/w03_ep02.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep02.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep02.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep02.zip"
+      ],
+      "recap_lines": [
+        "学生会下达读书祭预算砍半通知，晴真陪独自硬扛的凛音赴海猫旧书店取回修好的三册古籍。",
+        "经雾岛朔引荐拜访白帆老板娘望月绫乃，获赠八只航海纹样咖啡豆麻袋并听闻旧日暗号往事。",
+        "两人在百元店精打细算补齐布展耗材，全员敲定周六乘临海慢车赴邻镇海滨水族馆采风。"
+      ],
+      "tags": [
+        "白露栞",
+        "浅羽穗花"
       ]
     },
     {
@@ -528,7 +619,18 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep03/w03_ep03.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep03.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep03.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep03.zip"
+      ],
+      "recap_lines": [
+        "五人组赴邻镇海滨水族馆取材，兼职解说员黑川芽衣以淡海蓝描图纸点破「叠印透光」布展巧思。",
+        "深蓝水母展柱前，晴真用半格胶片相机定格了白露栞凝望水母轻声诵诗的侧影。",
+        "众人替白猫波子选好「荣誉海风店长」水母小领巾，返程相约周日午后开启十年愿望玻璃瓶。"
+      ],
+      "tags": [
+        "日向阳菜"
       ]
     },
     {
@@ -550,7 +652,18 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep04/w03_ep04.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep04.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep04.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep04.zip"
+      ],
+      "recap_lines": [
+        "波子戴上浅蓝水母小领巾亮相，晴真用六十五度温水成功开封「十年愿望玻璃瓶」，揭晓三条童年约定。",
+        "田径部高一学妹偶遇波子并借书登记，外班打卡稳步推进至 21/30。",
+        "傍晚晴真与阳菜在站前商业街撞见下周六「秋日跳蚤市集」布旗，定下旧书换押花书签的推广计划。"
+      ],
+      "tags": [
+        "星野凛音"
       ]
     },
     {
@@ -572,7 +685,22 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep05/w03_ep05.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep05.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep05.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep05.zip"
+      ],
+      "recap_lines": [
+        "周一市集摆摊申请因指导老师外县出差缺副署被退件，免费摊位仅剩最后一名额，雨中晴真与凛音爆发争执。",
+        "白露栞奉热焙茶点破凛音害怕搞砸大家心血的不安，阳菜与穗花请绫乃姐出面将名额宽限至周二傍晚。",
+        "晴真在旧摄影集夹页发现『海风旧胶片·No.04』便条，并于暮色细雨的汐见站长椅找到凛音真诚和解、共伞归途。"
+      ],
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "白露栞",
+        "日向阳菜"
       ]
     },
     {
@@ -594,7 +722,22 @@
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep06/w03_ep06.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep06.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep06.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep06.zip"
+      ],
+      "recap_lines": [
+        "凭指导老师传真副署顺利补盖教导处公章，五人成功锁定周六商店街秋日跳蚤市集最后一枚免费摊位。",
+        "放学后众人赶赴海猫旧书店，从废纸回收危机中抢救回三十年前旧相册，寻获第 2/7 枚「向日葵胶片书签」。",
+        "白帆暖灯与防波堤晚霞下，伙伴们温柔打消了穗花对普通手工书签的自我怀疑，齐心备战市集。"
+      ],
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "白露栞",
+        "浅羽穗花"
       ]
     },
     {
@@ -607,16 +750,549 @@
       "month": "2026-10",
       "month_label": "2026年10月 · 秋风读书祭",
       "story_date": "10.24",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "日向阳菜",
+        "白露栞"
+      ],
       "synopsis": "十月二十四日周六秋晴，五人齐聚汐见海岸商店街搭起「汐见书阁」快闪书摊，拓海准时送来加固折叠桌与防风沙袋。开市初期客流被隔壁特卖花车吸引，众人一度陷入焦虑；随海风轻拂海蓝描图纸帘与「荣誉海风店长」波子的可爱迎客，街坊与小朋友被五十枚手作秋樱书签与旧书吸引排起换书长龙。午后神崎凪纱身着私服突袭摊位，表面挑刺实则暗中助力，更引来三名外班同学预约打卡，外班打卡稳步跃升至 28/30，五十枚秋樱书签全数换完。傍晚众人赴白帆咖啡屋品尝热可可庆功，从旧书店线索与朝雾澄子初代索引确认下一枚星标线索指向「旧玻璃温室」，暮色防波堤下五人定下周一冲刺 30 人次与迎接「秋风读书祭」之约。",
-      "version": "1.0.0",
+      "recap_lines": [
+        "校园公告栏贴出修正版『秋风读书祭』海报，田径部学妹携同学续借与文学社男生打卡使进度升至 25/30。",
+        "踩点商店街时遭遇特卖大喇叭、折叠桌松动与阵风预报三重考验，学会信赖伙伴的凛音与大家合力加固防风绳。",
+        "阳菜规划好「波子立牌＋海蓝透光帘」吸睛动线，周六商店街秋日跳蚤市集正式迎着海风开市。"
+      ],
+      "version": "1.0.1",
       "release_date": "2026-12-13",
-      "size_bytes": 38301,
-      "sha256": "bcf374f3555d77b6e57bb91ad7b076094618fe8df7ca11dd0e560a97315c4b35",
+      "size_bytes": 38635,
+      "sha256": "e2ae479805ea24a177c27089365466ec2181f829d19259a662288fb190951180",
       "revoked": false,
       "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
       "fallback_urls": [
         "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
-        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip"
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w03-ep07/w03_ep07.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep07.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w03_ep07.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w03_ep07.zip"
+      ]
+    },
+    {
+      "id": "w04_ep01",
+      "season": 2,
+      "episode": 15,
+      "code": "W04 · EP.01",
+      "title": "周一冲刺三十人！旧玻璃温室的星标新线索",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 1 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月26日",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "白露栞",
+        "日向阳菜",
+        "星野凛音"
+      ],
+      "synopsis": "十月二十六日周一秋晴，距海风秋日读书祭仅剩五天。午休时分，受周六商店街跳蚤市集口碑与神崎学姐暗中推荐影响，田径部外班男生与吹奏乐部高一女生先后登门汐见书阁打卡，外班来访正式从 28/30 跃升至 30/30 存续大关；全员严守书阁室内零饮食校规，移步门外海景走廊喝热麦茶小庆。放学前高三副会长神崎凪纱逐页复核台账确认过关，并提醒最后五日读书祭布展才是最终大考。随后在园艺社成员浅羽穗花带领与波子引路下，五人探访旧校舍北侧尘封的旧玻璃温室，与白露栞联手在老杉木标本箱底找出朝雾澄子手绘『雨燕蓝花』星标残页与旧园艺社借阅登记簿（记忆书签仍严格维持 2/7），正式拉开读书祭最后五天布展冲刺序幕。",
+      "recap_lines": [
+        "周六秋日跳蚤市集大获成功，海蓝描图纸帘与店长波子吸引街坊排起长龙，五十枚秋樱书签全数换完。",
+        "私服到访的神崎凪纱暗中助力引来三位外班同学预约，书阁外班打卡稳步逼近 28/30。",
+        "白帆庆功夜众人从初代索引锁定下一处星标线索指向「旧玻璃温室」，距秋风读书祭仅剩最后五天。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-20",
+      "size_bytes": 22224,
+      "sha256": "b5f20af067475b4cdfe6168c9fe13cbb398db628045e9ac117b81280150512e9",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep01/w04_ep01.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep01/w04_ep01.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep01/w04_ep01.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep01.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep01.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep01.zip"
+      ]
+    },
+    {
+      "id": "w04_ep02",
+      "season": 2,
+      "episode": 16,
+      "code": "W04 · EP.02",
+      "title": "海蓝透光帘试挂！高拱窗下的五日布展启航",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 2 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月27日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "星野凛音",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "十月二十七日周二秋晴，距海风秋日读书祭整剩四天。午休时分，学生会副会长神崎凪纱履约送来盖上教导处朱红大印的《汐见书阁保留复审受理回执》，确认周六教导主任将亲临巡视。放学后拓海借来长柄夹杆与防风麻绳支援，晴真踩折梯试挂海蓝硫酸纸叠印透光帘，星野凛音全程在梯下稳稳扶脚，日向阳菜在旁递夹子兼补写十条趣味盲盒书腰。清澈西窗秋光穿过双层海蓝帘，在旧书架与木地板投出如水族馆般的清透蓝影，橘琴叶及时抓拍作周三校报预热头版。傍晚全员守校规移步门外海景走廊长椅喝热麦茶歇脚，清点四日倒计时，携手迎接周三预热探馆热潮。",
+      "recap_lines": [
+        "周一午休田径部男生与吹奏乐部高一女生先后登门，穗花贴上第 30 枚秋樱贴纸，外班打卡正式突破 30/30 大关！",
+        "神崎凪纱逐页复核借阅台账确认达标，承诺周二送教导处盖章，并提醒最后五日读书祭布展才是最终大考。",
+        "五人探访旧校舍北侧尘封的旧玻璃温室，在老杉木标本箱底寻获朝雾澄子手绘『雨燕蓝花』星标残页。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-20",
+      "size_bytes": 21409,
+      "sha256": "9b094728c45c66dc5c268db9ebf6715e6f3b78e902e4b039a0529c9e93ab0669",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep02/w04_ep02.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep02/w04_ep02.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep02/w04_ep02.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep02.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep02.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep02.zip"
+      ]
+    },
+    {
+      "id": "w04_ep03",
+      "season": 2,
+      "episode": 17,
+      "code": "W04 · EP.03",
+      "title": "校报头版引爆预热潮！海风诗集朗读角与旧胶片微影",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 3 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月28日",
+      "tags": [
+        "全员",
+        "白露栞",
+        "浅羽穗花",
+        "日向阳菜",
+        "星野凛音"
+      ],
+      "synopsis": "十月二十八日周三秋晴，距海风秋日读书祭整剩三天。清早公告栏贴出橘琴叶的预热校报头版《旧校舍二楼出现海蓝水族馆？》，瞬间引来大批学生围观热议。午休预热开放大受欢迎，阳菜安利盲盒漂流书，穗花细心讲解秋樱与红枫押花展板，星野凛音沉稳疏导右进左出动线。放学后五人搭建海风诗集朗读角，晴真在整理旧胶片时翻出暑假多曝光的半格旧书架拱窗废片，白露栞轻声察觉斜阳落点与西窗四点一刻相似。众人发现傍晚书架深处偏暗，定下周四赴海猫旧书店借两盏复古台灯。",
+      "recap_lines": [
+        "神崎凪纱送来盖有教导处朱红公章的《保留复审受理回执》，凛音流利答复安全与人流动线获赞。",
+        "五人在拓海支援下挂起双层海蓝硫酸纸透光帘，西窗秋光投出水族馆般清透波影，被橘琴叶抓拍上校报头版。",
+        "穗花完成秋樱与红枫押花展板，全员进入读书祭倒计时四天预热阶段。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19818,
+      "sha256": "769a0ffeba9f483eb27a4f3f2e0939050e59b8b4730195c5550d7974575ea50f",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep03/w04_ep03.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep03/w04_ep03.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep03/w04_ep03.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep03.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep03.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep03.zip"
+      ]
+    },
+    {
+      "id": "w04_ep04",
+      "season": 2,
+      "episode": 18,
+      "code": "W04 · EP.04",
+      "title": "全展区总验收！海猫旧书店的复古台灯与枫叶余韵",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 4 集",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月29日",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "星野凛音",
+        "日向阳菜",
+        "白露栞"
+      ],
+      "synopsis": "十月二十九日周四秋晴转微云，距海风秋日读书祭整剩两天。放学后五人启动全展区总验收，神崎凪纱顺路送来教导主任周六上午十点半巡视的备忘提醒。晴真、凛音、穗花分工赴海猫旧书店，向店主雾岛朔借回两盏擦得锃亮的复古黄铜阅读台灯，雾岛朔笑言三十年前爱压花的前辈也偏爱这般柔光。回书阁试灯时，柔和灯光与西窗蓝暮交融，穗花翻开压花手账核对花名，末页焦糖红枫叶背面的几笔白色墨水轮廓一闪而过。傍晚五人移步海景走廊长椅喝热麦茶小憩，划去总验收与台灯两项进度，约定周五放学全流程彩排。",
+      "recap_lines": [
+        "橘琴叶的校报头版引爆全校好奇，午休预热探馆涌入二十余位同学，盲盒漂流书与押花展板大受好评。",
+        "放学后五人搭建《海风诗抄》朗读角，白露栞察觉晴真暑假『半格拱窗废片』的斜阳角度与西窗四点一刻极为相似。",
+        "傍晚排查发现书架深处光线偏暗，众人敲定周四总验收后赴海猫旧书店借两盏复古阅读台灯。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19744,
+      "sha256": "b61d309b763f04cf4cab5e4474a03f77b3e987e4f767445ce77d78dc91c4c6db",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep04/w04_ep04.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep04/w04_ep04.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep04/w04_ep04.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep04.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep04.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep04.zip"
+      ]
+    },
+    {
+      "id": "w04_ep05",
+      "season": 2,
+      "episode": 19,
+      "code": "W04 · EP.05",
+      "title": "读书祭前夜彩排！停电十秒的手电柔光与五人誓约",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 5 集 · Vol.1 卷末收官",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月30日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "星野凛音",
+        "白露栞",
+        "浅羽穗花"
+      ],
+      "synopsis": "十月三十日周五晴爽晚秋，距海风秋日读书祭开幕已不足二十小时。放学后拓海与橘琴叶客串教导主任与首批游客协助全流程彩排，波子一秒破功化解紧张。送走二人后五人测试双台灯与音箱满负载，旧校舍突发短暂跳闸陷入微暗。凛音镇定举起应急手电洒下天花板柔光，晴真跑去值班室请宿管合闸并约定改用双路独立供电与电池音箱。静谧等待里，五人依偎在蓝暮海光与灯塔微影旁回望九月以来点滴，立下明日必胜与延续书香之约。电路恢复、隐患排除，五人在海景走廊长椅叠手宣誓，昂首迎接 10.31 秋风读书祭。",
+      "recap_lines": [
+        "神崎凪纱送来教导主任周六上午十点半亲临巡视的备忘，五人一丝不苟完成全展区动线总验收。",
+        "晴真、凛音与穗花向雾岛朔借回两盏黄铜复古台灯，点亮瞬间柔光与西窗暮蓝温柔交融。",
+        "读书祭开幕前夜，全员约好周五放学后邀请拓海与琴叶客串游客进行全流程彩排。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 20067,
+      "sha256": "2c182171f570578b68aa501039e942dcd47d7011531365e8db11043f1d7181ec",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep05/w04_ep05.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep05/w04_ep05.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep05/w04_ep05.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep05.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep05.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep05.zip"
+      ]
+    },
+    {
+      "id": "w04_ep06",
+      "season": 2,
+      "episode": 20,
+      "code": "W04 · EP.06",
+      "title": "海风秋日读书祭开幕！教导主任巡视与蓝色书阁的奇迹",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 6 集 · Vol.2 启幕",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月31日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "白露栞",
+        "浅羽穗花"
+      ],
+      "synopsis": "十月三十一日周六秋晴，碧海晴空，海风秋日读书祭正式开幕。五人提前半小时齐聚旧校舍二楼，双路独立插座与电池音箱运行稳妥，海蓝透光帘投出清透浅蓝波影。九点开馆爆满，海原宗介特意从旧玻璃花房赶来捧场。十点半，素来严厉的教导主任在神崎凪纱陪同下亲临巡视，逐一检视台账、海蓝窗景、押花展板与朗读角后，当众宣布电子终端室另选新校舍，汐见书阁正式永久保留！全员克制欢呼，午后盲盒旧书借空、笑声满堂，宗介离场前微笑相约撤展后赴白帆咖啡屋庆功并带来好消息。",
+      "recap_lines": [
+        "周五全流程彩排傍晚突发旧校舍跳闸停电十秒，凛音镇定举起应急手电，众人改用双路独立供电彻底排除隐患。",
+        "手电柔光与海景走廊暮风中，五人回顾初秋一路走来的点滴，叠手许下守护汐见书阁的誓言。",
+        "十月三十一日周六秋空澄澈，海风学园「秋风读书祭」正式拉开帷幕！"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19024,
+      "sha256": "9b9c26507fccdb4ca3512d90e9a47da6749be5d226cc454e84ac637b3f0f5a4b",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep06/w04_ep06.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep06/w04_ep06.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep06/w04_ep06.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep06.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep06.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep06.zip"
+      ]
+    },
+    {
+      "id": "w04_ep07",
+      "season": 2,
+      "episode": 21,
+      "code": "W04 · EP.07",
+      "title": "白帆庆功热可可！永久保留之夜与十一月的新书签线索",
+      "subtitle": "《汐见书签与秋樱微光》第四周第 7 集 · 十月收官",
+      "month": "2026-10",
+      "month_label": "2026年10月 · 秋风读书祭",
+      "story_date": "10月31日",
+      "tags": [
+        "全员",
+        "白露栞",
+        "浅羽穗花",
+        "日向阳菜",
+        "星野凛音"
+      ],
+      "synopsis": "十月三十一日周六傍晚，海风秋日读书祭圆满落幕，单日来访突破八十人次、留言簿写满十二页寄语。五人整理书阁、收好复古台灯准备明早归还海猫旧书店，随后全员赴白帆咖啡屋庆功。老板娘望月绫乃备好热可可与秋日限定苹果派，宗介爷爷、拓海与橘琴叶举杯庆贺永久保留大捷。待拓海与琴叶先一步离场后，宗介爷爷悄悄取出朝雾澄子托人捎来的淡蓝祝贺短笺，点明『雨燕蓝花』仍在海猫旧书店旧账本里候着十一月细雨。夜幕初垂，五人漫步防波堤晚风，告别十月、满怀期待迎向十一月晚秋暖灯篇。",
+      "recap_lines": [
+        "秋风读书祭单日涌入八十六人次、盲盒旧书全数借空，海蓝透光帘、押花展板与白露栞朗读惊艳全场。",
+        "上午十点半教导主任亲临巡视审阅台账与安全预案，当众宣布旧校舍二楼「汐见书阁」正式永久保留！",
+        "闭馆撤展后，海原宗介微笑着邀请立下大功的众人前往白帆咖啡屋共享热可可庆功夜。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19535,
+      "sha256": "b4536efff515abd31c521afdf53c8939a99ba19e6e3d10211f1b72ec4bf9c8fb",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep07/w04_ep07.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep07/w04_ep07.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w04-ep07/w04_ep07.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep07.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w04_ep07.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w04_ep07.zip"
+      ]
+    },
+    {
+      "id": "w05_ep01",
+      "season": 2,
+      "episode": 22,
+      "code": "W05 · EP.01",
+      "title": "十一月换季！永久保留后的汐见书阁与入冬暖毯作战",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 1 集 · 十一月启幕",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月2日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "星野凛音",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "十一月二日周一，海风学园正式迈入晚秋初寒时节，全员换上长袖西装外套、针织毛衣与轻薄围巾。橘琴叶发来读书祭大捷校报特刊，星野凛音更领回了《汐见书阁永久保留及年度微额维护费批复》。午休迎来慕名而来的高一新生借阅盲盒书，白露栞将十二页留言簿装订成纪念册，浅羽穗花添置防潮樟木片与秋末干花。因周日已将复古台灯归还海猫旧书店，五人放学前往站前家居店采买书阁专属暖光小台灯、格子暖毯与毛绒坐垫，波子第一时间踩奶验收。移步门外海景走廊喝温麦茶时，白露栞轻声提起周三午后将有晚秋细雨，众人约定周三赴海猫旧书店寻访旧账本与雨燕蓝花线索。",
+      "recap_lines": [
+        "白帆咖啡屋热可可配苹果派庆功夜上，宗介私下转交了初代图书委员朝雾澄子寄来的淡蓝信封祝贺短笺。",
+        "短笺温柔点明下一枚『雨燕蓝花』线索就在海猫旧书店旧账本中，静候十一月的第一场晚秋细雨。",
+        "告别十月迈入十一月换季周一，永久保留后的汐见书阁迎来了温馨的入冬暖毯改造。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 20327,
+      "sha256": "34f0808484b3b25384e009d18182895c9e53cbfda7d69fce7d35998110b98b79",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep01/w05_ep01.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep01/w05_ep01.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep01/w05_ep01.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep01.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep01.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep01.zip"
+      ]
+    },
+    {
+      "id": "w05_ep02",
+      "season": 2,
+      "episode": 23,
+      "code": "W05 · EP.02",
+      "title": "秋雨透明伞与海猫旧账本！第三枚雨燕蓝花书签苏醒",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 2 集 · 主线寻获 3/7",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月4日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "白露栞",
+        "浅羽穗花",
+        "星野凛音"
+      ],
+      "synopsis": "十一月四日周三放学，海畔如期飘起绵绵晚秋细雨。日向阳菜的折叠伞伞骨卡住半截，夏川晴真自然与她共撑透明大伞走过湿润石板路，一路不动声色将伞面向左微倾护住她的右肩。五人来到海猫旧书店，凭旧玻璃温室找到的『雨燕蓝花』星标残页请店主雾岛朔翻出三十年前蓝布封皮旧收书账本。在『十一月·雨日寄放』页的夹层牛皮小纸袋里，众人寻获另一半残页与第 3/7 枚记忆押花书签『雨燕蓝花书签』。浅羽穗花细心护膜封存时，两秒淡蓝微光与雨敲旧屋檐微响轻柔拂过。折返汐见书阁将三枚书签并排入盒后，五人移步门外喝温麦茶，在渐歇雨雾中踏上归途。",
+      "recap_lines": [
+        "十一月换穿晚秋初寒装，凛音领回《汐见书阁永久保留及年度微额维护费批复》，栞将留言簿装订成册。",
+        "五人赴站前家居店添置两盏书阁专属暖光台灯、灯芯绒坐垫与格纹暖毯，点亮新灯获白猫波子踩奶验收。",
+        "周三午后如约飘起绵绵晚秋细雨，众人撑伞前往海猫旧书店寻访三十年前的旧账本。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 20065,
+      "sha256": "06e222aa1037161e651fc0b464e4ea3450737cf0a80c684d753748076062a689",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep02/w05_ep02.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep02/w05_ep02.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep02/w05_ep02.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep02.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep02.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep02.zip"
+      ]
+    },
+    {
+      "id": "w05_ep03",
+      "season": 2,
+      "episode": 24,
+      "code": "W05 · EP.03",
+      "title": "雨日参考架整理！单边耳机里的海风翻书声",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 3 集 · 立冬微雨日常",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月7日",
+      "tags": [
+        "全员",
+        "日向阳菜",
+        "白露栞",
+        "浅羽穗花",
+        "星野凛音"
+      ],
+      "synopsis": "十一月七日周六立冬，细雨轻敲海风学园走廊玻璃。五人换上温暖周末秋装齐聚汐见书阁，整理西侧参考书架并安放浅羽穗花准备的防潮樟木盒。白露栞在深蓝布面旧书《海滨四季观星入门》页角瞥见一片微小干燥浅紫罗兰花瓣，轻声记下书名归架（书签仍守 3/7）。午后在白帆用完午餐返回书阁，日向阳菜分出右边有线耳机，与夏川晴真披着格子暖毯听舒缓钢琴曲与雨声翻看读书祭胶片照。傍晚移步门外走廊喝温麦茶时，趁白露栞下楼给波子换水，其余四人悄声约定秘密筹备她十一月十八日的十七岁生日惊喜。立冬雨霁，五人踏着晚霞走下碧海坡道。",
+      "recap_lines": [
+        "晚秋细雨中阳菜折叠伞卡壳，与晴真共撑透明大伞并肩走过潮风商店街。",
+        "五人在海猫旧书店凭星标残页翻开三十年前蓝布旧收书账本，于夹层纸袋正式寻获第 3/7 枚『雨燕蓝花书签』。",
+        "雨燕蓝花泛起两秒淡蓝微光与雨檐轻语；周六立冬微雨，众人返校整理书阁西侧参考书架。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 18946,
+      "sha256": "bc295e10ea185d0f4ada8f557b68c6d1915639e4cf708a8823acde0a592052a0",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep03/w05_ep03.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep03/w05_ep03.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep03/w05_ep03.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep03.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep03.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep03.zip"
+      ]
+    },
+    {
+      "id": "w05_ep04",
+      "season": 2,
+      "episode": 25,
+      "code": "W05 · EP.04",
+      "title": "红笔炸毛小猫赌约！期末互助启幕与秘密生日暗号",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 4 集 · 互助自习与生日筹备",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月10日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "十一月十日周二，距二学期期末考还有三周，也距白露栞十七岁生日仅剩八天。星野凛音宣布汐见书阁每周二、四、六开启『暖灯期末互助自习』。放学后，凛音批改夏川晴真的数学模拟卷时发现他思路全对却在末行漏抄负号，气鼓鼓在卷角画下一只『红笔炸毛小猫』，被白露栞冷吐槽神似被抢走小鱼干的波子；凛音顺势立下『下周小测零粗心就请白帆热抹茶拿铁』的赌约。随后拓海被田径部唤走、白露栞赴旧玻璃花房取干花，其余四人围在暖灯圆桌前正式敲定 11.18 生日惊喜四方分工，并于门外走廊喝温麦茶收妥秘密暗号便签。",
+      "recap_lines": [
+        "立冬雨日整理西侧参考架时，白露栞在《海滨四季观星入门》书角瞥见一片微小干紫罗兰碎瓣。",
+        "暖灯下晴真与阳菜共戴单边耳机听雨翻看读书祭合照。",
+        "趁栞下楼给波子换水，凛音在走廊悄悄提醒 11 月 18 日是白露栞十七岁生日，四人定下秘密庆生协定。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19108,
+      "sha256": "f16cf1c4ac28e24342490d0f2c3f360047eec12961fd3d7bbc6b95b7498056b0",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep04/w05_ep04.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep04/w05_ep04.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep04/w05_ep04.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep04.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep04.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep04.zip"
+      ]
+    },
+    {
+      "id": "w05_ep05",
+      "season": 2,
+      "episode": 26,
+      "code": "W05 · EP.05",
+      "title": "夹在第114页的红枫约定！暖灯下看清的十月十四日落款",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 5 集 · 浅羽穗花主场甜回",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月14日",
+      "tags": [
+        "全员",
+        "浅羽穗花",
+        "白露栞",
+        "日向阳菜",
+        "星野凛音"
+      ],
+      "synopsis": "十一月十四日周六午后，距白露栞十七岁生日仅剩四天。五人在汐见书阁高拱窗边挂起一串电池小暖灯，铺平毛绒坐垫与格纹暖毯；趁白露栞整理诗集架，日向阳菜悄然向夏川晴真比划『生日相册已洗好』的暗号。周末静读时，浅羽穗花取出焦糖红枫叶，请晴真与白露栞凑到新暖光台灯旁调整斜角，终于清晰读出叶背白色墨水落款『10.14』与朝雾澄子的温柔寄语（F04 推进至 3/4）。感怀之余，晴真与浅羽穗花将一枚今秋新压秋樱书签夹入《海滨野花图鉴》第 114 页，定下明年春天再共翻此页的清甜约定。随后五人移步门外走廊喝热焙茶、重提下周二抹茶拿铁赌约，暮色中并肩步下碧海坡道。",
+      "recap_lines": [
+        "书阁重启暖灯期末互助自习，凛音在晴真漏抄负号处画『红笔炸毛小猫』，立下下周二零粗心请热抹茶拿铁赌约。",
+        "趁拓海与白露栞先行离场，其余四人正式敲定 11.18 白露栞生日惊喜的四方分工。",
+        "周六午后众人返校挂起电池小暖灯串，并准备借暖灯细看穗花手账里的焦糖红枫叶。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19442,
+      "sha256": "261c4c7f0c2e1b6e7991630b8553d261bc6d170ebd7e01d173990e7f81bb0840",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep05/w05_ep05.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep05/w05_ep05.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep05/w05_ep05.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep05.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep05.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep05.zip"
+      ]
+    },
+    {
+      "id": "w05_ep06",
+      "season": 2,
+      "episode": 27,
+      "code": "W05 · EP.06",
+      "title": "参考架的夜星紫罗兰！生日前夜的秘密筹备与暖气片轻嗅",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 6 集 · 主线 4/7 与生日前夜",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月17日",
+      "tags": [
+        "全员",
+        "星野凛音",
+        "日向阳菜",
+        "浅羽穗花",
+        "白露栞"
+      ],
+      "synopsis": "十一月十七日周二，距白露栞十七岁生日仅剩一天。午休数学随堂小测发卷，夏川晴真凭着『红笔炸毛小猫』的警醒达成全卷零粗心，星野凛音爽快认账请喝白帆热抹茶拿铁。放学后众人齐聚汐见书阁，在参考架《海滨四季观星入门》封底内衬纸袋里寻获并护存第 4/7 枚『夜星紫罗兰书签』；护膜指尖共触的瞬间，淡紫星光与静夜潮声轻轻漾开。随后波子在窗下老暖气片木地板旁好奇轻嗅两下便被唤回（F03 轻钩）。白露栞先行归家后，四人赴白帆咖啡屋兑现拿铁赌约，并与橘琴叶敲定明日 11.18 生日采访掩护与惊喜茶会终极流程，暮色星辉下满怀期待迈下碧海坡道。",
+      "recap_lines": [
+        "书阁挂起柔和电池小暖灯串，阳菜悄悄比出庆生纪念相册已冲印妥当的安心手势。",
+        "暖灯斜照下众人终于看清焦糖红枫叶背的白色墨水落款『10.14』与朝雾澄子寄语。",
+        "浅羽穗花与晴真将新压秋樱书签夹进《海滨野花图鉴》第 114 页定下春日之约，转眼来到白露栞生日前夜。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 20008,
+      "sha256": "ea0622860236fd36bf2d58158aae24d84149ae180d56c1bd9e0c7e474218aa02",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep06/w05_ep06.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep06/w05_ep06.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep06/w05_ep06.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep06.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep06.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep06.zip"
+      ]
+    },
+    {
+      "id": "w05_ep07",
+      "season": 2,
+      "episode": 28,
+      "code": "W05 · EP.07",
+      "title": "晚秋暖灯与水蓝诗签！白露栞的十七岁生日夜",
+      "subtitle": "《汐见书签与晚秋暖灯》第五周第 7 集 · 压轴大回（白露栞十七岁生日）",
+      "month": "2026-11",
+      "month_label": "2026年11月 · 晚秋暖灯",
+      "story_date": "11月18日",
+      "tags": [
+        "全员",
+        "白露栞",
+        "日向阳菜",
+        "浅羽穗花",
+        "星野凛音"
+      ],
+      "synopsis": "十一月十八日周三放学，晚秋暮色来得格外早。四人提前在汐见书阁点亮两盏复古暖光台灯与窗边小暖灯串，严守室内零饮食校规，在门外海景走廊长椅铺好亚麻桌布并妥帖摆放低糖白巧牛奶蛋糕与温牛奶。橘琴叶以『暖灯书阁冬日特辑采访』为由引着毫无防备的白露栞推开木门，五彩星形纸屑在暖白与海蓝光影间轻柔飘落。惊喜拆礼之后，众人在晚风清冽的走廊为十七岁寿星轻唱生日歌、分食蛋糕；随后众人默契退场留白，暖灯映窗之下，夏川晴真将水蓝玻璃风铃海浪镇纸与手写秋日短诗亲手交到白露栞手中。星夜下并肩步下碧海坡道，两周连更圆满收官！",
+      "recap_lines": [
+        "生日前夜晴真零粗心赢下红笔炸毛小猫赌约，众人在《海滨四季观星入门》封底寻获第 4/7 枚『夜星紫罗兰书签』。",
+        "白猫波子在老暖气片木地板旁停步轻嗅；栞归家后，四人赴白帆与橘琴叶敲定生日惊喜最终动线。",
+        "十一月十八日周三暮色渐深，点亮暖灯的汐见书阁与海景走廊静静迎来了白露栞的十七岁生日夜。"
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-21",
+      "size_bytes": 19596,
+      "sha256": "ebf78c805b0ee5b7ee6792fd91b0b9699a943e9551adb03d07a955f6414ada81",
+      "revoked": false,
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep07/w05_ep07.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep07/w05_ep07.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-w05-ep07/w05_ep07.zip",
+        "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep07.zip",
+        "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@main/ota/episodes/w05_ep07.zip",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/seven-2077/seabreeze-windchime/main/ota/episodes/w05_ep07.zip"
       ]
     }
   ],
@@ -708,6 +1384,26 @@
       "status": "ready"
     },
     {
+      "id": "pack_w06_late_autumn_10",
+      "title": "W06 晚秋暖灯与缺失配角补全包（10 项资源）",
+      "description": "包含校门晴日、玻璃花房、初霜碧海坡道、16:15 书阁金色光柱、晚秋暖灯书阁 5 张 1920×1080 场景，以及望月绫乃（2款）、黑川芽衣、橘琴叶眨眼、神崎凪纱摘镜阅读 5 张透明立绘（免重装热更新共享包）。",
+      "season": "2026-autumn",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 2592344,
+      "sha256": "9f15f7c16002fcdb24bdd350cf9307effd1ccf25637092e36e4088b51f7a75eb",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w06-late-autumn-10/pack_w06_late_autumn_10.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w06-late-autumn-10/pack_w06_late_autumn_10.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w06-late-autumn-10/pack_w06_late_autumn_10.zip"
+      ],
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w06-late-autumn-10/pack_w06_late_autumn_10.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w06-late-autumn-10/pack_w06_late_autumn_10.zip"
+      ],
+      "status": "ready"
+    },
+    {
       "id": "pack_autumn_outfits",
       "title": "秋季针织换装与多表情扩展包",
       "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",
@@ -723,16 +1419,16 @@
   ],
   "month_indexes": [],
   "ui_hotpatch": {
-    "version": "1.0.6.2",
-    "notes": "修复下载进度显示0B/0B与美术扩展包线路失败(新增gcore/fastly极速CDN与206断点续传)；移除设置侧边栏开启盛夏；精简追更更新界面文案并去除下载流程条",
-    "size_bytes": 891182,
-    "sha256": "97d7ee17da1186d7a21b4207c3915c453e673ef0403cbcd41b8d3b07e2caa8f1",
-    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip",
+    "version": "1.0.6.3",
+    "notes": "深度优化：追更存档瘦身与跨平台贴图懒加载、回退/读档与继续进度实时同步、快捷栏新增一键回退、全35集前情提要与连载书签联动、全界面字形缺字与折行防溢出精修、跨镜像残片拼接自动从0重拉",
+    "size_bytes": 915800,
+    "sha256": "dae5c746d3d2a8a5c2ea15fc07d618fbad20b7ff511fc69a0e798baa5a120967",
+    "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.3/ui_patch_1.0.6.3.zip",
     "mirrors": [
-      "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.2.zip",
-      "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.2.zip",
-      "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip",
-      "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.2/ui_patch_1.0.6.2.zip"
+      "https://gcore.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.3.zip",
+      "https://fastly.jsdelivr.net/gh/seven-2077/seabreeze-windchime@ota-cdn/hotpatches/ui_patch_1.0.6.3.zip",
+      "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.3/ui_patch_1.0.6.3.zip",
+      "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ui-patch-v1.0.6.3/ui_patch_1.0.6.3.zip"
     ],
     "files": [
       "definitions.rpyc",
@@ -742,9 +1438,10 @@
       "images/sprites/ramune_default_cute.webp",
       "images/sprites/sosuke_default_gentle.webp",
       "images/sprites/takumi_default_grin.webp",
+      "options.rpyc",
       "ota_updater.rpyc",
       "screens.rpyc"
     ],
-    "updated_at": "2026-12-21T12:08:17Z"
+    "updated_at": "2026-12-27T03:21:00Z"
   }
 }

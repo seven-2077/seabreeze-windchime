@@ -7,6 +7,7 @@
 label route_hina_start:
     $ active_route = "hina"
     $ current_chapter = "阳菜线 Ch.1 · 比波子汽水更冒泡的心跳"
+    $ reader_anchor("route_hina_start")
     $ set_scene_meta("08.21", "汐见线 · 临海单节电车", "黄昏")
     $ show_hud_ribbon = True
 
@@ -99,7 +100,9 @@ label route_hina_start:
     ## 第 2 章：恋人初日与抽屉里的秘密
     ## ------------------------------------------------------------------------
 
+label reader_hina_2:
     $ current_chapter = "阳菜线 Ch.2 · 恋人初日与抽屉里的秘密"
+    $ reader_anchor("reader_hina_2")
     $ set_scene_meta("08.23", "汐见町 · 潮风商店街", "晴")
     scene bg shopping_street_day with sunlight_fade
     play music "audio/bgm/bgm_hina_theme.ogg" fadein 1.2
@@ -198,7 +201,9 @@ label route_hina_start:
     ## 第 3 章：柠檬玻璃珠里的真心话
     ## ------------------------------------------------------------------------
 
+label reader_hina_3:
     $ current_chapter = "阳菜线 Ch.3 · 柠檬玻璃珠里的真心话"
+    $ reader_anchor("reader_hina_3")
     $ set_scene_meta("08.26", "海角山丘 · 旧玻璃花房", "黄昏")
     scene bg conservatory_dusk with ocean_dissolve
     play sound "audio/sfx/sfx_windchime_magic.ogg"
@@ -279,7 +284,9 @@ label route_hina_start:
     ## 终章：《胶片第 37 张》
     ## ------------------------------------------------------------------------
 
+label reader_hina_4:
     $ current_chapter = "阳菜线 Epilogue · 胶片第 37 张"
+    $ reader_anchor("reader_hina_4")
     $ set_scene_meta("07.24", "汐见町 · 碧海坡道", "来年盛夏")
     scene bg slope_day with dream_fade
     play sound "audio/sfx/sfx_tram_pass.ogg"
@@ -324,4 +331,5 @@ label route_hina_start:
         narrator "タイトル画面にTrue Epilogueが解放されました！||主界面已解锁 True Epilogue《盛夏微光的彼端》！"
 
     stop music fadeout 1.5
+    $ reader_finish()
     return
