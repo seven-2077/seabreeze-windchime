@@ -1,0 +1,58 @@
+# W07 · EP.04（w07_ep04 / E46 · Vol.2 · 2026-12 · 期末发卷与漂流借书卡启幕）12-Beat 五幕施工骨架
+episode_id: "w07_ep04"
+ep_seq: "E46"
+season: 2
+episode_num: 39
+code: "W07 · EP.04"
+status: "ready_for_drafting"
+pack_type: "formal"
+month: "2026-12"
+month_label: "2026年12月 · 初雪与暖炉"
+title_zh: "期末发卷欢呼日！神崎学姐的冬季巡检与漂流借书卡启幕"
+title_ja: "期末返却の歓声！神崎先輩の冬巡検と漂流図書カード開幕"
+in_story_date: "12.07"
+story_date: "12月7日"
+in_story_day_note: "2026-12-07（星期一 · 二学期期末发卷日！晴真数学稳稳冲进年级前五十，藤堂拓海古文压线逆转激动跳脚；放学后『冬日漂流借书卡』正式在暖炉汐见书阁启幕，神崎凪纱副会长亲临冬季安全巡检并破例签下第一张漂流推荐卡；整理旧卡箱时，白露栞发现一张夹在《冬日植物散记》里的浅蓝钢笔批注残角，指向『留给第十位归还者的金木犀旧书』！）"
+weather: "十二月七日雪后放晴 · 天空澄蓝，清晨微寒"
+season_outfit: "初冬校服厚装（西装外套+针织衫+围巾）。"
+target_zh_chars: 5350
+target_zh_range: "5000-6000"
+target_lines_est: "160-175"
+focus_chars: ["shiori", "rion", "honoka", "hina"]
+supporting_chars: ["takumi", "nagisa", "ramune"]
+new_assets_used: ["bg_library_winter_hearth", "nagisa_off_glasses_reading", "ramune_curled_sleep"]
+continuity_guard:
+  bookmarks_found: "5/7（本集保持 5/7，埋下 6/7 金木犀书签的漂流卡线索）"
+  f03_guard: "波子仍在暖气片旁毛毯安睡，严禁提前发现松香木盒。"
+  address_rule: "白露栞对晴真严守『夏川同学 / 夏川さん』。"
+  school_rule: "汐见书阁室内绝对 0 饮食。"
+acts:
+  - act: 1
+    time: "10:25"
+    location: "二年 B 班"
+    beats:
+      - "周一上午发卷日，晴真数学与现代文双双稳居前列，藤堂拓海高举压线过关的古文试卷激动得差点撞翻课桌，阳菜英语再夺高分；凛音一边检查分数一边嘴硬心软地往晴真桌上放了两颗抹茶硬糖。"
+  - act: 2
+    time: "15:40"
+    location: "汐见书阁（bg_library_winter_hearth）"
+    beats:
+      - "放学后暖炉书阁正式挂出穗花手绘的『冬日漂流借书卡』木牌！首批外班同学好奇来借书，波子（ramune_curled_sleep）懒洋洋窝在暖毯上当吉祥物。"
+      - "高三学生会副会长神崎凪纱（nagisa_default_cool）按例前来做冬季暖气与消防巡检，确认零隐患后摘下眼镜轻揉眉心（nagisa_off_glasses_reading），竟难得露出温和笑意，主动挑了一本散文集签下编号 01 的漂流推荐卡。"
+      - "软分支 c001：郑重向神崎学姐道谢并递上新制漂流卡书签（rion +2），还是笑着对白露栞感叹学姐其实比想象中温柔得多（shiori +2）。"
+  - act: 3
+    time: "16:25"
+    location: "汐见书阁（bg_library_winter_hearth）"
+    beats:
+      - "送走首批外班同学后，白露栞整理旧木卡箱底层，在一册《冬日植物散记》的旧卡片角落发现朝雾澄子清秀的浅蓝钢笔字：『带有金木犀干花余香的《汐见四季风物集》曾借往海猫旧书店，待漂流卡再满十张时归来』。"
+      - "五人眼前一亮——这显然指向第六枚记忆押花书签！众人立刻约好周三放学后一同去海猫旧书店向雾岛店主请教旧账。"
+  - act: 4
+    time: "16:50"
+    location: "海景走廊"
+    beats:
+      - "移步海景走廊长椅喝温热大麦茶庆祝发卷与漂流卡开门红，阳菜干劲满满地表示这几天要和琴叶一起在校园里把漂流卡宣传到十张满额！"
+      - "软分支 c002：夸阳菜每次行动力都像小太阳一样感染大家（hina +2），还是帮穗花把画满雪花边框的空白漂流卡整整齐齐码进木盒（honoka +2）。"
+  - act: 5
+    time: "17:20"
+    location: "碧海坡道"
+    beats:
+      - "夕阳染红雪后海面，五人满怀对第六枚金木犀书签线索的期待步下坡道。"

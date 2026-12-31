@@ -1,0 +1,56 @@
+# W07 · EP.05（w07_ep05 / E47 · Vol.2 · 2026-12 · 海猫旧书店寻香与宗介旧忆）12-Beat 五幕施工骨架
+episode_id: "w07_ep05"
+ep_seq: "E47"
+season: 2
+episode_num: 40
+code: "W07 · EP.05"
+status: "ready_for_drafting"
+pack_type: "formal"
+month: "2026-12"
+month_label: "2026年12月 · 初雪与暖炉"
+title_zh: "海猫旧书店的冬日寻香！雾岛店主的旧账与金木犀往事"
+title_ja: "海猫古書店の冬尋ね！霧島店主の古帳簿と金木犀の記憶"
+in_story_date: "12.09"
+story_date: "12月9日"
+in_story_day_note: "2026-12-09（星期三 · 放学后五人探访海猫旧书店！店主雾岛朔泡上热焙茶，翻出三十年前旧登记册，证实那册留有桂花余香的《汐见四季风物集》早已随当年学子捐回汐见书阁『漂流特架』，如今正被外班新生借出；恰逢海原宗介爷爷上门送修旧书架木榫，宗介含笑忆起三十年前初冬金木犀树下朝雾澄子夹花赠书的温柔往事，M02 温和推进至 3/4！）"
+weather: "十二月九日初冬微阴 · 傍晚飘起极细零星雪粒"
+season_outfit: "初冬厚装（西装外套+围巾+手套）。"
+target_zh_chars: 5350
+target_zh_range: "5000-6000"
+target_lines_est: "160-175"
+focus_chars: ["shiori", "honoka", "hina", "rion"]
+supporting_chars: ["saku", "sosuke"]
+new_assets_used: ["sosuke_smile_nostalgic", "bg_slope_snow_evening"]
+continuity_guard:
+  bookmarks_found: "5/7（本集保持 5/7，确认《汐见四季风物集》周五由第 10 位同学归还）"
+  m02_guard: "宗介温和回忆三十年前朝雾澄子在金木犀下制书签赠书的片段（推进至 3/4），绝不剧透她 E50 将亲自回访书阁！"
+  address_rule: "白露栞对晴真严守『夏川同学 / 夏川さん』。"
+acts:
+  - act: 1
+    time: "15:45"
+    location: "海猫旧书店（old_bookstore_day）"
+    beats:
+      - "周三放学，五人踏入弥漫旧纸与暖茶香气的海猫旧书店。店主雾岛朔（saku_default_gentle）笑着端来热焙茶，听闻他们为《汐见四季风物集》与金木犀旧卡而来，立刻戴上眼镜翻查柜台下的陈年登记册（saku_thinking_glasses）。"
+  - act: 2
+    time: "16:05"
+    location: "海猫旧书店（old_bookstore_day）"
+    beats:
+      - "雾岛朔找到泛黄记录：三十年前朝雾澄子确实在此买下该书，后又亲自盖上蓝星印章送回汐见书阁当漂流特本；白露栞一核对今日借阅清单，惊喜发现那本书昨天刚被一位高一新生借走，且恰好约好周五放学归还——正好会是『冬日漂流借书卡』的第 10 张！"
+      - "软分支 c001：和白露栞感叹缘分总在不经意间绕回原点（shiori +2），还是好奇向雾岛店主请教如何辨别三十年前的干花护纸工艺（honoka +2）。"
+  - act: 3
+    time: "16:30"
+    location: "海猫旧书店（old_bookstore_day）"
+    beats:
+      - "门铃轻响，海原宗介爷爷（sosuke_smile_nostalgic）提着修好的胡桃木书架榫头走进店里，见五人齐聚不禁朗声微笑。"
+      - "听闻他们在追寻金木犀书签，宗介眼含怀旧柔光，轻声讲起三十年前晚秋转初冬时，朝雾澄子与同伴们总爱在旧校舍旁采集最后一批桂花压成书签，并笑称『把秋天的暖香封进书里，冬天翻开就不冷了』。"
+  - act: 4
+    time: "17:00"
+    location: "初雪碧海坡道（bg_slope_snow_evening）"
+    beats:
+      - "告别雾岛店主与宗介爷爷，街灯下飘起极细雪粒。五人一边数着目前已有 8 张漂流借书卡入账，一边期待周五放学迎接第 10 张卡片与《汐见四季风物集》归阁。"
+      - "软分支 c002：笑着打趣凛音这两天也偷偷给外班同学推荐了推理小说（rion +2），还是和阳菜比比谁呼出的白气飘得更远（hina +2）。"
+  - act: 5
+    time: "17:25"
+    location: "初雪碧海坡道（bg_slope_snow_evening）"
+    beats:
+      - "带着老一辈跨越三十年的温暖祝福，五人在静谧初冬夜色中约定周五放学全员准时守候书阁。"

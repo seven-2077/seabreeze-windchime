@@ -1,0 +1,57 @@
+# W07 · EP.03（w07_ep03 / E45 · Vol.2 · 2026-12 · 汐见站第一场初雪）12-Beat 五幕施工骨架
+episode_id: "w07_ep03"
+ep_seq: "E45"
+season: 2
+episode_num: 38
+code: "W07 · EP.03"
+status: "ready_for_drafting"
+pack_type: "formal"
+month: "2026-12"
+month_label: "2026年12月 · 初雪与暖炉"
+title_zh: "汐见站的第一场初雪！胶片里的银白站台与漂流借书卡企划"
+title_ja: "汐見駅の初雪！フィルムに映る銀色のホームと漂流カード企画"
+in_story_date: "12.05"
+story_date: "12月5日"
+in_story_day_note: "2026-12-05（星期六 · 汐见町迎来 2026 年第一场初雪！兑现与阳菜的击掌约定，五人齐聚汐见车站海滨站台迎接漫天细雪；阳菜以胶片定格初雪下的四人笑颜并温柔呼应十年愿望玻璃瓶支线；傍晚沿薄雪覆盖的碧海坡道前往白帆咖啡屋取暖，偶遇橘琴叶与黑川芽衣，众人共同敲定下周在汐见书阁启动『冬日漂流借书卡』全校企划！）"
+weather: "十二月五日初雪飘落 · 午后细雪纷飞，傍晚街灯映雪清朗温柔"
+season_outfit: "初冬雪日装（厚毛呢大衣/冬季校服外搭羽绒马甲、围巾、针织手套）。"
+target_zh_chars: 5350
+target_zh_range: "5000-6000"
+target_lines_est: "160-175"
+focus_chars: ["hina", "shiori", "honoka", "rion"]
+supporting_chars: ["kotoha", "mei", "ayano"]
+new_assets_used: ["bg_station_first_snow", "bg_slope_snow_evening", "bg_cafe_winter_cocoa"]
+continuity_guard:
+  bookmarks_found: "5/7（本集保持 5/7）"
+  f07_guard: "轻柔呼应童年十年愿望玻璃瓶『一起在海边看初雪』的约定感，不强行完结 F07（留待 Vol.3 初冬彻底圆满）。"
+  address_rule: "白露栞对晴真严守『夏川同学 / 夏川さん』。"
+acts:
+  - act: 1
+    time: "14:15"
+    location: "汐见车站 · 初雪站台（bg_station_first_snow）"
+    beats:
+      - "周六午后海风骤冷，细碎雪花终于从海天交界处轻轻飘落！五人守约齐聚汐见车站露天海滨站台，阳菜伸出掌心接住今年第一片融化的雪花，欢呼兑现了考前击掌约定。"
+      - "汐见线单节电车亮着暖黄车灯缓缓驶入雪幕，阳菜举起胶片机飞快定格海面、电车与并肩微笑的四位伙伴。"
+  - act: 2
+    time: "14:45"
+    location: "汐见车站 · 初雪站台（bg_station_first_snow）"
+    beats:
+      - "白露栞轻声吟出冬日短句，穗花帮大家拍落肩头碎雪，凛音口嫌体正直地递给大家一排刚从自动贩卖机买来的热玉米浓汤罐。"
+      - "软分支 c001：趁阳菜低头换胶片时悄悄帮她把围巾围严实并提醒别冻红鼻尖（hina +2），还是把手里最烫的那罐玉米浓汤递给怕冷的白露栞（shiori +2）。"
+  - act: 3
+    time: "15:30"
+    location: "初雪碧海坡道（bg_slope_snow_evening）"
+    beats:
+      - "细雪在碧海坡道石阶与瓦檐铺开一层极薄的银白，踩上去发出细微声响。五人并肩走向白帆咖啡屋，路灯在微雪里晕开温柔暖环。"
+  - act: 4
+    time: "16:00"
+    location: "白帆咖啡屋（bg_cafe_winter_cocoa）"
+    beats:
+      - "推开白帆木门风铃清响，橘琴叶（kotoha_smile_wink）与专程来汐见町冬日采风的美术生黑川芽衣（mei_default_bright）正窝在窗边整理冬刊插画与水彩草稿！望月绫乃（ayano_default_warm）端来热可可与姜茶。"
+      - "琴叶兴奋提议借助永久保留后的书阁人气，下周在全校发起『冬日漂流借书卡』活动——每位借书同学在卡背写下一句冬日荐书感言，凑满十张便开启书阁暖冬漂流角，五人一致拍板赞成！"
+      - "软分支 c002：请穗花负责给漂流借书卡手绘冬日小雪花边框（honoka +2），还是请凛音制定简洁明了的漂流卡借还登记规矩（rion +2）。"
+  - act: 5
+    time: "17:20"
+    location: "初雪碧海坡道（bg_slope_snow_evening）"
+    beats:
+      - "初雪渐歇，夜空清澈见星。众人带着满身可可暖香与对下周『漂流借书卡』企划的期待告别归家。"

@@ -275,7 +275,7 @@ class ContentTests(unittest.TestCase):
             base = release.stage_base(root / "base")
             web = release.publish(root / "web")
             self.assertEqual(base, web)
-            self.assertEqual(len(base["story_order"]), 42)
+            self.assertEqual(len(base["story_order"]), 49)
             count = 0
             for entry in web["episodes"]:
                 path = root / "web" / "episodes" / entry["url"].split("/")[-1]
@@ -289,8 +289,8 @@ class ContentTests(unittest.TestCase):
                     count += len(step.get("options", []))
                     for opt in step.get("options", []):
                         self.assertTrue(opt["id"])
-            self.assertEqual(count, 166)
-            self.assertEqual(len(list((root / "base" / "art").rglob("*.webp"))), 82)
+            self.assertEqual(count, 194)
+            self.assertEqual(len(list((root / "base" / "art").rglob("*.webp"))), 90)
             self.assertEqual(release.publish(root / "web"), web)
 
 

@@ -395,6 +395,11 @@ init python:
         "slope_frost_morning": "slope_day",
         "library_sunbeam_1615": "library_dusk",
         "library_late_autumn_warm": "library_night_lamp",
+        "station_first_snow": "station_platform_dusk",
+        "library_winter_hearth": "library_night_lamp",
+        "slope_snow_evening": "slope_dusk",
+        "cafe_winter_cocoa": "cafe_dusk",
+        "music_room_winter_sun": "music_room_dusk",
         "library_day": "conservatory_day",
         "library_dusk": "conservatory_dusk",
         "library_rain": "conservatory_day",
@@ -575,6 +580,11 @@ init python:
         ("kotoha", "happy"): "happy_scoop",
         ("ayano", "smile"): "smile_gentle",
         ("ayano", "happy"): "smile_gentle",
+        ("takumi", "panicked"): "panicked_study",
+        ("takumi", "surprised"): "panicked_study",
+        ("sosuke", "smile"): "smile_nostalgic",
+        ("ramune", "sleep"): "curled_sleep",
+        ("ramune", "sleeping"): "curled_sleep",
     }
 
     def _ota_resolve_builtin_sprite(who, expr):

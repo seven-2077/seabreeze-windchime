@@ -1404,6 +1404,26 @@
       "status": "ready"
     },
     {
+      "id": "pack_w07_first_snow_8",
+      "title": "W07 初雪暖炉与角色冬日补全包（8 项资源）",
+      "description": "包含汐见站初雪站台、暖炉汐见书阁、初雪碧海坡道、白帆冬日热可可、冬日晴光音乐室 5 张 1920×1080 场景，以及拓海考前抱头、宗介怀旧笑颜、波子暖毯蜷睡 3 张透明立绘（免重装热更新共享包）。",
+      "season": "2026-winter",
+      "optional": true,
+      "default_download": false,
+      "size_bytes": 2017446,
+      "sha256": "22fb7c9a28e325d5e31adc897c00cb15c2f7e99c5283652ae48ed5aae620f500",
+      "url": "https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w07-first-snow-8/pack_w07_first_snow_8.zip",
+      "fallback_urls": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w07-first-snow-8/pack_w07_first_snow_8.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w07-first-snow-8/pack_w07_first_snow_8.zip"
+      ],
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w07-first-snow-8/pack_w07_first_snow_8.zip",
+        "https://v6.gh-proxy.com/https://github.com/seven-2077/seabreeze-windchime/releases/download/ota-pack-w07-first-snow-8/pack_w07_first_snow_8.zip"
+      ],
+      "status": "ready"
+    },
+    {
       "id": "pack_autumn_outfits",
       "title": "秋季针织换装与多表情扩展包",
       "description": "秋季针织换装与多表情扩展包（共享季包，整季复用不重复占空间）",

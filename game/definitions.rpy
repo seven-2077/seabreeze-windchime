@@ -717,6 +717,11 @@ init 2 python:
         ("slope_frost_morning", "images/bg/bg_slope_frost_morning", "images/bg/bg_slope_day"),
         ("library_sunbeam_1615", "images/bg/bg_library_sunbeam_1615", "images/bg/bg_library_dusk"),
         ("library_late_autumn_warm", "images/bg/bg_library_late_autumn_warm", "images/bg/bg_library_night_lamp"),
+        ("station_first_snow", "images/bg/bg_station_first_snow", "images/bg/bg_station_platform_dusk"),
+        ("library_winter_hearth", "images/bg/bg_library_winter_hearth", "images/bg/bg_library_late_autumn_warm"),
+        ("slope_snow_evening", "images/bg/bg_slope_snow_evening", "images/bg/bg_slope_dusk"),
+        ("cafe_winter_cocoa", "images/bg/bg_cafe_winter_cocoa", "images/bg/bg_cafe_dusk"),
+        ("music_room_winter_sun", "images/bg/bg_music_room_winter_sun", "images/bg/bg_music_room_dusk"),
     ]
     for tag, base_p, fb_p in _BG_CONTRACT:
         src = _resolve_image_asset(base_p, fb_p)

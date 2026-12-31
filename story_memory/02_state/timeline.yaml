@@ -2,30 +2,30 @@
 # 说明：07_tools/check.py 会自动校验本文件并据此刷新 04_scripts/_recap/latest_recap.md
 
 series_title: "《汐见风铃与盛夏微光》一年长线连载（S2–S4）"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 current_volume: 2
-current_ep: 42
-current_ep_id: "w06_ep07"
-current_ep_code: "W06 · EP.07"
-next_ep: 43
-next_ep_id: "w07_ep01"
-next_ep_title: "十二月初雪序曲！二学期期末考与漂流借书卡"
+current_ep: 49
+current_ep_id: "w07_ep07"
+current_ep_code: "W07 · EP.07"
+next_ep: 50
+next_ep_id: "w08_ep01"
+next_ep_title: "冬至浅蓝来信启封！Vol.2 压轴重逢与秋叶书本印章"
 
 story_year: 2026
-story_month: "2026-11"
-month_label: "2026年11月 · 晚秋暖灯"
-in_story_date: "11.30"
-in_story_day_note: "十一月三十日星期一（W06 十一月压轴收官大回！放学后五人在暖灯汐见书阁拆开暗格硫酸纸小笺包，由穗花平口镊子护膜封装第 5/7 枚『海雾白铃书签』，五人指尖同触瞬间泛起两秒银白微光与三十年前二重合奏竖笛残响；白露栞念出朝雾澄子末页温柔寄语，星野凛音约好考完午后亲吹给大家听；半格废片之谜 F05 圆满 4/4，记忆书签推进至 5/7，全员于海景走廊碰杯热麦茶迈向十二月初雪新篇章）"
-season: "late_autumn"
-weather: "十一月初清寒秋晴 · 晚风转凉"
-weather_recent: "十一月初清寒秋晴 · 晚风转凉"
-season_outfit: "晚秋初寒装（海风学园长袖西装外套内搭针织毛衣、长袜、早晚加轻薄围巾，尚未下雪）"
-outfit_season: "晚秋初寒装（海风学园长袖西装外套内搭针织毛衣、长袜、早晚加轻薄围巾，尚未下雪）"
+story_month: "2026-12"
+month_label: "2026年12月 · 初雪与暖炉"
+in_story_date: "12.13"
+in_story_day_note: "十二月十三日星期日（W07 初雪暖炉周收官大回！二学期期末考圆满落幕，星野凛音在冬日音乐室吹奏三十年前二重竖笛谱，五人在汐见站台共迎 2026 年第一场初雪并启动『冬日漂流借书卡』全校企划；第十张漂流卡圆满归还《汐见四季风物集》，五人护封苏醒第 6/7 枚『金木犀书签』（泛起暖橙微光与桂香残响），周日将六枚书签归档入册并在旧铜信箱槽发现一封未拆的浅蓝来信，直指下周 W08 Vol.2 压轴终章！）"
+season: "early_winter"
+weather: "十二月初冬细雪 · 暖灯与海风交融"
+weather_recent: "十二月初冬细雪 · 暖灯与海风交融"
+season_outfit: "初冬厚装（海风学园冬季西装外套内搭厚针织衫、毛呢大衣、厚围巾与手套；波子系酒红/浅蓝小领巾蜷在暖气片旁暖毯打盹）"
+outfit_season: "初冬厚装（海风学园冬季西装外套内搭厚针织衫、毛呢大衣、厚围巾与手套；波子系酒红/浅蓝小领巾蜷在暖气片旁暖毯打盹）"
 
 # 按月归档目录约定（兼容既有 vol1/ 不破坏）
 archive_convention:
-  skeleton_monthly_dir: "story_memory/03_skeleton/2026-11/"
-  scripts_monthly_dir: "story_memory/04_scripts/2026-11/"
+  skeleton_monthly_dir: "story_memory/03_skeleton/2026-12/"
+  scripts_monthly_dir: "story_memory/04_scripts/2026-12/"
   legacy_compat_dirs:
     - "story_memory/03_skeleton/2026-09/"
     - "story_memory/04_scripts/2026-09/"
@@ -33,7 +33,7 @@ archive_convention:
     - "story_memory/04_scripts/vol1/"
 
 # 全年核心进度指标
-bookmarks_found: 5
+bookmarks_found: 6
 bookmarks_total: 7
 ticket_stamps_lit:
   - "summer_windchime"
@@ -793,6 +793,104 @@ published_episodes:
       - "honoka"
       - "hina"
     summary: "十一月三十日周一 W06 十一月压轴收官大回！穗花以平口镊子启封并共同护膜第 5/7 枚『海雾白铃书签』（M01 5/7，F05 圆满 4/4），指尖同触泛起两秒银白微光与三十年前竖笛合鸣残响；白露栞念出澄子末页寄语，凛音约好考完亲吹给大家听，全员于海景走廊碰杯热麦茶迈向十二月初雪。"
+  - id: "w07_ep01"
+    volume: 2
+    ep_num: 43
+    code: "W07 · EP.01"
+    title: "十二月初雪序曲！二学期期末考首日与暖灯书阁的复盘茶"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月2日"
+    in_story_date: "12.02"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep01.json"
+    pack_type: "formal"
+    focus_chars: ["rion", "shiori", "hina", "honoka"]
+    summary: "十二月二日周三期末考首日，晴真攻克凛音押中的辅助数列压轴题；放学后五人回暖气融融的汐见书阁静默复盘，波子蜷在暖毯上呼噜安睡，走廊喝穗花姜汁热麦茶约好周五听凛音吹奏三十年前二重竖笛谱。"
+  - id: "w07_ep02"
+    volume: 2
+    ep_num: 44
+    code: "W07 · EP.02"
+    title: "期末考终铃大解放！冬日午后音乐室的三十年前二重笛音"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月4日"
+    in_story_date: "12.04"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep02.json"
+    pack_type: "formal"
+    focus_chars: ["rion", "hina", "shiori", "honoka"]
+    summary: "十二月四日周五期末考收官，星野凛音在冬日晴光音乐室吹奏三十年前手抄《汐见海风 · 二重合奏竖笛谱》，白露栞读出末行合奏寄语；白帆咖啡屋肉桂热可可与烤苹果派庆功，约好周六去汐见站迎初雪。"
+  - id: "w07_ep03"
+    volume: 2
+    ep_num: 45
+    code: "W07 · EP.03"
+    title: "汐见站的第一场初雪！胶片里的银白站台与漂流借书卡企划"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月5日"
+    in_story_date: "12.05"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep03.json"
+    pack_type: "formal"
+    focus_chars: ["hina", "shiori", "honoka", "rion"]
+    summary: "十二月五日周六汐见町迎来今年第一场初雪，五人齐聚汐见车站站台定格雪幕电车胶片；白帆咖啡屋偶遇橘琴叶与采风美术生黑川芽衣，敲定下周全校『冬日漂流借书卡』企划。"
+  - id: "w07_ep04"
+    volume: 2
+    ep_num: 46
+    code: "W07 · EP.04"
+    title: "期末发卷欢呼日！神崎学姐的冬季巡检与漂流借书卡启幕"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月7日"
+    in_story_date: "12.07"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep04.json"
+    pack_type: "formal"
+    focus_chars: ["shiori", "rion", "honoka", "hina"]
+    summary: "十二月七日周一发卷大捷，神崎凪纱冬季巡检后摘镜微笑签下编号 01 漂流推荐卡；白露栞于旧卡箱发现浅蓝批注，指向曾借往海猫旧书店且沾有桂花香的《汐见四季风物集》。"
+  - id: "w07_ep05"
+    volume: 2
+    ep_num: 47
+    code: "W07 · EP.05"
+    title: "海猫旧书店的冬日寻香！雾岛店主的旧账与金木犀往事"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月9日"
+    in_story_date: "12.09"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep05.json"
+    pack_type: "formal"
+    focus_chars: ["shiori", "honoka", "hina", "rion"]
+    summary: "十二月九日周三赴海猫旧书店查旧账，确认《汐见四季风物集》将于周五由高一学妹归还；宗介爷爷偶遇众人含笑回忆三十年前澄子压制桂花书签封存秋香的往事（M02 3/4）。"
+  - id: "w07_ep06"
+    volume: 2
+    ep_num: 48
+    code: "W07 · EP.06"
+    title: "第十张漂流借书卡！暖炉书阁里绽放的金木犀微光"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月11日"
+    in_story_date: "12.11"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep06.json"
+    pack_type: "formal"
+    focus_chars: ["honoka", "shiori", "hina", "rion"]
+    summary: "十二月十一日周五高潮大回！琴叶签第 9 张、高一学妹归还《汐见四季风物集》凑满第 10 张漂流卡；五人沿蓝星暗记寻获并护封第 6/7 枚『金木犀书签』（暖橙微光与桂香残响），M01 推进至 6/7！"
+  - id: "w07_ep07"
+    volume: 2
+    ep_num: 49
+    code: "W07 · EP.07"
+    title: "初雪坡道的暖炉茶话会！六枚书签齐聚与未拆的冬至来信"
+    month: "2026-12"
+    month_label: "2026年12月 · 初雪与暖炉"
+    story_date: "12月13日"
+    in_story_date: "12.13"
+    release_date: "2026-12-31"
+    file: "ota/source/w07_ep07.json"
+    pack_type: "formal"
+    focus_chars: ["shiori", "hina", "honoka", "rion"]
+    summary: "十二月十三日周日 W07 收官！五人将六枚记忆书签归档入册，走廊享用肉桂烤苹果与热麦茶；锁门前在旧铜信箱槽发现一封未拆的浅蓝来信『致十二月下旬仍在书阁守候的你们』，拉开 Vol.2 压轴终章序幕。"
 
 # 近期关键事件流（自动拼装 latest_recap.md 的真值源）
 recent_events:
@@ -954,8 +1052,16 @@ recent_events:
     ep: "W06 · EP.06–07"
     location: "汐见书阁 → 海景走廊 → 碧海坡道"
     summary: "F05 核心主线大捷 & 十一月收官！11.28 16:15 拱窗金色光柱与半格废片毫厘不差重合，波子拍响空心木板按开三十年暗格取出《汐见海风 · 二重合奏竖笛谱》；11.30 护封苏醒第 5/7 枚『海雾白铃书签』（两秒银白微光与双笛合鸣残响），F05 圆满 4/4，全员满怀底气迈入十二月初雪篇！"
+  - date: "12.02–12.09"
+    ep: "W07 · EP.01–05"
+    location: "二年 B 班 → 音乐室 → 汐见站初雪站台 → 白帆咖啡屋 → 海猫旧书店"
+    summary: "二学期期末考圆满收官，凛音在冬日音乐室吹奏三十年前二重竖笛谱；12.05 汐见站共迎今年第一场初雪并携手琴叶/黑川芽衣启动『冬日漂流借书卡』；神崎凪纱巡检签下 01 号卡，白露栞查出金木犀旧书线索并在海猫旧书店听宗介爷爷回忆三十年前桂花书签往事（M02 3/4）。"
+  - date: "12.11–12.13"
+    ep: "W07 · EP.06–07"
+    location: "汐见书阁 → 海景走廊 → 初雪碧海坡道"
+    summary: "W07 高潮收官！12.11 迎来第 10 张漂流借书卡并寻获护封第 6/7 枚『金木犀书签』（暖橙微光与桂香残响）；12.13 将六枚书签归档入册并举办肉桂烤苹果暖冬茶话会，临行在旧铜信箱槽发现未拆的浅蓝来信『致十二月下旬仍在书阁守候的你们』，直指下周 W08 Vol.2 压轴重逢！"
 
-# 下集衔接硬钩子（W07 · EP.01 待续）
+# 下集衔接硬钩子（W08 · EP.01 待续）
 pending_hooks:
-  - "12 月初进入二学期期末考与初雪暖炉篇（2026-12）：记忆押花书签已集齐 5/7（秋樱、向日葵、雨燕蓝花、夜星紫罗兰、海雾白铃），F05 半格废片暗格已圆满 4/4，凛音约好考完午后亲吹《汐见海风 · 二重合奏竖笛谱》。"
-  - "后续主线预埋：全校漂流借书卡活动苏醒 6/7 金木犀书签（Vol.2 中后段）；十二月初雪日波子在老暖气片下扒出三十年松香木盒留待 Vol.3 揭晓（F03）；凛音中学匿名铅笔便签留待 Vol.3 E67 核弹回收（F06）。"
+  - "12 月中下旬进入 Vol.2 压轴终章（W08，E50–E52）：记忆押花书签已集齐 6/7（秋樱、向日葵、雨燕蓝花、夜星紫罗兰、海雾白铃、金木犀），旧铜信箱槽里未拆的浅蓝来信留待 W08 · EP.01 启封，点亮第二枚车票季节印章（秋·红叶书本，E50）并推进 M02 朝雾澄子重逢。"
+  - "后续跨卷主线护栏：波子在老暖气片下扒出三十年松香木盒留待 Vol.3 凛冬揭晓（F03，E58）；凛音中学匿名铅笔便签留待 Vol.3 E67 核弹回收（F06）；十年愿望玻璃瓶终收留待 Vol.3 初冬（F07，E56）。"

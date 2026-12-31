@@ -114,6 +114,9 @@ SCENE_PLACES = {
     "school_gate_morning":"海风学园 · 校门", "school_gate_day":"海风学园 · 校门",
     "flower_terrace":"海风学园 · 玻璃花房", "slope_frost_morning":"碧海坡道",
     "library_sunbeam_1615":"汐见书阁", "library_late_autumn_warm":"汐见书阁",
+    "station_first_snow":"汐见车站 · 站台", "library_winter_hearth":"汐见书阁",
+    "slope_snow_evening":"碧海坡道", "cafe_winter_cocoa":"白帆咖啡屋",
+    "music_room_winter_sun":"海风学园 · 音乐室",
     "arcade_gacha_corner":"站前商场 · 扭蛋角",
 }
 
